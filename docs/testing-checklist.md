@@ -1,5 +1,19 @@
 # NaicGo Testing Checklist & Evaluation Matrix
 
+## Source reorganization verification — 8 November 2026
+
+| Check | Result | Evidence |
+|---|---|---|
+| Frontend production build | PASS | `cd client` then `npm.cmd run build` |
+| Local source imports and backend syntax | PASS | `node scripts/check-structure.cjs` from the project root |
+| API route contracts and access gates | PASS | `cd server` then `npm.cmd run test:structure`: 8 tests passed, including all 81 original API routes |
+| Original executable declarations retained | PASS | Compared normalized JavaScript syntax against the pre-refactor Git version: 127 exported frontend declarations and 82 controller exports retained |
+| Full database integration and browser workflows after reorganization | NOT RUN | Requires a prepared, separate test database and the manual procedures below |
+
+The frontend build reports a large-bundle advisory. The source reorganization does not address bundle splitting.
+
+## Full-system evaluation
+
 **How to use:** run each procedure on a fresh install (schema + seed + `npm run seed:demo-users` + one admin). Record the *Actual result* and mark **Pass/Fail**. Leave both blank until the test has really been executed — do not pre-fill results.
 
 Automated coverage: `cd server && npm test` runs the integration tests in `server/tests/api.test.js` against MySQL (IDs marked **[A]** below have automated equivalents). Record the console summary as evidence.

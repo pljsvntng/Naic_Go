@@ -5,8 +5,8 @@ const cookieParser = require('cookie-parser');
 const morgan = require('morgan');
 const env = require('./config/env');
 const { ping } = require('./config/db');
-const routes = require('./routes');
-const { originCheck, rateLimiters, notFound, errorHandler } = require('./middleware/common');
+const routes = require('./routes/index');
+const { originCheck, rateLimiters, notFound, errorHandler } = require('./shared/middleware/common');
 
 const app = express();
 app.disable('x-powered-by');

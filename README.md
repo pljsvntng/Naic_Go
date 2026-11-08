@@ -1,5 +1,9 @@
 # NaicGo
 
+**New to this project? Open [START_HERE.md](START_HERE.md).** It explains first-time setup and how to open the live preview.
+
+Looking for a file to edit? Use the [file and folder guide](docs/file-guide.md).
+
 **Development of a Web-Based Public Transportation Terminal Route Guide for Commuters in Naic, Cavite**
 
 NaicGo centralizes information about public transportation terminals, documented routes, destinations, fares, driver-reported vehicle availability and registered drivers in Naic, Cavite. It supports four user experiences:
@@ -19,43 +23,33 @@ NaicGo centralizes information about public transportation terminals, documented
 
 ## Project structure
 
+```text
+Naic_Go/
+  START_HERE.md             Setup and daily preview
+  client/
+    src/
+      app/                  Website URLs and route guards
+      features/             Screens and components grouped by feature
+      shared/               Reusable UI, hooks, layouts, and utilities
+      main.jsx              React entry point
+  server/
+    src/
+      modules/              Controllers, validators, and services by feature
+      routes/               API URLs grouped by access role
+      shared/               Middleware, validation helpers, and utilities
+      config/               Environment and database configuration
+      scripts/              Administrator and demo-account setup
+      app.js                Express configuration
+      server.js             API entry point
+    storage/evidence/       Private complaint attachments
+    tests/                  Integration and refactor regression tests
+  database/                 Initial schema and optional demo records
+  docs/                     File guide, setup, API, and testing reference
+  scripts/                  Source import and syntax verification
+  agent/                    Engineering reference document
 ```
-naicgo/
-├── client/                 React + Vite frontend
-│   ├── src/
-│   │   ├── components/     UI kit, transport widgets, maps (Google + fallback)
-│   │   ├── context/        Auth + toast providers
-│   │   ├── hooks/          useApi, useForm, useDebounce
-│   │   ├── layouts/        Public and dashboard layouts
-│   │   ├── pages/          public/, auth/, commuter/, driver/, admin/, shared/
-│   │   ├── routes/         ProtectedRoute
-│   │   ├── services/       Axios API client
-│   │   ├── styles/         Tailwind entry
-│   │   └── utils/          Formatting and labels
-│   └── .env.example
-├── server/                 Express REST API
-│   ├── src/
-│   │   ├── config/         env + MySQL pool
-│   │   ├── controllers/    auth, public, commuter, driver, admin*
-│   │   ├── middleware/     auth/RBAC, validation, rate limits, uploads, errors
-│   │   ├── routes/         All /api routes
-│   │   ├── services/       Route search, availability
-│   │   ├── validators/     express-validator rule sets
-│   │   ├── utils/          audit, notifications, tokens, mailer, evidence storage
-│   │   ├── scripts/        createAdmin.js, seedDemoUsers.js
-│   │   ├── app.js
-│   │   └── server.js
-│   ├── storage/evidence/   Private complaint evidence (never served statically)
-│   ├── tests/api.test.js   Integration tests (node:test + supertest)
-│   └── .env.example
-├── database/
-│   ├── schema.sql          23 tables, FKs, indexes, constraints
-│   └── seed.sql            OPTIONAL demonstration data (clearly labelled DEMO)
-└── docs/
-    ├── setup-guide.md      Windows + XAMPP step-by-step
-    ├── api-documentation.md
-    └── testing-checklist.md
-```
+
+Frontend features and backend modules use matching names such as `routes`, `terminals`, `fares`, and `complaints`. See [the file guide](docs/file-guide.md) for exact file locations.
 
 ## Quick start (Windows)
 
@@ -83,7 +77,6 @@ npm run dev
 ```
 
 Open http://localhost:5173 (API runs on http://localhost:5000).
-```
 
 ## Data integrity
 
