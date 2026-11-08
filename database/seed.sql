@@ -8,13 +8,13 @@
 -- the UI labels them "DEMO". Researchers must replace them with verified
 -- data (Admin dashboard, or delete these rows) before evaluation.
 --
--- Import AFTER schema.sql:   mysql -u root -p naicgo_db < database/seed.sql
+-- Import AFTER naicgo_db.sql: mysql -u root -p naicgo_db < database/seed.sql
 -- Demo user accounts are created separately by:  npm run seed:demo-users
 -- (so that no password hashes or plaintext passwords live in SQL files).
 -- =====================================================================
 USE naicgo_db;
 
--- Vehicle type ids: 1 = tricycle, 2 = jeepney, 3 = bus (inserted by schema.sql)
+-- Vehicle type ids: 1 = tricycle, 2 = jeepney, 3 = bus (inserted by naicgo_db.sql)
 
 -- ---------------------------------------------------------------------
 -- Terminals (placeholder coordinates near the Naic town area — NOT verified)

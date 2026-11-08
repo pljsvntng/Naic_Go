@@ -25,13 +25,13 @@ Tested target: Windows 10/11, Node.js 20 or 22 LTS, XAMPP 8.x (MariaDB 10.4+), V
 Open **Command Prompt** in the project folder (e.g. `C:\Projects\naicgo`).
 
 ```bat
-C:\xampp\mysql\bin\mysql.exe -u root < database\schema.sql
+C:\xampp\mysql\bin\mysql.exe -u root < database\naicgo_db.sql
 ```
 
 > If your MySQL root user has a password, add `-p` and type it when asked:
-> `C:\xampp\mysql\bin\mysql.exe -u root -p < database\schema.sql`
+> `C:\xampp\mysql\bin\mysql.exe -u root -p < database\naicgo_db.sql`
 
-⚠️ `schema.sql` **drops and recreates** `naicgo_db`. Do not re-run it on a database that holds real research data.
+`naicgo_db.sql` creates `naicgo_db`, its 23 tables, and the supported vehicle categories. Use it for a fresh installation. It does not drop an existing database; it is not an upgrade script or a live-data backup.
 
 ### Optional: demonstration data
 
@@ -44,7 +44,7 @@ This inserts fictional terminals, routes, stops, fares, vehicles and one road no
 ### Alternative: phpMyAdmin
 
 1. Browse to http://localhost/phpmyadmin
-2. **Import** tab → choose `database/schema.sql` → **Import** (no database needs to be selected first).
+2. **Import** tab → choose `database/naicgo_db.sql` → **Import** (no database needs to be selected first).
 3. Select `naicgo_db` → **Import** → choose `database/seed.sql` (optional).
 
 ## 4. Configure and start the backend
@@ -161,7 +161,7 @@ Set `REQUIRE_EMAIL_VERIFICATION=true` to require commuters to verify their email
 
 ## 8. Run the automated API tests
 
-With MySQL running and **both** `schema.sql` and `seed.sql` imported:
+With MySQL running and **both** `naicgo_db.sql` and `seed.sql` imported into a separate test database environment:
 
 ```bat
 cd server
@@ -197,7 +197,7 @@ The tests create uniquely named accounts and remove them afterwards.
 |---|---|
 | `Could not connect to MySQL (ECONNREFUSED)` | Start MySQL in XAMPP; check `DB_PORT` (3306) |
 | `ER_ACCESS_DENIED_ERROR` | Wrong `DB_USER`/`DB_PASSWORD` in `server\.env` |
-| `ER_BAD_DB_ERROR` | Import `database\schema.sql` |
+| `ER_BAD_DB_ERROR` | For a fresh installation, import `database\naicgo_db.sql` |
 | MySQL won't start in XAMPP (port 3306 busy) | Another MySQL service is running — stop it in *Services* or change the port in XAMPP and `DB_PORT` |
 | UI shows "Cannot reach the NaicGo server" | Start the API (`npm run dev` in `server`) |
 | Logged out immediately after login / "Request origin not allowed" | Keep `VITE_API_BASE_URL=/api` so requests go through the Vite proxy, and make sure `CLIENT_ORIGIN` in `server\.env` matches the URL you open (e.g. `http://localhost:5173`) |

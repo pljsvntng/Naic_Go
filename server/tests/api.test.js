@@ -1,7 +1,7 @@
 /**
  * NaicGo API integration tests (node:test + supertest) — run against a REAL MySQL database.
  *
- * Prerequisites: XAMPP MySQL running, database/schema.sql AND database/seed.sql imported,
+ * Prerequisites: XAMPP MySQL running, database/naicgo_db.sql AND database/seed.sql imported,
  * server/.env configured. Then from /server:   npm test
  *
  * The tests create their own uniquely-named accounts and delete them afterwards.

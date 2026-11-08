@@ -13,7 +13,7 @@ NaicGo has three parts. All three are needed for a working preview:
 Skip this section after you have successfully set up the project.
 
 1. Install Node.js and XAMPP. Start **MySQL** in the XAMPP Control Panel.
-2. Import `database/schema.sql` using phpMyAdmin. **This script deletes and recreates `naicgo_db`; use it only for a fresh database.** Start Apache as well if using phpMyAdmin.
+2. Import `database/naicgo_db.sql` using phpMyAdmin. **This creates `naicgo_db` and its tables; use it only for a fresh installation. It does not delete an existing database.** Start Apache as well if using phpMyAdmin.
 3. Optionally import `database/seed.sql` into `naicgo_db` for fictional sample routes and terminals.
 4. Open PowerShell in the project folder and run:
 

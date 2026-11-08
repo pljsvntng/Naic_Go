@@ -78,6 +78,6 @@ VS Code understands this alias through `client/jsconfig.json`. Use **Ctrl+P** to
 
 From the project root, run `node scripts/check-structure.cjs` to check local imports and backend syntax. From `client/`, run `npm.cmd run build`. From `server/`, run `npm.cmd run test:structure` for route and access-control regressions without MySQL.
 
-Keep secrets in local `.env` files. Do not edit generated dependencies or builds. `database/schema.sql` drops the database and is only for a fresh installation. Complaint evidence in `server/storage/evidence/` is private.
+Keep secrets in local `.env` files. Do not edit generated dependencies or builds. `database/naicgo_db.sql` creates the database and tables for a fresh installation; it does not delete existing databases. Complaint evidence in `server/storage/evidence/` is private.
 
 For startup instructions, see [START_HERE.md](../START_HERE.md).

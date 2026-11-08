@@ -1,15 +1,17 @@
 -- =====================================================================
 -- NaicGo: Web-Based Public Transportation Terminal Route Guide
 -- MySQL / MariaDB schema (XAMPP compatible: MariaDB 10.4+ / MySQL 8+)
--- Import:  mysql -u root -p < database/schema.sql
--- WARNING: this script DROPS and recreates the naicgo_db database.
+-- Fresh installation: mysql -u root -p < database/naicgo_db.sql
+-- phpMyAdmin: open Import and select this file; no database selection needed.
+-- Creates naicgo_db, its 23 tables, and the three supported vehicle types.
+-- This is a schema/reference-data file, not a backup of live project records.
+-- No existing database or tables are dropped. Use only for a fresh installation.
+-- Optional fictional demonstration records: import database/seed.sql afterward.
+-- Create your administrator separately with: cd server && npm run create-admin
 -- =====================================================================
 
-DROP DATABASE IF EXISTS naicgo_db;
 CREATE DATABASE naicgo_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE naicgo_db;
-
-SET FOREIGN_KEY_CHECKS = 0;
 
 -- ---------------------------------------------------------------------
 -- 1. users
@@ -468,8 +470,6 @@ CREATE TABLE email_verification_tokens (
   KEY idx_evt_user (user_id),
   CONSTRAINT fk_evt_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
-
-SET FOREIGN_KEY_CHECKS = 1;
 
 -- Reference data (not demo data): supported vehicle categories
 INSERT INTO vehicle_types (code, name, description) VALUES
