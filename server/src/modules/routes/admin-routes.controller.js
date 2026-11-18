@@ -7,6 +7,7 @@ const { pick, getOr404 } = require('../../shared/utils/records');
 
 /* ================================= Routes ================================ */
 
+const { validatePath } = require('./route-path.service');
 const ROUTE_FIELDS = ['code', 'name', 'origin', 'destination', 'vehicle_type_id', 'distance_km', 'description',
   'requires_transfer', 'transfer_notes', 'status', 'verification_status', 'verified_at'];
 
@@ -35,7 +36,40 @@ exports.getRoute = asyncHandler(async (req, res) => {
   ok(res, { ...route, alternative_route_ids: alts.map((a) => a.alternative_route_id) });
 });
 
+async function prepareRoute(body, before) {
+  const b={...body,verification_status:body.verification_status||'unverified'};
+  if(!b.code) { const type=(await query('SELECT code FROM vehicle_types WHERE id=?',[b.vehicle_type_id]))[0]?.code;
+    const prefix={bus:'BUS',jeepney:'JEEP',tricycle:'TRI'}[type]; if(!prefix) throw ApiError.badRequest('Select a valid transportation type.');
+    b.code=prefix+'-'+require('node:crypto').randomUUID().slice(0,18).toUpperCase(); }
+  const verified=b.verification_status==='verified';
+  if(verified && (!b.verified_at || b.verified_at>new Date().toISOString().slice(0,10))) throw ApiError.badRequest('Explicit verification needs a valid review date.');
+  if(!verified) b.verified_at=null;
+  b.path=validatePath(b.path || {segments:[]},verified);
+  if(verified) {
+    const {point,lineDistance}=require('./route-path.service');
+    const stops=(b.stops||[]).filter(s=>s.name?.trim());
+    const first=stops[0],last=stops.at(-1), segments=b.path.segments;
+    if(stops.length<2 || !point([first.longitude,first.latitude]) || !point([last.longitude,last.latitude])) throw ApiError.badRequest('Verified routes need confirmed origin and destination coordinates.');
+    if(!first.terminal_id) throw ApiError.badRequest('Select the existing Naic origin terminal.');
+    const [origin]=await query('SELECT id FROM terminals t WHERE t.id=? AND '+require('../terminals/terminal-policy').publicTerminalSql('t'),[first.terminal_id]);
+    if(!origin) throw ApiError.badRequest('The origin terminal needs Naic/main-road publication approval.');
+    if(lineDistance([[first.longitude,first.latitude],segments[0].geometry.coordinates[0]])>.25 || lineDistance([[last.longitude,last.latitude],segments.at(-1).geometry.coordinates.at(-1)])>.25) throw ApiError.badRequest('Road trace endpoints must match the saved boarding and drop-off coordinates.');
+    if(segments.length>1 && !b.requires_transfer) throw ApiError.badRequest('Mark the journey as requiring a transfer when using multiple segments.');
+  }
+  b.distance_km=b.path.approved ? b.path.distance_km : null;
+  if(b.requires_transfer && verified && b.path.segments.length<2) throw ApiError.badRequest('Transfer routes require at least two reviewed segments.');
+  for(const segment of b.path.segments) if(segment.transfer_terminal_id) {
+    const [terminal]=await query('SELECT id,name,latitude,longitude,verification_status FROM terminals WHERE id=?',[segment.transfer_terminal_id]);
+    if(!terminal) throw ApiError.badRequest('Transfer terminal does not exist.');
+    segment.transfer_terminal_name=terminal.name;
+    if(verified && (terminal.verification_status!=='verified' || terminal.latitude==null || terminal.longitude==null)) throw ApiError.badRequest('Transfer terminals need verified boarding coordinates.');
+    if(verified && require('./route-path.service').lineDistance([[terminal.longitude,terminal.latitude],segment.geometry.coordinates[0]])>.25) throw ApiError.badRequest('The segment must start at its selected transfer terminal.');
+  }
+  return b;
+}
 async function writeRouteChildren(conn, routeId, b) {
+  await query('INSERT INTO route_paths (route_id,segments,evidence_reference,approved,distance_km,reviewed_by) VALUES (?,?,?,?,?,?) ON DUPLICATE KEY UPDATE segments=VALUES(segments),evidence_reference=VALUES(evidence_reference),approved=VALUES(approved),distance_km=VALUES(distance_km),reviewed_by=VALUES(reviewed_by)',[routeId,JSON.stringify(b.path.segments),b.path.evidence_reference,b.path.approved?1:0,b.path.distance_km,b.path.approved?b.path.reviewed_by:null],conn);
+
   if (Array.isArray(b.stops)) {
     await query('DELETE FROM route_stops WHERE route_id = ?', [routeId], conn);
     let order = 1;
@@ -66,7 +100,8 @@ async function writeRouteChildren(conn, routeId, b) {
 }
 
 exports.createRoute = asyncHandler(async (req, res) => {
-  const b = req.body;
+  const b = await prepareRoute(req.body);
+  b.path.reviewed_by=req.user.id;
   const id = await transaction(async (conn) => {
     const { cols, vals } = pick(b, ROUTE_FIELDS);
     const r = await query(`INSERT INTO routes SET ${cols.join(', ')}`, vals, conn);
@@ -79,11 +114,13 @@ exports.createRoute = asyncHandler(async (req, res) => {
 
 exports.updateRoute = asyncHandler(async (req, res) => {
   const before = await getOr404('routes', req.params.id, 'Route');
-  const b = req.body;
+  const b = await prepareRoute(req.body, before);
+  b.path.reviewed_by=req.user.id;
   await transaction(async (conn) => {
     const { cols, vals } = pick(b, ROUTE_FIELDS);
     if (b.verification_status === 'verified' || b.verification_status === 'unverified') cols.push('is_demo = 0');
     if (cols.length) await query(`UPDATE routes SET ${cols.join(', ')} WHERE id = ?`, [...vals, before.id], conn);
+    await query('UPDATE route_fare_rules SET approved_by=NULL WHERE route_id=?', [before.id], conn);
     await writeRouteChildren(conn, before.id, b);
   });
   await audit(req, 'route.updated', 'route', before.id, {

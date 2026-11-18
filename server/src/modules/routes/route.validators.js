@@ -1,7 +1,7 @@
 const { body, optText, reqText, optDate, optBool } = require('../../shared/validation/rules');
 
 module.exports = [
-      body('code').isString().trim().isLength({ min: 2, max: 30 }).withMessage('Route code is required (max 30).')
+      body('code').optional({ values: 'falsy' }).isString().trim().isLength({ min: 2, max: 30 }).withMessage('Route code is required (max 30).')
         .matches(/^[A-Za-z0-9-]+$/).withMessage('Route code may contain letters, numbers and dashes only.'),
       reqText('name', 'Route name', 150, 3), reqText('origin', 'Origin', 150), reqText('destination', 'Destination', 150),
       body('vehicle_type_id').isInt({ min: 1 }).withMessage('Select a transportation type.').toInt(),

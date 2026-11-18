@@ -1,3 +1,4 @@
+import ResearchPanel from '@/features/terminals/components/ResearchPanel';
 import { Link } from 'react-router-dom';
 import { Activity, AlertTriangle, Bus, ClipboardCheck, Construction, FileWarning, FlaskConical, Map, Radio, ShieldCheck, Users, UserSquare } from 'lucide-react';
 import { useApi } from '@/shared/hooks/useApi';
@@ -37,7 +38,8 @@ export default function AdminDashboard() {
 
   return (
     <div>
-      <PageHeader title="Administrator dashboard" subtitle="Overview of NaicGo records, pending reviews and passenger safety reports." />
+      <PageHeader title="Transportation overview" subtitle="Overview of NaicGo records, pending reviews and passenger safety reports." />
+      <ResearchPanel />
       {m.demo_records > 0 && (
         <Alert tone="warning" className="mb-6" title="Demonstration records present">
           <span className="flex gap-2"><FlaskConical className="h-4 w-4 shrink-0" />{m.demo_records} terminal/route records are labelled DEMO. Replace them with verified data before the research evaluation.</span>
@@ -60,7 +62,7 @@ export default function AdminDashboard() {
         <BarList title="Complaints by status" rows={data.complaints_by_status.map((r) => ({ label: r.label, n: r.n }))} color="bg-maroon" />
         <BarList title="Complaints by category" rows={data.complaints_by_category.map((r) => ({ label: r.label, n: r.n }))} />
         <section className="card p-5">
-          <div className="flex items-center justify-between"><h2 className="text-base">Latest passenger reports</h2><Link to="/admin/reports" className="link text-sm">All reports</Link></div>
+          <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-base">Latest passenger reports</h2><Link to="/admin/reports" className="link text-sm">All reports</Link></div>
           {data.recent_reports.length === 0 ? <p className="mt-3 text-sm text-muted">No reports yet.</p> : (
             <ul className="mt-3 divide-y divide-black/5">
               {data.recent_reports.map((r) => (
@@ -72,11 +74,11 @@ export default function AdminDashboard() {
           )}
         </section>
         <section className="card p-5">
-          <div className="flex items-center justify-between"><h2 className="text-base">Drivers awaiting approval</h2><Link to="/admin/drivers?approval=pending" className="link text-sm">Review</Link></div>
+          <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-base">Drivers awaiting approval</h2><Link to="/admin/drivers?approval=pending" className="link text-sm">Review</Link></div>
           {data.pending_drivers.length === 0 ? <p className="mt-3 flex items-center gap-2 text-sm text-muted"><AlertTriangle className="h-4 w-4" /> No pending registrations.</p> : (
             <ul className="mt-3 divide-y divide-black/5">
               {data.pending_drivers.map((d) => (
-                <li key={d.id} className="flex items-center justify-between gap-2 py-2.5 text-sm"><span className="font-semibold">{d.full_name}</span><span className="flex items-center gap-2"><VehicleTypeChip type={d.vehicle_type} /><span className="text-xs text-muted">{formatDate(d.created_at)}</span></span></li>
+                <li key={d.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm"><span className="font-semibold">{d.full_name}</span><span className="flex items-center gap-2"><VehicleTypeChip type={d.vehicle_type} /><span className="text-xs text-muted">{formatDate(d.created_at)}</span></span></li>
               ))}
             </ul>
           )}

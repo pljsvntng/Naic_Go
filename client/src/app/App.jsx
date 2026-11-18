@@ -1,56 +1,57 @@
+import { lazy } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import PublicLayout from '@/shared/layouts/PublicLayout';
 import DashboardLayout from '@/shared/layouts/DashboardLayout';
 import ProtectedRoute from './ProtectedRoute';
 
-import Landing from '@/features/home/pages/Landing';
-import RouteFinder from '@/features/routes/pages/RouteFinder';
-import RouteDetail from '@/features/routes/pages/RouteDetail';
-import Terminals from '@/features/terminals/pages/Terminals';
-import TerminalDetail from '@/features/terminals/pages/TerminalDetail';
-import TransportCategory from '@/features/transport/pages/TransportCategory';
-import FareGuide from '@/features/fares/pages/FareGuide';
-import Advisories from '@/features/advisories/pages/Advisories';
-import InfoPage from '@/features/home/pages/InfoPage';
-import NotFound from '@/features/home/pages/NotFound';
+const Landing = lazy(() => import('@/features/home/pages/Landing'));
+const RouteFinder = lazy(() => import('@/features/routes/pages/RouteFinder'));
+const RouteDetail = lazy(() => import('@/features/routes/pages/RouteDetail'));
+const Terminals = lazy(() => import('@/features/terminals/pages/Terminals'));
+const TerminalDetail = lazy(() => import('@/features/terminals/pages/TerminalDetail'));
+const TransportCategory = lazy(() => import('@/features/transport/pages/TransportCategory'));
+const FareGuide = lazy(() => import('@/features/fares/pages/FareGuide'));
+const Advisories = lazy(() => import('@/features/advisories/pages/Advisories'));
+const InfoPage = lazy(() => import('@/features/home/pages/InfoPage'));
+const NotFound = lazy(() => import('@/features/home/pages/NotFound'));
 
-import Login from '@/features/auth/pages/Login';
-import RegisterCommuter from '@/features/auth/pages/RegisterCommuter';
-import RegisterDriver from '@/features/auth/pages/RegisterDriver';
-import { ForgotPassword } from '@/features/auth/pages/ForgotPassword';
-import { ResetPassword } from '@/features/auth/pages/ResetPassword';
-import { VerifyEmail } from '@/features/auth/pages/VerifyEmail';
+const Login = lazy(() => import('@/features/auth/pages/Login'));
+const RegisterCommuter = lazy(() => import('@/features/auth/pages/RegisterCommuter'));
+const RegisterDriver = lazy(() => import('@/features/auth/pages/RegisterDriver'));
+const ForgotPassword = lazy(() => import('@/features/auth/pages/ForgotPassword').then((module) => ({ default: module.ForgotPassword })));
+const ResetPassword = lazy(() => import('@/features/auth/pages/ResetPassword').then((module) => ({ default: module.ResetPassword })));
+const VerifyEmail = lazy(() => import('@/features/auth/pages/VerifyEmail').then((module) => ({ default: module.VerifyEmail })));
 
-import Notifications from '@/features/notifications/pages/Notifications';
-import AccountSecurity from '@/features/account/pages/AccountSecurity';
+const Notifications = lazy(() => import('@/features/notifications/pages/Notifications'));
+const AccountSecurity = lazy(() => import('@/features/account/pages/AccountSecurity'));
 
-import CommuterDashboard from '@/features/dashboard/pages/CommuterDashboard';
-import CommuterProfile from '@/features/account/pages/CommuterProfile';
-import MyReports from '@/features/complaints/pages/MyReports';
-import ReportNew from '@/features/complaints/pages/ReportNew';
-import ReportDetail from '@/features/complaints/pages/ReportDetail';
+const CommuterDashboard = lazy(() => import('@/features/dashboard/pages/CommuterDashboard'));
+const CommuterProfile = lazy(() => import('@/features/account/pages/CommuterProfile'));
+const MyReports = lazy(() => import('@/features/complaints/pages/MyReports'));
+const ReportNew = lazy(() => import('@/features/complaints/pages/ReportNew'));
+const ReportDetail = lazy(() => import('@/features/complaints/pages/ReportDetail'));
 
-import DriverPending from '@/features/auth/pages/DriverPending';
-import DriverDashboard from '@/features/dashboard/pages/DriverDashboard';
-import DriverVehicles from '@/features/vehicles/pages/DriverVehicles';
-import DriverAssignments from '@/features/assignments/pages/DriverAssignments';
-import DriverUpdateRequests from '@/features/update-requests/pages/DriverUpdateRequests';
-import DriverProfile from '@/features/account/pages/DriverProfile';
+const DriverPending = lazy(() => import('@/features/auth/pages/DriverPending'));
+const DriverDashboard = lazy(() => import('@/features/dashboard/pages/DriverDashboard'));
+const DriverVehicles = lazy(() => import('@/features/vehicles/pages/DriverVehicles'));
+const DriverAssignments = lazy(() => import('@/features/assignments/pages/DriverAssignments'));
+const DriverUpdateRequests = lazy(() => import('@/features/update-requests/pages/DriverUpdateRequests'));
+const DriverProfile = lazy(() => import('@/features/account/pages/DriverProfile'));
 
-import AdminDashboard from '@/features/dashboard/pages/AdminDashboard';
-import AdminTerminals from '@/features/terminals/pages/AdminTerminals';
-import AdminRoutes from '@/features/routes/pages/AdminRoutes';
-import AdminFares from '@/features/fares/pages/AdminFares';
-import AdminVehicles from '@/features/vehicles/pages/AdminVehicles';
-import AdminAssignments from '@/features/assignments/pages/AdminAssignments';
-import AdminDrivers from '@/features/drivers/pages/AdminDrivers';
-import AdminUsers from '@/features/users/pages/AdminUsers';
-import AdminUpdateRequests from '@/features/update-requests/pages/AdminUpdateRequests';
-import AdminReports from '@/features/complaints/pages/AdminReports';
-import AdminReportDetail from '@/features/complaints/pages/AdminReportDetail';
-import AdminObstructions from '@/features/advisories/pages/AdminObstructions';
-import AdminAnalytics from '@/features/analytics/pages/AdminAnalytics';
-import AdminAuditLogs from '@/features/audit/pages/AdminAuditLogs';
+const AdminDashboard = lazy(() => import('@/features/dashboard/pages/AdminDashboard'));
+const AdminTerminals = lazy(() => import('@/features/terminals/pages/AdminTerminals'));
+const AdminRoutes = lazy(() => import('@/features/routes/pages/AdminRoutes'));
+const AdminFares = lazy(() => import('@/features/fares/pages/AdminFares'));
+const AdminVehicles = lazy(() => import('@/features/vehicles/pages/AdminVehicles'));
+const AdminAssignments = lazy(() => import('@/features/assignments/pages/AdminAssignments'));
+const AdminDrivers = lazy(() => import('@/features/drivers/pages/AdminDrivers'));
+const AdminUsers = lazy(() => import('@/features/users/pages/AdminUsers'));
+const AdminUpdateRequests = lazy(() => import('@/features/update-requests/pages/AdminUpdateRequests'));
+const AdminReports = lazy(() => import('@/features/complaints/pages/AdminReports'));
+const AdminReportDetail = lazy(() => import('@/features/complaints/pages/AdminReportDetail'));
+const AdminObstructions = lazy(() => import('@/features/advisories/pages/AdminObstructions'));
+const AdminAnalytics = lazy(() => import('@/features/analytics/pages/AdminAnalytics'));
+const AdminAuditLogs = lazy(() => import('@/features/audit/pages/AdminAuditLogs'));
 
 export default function App() {
   return (

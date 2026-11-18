@@ -16,23 +16,11 @@ import { fareText, vehicleName } from '@/shared/utils/format';
 
 function SectionTitle({ eyebrow, title, children }) {
   return (
-    <div className="mx-auto mb-10 max-w-2xl text-center">
+    <div className="mb-6 max-w-2xl">
       {eyebrow && <p className="text-sm font-bold uppercase tracking-wider text-accent">{eyebrow}</p>}
-      <h2 className="mt-2 text-3xl sm:text-4xl">{title}</h2>
+      <h2 className="mt-2 text-2xl sm:text-3xl">{title}</h2>
       {children && <p className="mt-3 text-muted">{children}</p>}
     </div>
-  );
-}
-
-function HeroIllustration() {
-  return (
-    <svg viewBox="0 0 120 40" className="h-10 w-auto" aria-hidden>
-      <rect x="2" y="12" width="44" height="18" rx="5" fill="#A52A3A" /><rect x="6" y="15" width="30" height="7" rx="1.5" fill="#fff" opacity=".9" />
-      <circle cx="12" cy="31" r="4" fill="#29262A" /><circle cx="38" cy="31" r="4" fill="#29262A" />
-      <rect x="52" y="8" width="40" height="22" rx="4" fill="#641C2B" /><rect x="56" y="12" width="32" height="7" rx="1.5" fill="#fff" opacity=".9" />
-      <circle cx="60" cy="31" r="4" fill="#29262A" /><circle cx="84" cy="31" r="4" fill="#29262A" />
-      <path d="M98 18h12l6 8v4H98z" fill="#D94747" /><circle cx="102" cy="32" r="3.5" fill="#29262A" /><circle cx="114" cy="32" r="3.5" fill="#29262A" />
-    </svg>
   );
 }
 
@@ -44,50 +32,31 @@ export default function Landing() {
   const fares = useApi('/fares');
 
   const markers = (terminals.data || []).filter((t) => t.latitude != null).map((t) => ({
-    lat: t.latitude, lng: t.longitude, kind: 'terminal', title: t.name, subtitle: t.barangay, href: `/terminals/${t.id}`,
+    lat: t.latitude, lng: t.longitude, kind: 'terminal', vehicleType: t.vehicle_types?.length === 1 ? t.vehicle_types[0] : undefined, title: t.name, subtitle: t.barangay, href: `/terminals/${t.id}`,
   }));
 
   return (
     <>
-      {/* ------------------------------- Hero ------------------------------- */}
-      <section className="relative overflow-hidden bg-white">
-        <div className="absolute inset-0 -z-0 bg-[radial-gradient(ellipse_at_top_right,rgba(165,42,58,0.10),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(100,28,43,0.08),transparent_50%)]" />
-        <div className="container-page relative grid items-center gap-10 py-12 lg:grid-cols-2 lg:py-20">
+      <section className="border-b border-gray-200 bg-white">
+        <div className="container-page grid gap-8 py-8 lg:grid-cols-2 lg:gap-12 lg:py-12">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-maroon-50 px-3 py-1 text-xs font-bold text-maroon">
-              <MapPinned className="h-3.5 w-3.5" aria-hidden /> Naic, Cavite public transportation guide
-            </span>
-            <h1 className="mt-5 text-4xl leading-[1.08] text-maroon sm:text-5xl lg:text-6xl">
-              Your Guide to Getting Around <span className="text-brand">Naic.</span>
-            </h1>
-            <p className="mt-5 max-w-xl text-lg text-muted">
-              Find terminals, explore routes, compare fares, and discover available public transportation in Naic, Cavite.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <a href="#find" className="btn-primary px-6 py-3 text-base">Find My Route <ArrowRight className="h-4 w-4" /></a>
-              <Link to="/terminals" className="btn-secondary px-6 py-3 text-base">Explore Terminals</Link>
+            <p className="eyebrow flex items-center gap-2"><MapPinned className="h-4 w-4" aria-hidden /> Your local transportation guide</p>
+            <h1 className="mt-4 max-w-xl text-4xl leading-[1.12] text-ink sm:text-5xl">Navigate Naic with <span className="text-maroon">Confidence.</span></h1>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">Discover public transportation terminals, explore routes, check fares, and find available vehicles across Naic, Cavite.</p>
+            <div id="find" className="mt-6 rounded-xl border border-gray-200 bg-warm p-4 sm:p-5">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2"><h2 className="text-lg">Where are you heading?</h2><span className="text-xs text-muted">Free to explore. No account needed.</span></div>
+              <RouteSearchForm stacked />
             </div>
-            <div className="mt-8 flex items-center gap-4">
-              <HeroIllustration />
-              <p className="text-sm text-muted">Tricycles · Jeepneys · Buses</p>
-            </div>
+            <Link to="/terminals" className="link mt-3 inline-flex min-h-11 items-center gap-2 text-sm">Explore Terminals <ArrowRight className="h-4 w-4" aria-hidden /></Link>
           </div>
-          <div className="relative">
-            <div className="absolute -inset-3 -z-10 rotate-2 rounded-[2rem] bg-gradient-to-br from-maroon to-accent opacity-90" />
-            <div className="rounded-3xl bg-white p-3 shadow-lift">
-              <MapView markers={markers} height={400} showLegend={false} />
+          <div className="min-w-0 self-stretch rounded-xl border border-gray-200 bg-warm p-3 sm:p-4">
+            <div className="mb-3 flex items-center justify-between gap-3"><div><p className="eyebrow">Explore the area</p><h2 className="mt-1 text-base">Naic, Cavite</h2></div><MapPinned className="h-5 w-5 text-maroon" aria-hidden /></div>
+            {terminals.loading && <p role="status" className="mb-2 text-sm text-muted">Loading terminal locations...</p>}
+            {terminals.error && <p role="status" className="mb-2 text-sm text-muted">Terminal locations could not load. Browse the map or retry in the terminal directory.</p>}
+            <MapView markers={markers} height="clamp(280px, 56dvh, 520px)" />
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 border-t border-gray-200 pt-3 text-xs font-semibold text-muted">
+              {['tricycle', 'jeepney', 'bus'].map((type) => <Link key={type} to={`/transport/${type}`} className="inline-flex min-h-11 items-center gap-2 hover:text-maroon"><VehicleIcon type={type} className="h-5 w-5 text-maroon" />{vehicleName(type)}</Link>)}
             </div>
-          </div>
-        </div>
-
-        {/* Search */}
-        <div id="find" className="container-page relative pb-14 scroll-mt-24">
-          <div className="card p-5 sm:p-6">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-lg">Where are you going?</h2>
-              <p className="text-xs text-muted">No account needed to search.</p>
-            </div>
-            <RouteSearchForm />
           </div>
         </div>
       </section>
@@ -102,7 +71,7 @@ export default function Landing() {
       )}
 
       {/* ---------------------------- How it works --------------------------- */}
-      <section className="container-page py-16">
+      <section className="container-page py-10 sm:py-12">
         <SectionTitle eyebrow="How NaicGo works" title="Three steps to your ride" />
         <div className="grid gap-5 md:grid-cols-3">
           {[
@@ -121,7 +90,7 @@ export default function Landing() {
       </section>
 
       {/* ----------------------- Transportation categories ------------------- */}
-      <section className="bg-white py-16">
+      <section className="bg-white py-10 sm:py-12">
         <div className="container-page">
           <SectionTitle eyebrow="Transportation" title="Ride the way Naic moves" />
           {types.error ? <ErrorState error={types.error} onRetry={types.reload} /> : (
@@ -144,12 +113,12 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* -------------------------- Featured terminals ------------------------ */}
-      <section className="container-page py-16">
+      {/* -------------------------- Explore transportation terminals ------------------------ */}
+      <section className="container-page py-10 sm:py-12">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="text-sm font-bold uppercase tracking-wider text-accent">Terminals</p>
-            <h2 className="mt-2 text-3xl">Featured terminals</h2>
+            <h2 className="mt-2 text-3xl">Explore transportation terminals</h2>
           </div>
           <Link to="/terminals" className="btn-secondary">All terminals <ArrowRight className="h-4 w-4" /></Link>
         </div>
@@ -187,7 +156,7 @@ export default function Landing() {
       </section>
 
       {/* --------------------------- Route preview --------------------------- */}
-      <section className="bg-white py-16">
+      <section className="bg-white py-10 sm:py-12">
         <div className="container-page">
           <SectionTitle eyebrow="Route search preview" title="Documented routes at a glance">
             Every result comes from the NaicGo database — with fare, terminals, transfers and the latest driver availability report.
@@ -203,7 +172,7 @@ export default function Landing() {
       </section>
 
       {/* ----------------------------- Fare guide ---------------------------- */}
-      <section className="container-page py-16">
+      <section className="container-page py-10 sm:py-12">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:items-center">
           <div>
             <p className="text-sm font-bold uppercase tracking-wider text-accent">Transportation information</p>
@@ -218,7 +187,7 @@ export default function Landing() {
             </ul>
             <Link to="/fares" className="btn-secondary mt-6">View the full fare guide</Link>
           </div>
-          <div className="card overflow-hidden">
+          <div className="card overflow-x-auto">
             {fares.loading ? <div className="p-5"><Loading rows={2} /></div> : fares.error ? <ErrorState error={fares.error} onRetry={fares.reload} /> : (
               <table className="table-base">
                 <thead><tr><th>Route</th><th>Type</th><th>Category</th><th className="text-right">Fare</th></tr></thead>
@@ -240,7 +209,7 @@ export default function Landing() {
       </section>
 
       {/* --------------------------- Passenger safety ------------------------- */}
-      <section className="bg-maroon py-16 text-white">
+      <section className="bg-maroon py-10 sm:py-12 text-white">
         <div className="container-page grid gap-10 lg:grid-cols-2 lg:items-center">
           <div>
             <p className="text-sm font-bold uppercase tracking-wider text-accent-50">Passenger safety</p>
@@ -260,7 +229,7 @@ export default function Landing() {
               { icon: Scale, t: 'Fair review', d: 'Reports are treated as allegations until reviewed. Drivers are never publicly labelled.' },
               { icon: ShieldCheck, t: 'Protected identity', d: 'Your personal details are not disclosed to drivers.' },
             ].map((x) => (
-              <div key={x.t} className="rounded-2xl bg-white/10 p-5 ring-1 ring-white/15">
+              <div key={x.t} className="rounded-xl border border-white/20 p-5">
                 <x.icon className="h-6 w-6 text-accent-50" aria-hidden />
                 <h3 className="mt-3 text-base text-white">{x.t}</h3>
                 <p className="mt-1 text-sm text-white/75">{x.d}</p>
@@ -271,7 +240,7 @@ export default function Landing() {
       </section>
 
       {/* ------------------------------ Benefits ----------------------------- */}
-      <section className="container-page py-16">
+      <section className="container-page py-10 sm:py-12">
         <SectionTitle eyebrow="Benefits for commuters" title="Built for everyday trips in Naic" />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {[

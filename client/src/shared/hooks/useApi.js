@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import api, { parseError } from '@/shared/services/api';
+import { subscribeTerminalData, usesTerminalData } from '@/shared/services/dataEvents';
 
 /**
  * Fetch JSON from the NaicGo API.
@@ -37,5 +38,21 @@ export function useApi(url, params, { skip = false } = {}) {
   }, [url, key, skip]);
 
   useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    if (skip || !usesTerminalData(url)) return undefined;
+    let queued = false;
+    let timer;
+    const refresh = () => {
+      if (queued) return;
+      queued = true;
+      const previousRequest = requestId.current;
+      timer = setTimeout(() => { queued = false; if (mounted.current && requestId.current === previousRequest) load(); }, 80);
+    };
+    const unsubscribe = subscribeTerminalData(refresh);
+    // Refetch on returning from another app/device workflow; no timer polling.
+    const visible = () => { if (document.visibilityState === 'visible') refresh(); };
+    document.addEventListener('visibilitychange', visible);
+    return () => { clearTimeout(timer); unsubscribe(); document.removeEventListener('visibilitychange', visible); };
+  }, [load, url, skip]);
   return { ...state, reload: load };
 }

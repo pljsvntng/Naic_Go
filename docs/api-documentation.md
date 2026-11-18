@@ -170,3 +170,69 @@ Rules: `rejected` needs `rejection_reason`; `resolved` needs `resolution_summary
 ## Security summary
 
 bcrypt (cost 12) password hashes · JWT in HTTP-only cookie · server-side RBAC and ownership checks · express-validator on every input · parameterized SQL only (`?` placeholders) · Helmet headers · CORS restricted to `CLIENT_ORIGIN` · Origin check on writes · rate limiting · evidence validated by magic bytes, renamed to random UUIDs, stored outside any static folder with `0600` permissions and served only through authorized endpoints with `nosniff` and a sandbox CSP · CSV exports neutralise formula injection · audit logs strip any key resembling a password/token/secret.
+## Enhanced terminal administration
+
+Administrator authentication and an active account are required.
+
+- `GET /api/admin/terminals/duplicates?name=...&latitude=...&longitude=...&exclude_id=...` returns `{ matches, nearby_metres: 100 }` in the normal `data` envelope. Coordinates and `exclude_id` are optional. Each match includes its ID, name, address, status, reasons, distance in metres (or null), and `exact_name`. Editing excludes the supplied terminal ID. Results include archived records so administrators can review an existing terminal instead of creating it again.
+- `POST /api/admin/terminals` and `PUT /api/admin/terminals/:id` accept `duplicates_confirmed: true` after reviewing non-exact matches. Exact normalized-name matches always return 409. Unacknowledged similar/nearby matches return 409. Validation errors return 422 with field errors.
+- Coordinates must be supplied as a pair or both omitted/null. Verified records require both coordinates, `verification_source` (3–500 characters), and a `verified_at` date no later than today in the Philippines. `verified_by` is server-controlled. Non-verified records clear their verification date and reviewer.
+- `operating_schedule` can be null or `{ days: ['mon', 'tue'], is_24_hours: false, opens: '06:00', closes: '18:00' }`. Day codes are `mon` through `sun`. At least one day is required for a structured schedule. When `is_24_hours` is true, times are stored as null. Otherwise distinct, valid `HH:MM` times are required; closing earlier than opening means the following day. The backend generates the public `operating_hours` label. Passing a null schedule and a custom `operating_hours` description preserves legacy/custom hours.
+- `GET /api/admin/terminals` includes `operating_schedule`, `verification_source`, `verified_by`, and `verified_by_name`. `GET /api/admin/options` also includes the `barangays` suggestion array from non-demo terminal records.
+
+For an existing database, apply `database/migrations/001_terminal_details.sql` once before using these fields. Current fresh-install SQL already includes them.
+
+## Walking directions
+
+`GET /terminals/:id` includes `walking_directions_available`, a boolean indicating whether the server routing key is configured. The key itself is never returned.
+
+`POST /terminals/:id/directions` is public (no login required), with 20 requests/hour/IP and the usual origin checks. Body: `{ "latitude": 14.31, "longitude": 120.76, "routing_consent": true }`. Latitude/longitude identify the starting point; the destination is loaded from the active terminal record, so callers cannot supply an arbitrary routing endpoint or destination. Invalid consent/coordinates return 422, a missing terminal returns 404, and unverified/demo/missing-coordinate destinations return 400.
+
+Success `data` contains `profile: "walking"`, `distance_metres`, `duration_seconds`, `path: [{lat,lng}, ...]`, `steps: [{instruction,distance_metres,duration_seconds}, ...]`, attribution, and destination metadata. Responses use `Cache-Control: no-store`. Starting coordinates are not stored or audit-logged. The server forwards them to openrouteservice only for the requested calculation; the route is not a guaranteed arrival time or a documented jeepney/bus/tricycle route.
+
+Set `OPENROUTESERVICE_API_KEY` in server `.env` to enable routing. Missing configuration returns 503; a provider no-route response returns 422; unavailable/quota-limited providers return 503; invalid provider geometry/estimates return 502; network timeouts return 504. Provider credentials and raw error payloads are never returned to the client. The external Google Maps link remains available independently of this endpoint.
+# Terminal research and operator registry
+
+The main-road directory now requires active, staff-verified, non-demo terminal data and an approved `terminal_research_profiles` row with documented Naic jurisdiction, direct/accessible main-road scope and usable source-supported/field-confirmed coordinates. The same policy applies to public terminal details, overview/counts, terminal autocomplete and walking directions. Unpublished terminal detail/directions requests return 404.
+
+Admin `/api/admin/terminals` additionally supports `type=bus|jeepney|tricycle`, `location=missing`, and `publication=review|approved|withheld`. Search includes aliases, cooperative associations, TODA names, landmarks and research destinations. Each admin result includes `research`, immutable `research_entries` and `operator_links`.
+
+Terminal create/update accepts optional `research` and `operator_links` objects. Scope publication is independent of operational/verification status and requires evidence. Each association contains `operator_id`, `association_kind` (`documented_address` or `confirmed_service`), `verification_status` and `evidence_reference`.
+
+Administrator-only operator endpoints:
+
+| Method | Endpoint | Behavior |
+| --- | --- | --- |
+| GET | `/api/admin/operators` | Paginated operator list; `q`, `status`, `page` and `pageSize` filters |
+| POST | `/api/admin/operators` | Create a normalized, duplicate-checked operator identity |
+| PUT | `/api/admin/operators/:id` | Edit permitted operator fields and category links |
+
+Operator fields include name, documented address, active/inactive state, unverified/verified state, source reference/URL, optional verification date, notes and existing `vehicle_type_ids`. Unknown supported categories stay empty. Operators never automatically create terminal pins. Admin options now include `operators`.
+
+Public terminal list responses include category, road, landmark, coordinate evidence, source URL, documented route summaries and destinations. Search can match documented route destinations. Public detail also returns explicitly labelled operator associations, existing route/fare data and driver-reported availability; internal research notes are not public.
+
+## Source research and official fare formulas
+
+All `/admin/research` endpoints require an active administrator. They use the existing authentication, origin checks and parameterized database access.
+
+| Method | Path | Behavior |
+| --- | --- | --- |
+| GET | `/admin/research/completeness` | Live counts, route fare coverage, evidence sources and tariff candidates |
+| POST | `/admin/research/run` | Starts a real source-check job; returns its ID |
+| GET | `/admin/research/runs/:id` | Running/complete/failed/interrupted state and per-source results |
+| GET | `/admin/research/queue?status=pending` | Evidence proposals; also accepts reviewed/rejected |
+| POST | `/admin/research/review` | `{ids:[],status:"reviewed"}` or rejected; at most 100 items; does not approve transportation data |
+| GET | `/admin/research/autofill?q=` | Existing terminal matches, source references, vehicle categories and operator associations |
+| GET | `/admin/research/route-autofill?from=&to=` | Existing documented/research corridor matches, including inactive candidates |
+| POST | `/admin/research/sources` | Registers staff-reviewed complete official fare matrix/ordinance evidence |
+| PUT | `/admin/research/rules/:id` | Reviews an existing tariff candidate and invalidates its previous route approvals |
+| POST | `/admin/research/fare-links` | Explicitly approves exact route/service-class applicability and documented fare distance |
+| GET | `/fare-quote?routes=1,2&passenger=student` | Public quote for up to 12 ordered segments; supports regular/student/senior/pwd individually |
+
+Source registration requires `document_title`, an official HTTPS `document_url` (`*.gov.ph` or `sbnaic.com`), `source_type` (`fare_matrix` or `ordinance_fulltext`) and a 20–5000 character `evidence_excerpt` containing reviewed provisions/page references. Registration records administrator review; it does not fetch or automatically verify that document.
+
+Tariff review accepts `source_id`, `vehicle_class`, `fare_type` (distance/fixed), PHP `base_fare`, `base_distance_km`, `additional_rate`, `fixed_fare`, `rounding_increment`, effective dates, verification and notes. Supply monetary decimal strings: at most two decimal places for fares/rounding, three for base kilometres and four for additional per-kilometre rates. Unknown values are null. `formula_json` records `rounding` (nearest_half_up/ceil/floor), `discount_order` (before_rounding/after_rounding), `distance_rounding` (exact_metre/ceil_km), and `discount_bps` with individually documented passenger percentages in basis points. Omitted passenger discounts cannot produce discounted quotes. No default discount percentage is assumed.
+
+Applicability body: `route_id`, `rule_id`, exact matching `vehicle_class`, `applicability_evidence` (at least 20 characters), integer `distance_metres`, and `distance_evidence` (at least 10 characters). Driving-path length is not automatically a fare distance. Editing a tariff or route clears its links' `approved_by` while retaining their evidence; reapprove them after reviewing the new terms.
+
+Quotes require an active verified route and exactly one currently effective, verified, explicitly approved rule. Tariff dates use Asia/Manila. Overlapping current tariffs with ambiguous applicability, incomplete rules and missing discounts return an unavailable amount. An expired tariff does not mask a distinct current one. Each available segment includes regular/selected passenger amounts, source, effective date, last review and computation metadata. A journey total remains null if any segment is unavailable. Existing manually encoded fares remain managed through the existing fare endpoints.

@@ -41,6 +41,7 @@ const rateLimiters = {
   auth: limiter(15, 20, 'Too many login or registration attempts. Please wait 15 minutes and try again.'),
   passwordReset: limiter(60, 5, 'Too many password reset requests. Please try again later.'),
   complaint: limiter(60, 5, 'You have submitted several reports recently. Please wait before submitting another.'),
+  directions: limiter(60, 20, 'Too many walking-route requests. Please try again later or open Google Maps.'),
 };
 
 /** Evidence upload: memory storage, then validated & written to private storage by the controller. */

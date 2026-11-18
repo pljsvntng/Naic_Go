@@ -34,7 +34,7 @@ function controllerExports(dir) {
   });
 }
 
-test('all 81 API routes keep their method, URL, ordering, and controller handler', () => {
+test('API routes match their documented method, URL, ordering, and controller handler', () => {
   const expected = require('./fixtures/api-routes.json');
   const handlers = controllerExports(path.resolve(__dirname, '../src/modules'));
   const prefixes = ['/auth', '', '', '/commuter', '/driver', '/admin'];

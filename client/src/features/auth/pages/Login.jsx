@@ -42,8 +42,8 @@ export default function Login() {
         {error && <Alert tone="danger">{error}</Alert>}
         <Input label="Username or email" autoComplete="username" value={values.identifier} onChange={set('identifier')} error={errors.identifier} required />
         <div className="relative">
-          <Input label="Password" type={show ? 'text' : 'password'} autoComplete="current-password" value={values.password} onChange={set('password')} error={errors.password} required />
-          <button type="button" className="absolute right-3 top-[38px] text-muted hover:text-ink" onClick={() => setShow((s) => !s)} aria-label={show ? 'Hide password' : 'Show password'}>
+          <Input label="Password" type={show ? 'text' : 'password'} autoComplete="current-password" inputClassName="pr-12" value={values.password} onChange={set('password')} error={errors.password} required />
+          <button type="button" className="icon-button absolute right-1 top-[29px] text-muted hover:text-ink" onClick={() => setShow((s) => !s)} aria-label={show ? 'Hide password' : 'Show password'}>
             {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
         </div>

@@ -38,7 +38,7 @@ export default function AdminUsers() {
     <div>
       <PageHeader title="User accounts" subtitle="Commuter, driver and administrator accounts." />
       <Alert tone="info" className="mb-4">Administrator accounts can only be created with the server-side <code>npm run create-admin</code> script. Driver approvals are handled on the Drivers page.</Alert>
-      <div className="card mb-4 grid gap-3 p-4 md:grid-cols-[1fr_180px_180px]">
+      <div className="card mb-4 grid gap-3 p-4 xl:grid-cols-[1fr_180px_180px]">
         <input className="input" placeholder="Search name, username or email" value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} aria-label="Search users" />
         <select className="input" value={role} onChange={(e) => { setRole(e.target.value); setPage(1); }} aria-label="Role"><option value="">All roles</option><option value="commuter">Commuters</option><option value="driver">Drivers</option><option value="admin">Administrators</option></select>
         <select className="input" value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }} aria-label="Status"><option value="">All statuses</option>{['active', 'pending', 'suspended', 'rejected', 'inactive'].map((s) => <option key={s} value={s}>{titleCase(s)}</option>)}</select>

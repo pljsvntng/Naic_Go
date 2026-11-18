@@ -9,8 +9,7 @@ export function safeRedirect(value) {
 
 export default function AuthShell({ title, subtitle, children, wide = false }) {
   return (
-    <div className="relative overflow-hidden py-10 sm:py-16">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(165,42,58,0.10),transparent_60%)]" />
+    <div className="py-8 sm:py-12">
       <div className={`container-page ${wide ? 'max-w-2xl' : 'max-w-md'}`}>
         <div className="mb-6 text-center">
           <LogoMark className="mx-auto h-12 w-12" />

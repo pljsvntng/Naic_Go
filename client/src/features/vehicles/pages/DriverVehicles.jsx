@@ -73,7 +73,7 @@ function EditModal({ vehicle, onClose, onSaved }) {
       <form id="veh-form" onSubmit={submit} className="space-y-4">
         <p className="text-xs text-muted">The plate/body number, type and status are managed by the administrator. Submit an update request if they are wrong.</p>
         <Input label="Description" value={values.description} onChange={set('description')} error={errors.description} maxLength={255} />
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid gap-3 sm:grid-cols-2">
           <Input label="Color" value={values.color} onChange={set('color')} error={errors.color} maxLength={40} />
           <Input label="Passenger capacity" type="number" min="1" max="120" value={values.capacity} onChange={set('capacity')} error={errors.capacity} />
         </div>
@@ -109,7 +109,7 @@ export default function DriverVehicles() {
               </div>
               <div className="mt-4 rounded-xl bg-warm p-3 text-sm">
                 <p className="text-xs font-semibold uppercase text-muted">Latest report</p>
-                {v.latest_status ? <p className="mt-1 flex items-center gap-2"><AvailabilityBadge status={v.latest_status} /> <span className="text-xs text-muted">{timeAgo(v.latest_reported_at)}</span></p> : <p className="mt-1 text-muted">No reports yet</p>}
+                {v.latest_status ? <p className="mt-1 flex flex-wrap items-center gap-2"><AvailabilityBadge status={v.latest_status} /> <span className="text-xs text-muted">{timeAgo(v.latest_reported_at)}</span></p> : <p className="mt-1 text-muted">No reports yet</p>}
               </div>
               {v.assignments.map((a) => <p key={a.id} className="mt-2 text-xs text-muted">Route: {a.route_code || '—'} · Terminal: {a.terminal_name || '—'}</p>)}
               <button className="btn-primary mt-4 w-full" onClick={() => setReporting(v)} disabled={v.status !== 'active'}><Radio className="h-4 w-4" /> Report availability</button>

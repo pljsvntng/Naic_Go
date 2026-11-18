@@ -91,14 +91,18 @@ CREATE TABLE terminals (
   longitude           DECIMAL(10,7) NULL,
   description         TEXT NULL,
   operating_hours     VARCHAR(120) NULL,
-  status              ENUM('active','inactive','archived') NOT NULL DEFAULT 'active',
-  verification_status ENUM('verified','unverified','demo') NOT NULL DEFAULT 'unverified',
+  operating_schedule  JSON NULL,
+  status              ENUM('active','inactive','archived','unknown') NOT NULL DEFAULT 'active',
+  verification_status ENUM('verified','unverified','demo','needs_review') NOT NULL DEFAULT 'unverified',
   verified_at         DATE NULL,
+  verification_source VARCHAR(500) NULL,
+  verified_by         INT UNSIGNED NULL,
   is_demo             TINYINT(1) NOT NULL DEFAULT 0,
   created_at          TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at          TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   UNIQUE KEY uq_terminals_name (name),
   KEY idx_terminals_status (status),
+  CONSTRAINT fk_terminal_verifier FOREIGN KEY (verified_by) REFERENCES users(id) ON DELETE SET NULL,
   CONSTRAINT chk_terminal_lat CHECK (latitude IS NULL OR (latitude BETWEEN -90 AND 90)),
   CONSTRAINT chk_terminal_lng CHECK (longitude IS NULL OR (longitude BETWEEN -180 AND 180))
 ) ENGINE=InnoDB;
@@ -476,3 +480,161 @@ INSERT INTO vehicle_types (code, name, description) VALUES
  ('tricycle', 'Tricycle', 'Short-distance motorized tricycle service'),
  ('jeepney',  'Jeepney',  'Fixed-route public utility jeepney'),
  ('bus',      'Bus',      'Public utility bus service');
+
+-- Additive research/provenance and operator registry. No terminal data is altered.
+CREATE TABLE IF NOT EXISTS terminal_research_profiles (
+  terminal_id INT UNSIGNED PRIMARY KEY,
+  category ENUM('terminal_facility','loading_point','unknown') NOT NULL DEFAULT 'unknown',
+  municipality VARCHAR(100) NOT NULL DEFAULT 'Naic',
+  jurisdiction_status ENUM('documented_naic','needs_review','outside_naic') NOT NULL DEFAULT 'needs_review',
+  road_access ENUM('direct_main_road','accessible_main_road','out_of_scope','needs_review') NOT NULL DEFAULT 'needs_review',
+  road_name VARCHAR(150) NULL,
+  landmark VARCHAR(255) NULL,
+  plus_code VARCHAR(30) NULL,
+  coordinate_status ENUM('unconfirmed','map_supported','field_confirmed','approximate') NOT NULL DEFAULT 'unconfirmed',
+  publication_status ENUM('draft','published','unpublished','review','approved','withheld') NOT NULL DEFAULT 'draft',
+  identity_status ENUM('distinct','needs_review') NOT NULL DEFAULT 'distinct',
+  scope_evidence TEXT NULL,
+  source_url VARCHAR(1000) NULL,
+  route_claim TEXT NULL,
+  admin_notes TEXT NULL,
+  updated_by INT UNSIGNED NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY idx_terminal_publication_scope (publication_status, jurisdiction_status, road_access),
+  CONSTRAINT fk_research_terminal FOREIGN KEY (terminal_id) REFERENCES terminals(id) ON DELETE CASCADE,
+  CONSTRAINT fk_research_reviewer FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS terminal_research_entries (
+  research_key VARCHAR(100) PRIMARY KEY,
+  terminal_id INT UNSIGNED NULL,
+  claimed_name VARCHAR(150) NOT NULL,
+  resolution ENUM('canonical','existing_match','possible_alias','held_for_review') NOT NULL,
+  evidence_json JSON NOT NULL,
+  imported_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_research_terminal (terminal_id),
+  CONSTRAINT fk_entry_terminal FOREIGN KEY (terminal_id) REFERENCES terminals(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS transport_operators (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  research_key VARCHAR(100) NULL,
+  name VARCHAR(150) NOT NULL,
+  identity_key VARCHAR(180) NOT NULL,
+  address VARCHAR(255) NULL,
+  municipality VARCHAR(100) NOT NULL DEFAULT 'Naic',
+  status ENUM('active','inactive') NOT NULL DEFAULT 'inactive',
+  verification_status ENUM('unverified','verified') NOT NULL DEFAULT 'unverified',
+  verification_source TEXT NULL,
+  source_url VARCHAR(1000) NULL,
+  verified_at DATE NULL,
+  verified_by INT UNSIGNED NULL,
+  notes TEXT NULL,
+  evidence_json JSON NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_operator_research (research_key),
+  UNIQUE KEY uq_operator_identity (identity_key),
+  CONSTRAINT fk_operator_reviewer FOREIGN KEY (verified_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS operator_vehicle_types (
+  operator_id INT UNSIGNED NOT NULL,
+  vehicle_type_id TINYINT UNSIGNED NOT NULL,
+  PRIMARY KEY (operator_id, vehicle_type_id),
+  CONSTRAINT fk_ovt_operator FOREIGN KEY (operator_id) REFERENCES transport_operators(id) ON DELETE CASCADE,
+  CONSTRAINT fk_ovt_type FOREIGN KEY (vehicle_type_id) REFERENCES vehicle_types(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS terminal_operators (
+  terminal_id INT UNSIGNED NOT NULL,
+  operator_id INT UNSIGNED NOT NULL,
+  association_kind ENUM('documented_address','confirmed_service') NOT NULL DEFAULT 'documented_address',
+  verification_status ENUM('unverified','verified') NOT NULL DEFAULT 'unverified',
+  evidence_reference TEXT NOT NULL,
+  PRIMARY KEY (terminal_id, operator_id),
+  KEY idx_terminal_operator_reverse (operator_id),
+  CONSTRAINT fk_to_terminal FOREIGN KEY (terminal_id) REFERENCES terminals(id) ON DELETE CASCADE,
+  CONSTRAINT fk_to_operator FOREIGN KEY (operator_id) REFERENCES transport_operators(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS route_paths (
+ route_id INT UNSIGNED PRIMARY KEY,
+ segments JSON NOT NULL,
+ evidence_reference TEXT NULL,
+ approved TINYINT(1) NOT NULL DEFAULT 0,
+ distance_km DECIMAL(9,3) NULL,
+ reviewed_by INT UNSIGNED NULL,
+ updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ FOREIGN KEY (route_id) REFERENCES routes(id) ON DELETE CASCADE,
+ FOREIGN KEY (reviewed_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS route_research_candidates (
+ research_key VARCHAR(100) PRIMARY KEY,
+ route_id INT UNSIGNED NULL,
+ origin_terminal_id INT UNSIGNED NOT NULL,
+ destination_name VARCHAR(150) NULL,
+ vehicle_type_id TINYINT UNSIGNED NOT NULL,
+ evidence_reference TEXT NOT NULL,
+ FOREIGN KEY (route_id) REFERENCES routes(id) ON DELETE SET NULL,
+ FOREIGN KEY (origin_terminal_id) REFERENCES terminals(id),
+ FOREIGN KEY (vehicle_type_id) REFERENCES vehicle_types(id)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS research_sources (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, source_key VARCHAR(100) NOT NULL UNIQUE,
+ source_type VARCHAR(40) NOT NULL, document_title VARCHAR(255) NOT NULL, document_url VARCHAR(1000) NULL,
+ organization VARCHAR(150) NULL, published_date DATE NULL, retrieved_at DATETIME NULL,
+ document_reference VARCHAR(255) NULL, evidence_excerpt TEXT NULL, verification_notes TEXT NULL,
+ confidence VARCHAR(50) NOT NULL, retrieval_status VARCHAR(50) NOT NULL DEFAULT 'identified',
+ content_hash CHAR(64) NULL, last_checked_at DATETIME NULL
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS fare_rules (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, rule_key VARCHAR(100) NOT NULL UNIQUE,
+ source_id INT UNSIGNED NOT NULL, vehicle_class VARCHAR(80) NOT NULL,
+ fare_type ENUM('distance','fixed') NOT NULL DEFAULT 'distance', currency CHAR(3) NOT NULL DEFAULT 'PHP',
+ base_fare DECIMAL(12,2) NULL, base_distance_km DECIMAL(10,3) NULL, additional_rate DECIMAL(12,4) NULL,
+ fixed_fare DECIMAL(12,2) NULL, rounding_increment DECIMAL(10,2) NULL,
+ formula_json JSON NULL, effective_from DATE NULL, effective_until DATE NULL,
+ verification_status ENUM('unverified','verified','rejected') NOT NULL DEFAULT 'unverified',
+ reviewed_by INT UNSIGNED NULL, last_reviewed_at DATETIME NULL,
+ notes TEXT NULL,
+ FOREIGN KEY(source_id) REFERENCES research_sources(id), FOREIGN KEY(reviewed_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS route_fare_rules (
+ route_id INT UNSIGNED NOT NULL, rule_id INT UNSIGNED NOT NULL,
+ operator_id INT UNSIGNED NULL, origin_stop_id INT UNSIGNED NULL, destination_stop_id INT UNSIGNED NULL,
+ applicability_evidence TEXT NOT NULL, approved_by INT UNSIGNED NULL,
+ distance_metres INT UNSIGNED NULL, distance_evidence TEXT NULL,
+ PRIMARY KEY(route_id,rule_id),
+ FOREIGN KEY(route_id) REFERENCES routes(id) ON DELETE CASCADE,
+ FOREIGN KEY(rule_id) REFERENCES fare_rules(id), FOREIGN KEY(operator_id) REFERENCES transport_operators(id),
+ FOREIGN KEY(origin_stop_id) REFERENCES route_stops(id), FOREIGN KEY(destination_stop_id) REFERENCES route_stops(id),
+ FOREIGN KEY(approved_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS research_runs (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, executed_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+ status VARCHAR(30) NOT NULL, actor_id INT UNSIGNED NULL, summary_json JSON NULL,
+ FOREIGN KEY(actor_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS research_reviews (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, identity_key VARCHAR(150) NOT NULL UNIQUE,
+ entity_type VARCHAR(30) NOT NULL, entity_id INT UNSIGNED NULL, source_id INT UNSIGNED NULL,
+ research_status VARCHAR(30) NOT NULL DEFAULT 'needs_review', confidence VARCHAR(50) NOT NULL,
+ proposal_json JSON NOT NULL, review_status ENUM('pending','reviewed','rejected') NOT NULL DEFAULT 'pending',
+ reviewed_by INT UNSIGNED NULL, reviewed_at DATETIME NULL,
+ FOREIGN KEY(source_id) REFERENCES research_sources(id), FOREIGN KEY(reviewed_by) REFERENCES users(id) ON DELETE SET NULL,
+ KEY idx_research_queue(review_status,entity_type)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS terminal_import_runs (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  dataset_version VARCHAR(100) NOT NULL,
+  action VARCHAR(30) NOT NULL,
+  administrator_id INT UNSIGNED NULL,
+  report_json JSON NOT NULL,
+  before_json JSON NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_terminal_import_admin FOREIGN KEY (administrator_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS terminal_import_mutex (id TINYINT UNSIGNED PRIMARY KEY) ENGINE=InnoDB;

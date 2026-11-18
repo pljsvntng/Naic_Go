@@ -49,6 +49,20 @@ This inserts fictional terminals, routes, stops, fares, vehicles and one road no
 
 ## 4. Configure and start the backend
 
+### Existing database: terminal form upgrade
+
+If `naicgo_db` was created before the enhanced terminal form, back it up, select it in phpMyAdmin, and import [database/migrations/001_terminal_details.sql](../database/migrations/001_terminal_details.sql) **once**. This adds the operating schedule, verification source, and reviewer columns while preserving existing terminal records. Do not reimport the full database file for an upgrade. Fresh installations using the current `database/naicgo_db.sql` already include these columns and must skip this migration.
+
+Alternatively, from `server/`, run `npm.cmd run migrate:terminals` for a read-only schema check. Run `npm.cmd run migrate:terminals -- --apply` to create and validate a full SQL backup first, add only missing terminal fields/constraints, and compare existing terminal records afterward. This command uses `server/.env` and only accepts local `naicgo_db`; XAMPP's `mysqldump.exe` is the default backup tool (`MYSQLDUMP_PATH` can override its path). Backups and checksum reports are saved in `database/backups/`, which is excluded from Git. Re-running the command recognizes an already-applied migration. A backup is validated as a completed dump containing every table; this does not constitute a tested restore.
+
+The administrator terminal form now supports clicking/dragging a Leaflet map pin, entering coordinates manually, and requesting device location through the browser. Device location requires permission and localhost or HTTPS. The pin does not mark a record verified.
+
+Barangay suggestions come from non-demo records already in the database; administrators can enter another barangay. Operating hours can be left undocumented, entered as a custom description, or selected by day and opening/closing times. Closing before opening is displayed as the next day. Existing custom hours are preserved when editing.
+
+Similar names and pins within 100 metres produce review warnings. Exact normalized-name duplicates are rejected. Nearby terminals can be separate legitimate locations; the administrator can acknowledge the warning and save. Verified terminals require paired coordinates, a source/evidence reference, and a non-future verification date. The server records the signed-in administrator as reviewer. Changing location details in the form returns a verified record to unverified for review. Historical verified records without a source need one when next saved as verified.
+
+Run `npm.cmd run test:terminals` from `server/` for the terminal business-rule/API regressions using in-memory data. These tests do not apply the migration to MySQL.
+
 ```bat
 cd server
 copy .env.example .env
@@ -153,6 +167,23 @@ Without a key, NaicGo shows an **OpenStreetMap fallback map** (Leaflet) with ter
 
 > Only a **browser-restricted** key goes in the client `.env` — everything prefixed `VITE_` is visible in the browser bundle. Never put server secrets there.
 
+## Walking directions (optional)
+
+The terminal detail page includes a Leaflet/OpenStreetMap directions panel. Commuters can use their device location (with browser permission), click a starting point on the map, or enter coordinates. Route distance, estimated walking time, and text instructions come from openrouteservice; this is not live driver tracking or a public transport itinerary.
+
+To enable in-app walking routes:
+
+1. Open [the HeiGIT account portal](https://account.heigit.org/), create an account, and complete email verification.
+2. In the dashboard, create/request a free **Standard openrouteservice API key**. The hosted service has usage limits; check [the current plans](https://openrouteservice.org/plans/).
+3. In the `server/.env` used by your running Desktop project, set `OPENROUTESERVICE_API_KEY=your_key_here`. Keep this server key out of `client/.env`, screenshots, and source control.
+4. Stop the backend with Ctrl+C and restart it with `npm.cmd run dev`. Refresh the terminal detail page.
+
+The destination must have verified coordinates and must not be demo data. The commuter explicitly confirms sharing the chosen starting point with openrouteservice before calculating a route. NaicGo sends coordinates in a POST body and does not save them in the database, URLs, or audit logs. Directions requests are limited to 20 per hour per IP to protect the provider allowance. The API key stays on the server.
+
+Without a key, the page explains that in-app walking routes are not enabled; **Open in Google Maps** still works without a Google API key. It opens Google Maps separately with walking mode and the chosen starting point (or lets Google Maps ask for a start). No straight-line path is presented as a calculated road/walking route.
+
+Run `npm.cmd run test:directions` from `server/` for routing API and provider-response tests using fixture responses. See [the provider's directions format](https://giscience.github.io/openrouteservice/api-reference/endpoints/directions/requests-and-return-types).
+
 ## 7. Email (optional)
 
 Password-reset and email-verification links are emailed when SMTP is configured in `server\.env` (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM`). In development **without SMTP**, the links are printed in the API terminal window — copy them into the browser.
@@ -210,3 +241,30 @@ The tests create uniquely named accounts and remove them afterwards.
 - Build the client with `npm run build` and serve `client/dist` from a web server that proxies `/api` to the Node process; set `TRUST_PROXY=true` behind a reverse proxy.
 - Create a dedicated MySQL user with only the privileges NaicGo needs instead of `root`.
 - Back up `naicgo_db` and `server/storage/evidence` regularly.
+# Research terminal dataset and operators
+
+After the existing terminal-details migration has been applied, preview the import from the repository root:
+
+```powershell
+rtk proxy node server/src/scripts/importTerminalResearch.js
+```
+
+Apply with `--apply` to create a validated full database backup, apply additive migration `002_terminal_research.sql`, and import the research candidates/operators in a transaction. The command is restricted to the configured local `naicgo_db`; set `MYSQLDUMP_PATH` if the existing XAMPP mysqldump executable is elsewhere. Rerunning skips existing source identities and preserves staff edits.
+
+New terminal candidates are inactive, unverified and pending scope/publication review. Administrators can inspect them in **Terminals → Terminal locations**, and organizations in **Transport operators**. Review Naic jurisdiction, main-road access, category, coordinate evidence and source references before explicitly approving directory publication. Full import counts, source limitations and LGU follow-up items are in [the integration report](terminal-research-import.md).
+
+## Phase 13 source research and official tariffs
+
+From the repository root, run:
+
+```powershell
+rtk proxy npm run research:transport --prefix server -- --apply
+```
+
+This uses the existing backed-up candidate importer, applies additive migration `004_research_pipeline.sql`, checks the configured public sources and saves `docs/phase13-execution.json`. It is restricted by the importer to local `naicgo_db`. No additional package or paid API is required. External source failures are retained in the report; a completed job means all configured checks ended, not that every document was accessible.
+
+In **Admin dashboard → Transportation data completeness**, use **Research & Fill Missing Data** for subsequent runs after migration. The panel shows live source progress, review proposals and tariff candidates. Only one worker runs at a time; a new worker identifies abandoned previous jobs as interrupted.
+
+To enable a researched fare, obtain its full official matrix/ordinance, register the reviewed document, complete and verify the matching tariff, then approve its exact route/service classification and documented fare distance. No candidate is preapproved. Tariff edits require route reapproval. See [the Phase 13 report](phase13-research-report.md) for the actual execution counts and outstanding official documents.
+
+`004_research_pipeline.down.sql` is an explicit rollback of Phase 13 tables only. It removes their research and fare-rule evidence: archive those tables first and roll back the application integration before executing it. Existing transport records are unaffected. A full SQL backup is the recovery option; no destructive rollback was run during implementation.

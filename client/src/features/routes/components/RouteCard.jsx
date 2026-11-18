@@ -8,10 +8,10 @@ import { VehicleTypeChip } from '@/shared/components/ui/VehicleTypeChip';
 import { VerificationBadge } from '@/shared/components/ui/VerificationBadge';
 import { fareText, formatDate } from '@/shared/utils/format';
 
-export function RouteCard({ route }) {
+export function RouteCard({ route, selected = false, onSelect }) {
   const r = route;
   return (
-    <article className="card p-5 transition hover:shadow-lift">
+    <article className={`card p-4 transition hover:border-maroon/30 sm:p-5 ${selected ? 'border-maroon/40 ring-1 ring-maroon/15' : ''}`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="mb-1.5 flex flex-wrap items-center gap-2">
@@ -49,7 +49,10 @@ export function RouteCard({ route }) {
           </p>
           <AvailabilitySummary availability={r.availability} compact />
         </div>
-        <Link to={`/routes/${r.id}`} className="btn-secondary btn-sm">Route details <ArrowRight className="h-3.5 w-3.5" /></Link>
+        <div className="flex flex-wrap gap-2">
+          {onSelect && <button type="button" className={selected ? 'btn-primary btn-sm' : 'btn-secondary btn-sm'} onClick={onSelect} aria-pressed={selected} aria-label={`Show ${r.code} on map`}>{selected ? 'On map' : 'Show on map'}</button>}
+          <Link to={`/routes/${r.id}`} className="btn-secondary btn-sm">Route details <ArrowRight className="h-3.5 w-3.5" /></Link>
+        </div>
       </div>
     </article>
   );

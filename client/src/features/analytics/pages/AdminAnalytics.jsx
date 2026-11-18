@@ -29,7 +29,7 @@ export default function AdminAnalytics() {
     <div>
       <PageHeader title="Reports & analytics" subtitle="Generate reports with date filters and export them as CSV." />
       <Alert tone="info" className="mb-4">Counts reflect records stored in NaicGo, not independently verified real-world totals. The complaints export contains no personal information.</Alert>
-      <div className="card mb-4 grid gap-3 p-4 md:grid-cols-[1fr_170px_170px_auto] md:items-end">
+      <div className="card mb-4 grid gap-3 p-4 xl:grid-cols-[1fr_170px_170px_auto] md:items-end">
         <div>
           <label className="label" htmlFor="rep-type">Report</label>
           <select id="rep-type" className="input" value={type} onChange={(e) => setType(e.target.value)}>

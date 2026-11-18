@@ -4,6 +4,10 @@
 
 Looking for a file to edit? Use the [file and folder guide](docs/file-guide.md).
 
+For the researched Naic main-road terminal dataset, operator registry, safe import command and verification results, see [terminal research integration](docs/terminal-research-import.md). New candidates remain unpublished until scope and terminal evidence are reviewed.
+
+For the executed source-research workflow, completeness dashboard, official tariff approval and exact-decimal fare engine, see the [Phase 13 implementation and research report](docs/phase13-research-report.md). Run `rtk proxy npm run research:transport --prefix server -- --apply` to back up the local database and repeat the workflow. Current research candidates do not establish publishable route fares.
+
 **Development of a Web-Based Public Transportation Terminal Route Guide for Commuters in Naic, Cavite**
 
 NaicGo centralizes information about public transportation terminals, documented routes, destinations, fares, driver-reported vehicle availability and registered drivers in Naic, Cavite. It supports four user experiences:

@@ -1,5 +1,30 @@
 # NaicGo Testing Checklist & Evaluation Matrix
 
+## Walking-directions implementation — 8 November 2026
+
+Automated direction-provider, coordinate-ordering, consent, API permission, malformed-route, quota/timeout, and presentation-helper checks passed alongside existing terminal and route regressions: **28 tests passed** using in-memory records and mocked provider responses. The frontend production build passed. No real routing credential or commuter location was used in these tests. Live openrouteservice integration needs the owner's free API key; physical-device geolocation and field accuracy remain pending.
+
+Browser checks with a clearly named in-memory fixture confirmed map starting-point selection, consent gating, route/distance/time/instruction rendering, clearing the starting point and route, and the no-key fallback with an independent Google Maps walking link. This preview did not use live routing results or save records to MySQL.
+
+## Database migration execution — 8 November 2026
+
+The terminal migration was applied to the configured local `naicgo_db` after a completed SQL backup covering all 23 tables was validated. The three nullable fields and reviewer foreign key were checked after application. The terminal table contained zero records before and after migration. The SQL backup and SHA-256 report are retained in ignored `database/backups/`. Backup restoration and a full terminal workflow with real records remain untested.
+
+## Enhanced terminal form — 8 November 2026
+
+| Check | Result | Evidence / scope |
+|---|---|---|
+| Business rules, terminal API, form conversion, and existing route/access regressions | PASS | `node --test --test-concurrency=1 tests/terminals.test.js tests/structure.test.js`: 20 tests passed using in-memory records |
+| Frontend production build | PASS | `npm.cmd run build` in `client/`; large-bundle advisory remains |
+| Map click and draggable pin fill coordinates | PASS | Browser preview with disposable fixture records |
+| Exact duplicate blocks save; nearby warning requires acknowledgement | PASS | Browser preview; unacknowledged save blocked, acknowledged save added a fixture record |
+| Editing coordinates resets selected verification | PASS | Browser preview returned the form to Unverified after longitude changed |
+| Operating-day and 24-hour controls | PASS | Browser preview saved selected Monday/24-hour fields with the fixture record; detailed/overnight validation covered by automated tests |
+| Device location permission and accuracy on a physical visit | NOT RUN | Permission handling is implemented; no actual user location was requested during testing |
+| Full terminal workflow against MySQL with real records | NOT RUN | The local database migration is now applied (see execution record above); verify persistence and edit/verification workflows after adding terminal records |
+
+After applying the migration, manually test adding an unverified terminal without coordinates, adding a pin, editing the saved pin, selecting recorded/new barangays, rejecting duplicate names, acknowledging legitimate nearby terminals, overnight hours, verification evidence/reviewer, and reopening a saved record.
+
 ## Source reorganization verification — 8 November 2026
 
 | Check | Result | Evidence |

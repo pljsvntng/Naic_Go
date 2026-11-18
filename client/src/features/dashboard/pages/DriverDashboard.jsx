@@ -23,6 +23,7 @@ export default function DriverDashboard() {
     <div>
       <PageHeader title={`Good day, ${user.full_name.split(' ')[0]}!`} subtitle="Report your vehicle availability and keep your information up to date."
         actions={<Link to="/driver/vehicles" className="btn-primary"><Radio className="h-4 w-4" /> Report availability</Link>} />
+      <section className="card mb-5 flex flex-wrap items-center justify-between gap-4 border-l-4 border-l-maroon p-5"><div><p className="eyebrow">Driver workspace</p><h2 className="mt-1 text-lg">Ready for your next passenger?</h2><p className="mt-1 text-sm text-muted">Keep your vehicle status current so commuters know what is available.</p></div><Link to="/driver/vehicles" className="btn-primary"><Radio className="h-4 w-4" aria-hidden /> Update availability</Link></section>
       <Alert tone="info" className="mb-6">Availability you report is shown to commuters as <strong>driver-reported</strong> information. Reports older than {data.fresh_window_minutes} minutes are shown as outdated, so please update when your status changes.</Alert>
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
         <StatCard label="Assigned vehicles" value={vehicles.length} icon={CarFront} to="/driver/vehicles" />
@@ -49,7 +50,7 @@ export default function DriverDashboard() {
           {data.latest_reports.length === 0 ? <p className="mt-3 text-sm text-muted">You haven&apos;t reported availability yet.</p> : (
             <ul className="mt-3 divide-y divide-black/5">
               {data.latest_reports.map((r) => (
-                <li key={r.id} className="flex items-center justify-between gap-3 py-3 text-sm">
+                <li key={r.id} className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
                   <div><p className="font-semibold">{r.vehicle_identifier}</p><p className="text-xs text-muted">{r.terminal_name || 'No terminal'} · {timeAgo(r.reported_at)}</p></div>
                   <AvailabilityBadge status={r.status} fresh={r.is_fresh} />
                 </li>
