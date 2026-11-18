@@ -1,12 +1,13 @@
 import { PlaceInput } from './PlaceInput';
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Flag, Search } from 'lucide-react';
+import { ArrowDownUp, Flag, Search } from 'lucide-react';
 
 import { VEHICLE_TYPES } from '@/shared/utils/format';
 
-export function RouteSearchForm({ initial = {}, compact = false, onSearch }) {
+export function RouteSearchForm({ initial = {}, compact = false, stacked = false, onSearch }) {
   const navigate = useNavigate();
+  const typeId = useId();
   const [from, setFrom] = useState(initial.from || '');
   const [to, setTo] = useState(initial.to || '');
   const [type, setType] = useState(initial.type || '');
@@ -23,17 +24,18 @@ export function RouteSearchForm({ initial = {}, compact = false, onSearch }) {
   };
 
   return (
-    <form onSubmit={submit} className={`grid gap-3 ${compact ? 'md:grid-cols-[1fr_1fr_170px_auto]' : 'sm:grid-cols-2 lg:grid-cols-[1fr_1fr_180px_auto]'} items-end`} role="search">
-      <PlaceInput label="Starting point" value={from} onChange={setFrom} placeholder="e.g. Town Proper" />
-      <PlaceInput label="Destination" value={to} onChange={setTo} placeholder="e.g. Coastal Barangay" icon={Flag} />
-      <div>
-        <label htmlFor="type-select" className="label">Transportation</label>
-        <select id="type-select" className="input" value={type} onChange={(e) => setType(e.target.value)}>
+    <form onSubmit={submit} className={`route-search ${stacked ? 'route-search-stacked' : ''}`} role="search" aria-label="Find transportation routes">
+      <div className="search-origin"><PlaceInput label="Starting location" value={from} onChange={setFrom} placeholder="Terminal, stop or barangay" /></div>
+      <button type="button" className="search-swap icon-button border border-gray-200 text-maroon" aria-label="Swap starting location and destination" onClick={() => { setFrom(to); setTo(from); }}><ArrowDownUp className="h-4 w-4" aria-hidden /></button>
+      <div className="search-destination"><PlaceInput label="Destination" value={to} onChange={setTo} placeholder="Where do you want to go?" icon={Flag} /></div>
+      <div className="search-type">
+        <label htmlFor={typeId} className="label">Transportation</label>
+        <select id={typeId} className="input" value={type} onChange={(e) => setType(e.target.value)}>
           <option value="">All types</option>
           {VEHICLE_TYPES.map((v) => <option key={v.code} value={v.code}>{v.name}</option>)}
         </select>
       </div>
-      <button type="submit" className="btn-primary h-[42px] px-6"><Search className="h-4 w-4" aria-hidden /> Search</button>
+      <button type="submit" className="search-submit btn-primary px-5"><Search className="h-4 w-4" aria-hidden /> {compact ? 'Search routes' : 'Find Your Route'}</button>
     </form>
   );
 }

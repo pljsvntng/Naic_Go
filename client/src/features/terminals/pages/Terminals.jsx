@@ -11,6 +11,7 @@ import { Pagination } from '@/shared/components/ui/Pagination';
 import { VehicleTypeChip } from '@/shared/components/ui/VehicleTypeChip';
 import { VerificationBadge } from '@/shared/components/ui/VerificationBadge';
 import MapView from '@/shared/components/maps/MapView';
+import { terminalMarker } from '../utils/terminalMarkers';
 import { VEHICLE_TYPES, formatDate } from '@/shared/utils/format';
 
 export default function Terminals() {
@@ -18,19 +19,20 @@ export default function Terminals() {
   const [q, setQ] = useState(sp.get('q') || '');
   const [view, setView] = useState('grid');
   const dq = useDebounce(q, 300);
-  const params = { q: dq || undefined, type: sp.get('type') || undefined, sort: sp.get('sort') || 'name', page: sp.get('page') || 1 };
+  const params = { q: dq || undefined, type: sp.get('type') || undefined, sort: sp.get('sort') || 'name', page: sp.get('page') || 1, map: view === 'map' ? '1' : undefined };
   const { data, meta, loading, error, reload } = useApi('/terminals', params);
   const set = (k, v) => { const n = Object.fromEntries(sp.entries()); if (v) n[k] = v; else delete n[k]; if (k !== 'page') delete n.page; setSp(n); };
 
-  const markers = (data || []).filter((t) => t.latitude != null).map((t) => ({ lat: t.latitude, lng: t.longitude, kind: 'terminal', title: t.name, subtitle: t.barangay, href: `/terminals/${t.id}` }));
+  const markers = (data || []).map((t) => terminalMarker(t));
 
   return (
     <div className="container-page py-8">
-      <PageHeader title="Terminal Directory" subtitle="Public transportation terminals in Naic, Cavite." />
-      <div className="card mb-6 grid gap-3 p-4 md:grid-cols-[1fr_180px_180px_auto]">
+      <PageHeader title="Terminal Directory" subtitle="Approved Naic terminals and boarding points on, or accessible from, national highways and main roads." />
+      <p className="mb-4 text-sm text-muted">Published locations may contain unverified information. Approximate locations are labeled; confirm the exact boarding point with terminal staff. Vehicle availability is driver-reported.</p>
+      <div className="card mb-6 grid gap-3 p-4 xl:grid-cols-[1fr_180px_180px_auto]">
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-          <input className="input pl-9" placeholder="Search terminal name, address or barangay" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search terminals" />
+          <input className="input pl-9" placeholder="Search terminal, destination, landmark or barangay" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search terminals" />
         </div>
         <select className="input" value={sp.get('type') || ''} onChange={(e) => set('type', e.target.value)} aria-label="Filter by transportation type">
           <option value="">All transportation</option>
@@ -48,7 +50,7 @@ export default function Terminals() {
         </div>
       </div>
 
-      {loading ? <Loading rows={3} /> : error ? <ErrorState error={error} onRetry={reload} /> : data.length === 0 ? (
+      {loading && !data ? <Loading rows={3} /> : error ? <ErrorState error={error} onRetry={reload} /> : data.length === 0 ? (
         <EmptyState icon={Building2} title="No terminals found">Try a different search term or remove the filter.</EmptyState>
       ) : view === 'map' ? (
         <div className="card p-3"><MapView markers={markers} height={520} /></div>
@@ -62,6 +64,9 @@ export default function Terminals() {
                   <VerificationBadge status={t.verification_status} date={t.verified_at} />
                 </div>
                 <p className="mt-1 text-sm text-muted">{t.address}</p>
+                {t.landmark && <p className="mt-1 text-xs text-muted">Landmark: {t.landmark}</p>}
+                {t.road_name && <p className="mt-1 text-xs text-muted">Road: {t.road_name}</p>}
+                {t.destinations?.length > 0 && <p className="mt-2 text-xs text-muted">Documented destinations: {t.destinations.slice(0,3).join(' · ')}</p>}
                 <div className="mt-3 flex flex-wrap gap-1.5">{t.vehicle_types.map((v) => <VehicleTypeChip key={v} type={v} />)}</div>
                 <div className="mt-auto flex items-center justify-between pt-4 text-xs text-muted">
                   <span className="font-semibold text-maroon">{t.route_count} route{t.route_count === 1 ? '' : 's'}</span>

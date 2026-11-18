@@ -11,6 +11,21 @@ const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const request = require('supertest');
 const bcrypt = require('bcrypt');
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const mysql = require('mysql2/promise');
+const env = require('../src/config/env');
+const db = require('../src/config/db');
+const testDatabase = `naicgo_api_test_${crypto.randomBytes(8).toString('hex')}`;
+let connection,createdDatabase = false;
+db.query = async (sql,params=[]) => (await connection.query(sql,params))[0];
+db.transaction = async (callback) => {
+  await connection.beginTransaction();
+  try { const value = await callback(connection);await connection.commit();return value; }
+  catch (error) { await connection.rollback();throw error; }
+};
+db.ping = async () => connection.query('SELECT 1');
 const app = require('../src/app');
 const { query, pool } = require('../src/config/db');
 
@@ -34,6 +49,21 @@ async function register(agent, kind, name, extra = {}) {
 }
 
 before(async () => {
+  connection = await mysql.createConnection({ host:env.db.host,port:env.db.port,user:env.db.user,password:env.db.password,dateStrings:true,decimalNumbers:true });
+  assert.match(testDatabase,/^naicgo_api_test_[a-f0-9]{16}$/);
+  await connection.query(`CREATE DATABASE \`${testDatabase}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);createdDatabase = true;
+  await connection.changeUser({ database:testDatabase });
+  for (const table of await query(`SHOW TABLES FROM \`${env.db.name}\``)) {
+    const name=Object.values(table)[0];assert.match(name,/^[a-z_]+$/);
+    await connection.query(`CREATE TABLE \`${name}\` LIKE \`${env.db.name}\`.\`${name}\``);
+  }
+  await query("INSERT INTO vehicle_types (id,code,name) VALUES (1,'tricycle','Tricycle'),(2,'jeepney','Jeepney'),(3,'bus','Bus')");
+  const seed = fs.readFileSync(path.resolve(__dirname,'../../database/seed.sql'),'utf8').replace(/^--.*$/gm,'').replace(/USE naicgo_db;/,'');
+  for (const sql of seed.split(';').map((value) => value.trim()).filter(Boolean)) await query(sql);
+  await query("INSERT INTO terminals (name,address,latitude,longitude,status,verification_status,verification_source) VALUES ('Synthetic public terminal fixture','Synthetic test location',14.32,120.77,'active','unverified','Synthetic fixture only')");
+  const [{ id:fixtureId }] = await query("SELECT id FROM terminals WHERE name='Synthetic public terminal fixture'");
+  await query('INSERT INTO terminal_vehicle_types VALUES (?,1)',[fixtureId]);
+  await query("INSERT INTO terminal_research_profiles (terminal_id,category,jurisdiction_status,road_access,coordinate_status,publication_status,scope_evidence) VALUES (?,'terminal_facility','documented_naic','direct_main_road','map_supported','published','Synthetic test-only location evidence')",[fixtureId]);
   await query('SELECT 1');
   const hash = await bcrypt.hash(PW, 10);
   const r = await query(
@@ -43,7 +73,8 @@ before(async () => {
 });
 
 after(async () => {
-  if (made.length) await query('DELETE FROM users WHERE id IN (?)', [made]);
+  if (connection && createdDatabase && /^naicgo_api_test_[a-f0-9]{16}$/.test(testDatabase)) await connection.query(`DROP DATABASE \`${testDatabase}\``);
+  await connection?.end();
   await pool.end();
 });
 

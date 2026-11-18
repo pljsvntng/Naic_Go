@@ -2,6 +2,7 @@ const { query } = require('../../config/db');
 const { ApiError, asyncHandler, ok, likeTerm } = require('../../shared/utils/http');
 const routeService = require('./route.service');
 const availability = require('../vehicles/availability.service');
+const { publicTerminalSql } = require('../terminals/terminal-policy');
 
 const TYPES = ['tricycle', 'jeepney', 'bus'];
 const typeParam = (req) => (TYPES.includes(req.query.type) ? req.query.type : undefined);
@@ -66,7 +67,7 @@ exports.places = asyncHandler(async (req, res) => {
   const q = String(req.query.q || '').trim();
   const l = likeTerm(q);
   const rows = await query(
-    `SELECT name, 'terminal' AS kind FROM terminals WHERE status = 'active' AND (? = '' OR name LIKE ? OR barangay LIKE ?)
+    `SELECT t.name, 'terminal' AS kind FROM terminals t WHERE ${publicTerminalSql('t')} AND (? = '' OR t.name LIKE ? OR t.barangay LIKE ?)
      UNION SELECT DISTINCT s.name, 'stop' FROM route_stops s JOIN routes r ON r.id = s.route_id AND r.status = 'active' WHERE (? = '' OR s.name LIKE ?)
      UNION SELECT DISTINCT origin, 'place' FROM routes WHERE status = 'active' AND (? = '' OR origin LIKE ?)
      UNION SELECT DISTINCT destination, 'place' FROM routes WHERE status = 'active' AND (? = '' OR destination LIKE ?)

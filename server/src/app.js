@@ -38,6 +38,7 @@ app.get('/api/health', async (req, res) => {
   }
 });
 
+app.use(require('./modules/terminals/terminal-events').terminalMutationEvents);
 app.use('/api', rateLimiters.api, originCheck, routes);
 app.use('/api', notFound);
 app.use(errorHandler);

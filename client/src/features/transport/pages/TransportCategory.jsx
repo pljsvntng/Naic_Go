@@ -36,7 +36,7 @@ export default function TransportCategory() {
 
   return (
     <div className="container-page py-8">
-      <PageHeader title={<span className="flex items-center gap-3"><span className="rounded-2xl bg-maroon p-2.5 text-white"><VehicleIcon type={type} className="h-7 w-7" /></span>{vehicleName(type)}s</span>}
+      <PageHeader title={<span className="flex items-center gap-3"><span className="rounded-2xl bg-maroon p-2.5 text-white"><VehicleIcon type={type} className="h-7 w-7" /></span>{vehicleName(type)}</span>}
         subtitle={INTRO[type]} />
       <div className="card mb-5 flex flex-col gap-3 p-4 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-wrap gap-1" role="tablist">

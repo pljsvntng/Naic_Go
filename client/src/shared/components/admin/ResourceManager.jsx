@@ -95,6 +95,7 @@ function EditorModal({ title, fields, initial, onClose, onSubmit }) {
 export default function ResourceManager({
   title, subtitle, endpoint, columns, filters = [], searchPlaceholder = 'Search…', fields, emptyForm, toForm, toPayload = (v) => v,
   rowActions, canCreate = true, canEdit = true, createLabel = 'Add new', notice, entityName = 'record',
+  renderEditor,
 }) {
   const toast = useToast();
   const [q, setQ] = useState('');
@@ -130,13 +131,13 @@ export default function ResourceManager({
     <div>
       <PageHeader title={title} subtitle={subtitle} actions={canCreate && <button className="btn-primary" onClick={() => setEditing('new')}><Plus className="h-4 w-4" /> {createLabel}</button>} />
       {notice}
-      <div className="card mb-4 flex flex-col gap-3 p-4 md:flex-row md:items-center">
-        <div className="relative flex-1">
+      <div className="card mb-4 flex flex-col gap-3 p-4 xl:flex-row xl:flex-wrap xl:items-center">
+        <div className="relative flex-1 xl:basis-64">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
           <input className="input pl-9" placeholder={searchPlaceholder} value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} aria-label="Search" />
         </div>
         {filters.map((f) => (
-          <select key={f.name} className="input md:w-48" value={filterValues[f.name] || ''} aria-label={f.label}
+          <select key={f.name} className="input xl:w-48" value={filterValues[f.name] || ''} aria-label={f.label}
             onChange={(e) => { setFilterValues((x) => ({ ...x, [f.name]: e.target.value || undefined })); setPage(1); }}>
             <option value="">{f.label}: all</option>
             {f.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
@@ -145,11 +146,16 @@ export default function ResourceManager({
       </div>
       {loading && !data ? <Loading /> : error ? <ErrorState error={error} onRetry={reload} /> : (
         <>
-          <Table rows={data || []} columns={allColumns} />
+          <div aria-busy={loading}><Table rows={data || []} columns={allColumns} label={title} /></div>
           <Pagination meta={meta} onPage={setPage} />
         </>
       )}
-      {editing && (
+      {editing && (renderEditor ? renderEditor({
+        initial: editing === 'new' ? emptyForm : toForm(editing),
+        record: editing === 'new' ? null : editing,
+        onClose: () => setEditing(null),
+        onSubmit: save,
+      }) : (
         <EditorModal
           title={editing === 'new' ? `${createLabel}` : `Edit ${entityName}`}
           fields={fields}
@@ -157,7 +163,7 @@ export default function ResourceManager({
           onClose={() => setEditing(null)}
           onSubmit={save}
         />
-      )}
+      ))}
     </div>
   );
 }

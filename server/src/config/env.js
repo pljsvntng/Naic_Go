@@ -42,6 +42,9 @@ module.exports = {
     maxFiles: parseInt(process.env.UPLOAD_MAX_FILES || '3', 10),
   },
   requireEmailVerification: process.env.REQUIRE_EMAIL_VERIFICATION === 'true',
+  routing: {
+    apiKey: (process.env.OPENROUTESERVICE_API_KEY || '').trim(),
+  },
   smtp: {
     host: process.env.SMTP_HOST || '',
     port: parseInt(process.env.SMTP_PORT || '587', 10),

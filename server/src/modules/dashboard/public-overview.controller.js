@@ -1,17 +1,18 @@
 const { query } = require('../../config/db');
 const { asyncHandler, ok } = require('../../shared/utils/http');
+const { publicTerminalSql } = require('../terminals/terminal-policy');
 
 exports.overview = asyncHandler(async (req, res) => {
   const [[counts], featured, destinations, demo] = await Promise.all([
     query(`SELECT
-        (SELECT COUNT(*) FROM terminals WHERE status = 'active') AS terminals,
+        (SELECT COUNT(*) FROM terminals t WHERE ${publicTerminalSql('t')}) AS terminals,
         (SELECT COUNT(*) FROM routes WHERE status = 'active') AS routes,
         (SELECT COUNT(*) FROM vehicle_types) AS vehicle_types,
         (SELECT COUNT(*) FROM road_obstruction_reports WHERE is_published = 1 AND verification_status='verified' AND resolution_status='active') AS active_notices`),
     query(`SELECT t.id, t.name, t.barangay, t.verification_status, t.is_demo,
               (SELECT GROUP_CONCAT(vt.code ORDER BY vt.id) FROM terminal_vehicle_types tvt JOIN vehicle_types vt ON vt.id = tvt.vehicle_type_id WHERE tvt.terminal_id = t.id) AS vehicle_types,
               (SELECT COUNT(*) FROM route_terminals rt WHERE rt.terminal_id = t.id) AS route_count
-         FROM terminals t WHERE t.status = 'active' ORDER BY (t.verification_status = 'verified') DESC, route_count DESC, t.name LIMIT 6`),
+         FROM terminals t WHERE ${publicTerminalSql('t')} ORDER BY (t.verification_status = 'verified') DESC, route_count DESC, t.name LIMIT 6`),
     query(`SELECT r.destination AS name, COUNT(*) AS route_count, MAX(r.is_demo) AS is_demo,
               MAX(r.verification_status = 'verified') AS has_verified
          FROM routes r WHERE r.status = 'active' GROUP BY r.destination ORDER BY has_verified DESC, route_count DESC, name LIMIT 8`),

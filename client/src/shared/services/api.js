@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { invalidateTerminalData } from './dataEvents';
 
 /**
  * Axios instance. Authentication uses an HTTP-only cookie set by the API,
@@ -8,6 +9,10 @@ const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
   withCredentials: true,
   timeout: 20000,
+});
+api.interceptors.response.use((response) => {
+  if (response.config.method !== 'get' && /^\/admin\/(terminals|routes)(\/|$)/.test(response.config.url || '')) invalidateTerminalData();
+  return response;
 });
 
 /** Normalise errors into { status, message, fieldErrors } so pages can show them consistently. */

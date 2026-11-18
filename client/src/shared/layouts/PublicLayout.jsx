@@ -1,12 +1,17 @@
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { LayoutDashboard, LogOut, Menu, X } from 'lucide-react';
 import Logo from '@/shared/components/Logo';
+import { Loading } from '@/shared/components/ui/Loading';
 import { homeFor, useAuth } from '@/shared/context/AuthContext';
 
 const NAV = [
-  { to: '/routes', label: 'Find a Route' },
+  { to: '/', label: 'Home' },
+  { to: '/routes', label: 'Find Routes' },
   { to: '/terminals', label: 'Terminals' },
+  { to: '/about', label: 'About NaicGo' },
+];
+const MORE = [
   { to: '/transport/jeepney', label: 'Jeepneys' },
   { to: '/transport/tricycle', label: 'Tricycles' },
   { to: '/transport/bus', label: 'Buses' },
@@ -19,18 +24,29 @@ export default function PublicLayout() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
-  useEffect(() => { setOpen(false); window.scrollTo(0, 0); }, [location.pathname]);
+  useEffect(() => { setOpen(false); document.querySelector('details[data-navigation]')?.removeAttribute('open'); window.scrollTo(0, 0); }, [location.pathname]);
+  useEffect(() => {
+    const close = (e) => { if (e.key === 'Escape') { setOpen(false); const details = document.querySelector('details[data-navigation][open]'); details?.removeAttribute('open'); details?.querySelector('summary')?.focus(); } };
+    document.addEventListener('keydown', close);
+    return () => document.removeEventListener('keydown', close);
+  }, []);
 
-  const linkCls = ({ isActive }) => `rounded-lg px-3 py-2 text-sm font-semibold transition ${isActive ? 'bg-maroon-50 text-maroon' : 'text-ink/80 hover:bg-black/5 hover:text-ink'}`;
+  const linkCls = ({ isActive }) => `inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-semibold transition ${isActive ? 'bg-maroon-50 text-maroon' : 'text-ink/80 hover:bg-black/5 hover:text-ink'}`;
 
   return (
     <div className="flex min-h-screen flex-col">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[200] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow">Skip to content</a>
-      <header className="sticky top-0 z-50 border-b border-black/5 bg-white/90 backdrop-blur">
+      <header className="sticky top-0 z-50 border-b border-gray-200 bg-white">
         <div className="container-page flex h-16 items-center justify-between gap-4">
           <Logo />
           <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main">
-            {NAV.map((n) => <NavLink key={n.to} to={n.to} className={linkCls}>{n.label}</NavLink>)}
+            {NAV.map((n) => <NavLink key={n.to} to={n.to} end={n.to === '/'} className={linkCls}>{n.label}</NavLink>)}
+            <details data-navigation className="relative">
+              <summary className="min-h-11 cursor-pointer rounded-lg px-3 py-2.5 text-sm font-semibold text-muted">Travel information</summary>
+              <div className="absolute right-0 top-full mt-2 grid w-56 rounded-xl border border-gray-200 bg-white p-2 shadow-lift">
+                {MORE.map((n) => <NavLink key={n.to} to={n.to} className={linkCls}>{n.label}</NavLink>)}
+              </div>
+            </details>
           </nav>
           <div className="hidden items-center gap-2 xl:flex">
             {user ? (
@@ -45,14 +61,15 @@ export default function PublicLayout() {
               </>
             )}
           </div>
-          <button className="rounded-lg p-2 xl:hidden" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-nav" aria-label="Toggle menu">
+          <button className="icon-button xl:hidden" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-nav" aria-label="Toggle menu">
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
         {open && (
-          <nav id="mobile-nav" className="border-t border-black/5 bg-white xl:hidden" aria-label="Mobile">
+          <nav id="mobile-nav" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-black/5 bg-white xl:hidden" aria-label="Mobile">
             <div className="container-page flex flex-col gap-1 py-3">
-              {NAV.map((n) => <NavLink key={n.to} to={n.to} className={linkCls}>{n.label}</NavLink>)}
+              {NAV.map((n) => <NavLink key={n.to} to={n.to} end={n.to === '/'} className={linkCls}>{n.label}</NavLink>)}
+              <details><summary className="min-h-11 cursor-pointer px-3 py-2.5 text-sm font-semibold text-muted">Travel information</summary><div className="grid pl-3">{MORE.map((n) => <NavLink key={n.to} to={n.to} className={linkCls}>{n.label}</NavLink>)}</div></details>
               <div className="mt-2 grid grid-cols-2 gap-2 border-t border-black/5 pt-3">
                 {user ? (
                   <>
@@ -71,7 +88,7 @@ export default function PublicLayout() {
         )}
       </header>
 
-      <main id="main" className="flex-1"><Outlet /></main>
+      <main id="main" className="min-w-0 flex-1"><Suspense fallback={<div className="container-page py-8"><Loading rows={3} /></div>}><Outlet /></Suspense></main>
 
       <footer className="mt-16 bg-maroon text-white">
         <div className="container-page grid gap-10 py-12 md:grid-cols-4">

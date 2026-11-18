@@ -1,5 +1,6 @@
 const { query } = require('../../config/db');
 const availability = require('../vehicles/availability.service');
+const { publicTerminalSql } = require('../terminals/terminal-policy');
 
 /**
  * Route data access + search.
@@ -64,8 +65,10 @@ async function loadRoutes({ type, terminalId, ids, includeInactive = false } = {
   const [stops, terms, fares] = await Promise.all([
     query(
       `SELECT s.id, s.route_id, s.stop_order, s.name, s.terminal_id, s.latitude, s.longitude, s.is_boarding, s.is_dropoff, s.notes,
-              t.name AS terminal_name, t.barangay AS terminal_barangay
-         FROM route_stops s LEFT JOIN terminals t ON t.id = s.terminal_id
+              t.name AS terminal_name, t.barangay AS terminal_barangay,t.latitude AS terminal_latitude,t.longitude AS terminal_longitude,
+              t.verification_status AS terminal_verification_status,p.coordinate_status AS terminal_coordinate_status,
+              CASE WHEN ${publicTerminalSql('t')} THEN 1 ELSE 0 END AS terminal_published
+         FROM route_stops s LEFT JOIN terminals t ON t.id = s.terminal_id LEFT JOIN terminal_research_profiles p ON p.terminal_id=t.id
         WHERE s.route_id IN (?) ORDER BY s.route_id, s.stop_order`, [routeIds]),
     query(
       `SELECT rt.route_id, rt.role, t.id, t.name, t.barangay, t.latitude, t.longitude, t.status, t.verification_status, t.is_demo
@@ -78,6 +81,7 @@ async function loadRoutes({ type, terminalId, ids, includeInactive = false } = {
         ORDER BY FIELD(passenger_category,'regular','student','senior_pwd')`, [routeIds]),
   ]);
 
+  const paths=await query('SELECT * FROM route_paths WHERE route_id IN (?)',[routeIds]);
   const byRoute = (rows) => rows.reduce((m, r) => ((m[r.route_id] ||= []).push(r), m), {});
   const s = byRoute(stops), t = byRoute(terms), f = byRoute(fares);
   return routes.map((r) => {
@@ -86,6 +90,9 @@ async function loadRoutes({ type, terminalId, ids, includeInactive = false } = {
     const lastUpdate = [r.updated_at, ...routeFares.map((x) => x.updated_at)].filter(Boolean).sort().pop();
     return {
       ...r,
+      path: (()=>{const p=paths.find((p)=>p.route_id===r.id); if(!p) return null;
+        const segments=typeof p.segments==='string'?JSON.parse(p.segments):p.segments;
+        return {...p,segments:includeInactive || (p.approved && r.verification_status==='verified')?segments:[],approved:Boolean(p.approved)};})(),
       requires_transfer: Boolean(r.requires_transfer),
       is_demo: Boolean(r.is_demo),
       stops: s[r.id] || [],

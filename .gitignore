@@ -1,8 +1,11 @@
 node_modules/
+.env
+database/backups/
 dist/
-.env.example
 .env.local
 server/storage/evidence/*
 !server/storage/evidence/.gitkeep
 *.log
 .DS_Store
+
+server/storage/research/

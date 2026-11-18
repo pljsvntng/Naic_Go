@@ -10,7 +10,15 @@
     "create-admin": "node src/scripts/createAdmin.js",
     "seed:demo-users": "node src/scripts/seedDemoUsers.js",
     "test": "node --test --test-concurrency=1",
-    "test:structure": "node --test tests/structure.test.js"
+    "test:structure": "node --test tests/structure.test.js",
+    "migrate:terminals": "node src/scripts/migrateTerminals.js",
+    "import:terminal-research": "node src/scripts/importTerminalResearch.js",
+    "inspect:terminals": "node src/scripts/inspectTerminals.js",
+    "migrate:terminal-publication": "node src/scripts/migrateTerminalPublication.js",
+    "import:terminal-coordinates": "node src/scripts/importTerminalCoordinates.js",
+    "research:transport": "node src/scripts/runResearchPipeline.js",
+    "test:terminals": "node --test tests/terminals.test.js",
+    "test:directions": "node --test tests/directions.test.js"
   },
   "engines": {
     "node": ">=20"

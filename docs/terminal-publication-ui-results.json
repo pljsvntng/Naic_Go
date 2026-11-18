@@ -1,0 +1,144 @@
+{
+  "executed_at": "2026-11-16T01:37:49.621Z",
+  "database_mode": "Disposable schema and transport-data copy; working database read only",
+  "checks": [
+    {
+      "check": "Administrator login through existing form",
+      "result": "pass"
+    },
+    {
+      "check": "Admin map renders every saved coordinate",
+      "result": "pass",
+      "markers": 8
+    },
+    {
+      "check": "Every imported physical pin has a rendered marker",
+      "result": "pass",
+      "names": [
+        "Ciudad Tricycle Terminal (GASEBO) (tricycle)",
+        "CN TODA Terminal (tricycle)",
+        "Naic Grand Central Terminal Extension — Tricycle Terminal (tricycle)",
+        "Naic Jeepney Terminal (jeepney)",
+        "Naic Tricycles Terminal (tricycle)",
+        "Naic–Indang Jeepney Terminal (jeepney)",
+        "NC TODA — BDO Naic (tricycle)",
+        "Saulog (bus)"
+      ]
+    },
+    {
+      "check": "Imported marker popups show the corresponding terminal details",
+      "result": "pass"
+    },
+    {
+      "check": "All saved admin markers persist after browser refresh",
+      "result": "pass"
+    },
+    {
+      "check": "Published unverified terminal appears with boarding-point warning",
+      "result": "pass",
+      "ids": [
+        4,
+        1
+      ]
+    },
+    {
+      "check": "All published imported markers persist after browser refresh",
+      "result": "pass"
+    },
+    {
+      "check": "All six import and synchronization controls execute; reimport is idempotent",
+      "result": "pass"
+    },
+    {
+      "check": "Add and save terminal returns a persisted ID; draft excluded publicly",
+      "result": "pass",
+      "id": 12
+    },
+    {
+      "check": "Publish updates an already-open independent commuter session through server events without reload",
+      "result": "pass"
+    },
+    {
+      "check": "Editing coordinates moves the rendered commuter marker without reload",
+      "result": "pass"
+    },
+    {
+      "check": "Published coordinates and marker persist after browser refresh",
+      "result": "pass"
+    },
+    {
+      "check": "Terminal search finds the newly published record",
+      "result": "pass"
+    },
+    {
+      "check": "Unpublication removes marker from already-open commuter map",
+      "result": "pass"
+    },
+    {
+      "check": "Bulk publication respects explicit unpublication",
+      "result": "pass"
+    },
+    {
+      "check": "Terminal selectable in route-management options",
+      "result": "pass"
+    },
+    {
+      "check": "Overlapping combined-transport marker provides a terminal chooser",
+      "result": "pass"
+    },
+    {
+      "check": "Deactivation removes public marker without browser reload",
+      "result": "pass"
+    },
+    {
+      "check": "Existing route IDs, route geometry, and documented fares preserved",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive admin terminal management",
+      "result": "pass",
+      "width": 320
+    },
+    {
+      "check": "Responsive commuter map",
+      "result": "pass",
+      "width": 320
+    },
+    {
+      "check": "Responsive admin terminal management",
+      "result": "pass",
+      "width": 390
+    },
+    {
+      "check": "Responsive commuter map",
+      "result": "pass",
+      "width": 390
+    },
+    {
+      "check": "Responsive admin terminal management",
+      "result": "pass",
+      "width": 768
+    },
+    {
+      "check": "Responsive commuter map",
+      "result": "pass",
+      "width": 768
+    },
+    {
+      "check": "Responsive admin terminal management",
+      "result": "pass",
+      "width": 1440
+    },
+    {
+      "check": "Responsive commuter map",
+      "result": "pass",
+      "width": 1440
+    },
+    {
+      "check": "No browser runtime exceptions",
+      "result": "pass"
+    }
+  ],
+  "errors": [],
+  "artifacts": "C:\\Users\\ading\\Desktop\\School_Files\\Naic_Go\\database\\backups\\terminal-publication-ui"
+}

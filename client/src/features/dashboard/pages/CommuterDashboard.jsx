@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, FileWarning, Flag, FolderOpen, Search } from 'lucide-react';
+import { ArrowRight, FileWarning, Flag, FolderOpen } from 'lucide-react';
 import { useApi } from '@/shared/hooks/useApi';
 import { useAuth } from '@/shared/context/AuthContext';
 import { RouteSearchForm } from '@/features/routes/components/RouteSearchForm';
@@ -23,15 +23,12 @@ export default function CommuterDashboard() {
       <PageHeader title={`Hello, ${user.full_name.split(' ')[0]}!`} subtitle="Plan your trip or follow up on your passenger reports."
         actions={<Link to="/commuter/reports/new" className="btn-primary"><Flag className="h-4 w-4" /> Report a Driver</Link>} />
       <div className="mb-6"><EmailVerificationNotice /></div>
+      <section className="card mb-6 border-t-4 border-t-maroon p-5"><p className="eyebrow mb-2">Your next trip</p><h2 className="mb-4 text-xl">Find a route</h2><RouteSearchForm compact /></section>
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
         <StatCard label="Total reports" value={s?.total} icon={FileWarning} to="/commuter/reports" />
         <StatCard label="Open reports" value={s?.open} icon={FolderOpen} tone="amber" to="/commuter/reports?status=under_review" />
         <StatCard label="Closed / resolved" value={s?.closed} icon={FileWarning} tone="green" />
       </div>
-      <section className="card mb-6 p-5">
-        <h2 className="mb-4 flex items-center gap-2 text-lg"><Search className="h-5 w-5 text-brand" /> Find a route</h2>
-        <RouteSearchForm compact />
-      </section>
       <section>
         <div className="mb-3 flex items-center justify-between"><h2 className="text-lg">Recent reports</h2><Link to="/commuter/reports" className="link text-sm">View all</Link></div>
         {reports.loading ? <Loading rows={2} /> : reports.error ? <ErrorState error={reports.error} onRetry={reports.reload} /> : reports.data.length === 0 ? (

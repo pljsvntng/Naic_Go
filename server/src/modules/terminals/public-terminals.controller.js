@@ -2,17 +2,25 @@ const { query } = require('../../config/db');
 const { ApiError, asyncHandler, ok, paginate, pageMeta, likeTerm } = require('../../shared/utils/http');
 const routeService = require('../routes/route.service');
 const availability = require('../vehicles/availability.service');
+const env = require('../../config/env');
+const { publicTerminalSql } = require('./terminal-policy');
+const { terminalConnections } = require('./terminal-connections.service');
 
 const TYPES = ['tricycle', 'jeepney', 'bus'];
 const typeParam = (req) => (TYPES.includes(req.query.type) ? req.query.type : undefined);
+exports.terminalEvents = require('./terminal-events').subscribe;
 
 exports.listTerminals = asyncHandler(async (req, res) => {
   const { page, pageSize, offset } = paginate(req, 24);
-  const where = ["t.status = 'active'"];
+  const where = [publicTerminalSql('t')];
   const params = [];
   if (req.query.q) {
-    where.push('(t.name LIKE ? OR t.address LIKE ? OR t.barangay LIKE ?)');
-    const l = likeTerm(req.query.q); params.push(l, l, l);
+    where.push(`(t.name LIKE ? OR t.address LIKE ? OR t.barangay LIKE ? OR p.landmark LIKE ? OR p.road_name LIKE ?
+      OR EXISTS (SELECT 1 FROM routes search_r WHERE search_r.status='active' AND (search_r.destination LIKE ? OR search_r.name LIKE ?)
+        AND (EXISTS (SELECT 1 FROM route_terminals search_rt WHERE search_rt.route_id=search_r.id AND search_rt.terminal_id=t.id)
+          OR EXISTS (SELECT 1 FROM route_stops search_rs WHERE search_rs.route_id=search_r.id AND search_rs.terminal_id=t.id)))
+      OR EXISTS (SELECT 1 FROM terminal_research_entries aliases WHERE aliases.terminal_id=t.id AND aliases.claimed_name LIKE ?))`);
+    const l = likeTerm(req.query.q); params.push(...Array(8).fill(l));
   }
   const type = typeParam(req);
   if (type) {
@@ -22,27 +30,34 @@ exports.listTerminals = asyncHandler(async (req, res) => {
   const sorts = { name: 't.name ASC', updated: 't.updated_at DESC', routes: 'route_count DESC, t.name ASC', verified: 't.verified_at DESC, t.name ASC' };
   const order = sorts[req.query.sort] || sorts.name;
   const whereSql = where.join(' AND ');
-  const [{ total }] = await query(`SELECT COUNT(*) AS total FROM terminals t WHERE ${whereSql}`, params);
+  const [{ total }] = await query(`SELECT COUNT(*) AS total FROM terminals t LEFT JOIN terminal_research_profiles p ON p.terminal_id=t.id WHERE ${whereSql}`, params);
   const rows = await query(
-    `SELECT t.id, t.name, t.address, t.barangay, t.latitude, t.longitude, t.operating_hours,
+    `SELECT t.id, t.name, t.address, t.barangay, t.latitude, t.longitude, t.operating_hours,t.status,
             t.verification_status, t.verified_at, t.is_demo, t.updated_at,
+            p.category,p.road_name,p.landmark,p.coordinate_status,p.source_url,p.publication_status,
             (SELECT GROUP_CONCAT(vt.code ORDER BY vt.id) FROM terminal_vehicle_types tvt
                JOIN vehicle_types vt ON vt.id = tvt.vehicle_type_id WHERE tvt.terminal_id = t.id) AS vehicle_types,
             (SELECT COUNT(DISTINCT r.id) FROM routes r
                WHERE r.status = 'active' AND (EXISTS (SELECT 1 FROM route_terminals rt WHERE rt.route_id = r.id AND rt.terminal_id = t.id)
                   OR EXISTS (SELECT 1 FROM route_stops rs WHERE rs.route_id = r.id AND rs.terminal_id = t.id))) AS route_count
-       FROM terminals t WHERE ${whereSql} ORDER BY ${order} LIMIT ? OFFSET ?`,
-    [...params, pageSize, offset]
+       FROM terminals t LEFT JOIN terminal_research_profiles p ON p.terminal_id=t.id WHERE ${whereSql} ORDER BY ${order}${req.query.map === '1' ? '' : ' LIMIT ? OFFSET ?'}`,
+    req.query.map === '1' ? params : [...params, pageSize, offset]
   );
-  ok(res, rows.map((t) => ({ ...t, is_demo: Boolean(t.is_demo), vehicle_types: t.vehicle_types ? t.vehicle_types.split(',') : [] })),
+  const { routes:routeRows,publishedFares } = await terminalConnections(rows.map((t) => t.id));
+  ok(res, rows.map((t) => ({ ...t, is_demo: Boolean(t.is_demo), vehicle_types: t.vehicle_types ? t.vehicle_types.split(',') : [],
+    documented_routes: routeRows.filter((route) => route.terminal_id === t.id).map(({ terminal_id, ...route }) => route),
+    published_fares:publishedFares.filter((fare) => fare.terminal_id === t.id),
+    destinations: [...new Set(routeRows.filter((route) => route.terminal_id === t.id).map((route) => route.destination))],
+  })),
     pageMeta(page, pageSize, total));
 });
 
 exports.getTerminal = asyncHandler(async (req, res) => {
   const [t] = await query(
-    `SELECT id, name, address, barangay, latitude, longitude, description, operating_hours, status,
-            verification_status, verified_at, is_demo, updated_at
-       FROM terminals WHERE id = ? AND status = 'active'`, [req.params.id]);
+    `SELECT t.id,t.name,t.address,t.barangay,t.latitude,t.longitude,t.description,t.operating_hours,t.status,
+            t.verification_status,t.verified_at,t.is_demo,t.updated_at,t.verification_source,
+            p.category,p.road_name,p.landmark,p.coordinate_status,p.source_url,p.publication_status
+       FROM terminals t JOIN terminal_research_profiles p ON p.terminal_id=t.id WHERE t.id = ? AND ${publicTerminalSql('t')}`, [req.params.id]);
   if (!t) throw ApiError.notFound('Terminal not found.');
   const types = await query(
     'SELECT vt.code, vt.name FROM terminal_vehicle_types tvt JOIN vehicle_types vt ON vt.id = tvt.vehicle_type_id WHERE tvt.terminal_id = ? ORDER BY vt.id',
@@ -51,10 +66,16 @@ exports.getTerminal = asyncHandler(async (req, res) => {
   const avail = await availability.byRoutes(routes.map((r) => r.id));
   const destinations = [...new Set(routes.map((r) => r.destination))];
   const obstructions = await routeService.activeObstructions(routes.map((r) => r.id));
+  const connections = await terminalConnections([t.id]);
   ok(res, {
     ...t,
+    published_fares:connections.publishedFares,
+    documented_routes:connections.routes,
     is_demo: Boolean(t.is_demo),
+    walking_directions_available: Boolean(env.routing.apiKey),
     vehicle_types: types,
+    operators: await query(`SELECT o.name,o.source_url,x.association_kind,x.verification_status
+      FROM terminal_operators x JOIN transport_operators o ON o.id=x.operator_id WHERE x.terminal_id=? ORDER BY o.name`, [t.id]),
     routes: routes.map((r) => ({ ...r, availability: avail.get(r.id) })),
     destinations,
     availability: await availability.byTerminal(t.id),

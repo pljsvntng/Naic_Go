@@ -1,3 +1,4 @@
+import OfficialFareQuote from '@/features/fares/OfficialFareQuote';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, CalendarCheck, Info, MapPin, Shuffle } from 'lucide-react';
 import { useApi } from '@/shared/hooks/useApi';
@@ -24,7 +25,7 @@ export default function RouteDetail() {
   if (loading) return <div className="container-page py-10"><Loading rows={4} /></div>;
   if (error) return <div className="container-page py-10"><ErrorState error={error} onRetry={error.status === 404 ? undefined : reload} /></div>;
 
-  const { markers, path } = routeMapData(r);
+  const { markers, path, roadSegments } = routeMapData(r);
   const obstructionMarkers = r.obstructions.filter((o) => o.latitude != null).map((o) => ({ lat: o.latitude, lng: o.longitude, kind: 'obstruction', title: o.title, subtitle: o.location_description }));
 
   return (
@@ -35,6 +36,7 @@ export default function RouteDetail() {
         subtitle={<span className="inline-flex flex-wrap items-center gap-2">{r.origin} <ArrowRight className="h-4 w-4" /> {r.destination}</span>}
         actions={<ReportDriverButton context={{ route_id: r.id, vehicle_type: r.vehicle_type }} label="Report a Problem" />}
       />
+      <OfficialFareQuote routeId={r.id}/>
       <div className="mb-6 flex flex-wrap items-center gap-2">
         <VehicleTypeChip type={r.vehicle_type} />
         <Badge tone="info">Route {r.code}</Badge>
@@ -55,7 +57,7 @@ export default function RouteDetail() {
         <div className="space-y-6">
           <section className="card p-3" aria-labelledby="map-h">
             <h2 id="map-h" className="sr-only">Route map</h2>
-            <MapView markers={[...markers, ...obstructionMarkers]} path={path} directions height={380} />
+            <MapView markers={[...markers, ...obstructionMarkers]} path={path} roadSegments={roadSegments} height={380} />
           </section>
 
           <section className="card p-5" aria-labelledby="stops-h">

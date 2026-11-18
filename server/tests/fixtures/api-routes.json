@@ -71,8 +71,18 @@
   },
   {
     "method": "GET",
+    "path": "/terminals/events",
+    "handler": "terminalEvents"
+  },
+  {
+    "method": "GET",
     "path": "/terminals/:id",
     "handler": "getTerminal"
+  },
+  {
+    "method": "POST",
+    "path": "/terminals/:id/directions",
+    "handler": "getWalkingDirections"
   },
   {
     "method": "GET",
@@ -103,6 +113,11 @@
     "method": "GET",
     "path": "/road-obstructions",
     "handler": "listObstructions"
+  },
+  {
+    "method": "GET",
+    "path": "/fare-quote",
+    "handler": "quote"
   },
   {
     "method": "GET",
@@ -221,8 +236,98 @@
   },
   {
     "method": "GET",
+    "path": "/admin/research/completeness",
+    "handler": "completeness"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/research/run",
+    "handler": "startResearch"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/research/runs/:id",
+    "handler": "researchRun"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/research/queue",
+    "handler": "reviewQueue"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/research/review",
+    "handler": "reviewResearch"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/research/autofill",
+    "handler": "autofill"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/research/route-autofill",
+    "handler": "routeAutofill"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/research/sources",
+    "handler": "registerSource"
+  },
+  {
+    "method": "PUT",
+    "path": "/admin/research/rules/:id",
+    "handler": "saveRule"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/research/fare-links",
+    "handler": "linkRule"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/operators",
+    "handler": "listOperators"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/operators",
+    "handler": "createOperator"
+  },
+  {
+    "method": "PUT",
+    "path": "/admin/operators/:id",
+    "handler": "updateOperator"
+  },
+  {
+    "method": "GET",
     "path": "/admin/terminals",
     "handler": "listTerminals"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/terminals/import-research",
+    "handler": "importTerminals"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/terminals/validate-coordinates",
+    "handler": "validateCoordinates"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/terminals/publish-eligible",
+    "handler": "publish"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/terminals/synchronize",
+    "handler": "synchronize"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/terminals/duplicates",
+    "handler": "checkDuplicates"
   },
   {
     "method": "POST",
@@ -238,6 +343,11 @@
     "method": "PATCH",
     "path": "/admin/terminals/:id/status",
     "handler": "setTerminalStatus"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/routes/road-preview",
+    "handler": "previewRoad"
   },
   {
     "method": "GET",

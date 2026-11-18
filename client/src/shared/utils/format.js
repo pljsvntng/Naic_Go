@@ -37,7 +37,7 @@ export const FARE_TYPES = { fixed: 'Fixed amount', range: 'Range', requires_conf
 export const peso = (n) => (n === null || n === undefined || n === '' ? '—' : `₱${Number(n).toFixed(2)}`);
 
 export function fareText(f) {
-  if (!f) return 'No published fare';
+  if (!f) return 'Official fare not yet available.';
   if (f.label) return f.label;
   if (f.fare_type === 'requires_confirmation') return 'Confirm with driver/conductor';
   if (f.fare_type === 'fixed') return peso(f.amount_min);

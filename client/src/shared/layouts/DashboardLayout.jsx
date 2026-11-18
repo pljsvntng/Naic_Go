@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Activity, BarChart3, Bell, Bus, CarFront, ClipboardCheck, ClipboardList, Construction, FileWarning, Flag, Home, Link2, LogOut, Map, Menu, ScrollText, Search, Settings, ShieldCheck, Tag, UserCircle, Users, X } from 'lucide-react';
+import { useDialogFocus } from '@/shared/hooks/useDialogFocus';
 import Logo from '@/shared/components/Logo';
+import { Loading } from '@/shared/components/ui/Loading';
 import { useAuth } from '@/shared/context/AuthContext';
 
 const MENUS = {
@@ -46,6 +48,7 @@ const MENUS = {
 export default function DashboardLayout() {
   const { user, logout, unread, refresh } = useAuth();
   const [open, setOpen] = useState(false);
+  const drawer = useDialogFocus(open, () => setOpen(false));
   const location = useLocation();
   const navigate = useNavigate();
   useEffect(() => { setOpen(false); refresh(); }, [location.pathname, refresh]);
@@ -55,21 +58,21 @@ export default function DashboardLayout() {
   const doLogout = async () => { await logout(); navigate('/'); };
 
   const Sidebar = (
-    <nav className="flex h-full flex-col" aria-label="Dashboard">
-      <div className="flex h-16 items-center border-b border-white/10 px-5"><Logo light to="/" /></div>
+    <nav className="workspace-nav flex h-full flex-col" aria-label="Dashboard">
+      <div className="flex h-16 items-center border-b border-gray-200 px-5"><Logo to="/" /></div>
       <div className="flex-1 space-y-0.5 overflow-y-auto px-3 py-4">
         {menu.map((m, i) => m.section ? (
-          <p key={i} className="px-3 pb-1 pt-4 text-[11px] font-bold uppercase tracking-wider text-white/45">{m.section}</p>
+          <p key={i} className="px-3 pb-1 pt-4 text-[11px] font-bold uppercase tracking-wider text-muted">{m.section}</p>
         ) : (
           <NavLink key={m.to} to={m.to} end={m.end}
-            className={({ isActive }) => `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${isActive ? 'bg-white text-maroon' : 'text-white/80 hover:bg-white/10 hover:text-white'}`}>
-            <m.icon className="h-4.5 w-4.5 h-[18px] w-[18px]" aria-hidden /> <span className="flex-1">{m.label}</span>
+            className={({ isActive }) => `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${isActive ? 'bg-maroon-50 text-maroon ring-1 ring-maroon/10' : 'text-muted hover:bg-warm hover:text-ink'}`}>
+            <m.icon className="h-[18px] w-[18px] shrink-0" aria-hidden /> <span className="flex-1">{m.label}</span>
             {m.to === '/notifications' && unread > 0 && <span className="rounded-full bg-accent px-2 py-0.5 text-[11px] text-white">{unread}</span>}
           </NavLink>
         ))}
       </div>
-      <div className="border-t border-white/10 p-3">
-        <button onClick={doLogout} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-white/80 hover:bg-white/10 hover:text-white">
+      <div className="border-t border-gray-200 p-3">
+        <button onClick={doLogout} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-muted hover:bg-warm hover:text-maroon">
           <LogOut className="h-[18px] w-[18px]" aria-hidden /> Log out
         </button>
       </div>
@@ -79,24 +82,24 @@ export default function DashboardLayout() {
   return (
     <div className="min-h-screen bg-warm">
       <a href="#dash-main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[200] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 bg-maroon lg:block">{Sidebar}</aside>
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-gray-200 bg-white lg:block">{Sidebar}</aside>
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-ink/50" onClick={() => setOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 w-72 bg-maroon shadow-lift">
-            <button className="absolute right-3 top-4 rounded-lg p-1.5 text-white/80" onClick={() => setOpen(false)} aria-label="Close menu"><X className="h-5 w-5" /></button>
+          <aside ref={drawer} role="dialog" aria-modal="true" aria-label="Account navigation" tabIndex={-1} className="absolute inset-y-0 left-0 w-72 max-w-[90vw] bg-white shadow-lift">
+            <button className="icon-button absolute right-2 top-2 text-muted" onClick={() => setOpen(false)} aria-label="Close menu"><X className="h-5 w-5" /></button>
             {Sidebar}
           </aside>
         </div>
       )}
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-black/5 bg-white/90 px-4 backdrop-blur sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-black/5 bg-white px-4 sm:px-6">
           <div className="flex items-center gap-2">
-            <button className="rounded-lg p-2 lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu"><Menu className="h-6 w-6" /></button>
-            <span className="rounded-full bg-maroon-50 px-3 py-1 text-xs font-bold text-maroon">{roleLabel}</span>
+            <button className="icon-button lg:hidden" aria-expanded={open} onClick={() => setOpen(true)} aria-label="Open menu"><Menu className="h-6 w-6" /></button>
+            <span className="hidden text-sm font-semibold text-muted md:inline">NaicGo workspace</span><span className="rounded-full bg-maroon-50 px-3 py-1 text-xs font-bold text-maroon">{roleLabel}</span>
           </div>
           <div className="flex items-center gap-2">
-            <Link to="/notifications" className="relative rounded-lg p-2 text-ink/70 hover:bg-black/5" aria-label={`Notifications (${unread} unread)`}>
+            <Link to="/notifications" className="icon-button relative text-ink/70" aria-label={`Notifications (${unread} unread)`}>
               <Bell className="h-5 w-5" />
               {unread > 0 && <span className="absolute right-1 top-1 h-2.5 w-2.5 rounded-full bg-accent ring-2 ring-white" />}
             </Link>
@@ -106,7 +109,7 @@ export default function DashboardLayout() {
             </div>
           </div>
         </header>
-        <main id="dash-main" className="px-4 py-6 sm:px-6 lg:px-8"><Outlet /></main>
+        <main id="dash-main" className="mx-auto w-full min-w-0 max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8"><Suspense fallback={<Loading rows={3} />}><Outlet /></Suspense></main>
       </div>
     </div>
   );

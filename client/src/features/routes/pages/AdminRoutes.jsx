@@ -1,3 +1,5 @@
+import ResearchAutofill from '@/features/terminals/components/ResearchAutofill';
+import RoutePathEditor from '../components/RoutePathEditor';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react';
@@ -9,6 +11,7 @@ import ResourceManager, { FormFields } from '@/shared/components/admin/ResourceM
 import { StatusChanger } from '@/shared/components/admin/StatusChanger';
 import { Alert } from '@/shared/components/ui/Alert';
 import { Loading } from '@/shared/components/ui/Loading';
+import { ErrorState } from '@/shared/components/ui/ErrorState';
 import { Modal } from '@/shared/components/ui/Modal';
 import { Spinner } from '@/shared/components/ui/Spinner';
 import { StatusBadge } from '@/shared/components/ui/StatusBadge';
@@ -22,6 +25,7 @@ function RouteEditor({ routeId, options, onClose, onSaved }) {
   const toast = useToast();
   const existing = useApi(routeId ? `/admin/routes/${routeId}` : null, undefined, { skip: !routeId });
   if (routeId && existing.loading) return <Modal open onClose={onClose} title="Edit route"><Loading rows={3} /></Modal>;
+  if (routeId && existing.error) return <Modal open onClose={onClose} title="Edit route"><ErrorState error={existing.error} onRetry={existing.reload}/></Modal>;
   const r = existing.data;
   const initial = r ? {
     code: r.code, name: r.name, origin: r.origin, destination: r.destination, vehicle_type_id: r.vehicle_type_id, distance_km: r.distance_km ?? '',
@@ -29,10 +33,10 @@ function RouteEditor({ routeId, options, onClose, onSaved }) {
     verification_status: r.verification_status, verified_at: r.verified_at || '',
     stops: r.stops.map((s) => ({ name: s.name, terminal_id: s.terminal_id || '', latitude: s.latitude ?? '', longitude: s.longitude ?? '', is_boarding: Boolean(s.is_boarding), is_dropoff: Boolean(s.is_dropoff) })),
     terminals: r.terminals.map((t) => ({ terminal_id: t.id, role: t.role })),
-    alternative_route_ids: r.alternative_route_ids,
+    alternative_route_ids: r.alternative_route_ids, path:r.path || {segments:[],evidence_reference:''},
   } : {
     code: '', name: '', origin: '', destination: '', vehicle_type_id: '', distance_km: '', description: '', requires_transfer: false, transfer_notes: '',
-    status: 'active', verification_status: 'unverified', verified_at: '', stops: [blankStop(), blankStop()], terminals: [], alternative_route_ids: [],
+    path:{segments:[],evidence_reference:''}, status: 'inactive', verification_status: 'unverified', verified_at: '', stops: [blankStop(), blankStop()], terminals: [], alternative_route_ids: [],
   };
   return <RouteForm initial={initial} routeId={routeId} options={options} onClose={onClose} onSaved={onSaved} toast={toast} />;
 }
@@ -51,7 +55,7 @@ function RouteForm({ initial, routeId, options, onClose, onSaved, toast }) {
   });
   const pickTerminalForStop = (i, id) => {
     const t = options.terminals.find((x) => String(x.id) === String(id));
-    setValues((x) => ({ ...x, stops: x.stops.map((s, j) => (j === i ? { ...s, terminal_id: id, name: s.name || t?.name || '' } : s)) }));
+    setValues((x) => ({ ...x, stops: x.stops.map((s, j) => (j === i ? { ...s, terminal_id: id, name: t?.name || s.name, latitude:t?.latitude ?? '', longitude:t?.longitude ?? '' } : s)) }));
   };
 
   const submit = async (e) => {
@@ -79,17 +83,21 @@ function RouteForm({ initial, routeId, options, onClose, onSaved, toast }) {
   };
 
   return (
-    <Modal open onClose={onClose} title={routeId ? 'Edit route' : 'Add route'} size="xl"
+    <Modal open onClose={busy ? undefined : onClose} title={routeId ? 'Edit route' : 'Add route'} size="xl"
       footer={<><button className="btn-ghost" onClick={onClose}>Cancel</button><button className="btn-primary" form="route-form" disabled={busy}>{busy && <Spinner className="h-4 w-4 text-white" />} Save route</button></>}>
       <form id="route-form" onSubmit={submit} className="space-y-6" noValidate>
         {error && <Alert tone="danger">{error}</Alert>}
+        <div className="grid gap-3 sm:grid-cols-2"><label className="label">Search origin terminal<input className="input" list="origin-terminals" placeholder="Type an existing Naic terminal" onChange={e=>{const t=options.terminals.find(t=>t.name===e.target.value);if(t)setValues(v=>({...v,origin:t.name,name:v.name||t.name+' → '+v.destination,stops:[{...v.stops[0],name:t.name,terminal_id:t.id,latitude:t.latitude??'',longitude:t.longitude??''},...v.stops.slice(1)],path:{...v.path,segments:[]},verification_status:'unverified',verified_at:''}));}}/><datalist id="origin-terminals">{options.terminals.map(t=><option key={t.id} value={t.name}/>)}</datalist></label>
+        <label className="label">Destination terminal / documented endpoint<input className="input" list="route-destinations" placeholder="Terminal, verified landmark or endpoint" onChange={e=>{const t=options.terminals.find(t=>t.name===e.target.value);setValues(v=>({...v,destination:e.target.value,name:v.origin+' → '+e.target.value,stops:[...v.stops.slice(0,-1),{...v.stops.at(-1),name:e.target.value,terminal_id:t?.id||'',latitude:t?.latitude??'',longitude:t?.longitude??''}],path:{...v.path,segments:[]},verification_status:'unverified',verified_at:''}));}}/><datalist id="route-destinations">{options.terminals.map(t=><option key={t.id} value={t.name}/>)}{options.routes.map(r=><option key={r.id} value={r.name}/>)}</datalist></label></div>
+        <p className="text-sm text-muted">Road distance (km): {values.path?.approved ? values.path.distance_km : 'Unknown / awaiting geometry review'}. Outside-Naic route destinations are allowed; terminal inventory remains Naic-only.</p>
+        <ResearchAutofill route values={values} setValues={setValues} record={routeId ? {id:routeId,verification_status:initial.verification_status}:null}/>
         <FormFields form={form} fields={[
-          { name: 'code', label: 'Route code', required: true, maxLength: 30, hint: 'Letters, numbers and dashes' },
+          { name: 'code', label: 'Route code', maxLength: 30, hint: 'Leave empty for a unique application identifier; not an official LTFRB code.' },
           { name: 'vehicle_type_id', label: 'Transportation type', type: 'select', required: true, options: options.vehicleTypes.map((v) => ({ value: v.id, label: v.name })) },
           { name: 'name', label: 'Route name', required: true, span: 2, maxLength: 150 },
           { name: 'origin', label: 'Origin', required: true, maxLength: 150 },
           { name: 'destination', label: 'Destination', required: true, maxLength: 150 },
-          { name: 'distance_km', label: 'Distance (km)', type: 'number', step: '0.01', min: 0 },
+
           { name: 'status', label: 'Status', type: 'select', placeholder: false, options: ['active', 'inactive', 'suspended', 'archived'].map((s) => ({ value: s, label: s })) },
           { name: 'verification_status', label: 'Verification', type: 'select', placeholder: false, options: [{ value: 'unverified', label: 'Unverified' }, { value: 'verified', label: 'Verified' }, { value: 'demo', label: 'Demo' }] },
           { name: 'verified_at', label: 'Verification date', type: 'date' },
@@ -127,6 +135,8 @@ function RouteForm({ initial, routeId, options, onClose, onSaved, toast }) {
           <button type="button" className="btn-secondary btn-sm mt-3" onClick={() => setValues((x) => ({ ...x, stops: [...x.stops, blankStop()] }))}><Plus className="h-4 w-4" /> Add stop</button>
         </fieldset>
 
+        <label className="label">Distance (km) — approved road trace<input className="input" readOnly value={values.path?.approved ? values.path.distance_km ?? '' : ''} placeholder="Unknown until geometry approval" /></label>
+        <RoutePathEditor value={values.path} onChange={path=>setValues(v=>({...v,path:{...path,approved:false,distance_km:null},verification_status:'unverified',verified_at:''}))} terminals={options.terminals} transport={options.vehicleTypes.find(t=>String(t.id)===String(values.vehicle_type_id))?.code||'bus'} requiresTransfer={values.requires_transfer} stops={values.stops}/>
         <fieldset>
           <legend className="text-base font-bold">Documented alternative routes</legend>
           <p className="mb-2 text-xs text-muted">Shown to commuters when this route is affected by a verified obstruction.</p>
@@ -151,6 +161,7 @@ export default function AdminRoutes() {
   const [version, setVersion] = useState(0);
   return (
     <>
+      {opts.data?.incompleteRouteCandidates?.length>0 && <details className="card mb-4 p-4"><summary className="cursor-pointer font-semibold">Incomplete tricycle route research ({opts.data.incompleteRouteCandidates.length})</summary><ul className="mt-3 space-y-2 text-sm">{opts.data.incompleteRouteCandidates.map(c=><li key={c.research_key}><strong>{c.origin_name}</strong>: destination, authorized coverage and road trace not confirmed. Edit/create its route only after endpoint evidence is obtained.</li>)}</ul></details>}
       <ResourceManager key={version}
         title="Routes" subtitle="Documented routes with ordered stops, terminals, alternatives and verification."
         endpoint="/admin/routes" entityName="route" canCreate={false} canEdit={false} searchPlaceholder="Search code, name, origin, destination"
