@@ -1,0 +1,17 @@
+{
+  "appliedAt": "2026-11-08T14:03:00.136Z",
+  "database": "naicgo_db",
+  "status": "applied",
+  "backup": "C:\\Users\\ading\\.codex\\worktrees\\0789\\Naic_Go\\database\\backups\\naicgo_db_before_terminal_migration_2026-11-08T14-02-59-149Z.sql",
+  "backupSha256": "0e2d772829eaed480244854fae23868ccb7ed58db6180bde2b371de706030073",
+  "backupBytes": 36288,
+  "backedUpTables": 23,
+  "preservedTerminalRecords": 0,
+  "columns": [
+    "operating_schedule",
+    "verification_source",
+    "verified_by"
+  ],
+  "reviewerForeignKey": "verified",
+  "originalTerminalData": "unchanged"
+}
