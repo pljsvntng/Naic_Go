@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import DriverAccountEditor from '../components/DriverAccountEditor';
 import { Check, X } from 'lucide-react';
 import api, { parseError } from '@/shared/services/api';
 import { useApi } from '@/shared/hooks/useApi';
@@ -17,7 +19,11 @@ import { VehicleTypeChip } from '@/shared/components/ui/VehicleTypeChip';
 import { formatDate } from '@/shared/utils/format';
 
 export default function AdminDrivers() {
-  const [sp] = useSearchParams();
+  const [sp,setSp] = useSearchParams();
+  const [editing,setEditing] = useState(null);
+  const opts=useApi('/admin/options');
+  const target=editing || (sp.get('action')==='new'?'new':null);
+  const closeEditor=()=>{setEditing(null);if(sp.has('action')){const next=new URLSearchParams(sp);next.delete('action');setSp(next,{ replace:true });}};
   const toast = useToast();
   const [approval, setApproval] = useState(sp.get('approval') || '');
   const [q, setQ] = useState('');
@@ -43,7 +49,7 @@ export default function AdminDrivers() {
 
   return (
     <div>
-      <PageHeader title="Drivers" subtitle="Review registrations, approve or reject applications, and manage driver accounts." />
+      <PageHeader title="Drivers" subtitle="Create accounts, assign vehicles, and review driver registrations." actions={<button className="btn-primary" disabled={!opts.data} onClick={()=>setEditing('new')}>Add driver</button>} />
       <div className="card mb-4 flex flex-col gap-3 p-4 md:flex-row">
         <input className="input flex-1" placeholder="Search name, username, email, association" value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} aria-label="Search drivers" />
         <div className="flex flex-wrap gap-1">
@@ -64,6 +70,8 @@ export default function AdminDrivers() {
             { key: 'active_assignments', label: 'Assignments' },
             { key: 'actions', label: 'Actions', className: 'text-right whitespace-nowrap', render: (d) => (
               <div className="flex justify-end gap-1.5">
+                <button className="btn-secondary btn-sm" disabled={!opts.data} onClick={()=>setEditing(d)}>Edit</button>
+                {d.approval_status==='approved' && <Link className="btn-secondary btn-sm" to={`/admin/assignments?action=new&driver_id=${d.id}`}>Assign vehicle</Link>}
                 {d.approval_status !== 'approved' && <button className="btn-primary btn-sm" onClick={() => setAction({ type: 'approve', driver: d })}><Check className="h-3.5 w-3.5" /> Approve</button>}
                 {d.approval_status === 'pending' && <button className="btn-secondary btn-sm" onClick={() => setAction({ type: 'reject', driver: d })}><X className="h-3.5 w-3.5" /> Reject</button>}
                 {d.approval_status === 'approved' && d.status === 'active' && <button className="btn-secondary btn-sm" onClick={() => setAction({ type: 'suspended', driver: d })}>Suspend</button>}
@@ -79,6 +87,7 @@ export default function AdminDrivers() {
         message={action ? `${titles[action.type]}: ${action.driver.full_name}. This decision is recorded in the audit log${action.type === 'suspended' ? ' and ends active assignments' : ''}.` : ''}>
         <Textarea label={action?.type === 'reject' ? 'Reason (required, shared with the applicant)' : 'Reason / note (optional)'} value={reason} onChange={(e) => setReason(e.target.value)} maxLength={255} rows={3} />
       </ConfirmDialog>
+      {target && opts.data && <DriverAccountEditor driver={target==='new'?null:target} options={opts.data} onClose={closeEditor} onSaved={()=>{closeEditor();reload();opts.reload();}}/>}
     </div>
   );
 }

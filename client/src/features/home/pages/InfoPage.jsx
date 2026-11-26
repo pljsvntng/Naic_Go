@@ -16,7 +16,7 @@ const PAGES = {
           <li>Give registered commuters a private, accountable way to report driver-related problems.</li>
         </ul>
         <h2>Scope and limitations</h2>
-        <p>NaicGo covers terminals and documented routes within Naic, Cavite for tricycles, jeepneys and buses. It does <strong>not</strong> provide real-time GPS vehicle tracking, live traffic monitoring, guaranteed arrival times, automatic road-closure detection, guaranteed vehicle counts, or unverified routes outside the municipality. All information comes from researcher-verified sources, approved transportation personnel, or clearly labelled demonstration records.</p>
+        <p>NaicGo covers terminals and documented routes within Naic, Cavite for tricycles, jeepneys and buses. It does <strong>not</strong> provide real-time GPS vehicle tracking, live traffic monitoring, guaranteed arrival times, automatic road-closure detection, guaranteed vehicle counts, or unverified routes outside the municipality. All information comes from researcher-verified sources, approved transportation personnel, or documented municipal sources.</p>
       </>
     ),
   },

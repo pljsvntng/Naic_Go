@@ -44,7 +44,7 @@ export function EmailVerificationNotice() {
   const { user } = useAuth();
   const toast = useToast();
   const [busy, setBusy] = useState(false);
-  if (!user || user.email_verified) return null;
+  if (!user || user.email_verified || !user.email) return null;
   const resend = async () => {
     setBusy(true);
     try { const { data } = await api.post('/auth/resend-verification'); toast.success(data.data.message); }

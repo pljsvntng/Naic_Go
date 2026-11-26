@@ -121,6 +121,11 @@
   },
   {
     "method": "GET",
+    "path": "/locations/search",
+    "handler": "searchAddress"
+  },
+  {
+    "method": "GET",
     "path": "/notifications",
     "handler": "list"
   },
@@ -236,8 +241,53 @@
   },
   {
     "method": "GET",
+    "path": "/admin/transportation-types",
+    "handler": "listTypes"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/transportation-types",
+    "handler": "createType"
+  },
+  {
+    "method": "PUT",
+    "path": "/admin/transportation-types/:id",
+    "handler": "updateType"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/locations/search",
+    "handler": "searchAddress"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/locations/destinations",
+    "handler": "destinations"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/locations/reverse",
+    "handler": "reverseAddress"
+  },
+  {
+    "method": "GET",
     "path": "/admin/research/completeness",
     "handler": "completeness"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/research/completion",
+    "handler": "list"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/research/completion/run",
+    "handler": "run"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/research/completion/review",
+    "handler": "review"
   },
   {
     "method": "POST",
@@ -273,6 +323,16 @@
     "method": "POST",
     "path": "/admin/research/sources",
     "handler": "registerSource"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/research/pdf-extract",
+    "handler": "extractPdfSource"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/research/pdf-draft-rule",
+    "handler": "createDraftRuleFromPdf"
   },
   {
     "method": "PUT",
@@ -340,6 +400,11 @@
     "handler": "updateTerminal"
   },
   {
+    "method": "DELETE",
+    "path": "/admin/terminals/:id",
+    "handler": "deleteTerminal"
+  },
+  {
     "method": "PATCH",
     "path": "/admin/terminals/:id/status",
     "handler": "setTerminalStatus"
@@ -370,6 +435,11 @@
     "handler": "updateRoute"
   },
   {
+    "method": "DELETE",
+    "path": "/admin/routes/:id",
+    "handler": "deleteRoute"
+  },
+  {
     "method": "PATCH",
     "path": "/admin/routes/:id/status",
     "handler": "setRouteStatus"
@@ -378,6 +448,11 @@
     "method": "GET",
     "path": "/admin/fares",
     "handler": "listFares"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/fares/preview",
+    "handler": "previewFare"
   },
   {
     "method": "POST",
@@ -433,6 +508,16 @@
     "method": "GET",
     "path": "/admin/drivers",
     "handler": "listDrivers"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/drivers",
+    "handler": "createDriver"
+  },
+  {
+    "method": "PUT",
+    "path": "/admin/drivers/:id",
+    "handler": "updateDriver"
   },
   {
     "method": "POST",
@@ -498,6 +583,11 @@
     "method": "PUT",
     "path": "/admin/obstructions/:id",
     "handler": "updateObstruction"
+  },
+  {
+    "method": "PATCH",
+    "path": "/admin/obstructions/:id/resolve",
+    "handler": "resolveObstruction"
   },
   {
     "method": "GET",

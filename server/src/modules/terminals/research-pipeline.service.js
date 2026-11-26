@@ -33,16 +33,59 @@ async function completeness(){
  counts.routes_missing_fares=counts.routes-counts.routes_with_documented_fares;
  return {counts,routes,sources:await query('SELECT * FROM research_sources ORDER BY id'),rules:await query('SELECT f.*,s.document_title,s.document_url FROM fare_rules f JOIN research_sources s ON s.id=f.source_id ORDER BY f.id')};
 }
+async function fetchWithPermittedRedirects(targetUrl, fetcher = fetch, { maxRedirects = 3, maxRetries = 1, timeoutMs = 12000 } = {}) {
+ let current = new URL(targetUrl);
+ for (let hop = 0; hop <= maxRedirects; hop++) {
+  let lastError;
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+   try {
+    const res = await fetcher(current.href, {
+     headers: { 'User-Agent': 'NaicGoResearch/1.0 (+local academic research)' },
+     redirect: 'manual',
+     signal: AbortSignal.timeout(timeoutMs),
+    });
+    if ([301, 302, 303, 307, 308].includes(res.status)) {
+     const loc = res.headers?.get?.('location');
+     if (!loc || hop === maxRedirects) return { res, url: current };
+     const next = new URL(loc, current);
+     const baseDomain = (host) => host.split('.').slice(-2).join('.');
+     const allowed = next.protocol === 'https:' && (
+      next.hostname === current.hostname
+      || next.hostname.endsWith('.' + current.hostname)
+      || current.hostname.endsWith('.' + next.hostname)
+      || baseDomain(next.hostname) === baseDomain(current.hostname)
+     );
+     if (!allowed) return { res, url: current };
+     current = next;
+     break;
+    }
+    if ([502, 503, 504].includes(res.status) && attempt < maxRetries) continue;
+    return { res, url: current };
+   } catch (e) {
+    lastError = e;
+    if (attempt === maxRetries) throw lastError;
+   }
+  }
+ }
+ throw new Error('Too many redirects.');
+}
 async function fetchSource(source,fetcher=fetch){
- const url=new URL(source.url);const options={headers:{'User-Agent':'NaicGoResearch/1.0 (+local academic research)'},redirect:'manual',signal:AbortSignal.timeout(12000)};
- let robots;
- try{robots=await fetcher(url.origin+'/robots.txt',options);}catch{return {status:'robots_unavailable',notes:'Robots policy could not be checked; source retrieval deferred.'};}
+ const url=new URL(source.url);
+ let robots,robotsUrl=url;
+ try{const r=await fetchWithPermittedRedirects(url.origin+'/robots.txt',fetcher);robots=r.res;robotsUrl=r.url;}catch{return {status:'robots_unavailable',notes:'Robots policy could not be checked; source retrieval deferred.'};}
  if(robots.status!==404&&!robots.ok)return {status:'robots_unavailable',notes:`Robots policy HTTP ${robots.status}; retrieval deferred.`};
  if(robots.ok){const text=await robots.text();let applies=false;for(const raw of text.split(/\r?\n/)){const line=raw.split('#')[0].trim();if(/^user-agent:/i.test(line))applies=/\*|naicgoresearch/i.test(line);if(applies&&/^disallow:/i.test(line)){const path=line.split(':').slice(1).join(':').trim();if(path&&url.pathname.startsWith(path))return {status:'robots_disallowed',notes:'Retrieval withheld by robots policy.'};}}}
- let res;try{res=await fetcher(url,options);}catch{return {status:'unavailable',notes:'Source timed out or could not connect.'};}
+ let res;try{const docUrl=new URL(url.pathname+url.search,robotsUrl.origin);res=(await fetchWithPermittedRedirects(docUrl,fetcher)).res;}catch{return {status:'unavailable',notes:'Source timed out or could not connect.'};}
  if(!res.ok)return {status:`http_${res.status}`,notes:'No restrictions or rate limits were bypassed.'};
- const reader=res.body.getReader();let bytes=0;const chunks=[];while(true){const {done,value}=await reader.read();if(done)break;bytes+=value.length;if(bytes>2000000){await reader.cancel();return {status:'too_large',notes:'Source exceeds the 2 MB research fetch limit; document extraction requires a separately reviewed attachment.'};}chunks.push(Buffer.from(value));}
- const buffer=Buffer.concat(chunks);return {status:'retrieved',hash:crypto.createHash('sha256').update(buffer).digest('hex'),bytes:buffer,body:buffer.toString('utf8'),notes:res.headers.get('content-type')?.includes('pdf')?'PDF archived; no unvalidated OCR fare extraction.':'Retrieved for targeted structured extraction.'};
+ const reader=res.body?.getReader?.();
+ let buffer;
+ if(reader){
+  let bytes=0;const chunks=[];while(true){const {done,value}=await reader.read();if(done)break;bytes+=value.length;if(bytes>2000000){await reader.cancel();return {status:'too_large',notes:'Source exceeds the 2 MB research fetch limit; document extraction requires a separately reviewed attachment.'};}chunks.push(Buffer.from(value));}
+  buffer=Buffer.concat(chunks);
+ } else {
+  const text=await res.text();buffer=Buffer.from(text,'utf8');if(buffer.length>2000000)return {status:'too_large',notes:'Source exceeds the 2 MB research fetch limit; document extraction requires a separately reviewed attachment.'};
+ }
+ return {status:'retrieved',hash:crypto.createHash('sha256').update(buffer).digest('hex'),bytes:buffer,body:buffer.toString('utf8'),notes:res.headers?.get?.('content-type')?.includes('pdf')?'PDF archived; no unvalidated OCR fare extraction.':'Retrieved for targeted structured extraction.'};
 }
 async function runPipeline(runId,{fetcher=fetch}={}){
  const conn=await pool.getConnection();const report={sources_checked:0,sources_created:0,rules_created:0,proposals_created:0,existing_records_updated:0,errors:[],steps:[]};

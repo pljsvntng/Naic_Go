@@ -1,5 +1,8 @@
 const env = require('../../config/env');
 const { query } = require('../../config/db');
+const { publicTerminalSql } = require('../terminals/terminal-policy');
+// Resolve lazily: route.service also consumes availability summaries.
+const publicRouteSql = () => require('../routes/route.service').publicRouteSql();
 
 /**
  * Availability is DRIVER-REPORTED, not GPS tracking.
@@ -14,7 +17,7 @@ const LATEST_REPORTS_SQL = `
       ON latest.max_id = var.id`;
 
 function shape(row) {
-  const fresh = row.minutes_ago !== null && row.minutes_ago <= env.availabilityFreshMinutes;
+  const fresh = row.minutes_ago !== null && row.minutes_ago >= 0 && row.minutes_ago <= env.availabilityFreshMinutes;
   return {
     vehicle_id: row.vehicle_id,
     vehicle_identifier: row.identifier,
@@ -51,8 +54,9 @@ async function byRoutes(routeIds) {
     `SELECT l.*, v.identifier, vt.code AS vehicle_type, va.route_id, va.terminal_id AS assignment_terminal_id,
             l.terminal_id AS report_terminal_id
        FROM vehicle_assignments va
-       JOIN vehicles v ON v.id = va.vehicle_id AND v.status = 'active'
-       JOIN vehicle_types vt ON vt.id = v.vehicle_type_id
+       JOIN vehicles v ON v.id = va.vehicle_id AND v.status = 'active' AND v.is_demo=0
+       JOIN routes r ON r.id=va.route_id AND ${publicRouteSql()}
+       JOIN vehicle_types vt ON vt.id = v.vehicle_type_id AND vt.is_active=1
        JOIN (${LATEST_REPORTS_SQL}) l ON l.vehicle_id = va.vehicle_id
       WHERE va.is_active = 1 AND va.route_id IN (?)`,
     [routeIds]
@@ -68,14 +72,16 @@ async function byRoutes(routeIds) {
 /** Latest availability for vehicles assigned to a terminal OR whose latest report names that terminal. */
 async function byTerminal(terminalId) {
   const rows = await query(
-    `SELECT DISTINCT l.*, v.identifier, vt.code AS vehicle_type, va.route_id, va.terminal_id AS assignment_terminal_id,
+    `SELECT DISTINCT l.*, v.identifier, vt.code AS vehicle_type, r.id AS route_id, va.terminal_id AS assignment_terminal_id,
             l.terminal_id AS report_terminal_id
        FROM (${LATEST_REPORTS_SQL}) l
-       JOIN vehicles v ON v.id = l.vehicle_id AND v.status = 'active'
-       JOIN vehicle_types vt ON vt.id = v.vehicle_type_id
+       JOIN vehicles v ON v.id = l.vehicle_id AND v.status = 'active' AND v.is_demo=0
+       JOIN vehicle_types vt ON vt.id = v.vehicle_type_id AND vt.is_active=1
        LEFT JOIN vehicle_assignments va ON va.vehicle_id = l.vehicle_id AND va.is_active = 1
-      WHERE l.terminal_id = ? OR va.terminal_id = ?`,
-    [terminalId, terminalId]
+       LEFT JOIN routes r ON r.id=va.route_id AND ${publicRouteSql()}
+      WHERE (l.terminal_id = ? OR va.terminal_id = ?)
+        AND EXISTS (SELECT 1 FROM terminals t WHERE t.id=? AND ${publicTerminalSql('t')})`,
+    [terminalId, terminalId, terminalId]
   );
   const unique = new Map();
   for (const r of rows) if (!unique.has(r.vehicle_id)) unique.set(r.vehicle_id, shape(r));
@@ -84,22 +90,22 @@ async function byTerminal(terminalId) {
 
 /** Public availability listing with optional filters. */
 async function list({ routeId, terminalId, type } = {}) {
-  const where = ['v.status = \'active\''];
+  const where = ['v.status = \'active\'', 'v.is_demo=0', '(r.id IS NOT NULL OR t1.id IS NOT NULL OR t2.id IS NOT NULL)'];
   const params = [];
-  if (routeId) { where.push('va.route_id = ?'); params.push(routeId); }
-  if (terminalId) { where.push('(va.terminal_id = ? OR l.terminal_id = ?)'); params.push(terminalId, terminalId); }
+  if (routeId) { where.push('r.id = ?'); params.push(routeId); }
+  if (terminalId) { where.push('(t2.id = ? OR t1.id = ?)'); params.push(terminalId, terminalId); }
   if (type) { where.push('vt.code = ?'); params.push(type); }
   const rows = await query(
-    `SELECT l.*, v.identifier, vt.code AS vehicle_type, va.route_id, va.terminal_id AS assignment_terminal_id,
-            l.terminal_id AS report_terminal_id, r.code AS route_code, r.name AS route_name,
+    `SELECT l.*, v.identifier, vt.code AS vehicle_type, r.id AS route_id, t2.id AS assignment_terminal_id,
+            t1.id AS report_terminal_id, r.code AS route_code, r.name AS route_name,
             COALESCE(t1.name, t2.name) AS terminal_name
        FROM (${LATEST_REPORTS_SQL}) l
        JOIN vehicles v ON v.id = l.vehicle_id
-       JOIN vehicle_types vt ON vt.id = v.vehicle_type_id
+       JOIN vehicle_types vt ON vt.id = v.vehicle_type_id AND vt.is_active=1
        LEFT JOIN vehicle_assignments va ON va.vehicle_id = v.id AND va.is_active = 1
-       LEFT JOIN routes r ON r.id = va.route_id
-       LEFT JOIN terminals t1 ON t1.id = l.terminal_id
-       LEFT JOIN terminals t2 ON t2.id = va.terminal_id
+       LEFT JOIN routes r ON r.id = va.route_id AND ${publicRouteSql()}
+       LEFT JOIN terminals t1 ON t1.id = l.terminal_id AND ${publicTerminalSql('t1')}
+       LEFT JOIN terminals t2 ON t2.id = va.terminal_id AND ${publicTerminalSql('t2')}
       WHERE ${where.join(' AND ')}
       ORDER BY l.reported_at DESC
       LIMIT 200`,

@@ -4,9 +4,9 @@
  */
 let promise = null;
 
-export const GOOGLE_MAPS_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '';
-export const GOOGLE_MAP_ID = import.meta.env.VITE_GOOGLE_MAPS_MAP_ID || '';
-export const hasGoogleMaps = () => Boolean(GOOGLE_MAPS_KEY);
+export const GOOGLE_MAPS_KEY = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '').trim();
+export const GOOGLE_MAP_ID = (import.meta.env.VITE_GOOGLE_MAPS_MAP_ID || '').trim();
+export const hasGoogleMaps = () => Boolean(GOOGLE_MAPS_KEY && !/^(your-|placeholder|none|null|undefined)/i.test(GOOGLE_MAPS_KEY));
 
 // Approximate centre of Naic, Cavite — used only to centre the map, not as a terminal location.
 export const NAIC_CENTER = { lat: 14.3186, lng: 120.766 };

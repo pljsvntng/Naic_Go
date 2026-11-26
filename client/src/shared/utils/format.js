@@ -32,15 +32,15 @@ export const AVAILABILITY = {
 };
 
 export const PASSENGER_CATEGORIES = { regular: 'Regular', student: 'Student', senior_pwd: 'Senior / PWD' };
-export const FARE_TYPES = { fixed: 'Fixed amount', range: 'Range', requires_confirmation: 'Requires confirmation' };
+export const FARE_TYPES = { fixed:'Fixed fare',distance:'Distance-based fare',minimum:'Minimum fare',stop_to_stop:'Stop-to-stop fare',special:'Special-trip fare',range:'Fare range',requires_confirmation:'Save for confirmation' };
 
 export const peso = (n) => (n === null || n === undefined || n === '' ? '—' : `₱${Number(n).toFixed(2)}`);
 
 export function fareText(f) {
-  if (!f) return 'Official fare not yet available.';
+  if (!f) return 'Fare information unavailable.';
   if (f.label) return f.label;
-  if (f.fare_type === 'requires_confirmation') return 'Confirm with driver/conductor';
-  if (f.fare_type === 'fixed') return peso(f.amount_min);
+  if (f.fare_type === 'requires_confirmation') return 'Fare information unavailable.';
+  if (f.fare_type !== 'range') return `${peso(f.amount_min)}${f.fare_type==='minimum'?' minimum':''}`;
   return `${peso(f.amount_min)} – ${peso(f.amount_max)}`;
 }
 

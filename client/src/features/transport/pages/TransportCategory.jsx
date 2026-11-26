@@ -10,7 +10,6 @@ import { ErrorState } from '@/shared/components/ui/ErrorState';
 import { Loading } from '@/shared/components/ui/Loading';
 import { PageHeader } from '@/shared/components/ui/PageHeader';
 import { VehicleIcon } from '@/shared/components/ui/VehicleIcon';
-import { VerificationBadge } from '@/shared/components/ui/VerificationBadge';
 import { fareText, timeAgo, vehicleName } from '@/shared/utils/format';
 
 const INTRO = {
@@ -61,7 +60,7 @@ export default function TransportCategory() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {terminals.data.map((t) => (
               <Link key={t.id} to={`/terminals/${t.id}`} className="card p-5 hover:shadow-lift">
-                <div className="flex items-start justify-between gap-2"><h2 className="text-base">{t.name}</h2><VerificationBadge status={t.verification_status} /></div>
+                <div className="flex items-start justify-between gap-2"><h2 className="text-base">{t.name}</h2></div>
                 <p className="mt-1 text-sm text-muted">{t.address}</p>
                 <p className="mt-3 text-xs font-semibold text-maroon">{t.route_count} routes</p>
               </Link>
@@ -73,7 +72,7 @@ export default function TransportCategory() {
       {tab === 'fares' && (fares.loading ? <Loading /> : fares.error ? <ErrorState error={fares.error} onRetry={fares.reload} /> : (
         <div className="card overflow-x-auto">
           <table className="table-base">
-            <thead><tr><th>Route</th><th>From → To</th><th>Category</th><th className="text-right">Fare</th><th>Verified</th></tr></thead>
+            <thead><tr><th>Route</th><th>From → To</th><th>Category</th><th className="text-right">Fare</th></tr></thead>
             <tbody className="divide-y divide-black/5">
               {fares.data.map((f) => (
                 <tr key={f.id}>
@@ -81,10 +80,9 @@ export default function TransportCategory() {
                   <td className="text-muted">{f.origin} → {f.destination}</td>
                   <td className="capitalize">{f.passenger_category.replace('_', '/')}</td>
                   <td className="text-right font-bold text-maroon">{fareText(f)}</td>
-                  <td><VerificationBadge status={f.verification_status} /></td>
                 </tr>
               ))}
-              {!fares.data.length && <tr><td colSpan={5} className="py-8 text-center text-muted">No fares published.</td></tr>}
+              {!fares.data.length && <tr><td colSpan={4} className="py-8 text-center text-muted">No fares published.</td></tr>}
             </tbody>
           </table>
         </div>

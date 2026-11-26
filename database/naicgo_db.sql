@@ -3,10 +3,10 @@
 -- MySQL / MariaDB schema (XAMPP compatible: MariaDB 10.4+ / MySQL 8+)
 -- Fresh installation: mysql -u root -p < database/naicgo_db.sql
 -- phpMyAdmin: open Import and select this file; no database selection needed.
--- Creates naicgo_db, its 23 tables, and the three supported vehicle types.
+-- Creates naicgo_db, its 37 tables, and the three supported vehicle types.
 -- This is a schema/reference-data file, not a backup of live project records.
 -- No existing database or tables are dropped. Use only for a fresh installation.
--- Optional fictional demonstration records: import database/seed.sql afterward.
+-- No transportation demo records are seeded. Import sourced candidates as private drafts.
 -- Create your administrator separately with: cd server && npm run create-admin
 -- =====================================================================
 
@@ -86,6 +86,7 @@ CREATE TABLE driver_profiles (
 -- 4. terminals
 -- ---------------------------------------------------------------------
 CREATE TABLE terminals (
+  association_name VARCHAR(150) NULL,
   id                  INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   name                VARCHAR(150) NOT NULL,
   address             VARCHAR(255) NOT NULL,
@@ -130,7 +131,7 @@ CREATE TABLE routes (
   origin              VARCHAR(150) NOT NULL,
   destination         VARCHAR(150) NOT NULL,
   vehicle_type_id     TINYINT UNSIGNED NOT NULL,
-  distance_km         DECIMAL(6,2) NULL,
+  distance_km         DECIMAL(9,3) NULL,
   description         TEXT NULL,
   requires_transfer   TINYINT(1) NOT NULL DEFAULT 0,
   transfer_notes       VARCHAR(255) NULL,
@@ -311,8 +312,11 @@ CREATE TABLE road_obstruction_reports (
   longitude           DECIMAL(10,7) NULL,
   description         TEXT NOT NULL,
   affected_route_id   INT UNSIGNED NULL,
+  category            ENUM('road_work','flooding','accident','event','closure','other') NOT NULL DEFAULT 'other',
   reported_by         INT UNSIGNED NULL,
   reported_at         DATETIME NOT NULL,
+  starts_at           DATETIME NULL,
+  expires_at          DATETIME NULL,
   verification_status ENUM('pending','verified','rejected') NOT NULL DEFAULT 'pending',
   resolution_status   ENUM('active','resolved') NOT NULL DEFAULT 'active',
   is_published        TINYINT(1) NOT NULL DEFAULT 0,
@@ -575,6 +579,7 @@ CREATE TABLE IF NOT EXISTS terminal_operators (
 ALTER TABLE routes ADD CONSTRAINT fk_routes_operator FOREIGN KEY (operator_id) REFERENCES transport_operators(id) ON DELETE SET NULL;
 
 CREATE TABLE IF NOT EXISTS route_paths (
+ needs_recalculation TINYINT(1) NOT NULL DEFAULT 0,
  route_id INT UNSIGNED PRIMARY KEY,
  segments JSON NOT NULL,
  evidence_reference TEXT NULL,
@@ -603,7 +608,7 @@ CREATE TABLE IF NOT EXISTS research_sources (
  organization VARCHAR(150) NULL, published_date DATE NULL, retrieved_at DATETIME NULL,
  document_reference VARCHAR(255) NULL, evidence_excerpt TEXT NULL, verification_notes TEXT NULL,
  confidence VARCHAR(50) NOT NULL, retrieval_status VARCHAR(50) NOT NULL DEFAULT 'identified',
- content_hash CHAR(64) NULL, last_checked_at DATETIME NULL
+ content_hash CHAR(64) NULL, stored_file_name VARCHAR(120) NULL, extraction_method VARCHAR(40) NULL, last_checked_at DATETIME NULL
 ) ENGINE=InnoDB;
 CREATE TABLE IF NOT EXISTS fare_rules (
  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, rule_key VARCHAR(100) NOT NULL UNIQUE,
@@ -620,6 +625,7 @@ CREATE TABLE IF NOT EXISTS fare_rules (
 CREATE TABLE IF NOT EXISTS route_fare_rules (
  route_id INT UNSIGNED NOT NULL, rule_id INT UNSIGNED NOT NULL,
  operator_id INT UNSIGNED NULL, origin_stop_id INT UNSIGNED NULL, destination_stop_id INT UNSIGNED NULL,
+ service_type ENUM('standard','shared','special') NOT NULL DEFAULT 'standard',
  applicability_evidence TEXT NOT NULL, approved_by INT UNSIGNED NULL,
  distance_metres INT UNSIGNED NULL, distance_evidence TEXT NULL,
  PRIMARY KEY(route_id,rule_id),
@@ -654,3 +660,30 @@ CREATE TABLE IF NOT EXISTS terminal_import_runs (
   CONSTRAINT fk_terminal_import_admin FOREIGN KEY (administrator_id) REFERENCES users(id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 CREATE TABLE IF NOT EXISTS terminal_import_mutex (id TINYINT UNSIGNED PRIMARY KEY) ENGINE=InnoDB;
+
+-- Municipal administration simplification. Existing rows retain verification and publication.
+-- Existing databases: prefer npm run migrate:simplification --prefix server -- --apply,
+-- which creates and validates a full backup and applies only missing changes.
+
+ALTER TABLE users MODIFY email VARCHAR(190) NULL;
+ALTER TABLE vehicle_types ADD COLUMN is_active TINYINT(1) NOT NULL DEFAULT 1;
+ALTER TABLE terminals ADD COLUMN publication_state ENUM('draft','published','inactive') NULL;
+ALTER TABLE fares MODIFY fare_type ENUM('fixed','range','requires_confirmation','distance','minimum','stop_to_stop','special') NOT NULL;
+ALTER TABLE terminals ADD COLUMN created_by INT UNSIGNED NULL, ADD CONSTRAINT fk_terminals_created_by FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE SET NULL;
+ALTER TABLE terminals ADD COLUMN updated_by INT UNSIGNED NULL, ADD CONSTRAINT fk_terminals_updated_by FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL;
+ALTER TABLE terminals ADD COLUMN published_by INT UNSIGNED NULL, ADD CONSTRAINT fk_terminals_published_by FOREIGN KEY (published_by) REFERENCES users(id) ON DELETE SET NULL;
+ALTER TABLE terminals ADD COLUMN published_at DATETIME NULL;
+ALTER TABLE routes ADD COLUMN created_by INT UNSIGNED NULL, ADD CONSTRAINT fk_routes_created_by FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE SET NULL;
+ALTER TABLE routes ADD COLUMN updated_by INT UNSIGNED NULL, ADD CONSTRAINT fk_routes_updated_by FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL;
+ALTER TABLE routes ADD COLUMN published_by INT UNSIGNED NULL, ADD CONSTRAINT fk_routes_published_by FOREIGN KEY (published_by) REFERENCES users(id) ON DELETE SET NULL;
+ALTER TABLE routes ADD COLUMN published_at DATETIME NULL;
+ALTER TABLE fares ADD COLUMN updated_by INT UNSIGNED NULL, ADD CONSTRAINT fk_fares_updated_by FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL;
+ALTER TABLE fares ADD COLUMN published_by INT UNSIGNED NULL, ADD CONSTRAINT fk_fares_published_by FOREIGN KEY (published_by) REFERENCES users(id) ON DELETE SET NULL;
+ALTER TABLE fares ADD COLUMN published_at DATETIME NULL;
+ALTER TABLE road_obstruction_reports ADD COLUMN created_by INT UNSIGNED NULL, ADD CONSTRAINT fk_road_obstruction_reports_created_by FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE SET NULL;
+ALTER TABLE road_obstruction_reports ADD COLUMN updated_by INT UNSIGNED NULL, ADD CONSTRAINT fk_road_obstruction_reports_updated_by FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL;
+ALTER TABLE road_obstruction_reports ADD COLUMN published_by INT UNSIGNED NULL, ADD CONSTRAINT fk_road_obstruction_reports_published_by FOREIGN KEY (published_by) REFERENCES users(id) ON DELETE SET NULL;
+ALTER TABLE road_obstruction_reports ADD COLUMN published_at DATETIME NULL;
+ALTER TABLE fares ADD COLUMN fare_rule_id INT UNSIGNED NULL, ADD CONSTRAINT fk_fares_fare_rule_id FOREIGN KEY (fare_rule_id) REFERENCES fare_rules(id) ON DELETE SET NULL;
+ALTER TABLE fares ADD COLUMN origin_stop_id INT UNSIGNED NULL, ADD CONSTRAINT fk_fares_origin_stop_id FOREIGN KEY (origin_stop_id) REFERENCES route_stops(id) ON DELETE SET NULL;
+ALTER TABLE fares ADD COLUMN destination_stop_id INT UNSIGNED NULL, ADD CONSTRAINT fk_fares_destination_stop_id FOREIGN KEY (destination_stop_id) REFERENCES route_stops(id) ON DELETE SET NULL;

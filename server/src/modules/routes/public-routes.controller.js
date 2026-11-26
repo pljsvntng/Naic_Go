@@ -37,9 +37,8 @@ exports.getRoute = asyncHandler(async (req, res) => {
     routeService.alternatives(route.id),
     query(
       `SELECT id, passenger_category, service_type, fare_type, amount_min, amount_max, effective_date, verification_status, verified_at, is_current
-         FROM fares WHERE route_id = ? AND ((? = 1 AND verification_status='demo') OR
-          (? = 0 AND verification_status='verified' AND fare_type <> 'requires_confirmation' AND verified_at <= CURDATE()
-           AND effective_date <= CURDATE() AND NULLIF(TRIM(source),'') IS NOT NULL)) ORDER BY effective_date DESC, id DESC LIMIT 20`, [route.id, Number(route.is_demo), Number(route.is_demo)]),
+         FROM fares WHERE route_id = ? AND verification_status<>'demo' AND fare_type <> 'requires_confirmation'
+           AND amount_min IS NOT NULL AND effective_date <= CURDATE()  ORDER BY effective_date DESC, id DESC LIMIT 20`, [route.id]),
   ]);
   ok(res, {
     ...route,

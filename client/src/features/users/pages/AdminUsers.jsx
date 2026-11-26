@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import api, { parseError } from '@/shared/services/api';
 import { useApi } from '@/shared/hooks/useApi';
@@ -20,6 +20,7 @@ export default function AdminUsers() {
   const toast = useToast();
   const [sp] = useSearchParams();
   const [role, setRole] = useState(sp.get('role') || '');
+  useEffect(()=>{setRole(sp.get('role') || '');setPage(1);},[sp]);
   const [status, setStatus] = useState('');
   const [q, setQ] = useState('');
   const dq = useDebounce(q, 300);

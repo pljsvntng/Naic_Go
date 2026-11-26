@@ -11,10 +11,12 @@ import { PageHeader } from '@/shared/components/ui/PageHeader';
 import { StatCard } from '@/shared/components/ui/StatCard';
 import { StatusBadge } from '@/shared/components/ui/StatusBadge';
 import { formatDate, timeAgo } from '@/shared/utils/format';
+import DriverStatusActions from '@/features/vehicles/components/DriverStatusActions';
 
 export default function DriverDashboard() {
   const { user } = useAuth();
   const { data, loading, error, reload } = useApi('/driver/dashboard');
+  const advisories=useApi('/road-obstructions');
   if (loading) return <Loading rows={4} />;
   if (error) return <ErrorState error={error} onRetry={reload} />;
   const vehicles = [...new Set(data.assignments.map((a) => a.vehicle_id))];
@@ -25,6 +27,8 @@ export default function DriverDashboard() {
         actions={<Link to="/driver/vehicles" className="btn-primary"><Radio className="h-4 w-4" /> Report availability</Link>} />
       <section className="card mb-5 flex flex-wrap items-center justify-between gap-4 border-l-4 border-l-maroon p-5"><div><p className="eyebrow">Driver workspace</p><h2 className="mt-1 text-lg">Ready for your next passenger?</h2><p className="mt-1 text-sm text-muted">Keep your vehicle status current so commuters know what is available.</p></div><Link to="/driver/vehicles" className="btn-primary"><Radio className="h-4 w-4" aria-hidden /> Update availability</Link></section>
       <Alert tone="info" className="mb-6">Availability you report is shown to commuters as <strong>driver-reported</strong> information. Reports older than {data.fresh_window_minutes} minutes are shown as outdated, so please update when your status changes.</Alert>
+      {vehicles.length>0 && <section className="mb-5 grid gap-4 sm:grid-cols-2">{vehicles.map(id=>{const assignment=data.assignments.find(a=>a.vehicle_id===id);return <div key={id} className="card p-4"><h2 className="text-base">{assignment.vehicle_identifier}</h2><p className="text-sm text-muted">{assignment.terminal_name || 'No terminal assigned'} · {assignment.route_name || 'No route assigned'}</p>{assignment.vehicle_status==='active' && <DriverStatusActions vehicleId={id} onSaved={reload}/>}</div>;})}</section>}
+      {(advisories.data || []).filter(a=>!a.affected_route_id || data.assignments.some(x=>x.route_id===a.affected_route_id)).length>0 && <section className="card mb-5 p-4"><h2 className="text-base">Road advisories for your assignments</h2><ul className="mt-3 space-y-2">{advisories.data.filter(a=>!a.affected_route_id || data.assignments.some(x=>x.route_id===a.affected_route_id)).map(a=><li key={a.id} className="text-sm"><Link className="link" to="/advisories">{a.title}</Link> · {a.location_description}</li>)}</ul></section>}
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
         <StatCard label="Assigned vehicles" value={vehicles.length} icon={CarFront} to="/driver/vehicles" />
         <StatCard label="Active assignments" value={data.assignments.length} icon={Map} tone="green" to="/driver/assignments" />

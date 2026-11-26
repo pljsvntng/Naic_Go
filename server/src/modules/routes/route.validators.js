@@ -1,14 +1,21 @@
 const { body, optText, reqText, optDate, optBool } = require('../../shared/validation/rules');
 
 module.exports = [
+      body('publication_action').optional().isIn(['draft','publish','inactive']),
+      body('accuracy_confirmed').optional().isBoolean().toBoolean(),
+      body('origin_publication_action').optional().isIn(['publish']),
+      body('origin_duplicates_confirmed').optional().isBoolean().toBoolean(),
+      body('origin_location').optional({values:'null'}).isObject(),
+      optText('origin_location.address',255),
       body('code').optional({ values: 'falsy' }).isString().trim().isLength({ min: 2, max: 30 }).withMessage('Route code is required (max 30).')
         .matches(/^[A-Za-z0-9-]+$/).withMessage('Route code may contain letters, numbers and dashes only.'),
-      reqText('name', 'Route name', 150, 3), reqText('origin', 'Origin', 150), reqText('destination', 'Destination', 150),
+      reqText('name', 'Route name', 150, 3), optText('origin', 150), optText('destination', 150),
       body('vehicle_type_id').isInt({ min: 1 }).withMessage('Select a transportation type.').toInt(),
+      body('fare').optional({values:'null'}).isFloat({min:0,max:99999}).isDecimal({decimal_digits:'0,2'}).toFloat(),
       body('distance_km').optional({ values: 'falsy' }).isFloat({ min: 0, max: 999 }).withMessage('Invalid distance.').toFloat(),
       optText('description', 3000), optBool('requires_transfer'), optText('transfer_notes', 255),
       body('status').optional().isIn(['active', 'inactive', 'suspended', 'archived']),
-      body('verification_status').optional().isIn(['verified', 'unverified', 'demo']),
+      body('verification_status').optional().isIn(['verified', 'unverified']),
       optDate('verified_at'), optText('source_reference', 1000), optText('operating_hours', 500),
       body('operator_id').optional({ values: 'null' }).isInt({ min: 1 }).toInt(),
       body('destination_scope').optional().isIn(['within_naic','outside_naic','needs_review']),

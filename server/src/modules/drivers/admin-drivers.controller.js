@@ -2,6 +2,39 @@ const { query, transaction } = require('../../config/db');
 const { ApiError, asyncHandler, ok, paginate, pageMeta, likeTerm } = require('../../shared/utils/http');
 const { audit } = require('../../shared/utils/audit');
 const { notifyUser } = require('../../shared/utils/notify');
+const { assignDriver } = require('../assignments/assignment.service');
+const bcrypt = require('bcrypt');
+const { created } = require('../../shared/utils/http');
+
+exports.createDriver = asyncHandler(async (req,res) => {
+  const b = req.body;
+  const hash = await bcrypt.hash(b.password,12);
+  const id = await transaction(async conn => {
+    const [type] = await query('SELECT id FROM vehicle_types WHERE id=? AND is_active=1',[b.vehicle_type_id],conn);
+    if (!type) throw ApiError.badRequest('Select an active transportation type.');
+    const result = await query(`INSERT INTO users (full_name,username,email,password_hash,role,status) VALUES (?,?,?,?,'driver','active')`,[b.full_name,b.username,b.email || null,hash],conn);
+    await query(`INSERT INTO driver_profiles (user_id,vehicle_type_id,contact_number,approval_status,reviewed_by,reviewed_at) VALUES (?,?,?,'approved',?,NOW())`,[result.insertId,b.vehicle_type_id,b.contact_number || null,req.user.id],conn);
+    if (b.vehicle_id) await assignDriver({ ...b,driver_id:result.insertId },req.user.id,conn);
+    else if (b.route_id || b.terminal_id) throw ApiError.badRequest('Select a vehicle when adding a route or terminal assignment.');
+    await audit(req,'driver.created','user',result.insertId,{ username:b.username,vehicle_type_id:b.vehicle_type_id,vehicle_id:b.vehicle_id || null },conn);
+    return result.insertId;
+  });
+  created(res,{ id,message:'Driver account created and approved by the administrator.' });
+});
+
+exports.updateDriver = asyncHandler(async (req,res) => {
+  const b = req.body;
+  await transaction(async conn => {
+    const [driver] = await query("SELECT u.id,dp.vehicle_type_id FROM users u JOIN driver_profiles dp ON dp.user_id=u.id WHERE u.id=? AND u.role='driver' FOR UPDATE",[req.params.id],conn);
+    if (!driver) throw ApiError.notFound('Driver not found.');
+    if (!(await query('SELECT id FROM vehicle_types WHERE id=? AND is_active=1',[b.vehicle_type_id],conn)).length) throw ApiError.badRequest('Select an active transportation type.');
+    if (driver.vehicle_type_id !== b.vehicle_type_id && (await query('SELECT id FROM vehicle_assignments WHERE driver_id=? AND is_active=1',[driver.id],conn)).length) throw ApiError.badRequest('End current vehicle assignments before changing transportation type.');
+    await query('UPDATE users SET full_name=?,email_verified_at=CASE WHEN email <=> ? THEN email_verified_at ELSE NULL END,email=? WHERE id=?',[b.full_name,b.email || null,b.email || null,driver.id],conn);
+    await query('UPDATE driver_profiles SET vehicle_type_id=?,contact_number=? WHERE user_id=?',[b.vehicle_type_id,b.contact_number || null,driver.id],conn);
+    await audit(req,'driver.updated','user',driver.id,{ full_name:b.full_name,vehicle_type_id:b.vehicle_type_id },conn);
+  });
+  ok(res,{ id:Number(req.params.id) });
+});
 
 /* ================================ Drivers ================================ */
 
@@ -17,7 +50,7 @@ exports.listDrivers = asyncHandler(async (req, res) => {
   const [{ total }] = await query(`SELECT COUNT(*) AS total ${base}`, params);
   const rows = await query(
     `SELECT u.id, u.username, u.email, u.full_name, u.status, u.created_at, u.last_login_at,
-            dp.contact_number, dp.operator_name, dp.association_name, dp.vehicle_details, dp.approval_status,
+            dp.contact_number, dp.vehicle_type_id, dp.operator_name, dp.association_name, dp.vehicle_details, dp.approval_status,
             dp.approval_reason, dp.reviewed_at, vt.code AS vehicle_type,
             (SELECT COUNT(*) FROM vehicle_assignments va WHERE va.driver_id = u.id AND va.is_active = 1) AS active_assignments
        ${base} ORDER BY FIELD(dp.approval_status,'pending','approved','rejected'), u.created_at DESC LIMIT ? OFFSET ?`,

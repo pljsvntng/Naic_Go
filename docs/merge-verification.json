@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-26",
+  "timezone": "Asia/Manila",
+  "branch": "integrate-naicgo",
+  "parents": {
+    "remote": "ca0484a24b0b9d07c07d36c88dab1a7cac1ce842",
+    "backup": "f4d40dc70eab27415c9b12100de1c9c6c5db93e1"
+  },
+  "backend": {
+    "command": "npm test --prefix server",
+    "tests": 164,
+    "passed": 164,
+    "failed": 0
+  },
+  "frontend": {
+    "command": "npm run verify:build --prefix client",
+    "tests": 15,
+    "passed": 15,
+    "failed": 0,
+    "lint": "pass",
+    "productionBuild": "pass"
+  },
+  "sourceCheck": "Checked 356 source files and 1469 local imports; backend syntax passed.",
+  "browser": {
+    "command": "node scripts/check-practical-ui.cjs",
+    "checks": 47,
+    "passed": 47,
+    "runtimeErrors": [],
+    "widths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "builtFrontend": true,
+    "fixtures": "Synthetic routing responses and isolated disposable database"
+  },
+  "backupRestore": {
+    "status": "PASS",
+    "tableCount": 37,
+    "foreignKeys": 85,
+    "rowsVerified": 418,
+    "backupFile": "database/backups/naicgo_verified_backup_2026-11-26T14-04-31-646Z.sql"
+  },
+  "dataPreservation": {
+    "before": {
+      "terminals": 16,
+      "routes": 6,
+      "fares": 5
+    },
+    "after": {
+      "terminals": 16,
+      "routes": 6,
+      "fares": 5
+    },
+    "accountCountUnchanged": true,
+    "noOperationalDataWrites": true
+  },
+  "security": {
+    "highRiskSecretFiles": [],
+    "environmentFiles": [
+      {
+        "file": "client/.env.example",
+        "example": true
+      },
+      {
+        "file": "server/.env.example",
+        "example": true
+      }
+    ],
+    "generatedOrPrivateFiles": [],
+    "jsonPersonalDataFields": [],
+    "productionSQLContainsOnlySchemaAndVehicleTypeReferenceInserts": true
+  },
+  "pushPerformed": false,
+  "stagedReview": {
+    "trackedFiles": 470,
+    "unresolvedEntries": 0,
+    "mergeMarkers": 0,
+    "highRiskSecretFiles": [],
+    "teammateFilesDeleted": 0,
+    "whitespaceCheck": "pass"
+  }
+}

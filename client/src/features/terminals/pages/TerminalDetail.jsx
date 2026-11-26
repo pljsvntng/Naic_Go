@@ -12,7 +12,6 @@ import { ErrorState } from '@/shared/components/ui/ErrorState';
 import { Loading } from '@/shared/components/ui/Loading';
 import { PageHeader } from '@/shared/components/ui/PageHeader';
 import { VehicleTypeChip } from '@/shared/components/ui/VehicleTypeChip';
-import { VerificationBadge } from '@/shared/components/ui/VerificationBadge';
 import TerminalDirections from '../components/TerminalDirections';
 import { formatDate, timeAgo } from '@/shared/utils/format';
 
@@ -31,10 +30,8 @@ export default function TerminalDetail() {
         actions={<ReportDriverButton context={{ terminal_id: t.id }} label="Report a Problem" />} />
       <div className="mb-6 flex flex-wrap items-center gap-2">
         {t.vehicle_types.map((v) => <VehicleTypeChip key={v.code} type={v.code} />)}
-        <VerificationBadge status={t.verification_status} date={t.verified_at} />
+
       </div>
-      {t.verification_status !== 'verified' && <Alert tone="warning" className="mb-4">Unverified terminal information. Exact boarding location pending confirmation.</Alert>}
-      {t.coordinate_status === 'approximate' && <Alert tone="warning" className="mb-4">Approximate location — Plus Code center. This is not a confirmed boarding point.</Alert>}
       {t.is_demo && <Alert tone="warning" title="Demonstration terminal" className="mb-6">This terminal and its coordinates are fictional placeholders. Researchers must replace it with verified information.</Alert>}
       {t.obstructions.length > 0 && <div className="mb-6 space-y-3">{t.obstructions.map((o) => <ObstructionNotice key={o.id} notice={o} />)}</div>}
 
@@ -55,24 +52,21 @@ export default function TerminalDetail() {
               <div className="flex justify-between gap-3"><dt className="text-muted">Barangay / area</dt><dd className="text-right font-semibold">{t.barangay || '—'}</dd></div>
               {t.landmark && <div className="flex justify-between gap-3"><dt className="text-muted">Nearby landmark</dt><dd className="text-right font-semibold">{t.landmark}</dd></div>}
               {t.road_name && <div className="flex justify-between gap-3"><dt className="text-muted">Main road / access</dt><dd className="text-right font-semibold">{t.road_name}</dd></div>}
-              {t.category && <div className="flex justify-between gap-3"><dt className="text-muted">Location type</dt><dd className="text-right font-semibold">{t.category.replaceAll('_',' ')}</dd></div>}
+              {false && <div className="flex justify-between gap-3"><dt className="text-muted">Location type</dt><dd className="text-right font-semibold">{t.category.replaceAll('_',' ')}</dd></div>}
               <div className="flex justify-between gap-3"><dt className="flex items-center gap-1 text-muted"><Clock className="h-3.5 w-3.5" /> Hours</dt><dd className="text-right font-semibold">{t.operating_hours || 'Operating hours not documented.'}</dd></div>
-              <div className="flex justify-between gap-3"><dt className="text-muted">Coordinates</dt><dd className="text-right font-semibold">{hasCoords ? `${Number(t.latitude).toFixed(5)}, ${Number(t.longitude).toFixed(5)}` : 'Not yet verified'}</dd></div>
-              <div className="flex justify-between gap-3"><dt className="text-muted">Last verification</dt><dd className="font-semibold">{t.verified_at ? formatDate(t.verified_at) : 'Not yet verified'}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-muted">Coordinates</dt><dd className="text-right font-semibold">{hasCoords ? `${Number(t.latitude).toFixed(5)}, ${Number(t.longitude).toFixed(5)}` : 'Not available'}</dd></div>
               <div className="flex justify-between gap-3"><dt className="text-muted">Last updated</dt><dd className="font-semibold">{formatDate(t.updated_at)}</dd></div>
             </dl>
+            {t.association_name && <p className="mt-3 text-sm">Association: {t.association_name}</p>}
             {t.contact_info && <p className="mt-3 text-sm">Public contact: {t.contact_info}</p>}
             {t.description && <p className="mt-3 text-sm text-muted">{t.description}</p>}
-            {t.verification_source && <p className="mt-3 text-xs text-muted">Verification reference: {t.verification_source}</p>}
-            {t.source_url && <a className="link mt-2 inline-flex min-h-11 items-center text-sm" href={t.source_url} target="_blank" rel="noreferrer">Research source</a>}
             {hasCoords && (
               <a className="btn-primary mt-4 w-full" href="#terminal-directions">
                 <Navigation className="h-4 w-4" /> Get directions
               </a>
             )}
           </section>
-          {t.vehicle_types.some((v) => v.code === 'tricycle') && !t.operators?.some((operator) => operator.organization_type === 'toda' && operator.verification_status === 'verified' && operator.operator_verification_status === 'verified') && <p className="text-sm text-muted">TODA association awaiting TRU confirmation.</p>}
-          {t.operators?.length > 0 && <section className="card p-5"><h2 className="text-lg">Documented operator associations</h2><ul className="mt-3 space-y-3 text-sm">{t.operators.map((operator) => <li key={operator.name}><p className="font-semibold">{operator.name}{operator.acronym ? ` (${operator.acronym})` : ''}</p><p className="text-xs text-muted">{operator.association_kind === 'documented_address' ? 'Registered address only; current service is not established.' : 'Terminal service association'} · {operator.verification_status === 'verified' ? 'Association verified' : 'Association unverified'}</p></li>)}</ul></section>}
+          {t.operators?.length > 0 && <section className="card p-5"><h2 className="text-lg">Documented operator associations</h2><ul className="mt-3 space-y-3 text-sm">{t.operators.map((operator) => <li key={operator.name}><p className="font-semibold">{operator.name}{operator.acronym ? ` (${operator.acronym})` : ''}</p><p className="text-xs text-muted">{operator.association_kind === 'documented_address' ? 'Registered address only; current service is not established.' : 'Terminal service association'}</p></li>)}</ul></section>}
           <section className="card p-5">
             <h2 className="text-lg">Known destinations</h2>
             {t.destinations.length === 0 ? <p className="mt-2 text-sm text-muted">None documented.</p> : (
@@ -82,7 +76,7 @@ export default function TerminalDetail() {
             )}
           </section>
           <section className="card p-5"><h2 className="text-lg">Published fare information</h2>
-            {t.published_fares?.length ? <ul className="mt-2 space-y-2 text-sm">{t.published_fares.map((fare) => <li key={fare.id}><strong>{fare.code}: {fare.label}</strong><p className="text-xs text-muted">Source: {fare.source}{fare.effective_date ? ` · Effective ${formatDate(fare.effective_date)}` : ''}</p></li>)}</ul> : <p className="mt-2 text-sm text-muted">Official fare not yet available.</p>}
+            {t.published_fares?.length ? <ul className="mt-2 space-y-2 text-sm">{t.published_fares.map((fare) => <li key={fare.id}><strong>{fare.code}: {fare.label}</strong><p className="text-xs text-muted">Source: {fare.source}{fare.effective_date ? ` · Effective ${formatDate(fare.effective_date)}` : ''}</p></li>)}</ul> : <p className="mt-2 text-sm text-muted">Fare information unavailable.</p>}
           </section>
           <section className="card p-5">
             <h2 className="text-lg">Reported vehicle availability</h2>

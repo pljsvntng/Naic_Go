@@ -58,9 +58,8 @@ before(async () => {
     await connection.query(`CREATE TABLE \`${name}\` LIKE \`${env.db.name}\`.\`${name}\``);
   }
   await query("INSERT INTO vehicle_types (id,code,name) VALUES (1,'tricycle','Tricycle'),(2,'jeepney','Jeepney'),(3,'bus','Bus')");
-  const seed = fs.readFileSync(path.resolve(__dirname,'../../database/seed.sql'),'utf8').replace(/^--.*$/gm,'').replace(/USE naicgo_db;/,'');
-  for (const sql of seed.split(';').map((value) => value.trim()).filter(Boolean)) await query(sql);
-  await query("INSERT INTO terminals (name,address,latitude,longitude,status,verification_status,verification_source) VALUES ('Synthetic public terminal fixture','Synthetic test location',14.32,120.77,'active','unverified','Synthetic fixture only')");
+  await require('./fixtures/load-transport')(query);
+  await query("INSERT INTO terminals (name,address,latitude,longitude,status,verification_status,verification_source) VALUES ('Synthetic public terminal fixture','Synthetic test location',14.32,120.77,'active','verified','Synthetic fixture only')");
   const [{ id:fixtureId }] = await query("SELECT id FROM terminals WHERE name='Synthetic public terminal fixture'");
   await query('INSERT INTO terminal_vehicle_types VALUES (?,1)',[fixtureId]);
   await query("INSERT INTO terminal_research_profiles (terminal_id,category,jurisdiction_status,road_access,coordinate_status,publication_status,scope_evidence) VALUES (?,'terminal_facility','documented_naic','direct_main_road','map_supported','published','Synthetic test-only location evidence')",[fixtureId]);

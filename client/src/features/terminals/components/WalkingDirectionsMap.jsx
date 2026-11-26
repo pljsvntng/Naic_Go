@@ -1,10 +1,18 @@
 import { useEffect, useRef } from 'react';
 import L from 'leaflet';
+import { vehicleLeafletIcon } from '../utils/vehicleIcons';
 import 'leaflet/dist/leaflet.css';
 import { NAIC_CENTER } from '@/shared/components/maps/mapsLoader';
 import { validLocation } from '../utils/directions';
 
-export default function WalkingDirectionsMap({ destination, start, path = [], onChooseStart }) {
+const startPinIcon = () => L.divIcon({
+  className: '',
+  html: '<span style="display:block;width:18px;height:18px;background:#25845a;border:3px solid #ffffff;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,0.35)"></span>',
+  iconSize: [18, 18],
+  iconAnchor: [9, 9],
+});
+
+export default function WalkingDirectionsMap({ destination, start, path = [], vehicleType = 'bus', profile = 'walking', onChooseStart }) {
   const container = useRef(null);
   const map = useRef(null);
   const overlays = useRef(null);
@@ -28,14 +36,24 @@ export default function WalkingDirectionsMap({ destination, start, path = [], on
     const group = overlays.current;
     if (!group || !map.current) return;
     group.clearLayers();
-    if (validLocation(destination)) L.circleMarker([Number(destination.lat), Number(destination.lng)], { radius: 10, color: '#fff', weight: 3, fillColor: '#641c2b', fillOpacity: 1 })
-      .bindTooltip('Terminal entrance', { permanent: true, direction: 'top' }).addTo(group);
-    if (validLocation(start)) L.circleMarker([Number(start.lat), Number(start.lng)], { radius: 9, color: '#fff', weight: 3, fillColor: '#25845a', fillOpacity: 1 })
-      .bindTooltip('Starting point', { permanent: true, direction: 'bottom' }).addTo(group);
-    if (path.length > 1) L.polyline(path.map((point) => [point.lat, point.lng]), { color: '#25845a', weight: 5, opacity: 0.9 }).addTo(group);
+    if (validLocation(destination)) L.marker([Number(destination.lat), Number(destination.lng)], { icon: vehicleLeafletIcon(L, vehicleType), zIndexOffset: 1000 })
+      .bindTooltip('Terminal destination', { permanent: true, direction: 'top', offset: [0, -44] }).addTo(group);
+    if (validLocation(start)) {
+      const startMarker = L.marker([Number(start.lat), Number(start.lng)], { icon: startPinIcon(), draggable: true, zIndexOffset: 900 })
+        .bindTooltip('Starting point', { permanent: true, direction: 'bottom', offset: [0, 10] }).addTo(group);
+      startMarker.on('dragend', () => {
+        const pos = startMarker.getLatLng();
+        choose.current?.({ lat: pos.lat.toFixed(7), lng: pos.lng.toFixed(7) });
+      });
+    }
+    if (path.length > 1) L.polyline(path.map((point) => [point.lat, point.lng]), {
+      color: profile === 'driving' ? '#800020' : '#25845a',
+      weight: 5,
+      opacity: 0.9,
+    }).addTo(group);
     if (group.getLayers().length > 1) map.current.fitBounds(group.getBounds(), { padding: [45, 45], maxZoom: 17 });
     else if (validLocation(destination)) map.current.setView([Number(destination.lat), Number(destination.lng)], 16);
-  }, [destination.lat, destination.lng, start.lat, start.lng, path]);
+  }, [destination.lat, destination.lng, start.lat, start.lng, path, vehicleType, profile]);
 
-  return <div ref={container} className="h-80 w-full rounded-xl border border-black/10" role="region" aria-label="Walking directions map: click to choose your starting point. You can also enter starting coordinates below." />;
+  return <div ref={container} className="h-80 w-full rounded-xl border border-black/10" role="region" aria-label="Directions map: click or drag the green pin to choose your starting point." />;
 }

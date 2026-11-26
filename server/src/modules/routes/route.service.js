@@ -35,13 +35,20 @@ const { publicFareSql } = require('../fares/fare-publication');
 
 function publicRouteSql(alias = 'r') {
   if (!/^[a-z_]+$/.test(alias)) throw new Error('Invalid SQL alias');
-  return `${alias}.status = 'active' AND (${alias}.verification_status = 'verified' OR (${alias}.is_demo = 1 AND ${alias}.verification_status = 'demo'))`;
+  return `${alias}.status = 'active' AND ${alias}.is_demo = 0
+    AND EXISTS (SELECT 1 FROM vehicle_types active_type WHERE active_type.id=${alias}.vehicle_type_id AND active_type.is_active=1)
+    AND EXISTS (SELECT 1 FROM route_stops boarding JOIN terminals boarding_terminal ON boarding_terminal.id=boarding.terminal_id
+      JOIN terminal_vehicle_types boarding_type ON boarding_type.terminal_id=boarding_terminal.id AND boarding_type.vehicle_type_id=${alias}.vehicle_type_id
+      WHERE boarding.route_id=${alias}.id AND boarding.stop_order=(SELECT MIN(first_stop.stop_order) FROM route_stops first_stop WHERE first_stop.route_id=${alias}.id)
+        AND boarding.is_boarding=1 AND ${publicTerminalSql('boarding_terminal')})
+    AND EXISTS (SELECT 1 FROM route_stops dropoff WHERE dropoff.route_id=${alias}.id AND dropoff.is_dropoff=1
+      AND dropoff.stop_order>1 AND dropoff.stop_order=(SELECT MAX(last_stop.stop_order) FROM route_stops last_stop WHERE last_stop.route_id=${alias}.id)
+      AND dropoff.latitude BETWEEN -90 AND 90 AND dropoff.longitude BETWEEN -180 AND 180)`;
 }
 
 function fareLabel(f) {
-  if (!f) return 'No published fare';
-  if (f.fare_type === 'requires_confirmation') return 'Confirm with driver/conductor';
-  if (f.fare_type === 'fixed') return `₱${Number(f.amount_min).toFixed(2)}`;
+  if (!f || f.fare_type === 'requires_confirmation') return 'Fare information unavailable.';
+  if (f.fare_type !== 'range') return `₱${Number(f.amount_min).toFixed(2)}${f.fare_type === 'minimum' ? ' minimum' : f.fare_type === 'distance' ? ' · full route' : f.fare_type === 'stop_to_stop' ? ' · selected stops' : ''}`;
   return `₱${Number(f.amount_min).toFixed(2)} – ₱${Number(f.amount_max).toFixed(2)}`;
 }
 
@@ -66,7 +73,7 @@ async function loadRoutes({ type, terminalId, ids, includeInactive = false } = {
             r.transfer_notes, o.id AS operator_id, r.operating_hours, r.source_reference, r.destination_scope,
             o.name AS operator_name, o.acronym AS operator_acronym, o.verification_status AS operator_verification, r.status, r.verification_status, r.verified_at, r.is_demo, r.updated_at,
             vt.id AS vehicle_type_id, vt.code AS vehicle_type, vt.name AS vehicle_type_name
-       FROM routes r JOIN vehicle_types vt ON vt.id = r.vehicle_type_id LEFT JOIN transport_operators o ON o.id=r.operator_id ${includeInactive ? '' : "AND (o.organization_type<>'toda' OR (o.status='active' AND o.verification_status='verified'))"}
+       FROM routes r JOIN vehicle_types vt ON vt.id = r.vehicle_type_id LEFT JOIN transport_operators o ON o.id=r.operator_id ${includeInactive ? '' : "AND o.status='active' AND o.verification_status='verified'"}
       ${where.length ? 'WHERE ' + where.join(' AND ') : ''}
       ORDER BY r.code`,
     params
@@ -77,7 +84,7 @@ async function loadRoutes({ type, terminalId, ids, includeInactive = false } = {
   const [stops, terms, fares] = await Promise.all([
     query(
       `SELECT s.id, s.route_id, s.stop_order, s.name, ${includeInactive ? 's.terminal_id' : 't.id AS terminal_id'}, s.latitude, s.longitude, s.is_boarding, s.is_dropoff, s.notes,
-              t.name AS terminal_name, t.barangay AS terminal_barangay, p.landmark AS terminal_landmark,t.latitude AS terminal_latitude,t.longitude AS terminal_longitude,
+              t.name AS terminal_name, t.address AS terminal_address, t.barangay AS terminal_barangay, p.landmark AS terminal_landmark,t.latitude AS terminal_latitude,t.longitude AS terminal_longitude,
               t.verification_status AS terminal_verification_status,p.coordinate_status AS terminal_coordinate_status,
               CASE WHEN ${includeInactive ? publicTerminalSql('t') : 't.id IS NOT NULL'} THEN 1 ELSE 0 END AS terminal_published
          FROM route_stops s LEFT JOIN terminals t ON t.id = s.terminal_id ${includeInactive ? '' : `AND ${publicTerminalSql('t')}`} LEFT JOIN terminal_research_profiles p ON p.terminal_id=t.id
@@ -105,9 +112,11 @@ async function loadRoutes({ type, terminalId, ids, includeInactive = false } = {
       path: (()=>{const p=paths.find((p)=>p.route_id===r.id); if(!p) return null;
         const segments=typeof p.segments==='string'?JSON.parse(p.segments):p.segments;
         if (includeInactive) return { ...p, segments, approved: Boolean(p.approved) };
-        if (!p.approved || r.verification_status !== 'verified') return null;
-        return { approved: true, distance_km: p.distance_km, segments: segments.map(({ type, geometry, transfer_terminal_id, transfer_terminal_name }) => (
-          { type, geometry, transfer_terminal_id, transfer_terminal_name }
+        if (p.needs_recalculation) return { needs_recalculation:true,segments:[],approved:false };
+        if (!segments.length || !segments.every(s=>s.geometry)) return null;
+        const timed=segments.length>0 && segments.every(s=>typeof s.duration_seconds==='number' && Number.isFinite(s.duration_seconds) && s.duration_seconds>=0 && s.duration_basis==='routing_estimate');
+        return { approved: Boolean(p.approved), generated: !p.approved, distance_km: p.distance_km,duration_seconds:timed?segments.reduce((sum,s)=>sum+s.duration_seconds,0):null,duration_basis:timed?'routing_estimate':null,segments: segments.map(({ type, geometry, road_reviewed, transfer_terminal_id, transfer_terminal_name }) => (
+          { type, geometry, road_reviewed, transfer_terminal_id, transfer_terminal_name }
         )) };})(),
       requires_transfer: Boolean(r.requires_transfer),
       is_demo: Boolean(r.is_demo),
@@ -126,14 +135,15 @@ function locate(route, text, mode) {
   const stops = route.stops;
   if (mode === 'from') {
     if (placeMatches(text, route.origin) && (!stops[0] || stops[0].is_boarding)) return { order: stops[0]?.stop_order ?? 0, stop: stops[0] || { name: route.origin } };
-    const st = stops.find((x) => x.is_boarding && placeMatches(text, x.name, x.terminal_name, x.terminal_barangay, x.terminal_landmark));
+    if (placeMatches(text,route.name)) return {order:stops[0]?.stop_order ?? 0,stop:stops[0] || {name:route.origin}};
+    const st = stops.find((x) => x.is_boarding && placeMatches(text, x.name, x.terminal_name, x.terminal_address, x.terminal_barangay, x.terminal_landmark));
     return st ? { order: st.stop_order, stop: st } : null;
   }
   if (placeMatches(text, route.destination) && (!stops.length || stops.at(-1).is_dropoff)) {
     const last = stops[stops.length - 1];
     return { order: last?.stop_order ?? 1e6, stop: last || { name: route.destination } };
   }
-  const st = [...stops].reverse().find((x) => x.is_dropoff && placeMatches(text, x.name, x.terminal_name, x.terminal_barangay, x.terminal_landmark));
+  const st = [...stops].reverse().find((x) => x.is_dropoff && placeMatches(text, x.name, x.terminal_name, x.terminal_address, x.terminal_barangay, x.terminal_landmark));
   return st ? { order: st.stop_order, stop: st } : null;
 }
 
@@ -149,6 +159,7 @@ async function search({ from, to, type, terminalId, maxFare, availableOnly }) {
   const routes = await loadRoutes({ type, terminalId });
   const direct = [];
   for (const r of routes) {
+    if (!from && to && placeMatches(to,r.name)) {direct.push({...r,match:{kind:r.requires_transfer?'documented_transfer':'direct',boarding:r.origin,dropoff:r.destination}});continue;}
     const a = from ? locate(r, from, 'from') : null;
     const b = to ? locate(r, to, 'to') : null;
     if (from && !a) continue;
@@ -208,14 +219,17 @@ async function search({ from, to, type, terminalId, maxFare, availableOnly }) {
   return { results, connections };
 }
 
-/** Published, verified, unresolved obstruction notices affecting the given routes. */
+/** Published, verified, unresolved, and non-expired obstruction notices affecting the given routes. */
 async function activeObstructions(routeIds) {
   if (!routeIds.length) return [];
   return query(
-    `SELECT id, title, location_description, latitude, longitude, description, affected_route_id, reported_at,
+    `SELECT id, title, location_description, latitude, longitude, description, affected_route_id,
+            category, reported_at, starts_at, expires_at,
             verification_status, resolution_status, is_demo, updated_at
        FROM road_obstruction_reports
-      WHERE is_published = 1 AND verification_status = 'verified' AND resolution_status = 'active'
+      WHERE is_published = 1 AND is_demo = 0 AND verification_status = 'verified' AND resolution_status = 'active'
+        AND (starts_at IS NULL OR starts_at <= NOW())
+        AND (expires_at IS NULL OR expires_at > NOW())
         AND affected_route_id IN (?)
       ORDER BY reported_at DESC`,
     [routeIds]

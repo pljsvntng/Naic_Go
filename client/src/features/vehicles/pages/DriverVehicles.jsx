@@ -23,7 +23,7 @@ import { AVAILABILITY, formatDate, timeAgo } from '@/shared/utils/format';
 function AvailabilityModal({ vehicle, terminals, onClose, onSaved }) {
   const toast = useToast();
   const defaultTerminal = vehicle?.assignments?.[0]?.terminal_id || '';
-  const { values, set, errors, setErrors } = useForm({ status: 'available', terminal_id: defaultTerminal, note: '' });
+  const { values, set, errors, setErrors } = useForm({ status: 'available', operational_action:'available', terminal_id: defaultTerminal, note: '' });
   const [busy, setBusy] = useState(false);
   const submit = async (e) => {
     e.preventDefault();
@@ -40,10 +40,10 @@ function AvailabilityModal({ vehicle, terminals, onClose, onSaved }) {
         <fieldset>
           <legend className="label">Status</legend>
           <div className="grid gap-2">
-            {Object.entries(AVAILABILITY).map(([k, v]) => (
-              <label key={k} className={`flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-2.5 text-sm ${values.status === k ? 'border-brand bg-brand-50' : 'border-black/10'}`}>
-                <input type="radio" name="status" value={k} checked={values.status === k} onChange={set('status')} className="text-brand focus:ring-brand" />
-                <span className="font-semibold">{v.label}</span>
+            {[['available','Available'],['unavailable','Unavailable'],['on_trip','On Trip'],['end_shift','End of Shift']].map(([k,label]) => (
+              <label key={k} className={`flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-2.5 text-sm ${values.operational_action === k ? 'border-brand bg-brand-50' : 'border-black/10'}`}>
+                <input type="radio" name="operational_action" value={k} checked={values.operational_action === k} onChange={set('operational_action')} className="text-brand focus:ring-brand" />
+                <span className="font-semibold">{label}</span>
               </label>
             ))}
           </div>

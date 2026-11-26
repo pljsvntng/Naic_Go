@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import api, { parseError } from '@/shared/services/api';
 import { useApi } from '@/shared/hooks/useApi';
 import { useToast } from '@/shared/context/ToastContext';
@@ -28,6 +29,7 @@ function EndButton({ row, onDone }) {
 }
 
 export default function AdminAssignments() {
+  const [params]=useSearchParams();
   const opts = useApi('/admin/options');
   const o = opts.data || { drivers: [], vehicles: [], routes: [], terminals: [] };
   return (
@@ -47,15 +49,15 @@ export default function AdminAssignments() {
       ]}
       rowActions={(row, reload) => <EndButton row={row} onDone={reload} />}
       fields={[
-        { name: 'driver_id', label: 'Approved driver', type: 'select', required: true, options: o.drivers.map((d) => ({ value: d.id, label: `${d.full_name} (${d.vehicle_type})` })) },
-        { name: 'vehicle_id', label: 'Vehicle', type: 'select', required: true, options: o.vehicles.filter((v) => v.status === 'active').map((v) => ({ value: v.id, label: `${v.identifier} (${v.vehicle_type})` })) },
-        { name: 'route_id', label: 'Route (optional)', type: 'select', placeholder: 'None', options: o.routes.map((r) => ({ value: r.id, label: `${r.code} — ${r.name}` })) },
-        { name: 'terminal_id', label: 'Terminal (optional)', type: 'select', placeholder: 'None', options: o.terminals.map((t) => ({ value: t.id, label: t.name })) },
+        { name: 'driver_id', label: 'Approved driver', type: 'search', required: true, options: o.drivers.map((d) => ({ value: d.id, label: `${d.full_name} (@${d.username})` })) },
+        { name: 'vehicle_id', label: 'Vehicle', type: 'search', required: true, options: o.vehicles.filter((v) => v.status === 'active').map((v) => ({ value: v.id, label: `${v.identifier} (${v.vehicle_type})` })) },
+        { name: 'route_id', label: 'Route (optional)', type: 'search', options: o.routes.map((r) => ({ value: r.id, label: r.name })) },
+        { name: 'terminal_id', label: 'Terminal (optional)', type: 'search', options: o.terminals.map((t) => ({ value: t.id, label: t.name })) },
         { name: 'start_date', label: 'Start date', type: 'date', required: true },
         { name: 'end_date', label: 'End date (optional)', type: 'date' },
         { name: 'notes', label: 'Notes', span: 2, maxLength: 255 },
       ]}
-      emptyForm={{ driver_id: '', vehicle_id: '', route_id: '', terminal_id: '', start_date: todayISO(), end_date: '', notes: '' }}
+      emptyForm={{ driver_id: params.get('driver_id') || '', vehicle_id: '', route_id: '', terminal_id: '', start_date: todayISO(), end_date: '', notes: '' }}
       toForm={(a) => a}
       toPayload={(v) => cleanPayload(v, ['driver_id', 'vehicle_id', 'route_id', 'terminal_id'])}
     />

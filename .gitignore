@@ -1,5 +1,7 @@
 node_modules/
 .env
+client/.env
+server/.env
 database/backups/
 dist/
 .env.local
@@ -9,3 +11,17 @@ server/storage/evidence/*
 .DS_Store
 
 server/storage/research/
+
+# Local credentials, private exports and generated verification artifacts
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+database/exports/
+*.sql.gz
+*.sql.zip
+coverage/
+playwright-report/
+test-results/

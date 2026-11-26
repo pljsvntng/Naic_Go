@@ -1,7 +1,4 @@
-import { Bike, Bus, CarFront } from 'lucide-react';
-
-export function VehicleIcon({ type, className = 'h-5 w-5' }) {
-  if (type === 'bus') return <Bus className={className} aria-hidden />;
-  if (type === 'tricycle') return <Bike className={className} aria-hidden />;
-  return <CarFront className={className} aria-hidden />;
+import { VEHICLE_SHAPES } from '@/features/terminals/utils/vehicleIcons';
+export function VehicleIcon({ type, className='h-5 w-5' }) {
+ return <svg className={className} viewBox="0 0 32 30" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden dangerouslySetInnerHTML={{__html:VEHICLE_SHAPES[type] || ''}}/>;
 }

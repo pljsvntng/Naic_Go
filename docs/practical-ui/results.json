@@ -1,0 +1,194 @@
+{
+  "checks": [
+    {
+      "check": "Created Tricycle with only name, type and pasted pin",
+      "result": "pass"
+    },
+    {
+      "check": "Created Jeepney with only name, type and pasted pin",
+      "result": "pass"
+    },
+    {
+      "check": "Created Bus with only name, type and pasted pin",
+      "result": "pass"
+    },
+    {
+      "check": "Clicked and dragged terminal pin; exact coordinates persisted after edit",
+      "result": "pass"
+    },
+    {
+      "check": "Created route and fare with two persistent vehicle pins and no review checkbox",
+      "result": "pass"
+    },
+    {
+      "check": "Homepage shows all seven individual vehicle markers including overlapping types",
+      "result": "pass"
+    },
+    {
+      "check": "All transportation filters show the correct individual icons",
+      "result": "pass"
+    },
+    {
+      "check": "Repeated zooming retains all vehicle icons",
+      "result": "pass"
+    },
+    {
+      "check": "Compact popup offers details and directions without administrative metadata",
+      "result": "pass"
+    },
+    {
+      "check": "Popup fits a 320 px mobile map",
+      "result": "pass"
+    },
+    {
+      "check": "Denied geolocation offers manual starting point without invented coordinates",
+      "result": "pass"
+    },
+    {
+      "check": "Starting terminal generates pedestrian road directions with service distance and duration",
+      "result": "pass"
+    },
+    {
+      "check": "Routing outage offers retry and external navigation without an imaginary path",
+      "result": "pass"
+    },
+    {
+      "check": "Granted geolocation generates directions automatically",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 320 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 320 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 320 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 320 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 320 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 320 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 320 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 320 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 390 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 390 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 390 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 390 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 390 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 390 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 390 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 390 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 768 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 768 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 768 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 768 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 768 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 768 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 768 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 768 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 1440 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 1440 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 1440 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 1440 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 1440 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 1440 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 1440 px",
+      "result": "pass"
+    },
+    {
+      "check": "Responsive layout at 1440 px",
+      "result": "pass"
+    },
+    {
+      "check": "No browser runtime errors",
+      "result": "pass"
+    }
+  ],
+  "errors": [],
+  "providers": "Synthetic fixtures; all data removed with disposable database"
+}

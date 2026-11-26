@@ -5,7 +5,6 @@ import { ArrowRight, Construction, Shuffle } from 'lucide-react';
 
 import { Badge } from '@/shared/components/ui/Badge';
 import { VehicleTypeChip } from '@/shared/components/ui/VehicleTypeChip';
-import { VerificationBadge } from '@/shared/components/ui/VerificationBadge';
 import { fareText, formatDate } from '@/shared/utils/format';
 
 export function RouteCard({ route, selected = false, onSelect, showStops = false }) {
@@ -19,7 +18,7 @@ export function RouteCard({ route, selected = false, onSelect, showStops = false
             <span className="text-xs font-semibold text-muted">{r.code}</span>
             {r.match?.kind === 'direct' && <Badge tone="success">Direct</Badge>}
             {(r.requires_transfer || r.match?.kind === 'documented_transfer') && <Badge tone="warning"><Shuffle className="h-3 w-3" /> Transfer required</Badge>}
-            <VerificationBadge status={r.verification_status} date={r.verified_at} />
+
           </div>
           <h3 className="text-lg leading-snug">{r.name}</h3>
           <p className="mt-1 flex flex-wrap items-center gap-1.5 text-sm text-muted">
@@ -54,13 +53,14 @@ export function RouteCard({ route, selected = false, onSelect, showStops = false
             <p className="text-xs text-muted"><span className="font-semibold text-ink">Terminals:</span> {r.terminals.map((t) => t.name).join(' · ')}</p>
           )}
           <p className="text-xs text-muted">
-            {r.stops?.length ? `${r.stops.length} documented stops` : 'No stops documented'}{r.distance_km ? ` · ${r.distance_km} km` : ''} · Updated {formatDate(r.last_updated)}
+            {r.path?.duration_seconds!=null && !r.path.needs_recalculation ? `${Math.ceil(r.path.duration_seconds/60)} min driving estimate · ` : ''}{r.stops?.length ? `${r.stops.length} documented stops` : 'No stops documented'}{r.distance_km ? ` · ${r.distance_km} km` : ''} · Updated {formatDate(r.last_updated)}
           </p>
           <AvailabilitySummary availability={r.availability} compact />
         </div>
         <div className="flex flex-wrap gap-2">
           {onSelect && <button type="button" className={selected ? 'btn-primary btn-sm' : 'btn-secondary btn-sm'} onClick={onSelect} aria-pressed={selected} aria-label={`Show ${r.code} on map`}>{selected ? 'On map' : 'Show on map'}</button>}
-          <Link to={`/routes/${r.id}`} className="btn-secondary btn-sm">Route details <ArrowRight className="h-3.5 w-3.5" /></Link>
+          {r.terminals?.find(t=>t.role==='origin') && <Link to={`/terminals/${r.terminals.find(t=>t.role==='origin').id}?directions=1#terminal-directions`} className="btn-primary btn-sm">Get Directions</Link>}
+          <Link to={`/routes/${r.id}`} className="btn-secondary btn-sm">View Route <ArrowRight className="h-3.5 w-3.5" /></Link>
         </div>
       </div>
     </article>

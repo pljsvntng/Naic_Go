@@ -12,36 +12,39 @@ import { ErrorState } from '@/shared/components/ui/ErrorState';
 import { Loading } from '@/shared/components/ui/Loading';
 import { VehicleIcon } from '@/shared/components/ui/VehicleIcon';
 import { VehicleTypeChip } from '@/shared/components/ui/VehicleTypeChip';
-import { VerificationBadge } from '@/shared/components/ui/VerificationBadge';
 import { useApi } from '@/shared/hooks/useApi';
 import { PASSENGER_CATEGORIES, VEHICLE_TYPES, fareText, formatDate } from '@/shared/utils/format';
 
-const PUBLIC_MAP = { map: '1', sort: 'verified' };
+const PUBLIC_MAP = { map: '1', sort: 'name' };
 
 function TerminalCard({ terminal, onLocate }) {
   return (
     <article className="card flex flex-col p-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <h3 className="text-lg"><Link className="hover:text-maroon" to={`/terminals/${terminal.id}`}>{terminal.name}</Link></h3>
-        <VerificationBadge status={terminal.verification_status} date={terminal.verified_at} />
+
       </div>
       <p className="mt-2 text-sm text-muted">{terminal.address}</p>
       {terminal.barangay && <p className="text-sm text-muted">Barangay {terminal.barangay}</p>}
       <div className="mt-4 flex flex-wrap gap-1.5">
         {terminal.vehicle_types.map((type) => <VehicleTypeChip key={type} type={type} />)}
       </div>
+      {terminal.destinations?.length > 0 && <p className="mt-3 text-xs text-muted">
+        <strong>Destinations</strong> · {terminal.destinations.slice(0, 3).join(', ')}
+      </p>}
+      {terminal.published_fares?.length > 0 && <p className="mt-1.5 text-sm font-semibold text-maroon">
+        {terminal.published_fares.slice(0, 2).map((f) => f.label).join(' · ')}
+      </p>}
       {terminal.associations?.length > 0 && <p className="mt-3 text-sm">
-        <strong>Verified TODA</strong> · {terminal.associations.map((association) => association.acronym
+        <strong>Association</strong> · {terminal.associations.map((association) => association.acronym
           ? `${association.name} (${association.acronym})` : association.name).join(' · ')}
       </p>}
       {terminal.operating_hours && <p className="mt-2 text-sm text-muted">{terminal.operating_hours}</p>}
-      {terminal.source_url && /^https?:\/\/[^\s]+$/i.test(terminal.source_url)
-        ? <a className="link mt-2 w-fit text-xs" href={terminal.source_url} target="_blank" rel="noreferrer">Location source</a>
-        : terminal.verification_source && <p className="mt-2 break-words text-xs text-muted">{terminal.verification_source}</p>}
       <div className="mt-auto flex flex-wrap gap-2 pt-5">
         <button type="button" className="btn-secondary btn-sm" onClick={() => onLocate(terminal.id)} disabled={terminal.latitude == null || terminal.longitude == null}>
           <MapPin className="h-4 w-4" aria-hidden /> View on Map
         </button>
+        <Link to={`/terminals/${terminal.id}?directions=1#terminal-directions`} className="btn-primary btn-sm">Get Directions</Link>
         <Link to={`/routes?terminal=${terminal.id}`} className="btn-ghost btn-sm">View Routes <ArrowRight className="h-4 w-4" aria-hidden /></Link>
       </div>
     </article>
@@ -62,7 +65,7 @@ function FareCard({ fare }) {
         {PASSENGER_CATEGORIES[fare.passenger_category]}
         {fare.service_type === 'shared' ? ' · Shared tricycle' : fare.service_type === 'special' ? ' · Special/private tricycle' : ''}
       </p>
-      <p className="mt-1 text-xs text-muted">Effective {formatDate(fare.effective_date)} · Verified {formatDate(fare.verified_at)}</p>
+      <p className="mt-1 text-xs text-muted">Effective {formatDate(fare.effective_date)}</p>
       {fare.source && <p className="mt-2 break-words text-xs text-muted">
         {/^(https?):\/\/[^\s]+$/i.test(fare.source)
           ? <a className="link" href={fare.source} target="_blank" rel="noreferrer">Fare source</a>
@@ -82,7 +85,7 @@ export default function Landing() {
   const fares = useApi('/fares');
   const publicTerminals = terminals.data || [];
   const visibleTerminals = transport ? publicTerminals.filter((terminal) => terminal.vehicle_types.includes(transport)) : publicTerminals;
-  const markers = visibleTerminals.map((terminal) => terminalMarker(terminal));
+  const markers = visibleTerminals.map((terminal) => terminalMarker({...terminal,vehicle_types:transport?[transport]:terminal.vehicle_types}));
   const routeResults = (routes.data?.results || []).filter((route) => !route.is_demo);
   const routeConnections = (routes.data?.connections || []).filter((connection) => connection.legs.every((leg) => !leg.is_demo));
   const publishedFares = (fares.data || []).filter((fare) => !fare.is_demo);
@@ -126,7 +129,7 @@ export default function Landing() {
             </div>
             {terminals.loading && !terminals.data ? <Loading label="Loading public terminal locations" rows={4} />
               : terminals.error ? <ErrorState error={terminals.error} onRetry={terminals.reload} />
-              : <MapView leafletOnly cluster focusMarker={focusMarker} markers={markers} height="clamp(285px, 42dvh, 460px)"
+              : <MapView leafletOnly focusMarker={focusMarker} markers={markers} height="clamp(285px, 42dvh, 460px)"
                 emptyMessage={transport && publicTerminals.length ? 'No published pins for this transportation type.' : 'No terminal locations have been published yet.'} />}
             <div className="mt-3 flex flex-wrap gap-2 border-t border-gray-200 pt-3" role="group" aria-label="Filter terminals by transportation">
               <button type="button" className={transport ? 'btn-secondary btn-sm' : 'btn-primary btn-sm'} aria-pressed={!transport} onClick={() => { setTransport(''); setFocusMarker(null); }}>All types</button>

@@ -21,10 +21,6 @@ function profileChanges(input, terminal, before, userId) {
   if (profile.municipality !== 'Naic') throw ApiError.badRequest('Only terminals in Naic are supported. Use outside_naic and withhold the record if research proves it is outside Naic.');
   for (const key of ['scope_evidence', 'route_claim', 'admin_notes']) if (profile[key] != null && (typeof profile[key] !== 'string' || profile[key].length > 5000)) throw ApiError.badRequest(`Invalid ${key}.`);
   if (profile.source_url && !/^https?:\/\/[^\s]+$/i.test(profile.source_url)) throw ApiError.badRequest('Use an HTTP or HTTPS source URL.');
-  if (profile.coordinate_status === 'field_confirmed' && before?.coordinate_status !== 'field_confirmed'
-    && (!terminal.verification_source?.trim() || (profile.scope_evidence?.trim().length ?? 0) < 10)) {
-    throw new ApiError(422, 'Field-confirmed boarding pins need a verification reference and field evidence.');
-  }
   assertPublication(terminal, profile);
   return { ...profile, updated_by: userId };
 }
@@ -63,8 +59,8 @@ async function saveOperatorLinks(id, links, conn) {
 async function assertVehicleTypes(ids) {
   if (!Array.isArray(ids) || !ids.length) return;
   const unique = [...new Set(ids)];
-  const types = await query("SELECT id FROM vehicle_types WHERE id IN (?) AND code IN ('bus','jeepney','tricycle')", [unique]);
-  if (types.length !== unique.length) throw ApiError.badRequest('Only existing Bus, Jeepney and Tricycle categories are supported.');
+  const types = await query("SELECT id FROM vehicle_types WHERE id IN (?) AND is_active = 1 AND code IN ('bus','jeepney','tricycle')", [unique]);
+  if (types.length !== unique.length) throw ApiError.badRequest('Select an active transportation type.');
 }
 
 async function enrichTerminals(rows) {

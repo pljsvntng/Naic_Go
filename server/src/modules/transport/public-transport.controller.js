@@ -9,7 +9,7 @@ exports.vehicleTypes = asyncHandler(async (req, res) => {
             (SELECT COUNT(*) FROM routes r WHERE r.vehicle_type_id = vt.id AND ${publicRouteSql()}) AS route_count,
             (SELECT COUNT(*) FROM terminal_vehicle_types tvt JOIN terminals t ON t.id = tvt.terminal_id
               WHERE tvt.vehicle_type_id = vt.id AND ${publicTerminalSql('t')}) AS terminal_count
-       FROM vehicle_types vt ORDER BY vt.id`
+       FROM vehicle_types vt WHERE vt.is_active=1 ORDER BY vt.id`
   );
   ok(res, rows);
 });

@@ -1,49 +1,54 @@
+import { useRef, useState } from 'react';
+import api, { parseError } from '@/shared/services/api';
 import { useApi } from '@/shared/hooks/useApi';
+import { useToast } from '@/shared/context/ToastContext';
 import ResourceManager, { cleanPayload } from '@/shared/components/admin/ResourceManager';
 import { Alert } from '@/shared/components/ui/Alert';
 import { Badge } from '@/shared/components/ui/Badge';
-import { DemoBadge } from '@/shared/components/ui/DemoBadge';
-import { formatDate } from '@/shared/utils/format';
+import TerminalLocationPicker from '@/features/terminals/components/TerminalLocationPicker';
+import AddressSearch from '@/features/terminals/components/AddressSearch';
+import { formatDate, todayISO } from '@/shared/utils/format';
 
-const toLocalInput = (s) => (s ? String(s).replace(' ', 'T').slice(0, 16) : '');
-
+const localInput=s=>s?String(s).replace(' ','T').slice(0,16):'';
+function AdvisoryMap({ form,geocodingAvailable }) {
+  const request=useRef(0),[message,setMessage]=useState('');
+  const select=async(latitude,longitude)=> {
+    const id=++request.current;form.setValues(v=>({ ...v,latitude,longitude }));
+    if(!geocodingAvailable)return;
+    try{const response=await api.get('/admin/locations/reverse',{ params:{ latitude,longitude } });if(id!==request.current)return;const found=response.data.data[0];if(found)form.setValues(v=>({ ...v,location_description:v.location_description || found.address }));}
+    catch(e){if(id===request.current)setMessage(parseError(e).message);}
+  };
+  return <div className="mt-5 space-y-3"><AddressSearch geocodingAvailable={geocodingAvailable} onSelect={r=>{request.current++;form.setValues(v=>({ ...v,latitude:r.latitude,longitude:r.longitude,location_description:r.address }));}}/><TerminalLocationPicker latitude={form.values.latitude} longitude={form.values.longitude} onChange={select} label="Pin the affected location"/>{message && <p role="status" className="text-sm text-muted">{message}</p>}</div>;
+}
+function ResolveButton({ row,onDone }) {
+  const [busy,setBusy]=useState(false),toast=useToast();
+  if(row.resolution_status==='resolved')return null;
+  return <button className="btn-secondary btn-sm" disabled={busy} onClick={async()=>{setBusy(true);try{await api.patch(`/admin/obstructions/${row.id}/resolve`);toast.success('Advisory marked as resolved.');onDone();}catch(e){toast.error(parseError(e).message);}finally{setBusy(false);}}}>Mark as Resolved</button>;
+}
 export default function AdminObstructions() {
-  const opts = useApi('/admin/options');
-  const routes = (opts.data?.routes || []).map((r) => ({ value: r.id, label: `${r.code} — ${r.name}` }));
-  return (
-    <ResourceManager
-      title="Road obstructions" subtitle="Review obstruction reports and publish verified notices with documented alternatives."
-      endpoint="/admin/obstructions" entityName="obstruction report" createLabel="Add obstruction report" searchPlaceholder="Search title or location"
-      notice={<Alert tone="info" className="mb-4">Only <strong>verified</strong> reports can be published. Commuters see published notices on route pages and Road Advisories together with the affected route&apos;s documented alternatives (managed in Routes).</Alert>}
-      filters={[
-        { name: 'verification', label: 'Verification', options: ['pending', 'verified', 'rejected'].map((s) => ({ value: s, label: s })) },
-        { name: 'resolution', label: 'Resolution', options: ['active', 'resolved'].map((s) => ({ value: s, label: s })) },
-      ]}
-      columns={[
-        { key: 'title', label: 'Report', render: (o) => <div><p className="font-semibold">{o.title} <DemoBadge show={o.is_demo} /></p><p className="text-xs text-muted">{o.location_description}</p></div> },
-        { key: 'route', label: 'Affected route', render: (o) => o.route_code ? <div><p>{o.route_code}</p><p className="text-xs text-muted">{o.documented_alternatives} documented alternative(s)</p></div> : '—' },
-        { key: 'reported_at', label: 'Reported', render: (o) => formatDate(o.reported_at, true) },
-        { key: 'verification_status', label: 'Verification', render: (o) => <Badge tone={{ verified: 'success', pending: 'warning', rejected: 'danger' }[o.verification_status]}>{o.verification_status}</Badge> },
-        { key: 'resolution_status', label: 'Resolution', render: (o) => <Badge tone={o.resolution_status === 'active' ? 'accent' : 'neutral'}>{o.resolution_status}</Badge> },
-        { key: 'is_published', label: 'Public', render: (o) => <Badge tone={o.is_published ? 'success' : 'neutral'}>{o.is_published ? 'Published' : 'Hidden'}</Badge> },
-      ]}
-      fields={[
-        { name: 'title', label: 'Title', required: true, span: 2, maxLength: 150 },
-        { name: 'location_description', label: 'Location', required: true, span: 2, maxLength: 255 },
-        { name: 'latitude', label: 'Latitude', type: 'number', step: 'any' },
-        { name: 'longitude', label: 'Longitude', type: 'number', step: 'any' },
-        { name: 'affected_route_id', label: 'Affected route', type: 'select', options: routes, placeholder: 'None / unknown', span: 2 },
-        { name: 'reported_at', label: 'Report time', type: 'datetime-local' },
-        { name: 'verification_status', label: 'Verification', type: 'select', placeholder: false, options: ['pending', 'verified', 'rejected'].map((s) => ({ value: s, label: s })) },
-        { name: 'resolution_status', label: 'Resolution', type: 'select', placeholder: false, options: ['active', 'resolved'].map((s) => ({ value: s, label: s })) },
-        { name: 'is_published', label: 'Publish notice to commuters', type: 'checkbox' },
-        { name: 'description', label: 'Description', type: 'textarea', required: true, span: 2, maxLength: 3000 },
-        { name: 'admin_notes', label: 'Administrative notes (private)', type: 'textarea', span: 2, maxLength: 3000 },
-      ]}
-      emptyForm={{ title: '', location_description: '', latitude: '', longitude: '', affected_route_id: '', reported_at: '', verification_status: 'pending', resolution_status: 'active', is_published: false, description: '', admin_notes: '' }}
-      toForm={(o) => ({ title: o.title, location_description: o.location_description, latitude: o.latitude ?? '', longitude: o.longitude ?? '', affected_route_id: o.affected_route_id ?? '',
-        reported_at: toLocalInput(o.reported_at), verification_status: o.verification_status, resolution_status: o.resolution_status, is_published: o.is_published, description: o.description, admin_notes: o.admin_notes || '' })}
-      toPayload={(v) => cleanPayload(v, ['latitude', 'longitude', 'affected_route_id'])}
-    />
-  );
+  const opts=useApi('/admin/options');
+  const routes=(opts.data?.routes || []).map(r=>({ value:r.id,label:r.name }));
+  return <ResourceManager title="Road advisories" subtitle="Publish a notice, select its map location, and mark it resolved when the road is clear." endpoint="/admin/obstructions" entityName="advisory" createLabel="Publish advisory" publication
+    notice={<Alert tone="info" className="mb-4">Published advisories appear on public maps and affected routes automatically. End dates and supporting documents are optional.</Alert>}
+    filters={[{ name:'resolution',label:'Status',options:[{ value:'active',label:'Active' },{ value:'resolved',label:'Resolved' }] }]}
+    columns={[
+      { key:'title',label:'Advisory',render:o=><div><strong>{o.title}</strong><p className="text-xs text-muted">{o.location_description}</p></div> },
+      { key:'route_name',label:'Affected route' },{ key:'starts_at',label:'Starts',render:o=>formatDate(o.starts_at || o.reported_at,true) },
+      { key:'expires_at',label:'Expected end',render:o=>o.expires_at?formatDate(o.expires_at,true):'Until resolved' },
+      { key:'status',label:'Status',render:o=><Badge tone={o.resolution_status==='resolved'?'neutral':o.is_published?'success':'warning'}>{o.resolution_status==='resolved'?'Resolved':o.is_published?'Published':'Draft'}</Badge> },
+    ]} rowActions={(row,reload)=><ResolveButton row={row} onDone={reload}/>}
+    fields={v=>[
+      { name:'title',label:'Advisory title',required:true,maxLength:150,span:2 },{ name:'location_description',label:'Affected location',required:true,maxLength:255,span:2 },
+      { name:'affected_route_id',label:'Affected route (optional)',type:'search',options:routes },{ name:'starts_at',label:'Start date and time',type:'datetime-local' },
+      { name:'description',label:'Description',required:true,type:'textarea',maxLength:3000,span:2 },
+      { name:'expires_at',label:'Expected end (optional)',type:'datetime-local',additional:true },
+      { name:'alternative_route_id',label:'Alternative published route (optional)',type:'search',additional:true,options:(opts.data?.routes || []).filter(r=>r.status==='active' && String(r.id)!==String(v.affected_route_id)).map(r=>({ value:r.id,label:r.name })) },
+      { name:'category',label:'Type of advisory',type:'select',additional:true,placeholder:false,options:[['road_work','Road work'],['flooding','Flooding'],['accident','Accident'],['event','Municipal event'],['closure','Road closure'],['other','Other']].map(([value,label])=>({ value,label })) },
+      { name:'admin_notes',label:'Internal remarks',type:'textarea',maxLength:3000,additional:true,span:2 },
+    ]}
+    emptyForm={{ title:'',location_description:'',description:'',affected_route_id:'',alternative_route_id:'',latitude:'',longitude:'',category:'other',starts_at:todayISO()+'T00:00',expires_at:'',resolution_status:'active',admin_notes:'',accuracy_confirmed:false }}
+    toForm={o=>({ ...o,latitude:o.latitude ?? '',longitude:o.longitude ?? '',affected_route_id:o.affected_route_id || '',alternative_route_id:'',starts_at:localInput(o.starts_at),expires_at:localInput(o.expires_at),admin_notes:o.admin_notes || '',accuracy_confirmed:false })}
+    toPayload={v=>cleanPayload(v,['affected_route_id','alternative_route_id','latitude','longitude'])}
+    renderFormDetails={form=><AdvisoryMap form={form} geocodingAvailable={opts.data?.geocoding_available}/>}
+  />;
 }

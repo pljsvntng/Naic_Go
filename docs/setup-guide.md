@@ -31,21 +31,17 @@ C:\xampp\mysql\bin\mysql.exe -u root < database\naicgo_db.sql
 > If your MySQL root user has a password, add `-p` and type it when asked:
 > `C:\xampp\mysql\bin\mysql.exe -u root -p < database\naicgo_db.sql`
 
-`naicgo_db.sql` creates `naicgo_db`, its 23 tables, and the supported vehicle categories. Use it for a fresh installation. It does not drop an existing database; it is not an upgrade script or a live-data backup.
+`naicgo_db.sql` creates `naicgo_db`, its 37 tables, and the supported vehicle categories. Use it for a fresh installation. It does not drop an existing database; it is not an upgrade script or a live-data backup.
 
-### Optional: demonstration data
+### Transportation records
 
-```bat
-C:\xampp\mysql\bin\mysql.exe -u root naicgo_db < database\seed.sql
-```
-
-This inserts fictional terminals, routes, stops, fares, vehicles and one road notice, all labelled **DEMO**.
+Demo transportation seeds are disabled. Fresh installations contain vehicle-type reference data only. Import sourced candidates as private drafts and review their evidence before publication.
 
 ### Alternative: phpMyAdmin
 
 1. Browse to http://localhost/phpmyadmin
 2. **Import** tab → choose `database/naicgo_db.sql` → **Import** (no database needs to be selected first).
-3. Select `naicgo_db` → **Import** → choose `database/seed.sql` (optional).
+3. Create an administrator and review sourced transportation candidates. Do not import testing fixtures.
 
 ## 4. Configure and start the backend
 
@@ -96,24 +92,9 @@ You will be asked for a username, email, full name and a password (hidden while 
 npm run create-admin -- --username admin --email admin@naicgo.local --name "NaicGo Administrator"
 ```
 
-### Optional: demo user accounts
+### Accounts
 
-Requires `seed.sql` to have been imported.
-
-```bat
-npm run seed:demo-users
-```
-
-Creates (password `Demo@12345` unless `DEMO_PASSWORD` is set):
-
-| Username | Role | State |
-|---|---|---|
-| `demo_commuter` | Commuter | Active |
-| `demo_jeep_driver` | Driver | Approved, assigned to DEMO-JEEP-001/002 |
-| `demo_tric_driver` | Driver | Approved, assigned to DEMO-TRI-001/002 |
-| `demo_pending_driver` | Driver | Pending approval |
-
-It also adds sample availability reports (one deliberately outdated).
+Create the administrator with `npm run create-admin`. Drivers and commuters use registration. Demo-account, assignment and availability generation commands have been retired. Existing accounts are preserved by transportation cleanup.
 
 ### Start the API
 
@@ -192,7 +173,7 @@ Set `REQUIRE_EMAIL_VERIFICATION=true` to require commuters to verify their email
 
 ## 8. Run the automated API tests
 
-With MySQL running and **both** `naicgo_db.sql` and `seed.sql` imported into a separate test database environment:
+With MySQL running and the schema installed (tests create their own disposable databases):
 
 ```bat
 cd server
@@ -208,19 +189,11 @@ The tests create uniquely named accounts and remove them afterwards.
 3. Start the API and client again, log in, and confirm the report is still listed.
 4. In phpMyAdmin, open `naicgo_db` → `driver_reports` to see the stored row (and `users.password_hash` containing a `$2b$…` bcrypt hash, never the plain password).
 
-## 10. Replacing demo data with verified data
+## 10. Transportation data cleanup
 
-1. Log in as the administrator.
-2. **Terminals**: edit each demo terminal (or add new ones) with verified names, addresses and on-site coordinates, set *Verification* to **Verified** and the verification date. Changing verification from *Demo* removes the DEMO flag.
-3. **Routes**: update stops in travel order, link stops to terminals, set alternatives.
-4. **Fares**: add verified fares (the previous current fare automatically becomes historical).
-5. Archive any remaining demo records, or delete them in phpMyAdmin:
-   ```sql
-   DELETE FROM road_obstruction_reports WHERE is_demo = 1;
-   DELETE FROM routes WHERE is_demo = 1;      -- cascades stops, fares, alternatives
-   DELETE FROM terminals WHERE is_demo = 1;
-   DELETE FROM vehicles WHERE is_demo = 1;
-   ```
+Run `npm run cleanup:transport --prefix server` to inspect public and private records. Run `npm run cleanup:transport --prefix server -- --apply` to create a complete database backup and transactionally remove confirmed fictional transportation records. Accounts and historical administrative audit records remain intact. See [the cleanup report](../transportation-data-cleanup-report.md) for executed counts, source decisions and the backup path.
+
+Publish only records supported by service, boarding-location and geometry evidence. A routing-engine road proposal does not establish a public transportation service. Missing fares display “Fare awaiting official confirmation.”
 
 ## Troubleshooting
 
@@ -263,8 +236,32 @@ rtk proxy npm run research:transport --prefix server -- --apply
 
 This uses the existing backed-up candidate importer, applies additive migration `004_research_pipeline.sql`, checks the configured public sources and saves `docs/phase13-execution.json`. It is restricted by the importer to local `naicgo_db`. No additional package or paid API is required. External source failures are retained in the report; a completed job means all configured checks ended, not that every document was accessible.
 
-In **Admin dashboard → Transportation data completeness**, use **Research & Fill Missing Data** for subsequent runs after migration. The panel shows live source progress, review proposals and tariff candidates. Only one worker runs at a time; a new worker identifies abandoned previous jobs as interrupted.
+In **Data Review → Advanced sources and official fare matrices → Transportation data completeness**, use **Research & Fill Missing Data** for subsequent runs after migration. The panel shows live source progress, review proposals and tariff candidates. Only one worker runs at a time; a new worker identifies abandoned previous jobs as interrupted.
 
 To enable a researched fare, obtain its full official matrix/ordinance, register the reviewed document, complete and verify the matching tariff, then approve its exact route/service classification and documented fare distance. No candidate is preapproved. Tariff edits require route reapproval. See [the Phase 13 report](phase13-research-report.md) for the actual execution counts and outstanding official documents.
 
 `004_research_pipeline.down.sql` is an explicit rollback of Phase 13 tables only. It removes their research and fare-rule evidence: archive those tables first and roll back the application integration before executing it. Existing transport records are unaffected. A full SQL backup is the recovery option; no destructive rollback was run during implementation.
+
+## Simplified municipal workflows
+
+On an existing installation, run `npm run migrate:simplification --prefix server` to inspect the required additions, then `npm run migrate:simplification --prefix server -- --apply`. The command creates and validates a full backup before changing schema and preserves existing verification/publication decisions. Do not import an initial schema into an existing database.
+
+The dashboard has Add Terminal, Add Route, Add Fare, Add Driver and Publish Advisory links. Daily forms support drafts and direct confirmed publication. Research, tariff evidence and advanced map controls remain separate. See [the simplification report](system-simplification-report.md).
+
+Leaflet/OpenStreetMap is the default map; no Google key is needed. Automatic route suggestions use the server routing configuration below. `OPENROUTESERVICE_API_KEY` remains optional for walking directions and compatible fallback road suggestions. For external address lookup, configure a Nominatim-compatible `GEOCODING_BASE_URL` and an identifying `GEOCODING_USER_AGENT`. Without one, saved-address search and manual pin selection remain available. Read the [Nominatim usage policy](https://operations.osmfoundation.org/policies/nominatim/) before deliberately selecting its public endpoint; the service forbids autocomplete/bulk lookup and limits the entire application to one request per second.
+
+## Researched transportation completion
+
+`npm run research:complete --prefix server` previews the bundled researched snapshot. Add `-- --apply` to back up and import it. Add `--refresh` for an explicit bounded Overpass/OSM discovery refresh; failed retrieval leaves the last good snapshot intact. `--no-routing` disables road proposals. Existing installations use the existing research/municipal schema; this feature adds no tables. Do not reload an initial schema over an existing database.
+
+The refresh filters boarding points against the Naic municipal polygon, retains source identity/version/date, removes mapper account metadata and archives previous snapshots under ignored `server/storage/research/completion`. It makes serialized requests with timeouts and size/count limits. It does not bulk query public Nominatim or infer service from geographic connectivity.
+
+Development uses `OSRM_BASE_URL=https://router.project-osrm.org` for bus/jeepney and `VALHALLA_BASE_URL=https://valhalla1.openstreetmap.de` for tricycles. No API keys are needed. Production must explicitly configure dedicated endpoints; development defaults are not applied in production. Use `ROUTING_CLIENT_ID` to identify your deployment. Review the [OSRM demonstration service policy](https://github.com/Project-OSRM/osrm-backend/wiki/Demo-server) and [Valhalla demo guidance](https://valhalla.github.io/valhalla/start/introduction/). Before any public demo deployment follow the provider's notification guidance, or use your own service. The checked local development configuration was updated; restart the API if it does not watch configuration changes.
+
+The editor debounces pin changes for 700 ms, cancels old requests and uses a shared server queue with at least 1.1 seconds between provider calls, 200 cached successful responses for 24 hours, at most eight pending jobs and a combined public-demo allowance of 60 external calls/hour/process. Use one worker or a shared gateway with equivalent global limits if deploying multiple workers. Completion jobs also retain their existing 24-hour disk proposal cache. Public routing is never called from commuter pages.
+
+The public OSRM service rejected `exclude=motorway` during live validation. Tricycle routing therefore uses Valhalla's small-motor-vehicle costing with highway/toll/ferry exclusions and rejects responses reporting any such segment. This is a proposed alignment, not a vehicle-specific permit or assurance about local tricycle regulations. A compatible dedicated OSRM endpoint can still provide tricycle motorway avoidance when Valhalla is not configured. Routing failures retain pins and allow drafts; they do not draw straight-line substitutes.
+
+Use **Admin → Data Review** for source inspection, correction links and explicit bulk publication. Official fares retain the existing complete PDF/matrix → reviewed tariff → route applicability → fare publication workflow under **Advanced sources and official fare matrices**. No exact fare was imported from an announcement, directory price or old OSM charge tag.
+
+Verification: `node server/src/scripts/verifyTransportCompletion.js --reimport`, `npm test --prefix server`, `npm run verify:build --prefix client`, `node scripts/check-transport-completion-ui.cjs`, and `npm run test:backup-restore --prefix server`. Browser verification uses a disposable database and an ephemeral API port, leaving port 5000 untouched.

@@ -1,17 +1,21 @@
 import axios from 'axios';
 import { invalidateTerminalData } from './dataEvents';
+import { isTransportMutation } from './transportInvalidation';
 
 /**
  * Axios instance. Authentication uses an HTTP-only cookie set by the API,
  * so no token is ever stored in localStorage or readable by JavaScript.
  */
+const rawBaseUrl = (import.meta.env.VITE_API_BASE_URL || '/api').trim();
+export const API_BASE_URL = /^(\/|https?:\/\/)/i.test(rawBaseUrl) ? rawBaseUrl.replace(/\/+$/, '') : '/api';
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
+  baseURL: API_BASE_URL,
   withCredentials: true,
   timeout: 20000,
 });
 api.interceptors.response.use((response) => {
-  if (response.config.method !== 'get' && /^\/admin\/(terminals|routes|fares|operators)(\/|$)/.test(response.config.url || '')) invalidateTerminalData();
+  if (isTransportMutation(response.config.method,response.config.url)) invalidateTerminalData();
   return response;
 });
 

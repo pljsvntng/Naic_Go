@@ -57,6 +57,11 @@ export default function TerminalImportPanel({ vehicleTypes }) {
         {validation.records.filter((row) => review === 'missing' ? row.missing_fields.length : review === 'duplicates' ? row.duplicates.length : true).map((row) => <li key={row.id} className="border-t border-black/10 pt-2">
           <strong>#{row.id} {row.name}</strong> · {row.publication_status} · {row.verification_status}
           <p>{row.eligible ? 'Meets publication criteria' : row.reasons.join('; ')}</p>
+          {row.geography && (
+            <p className="text-xs text-muted">
+              Boundary &amp; road check: {row.geography.inside_naic ? 'Inside Naic' : 'Outside Naic'} · Nearest road: {row.geography.nearest_main_road || 'N/A'} ({row.geography.road_distance_metres} m · {row.geography.frontage_assessment.replaceAll('_', ' ')})
+            </p>
+          )}
           {review === 'missing' && <p>Missing: {row.missing_fields.join(', ')}</p>}
           {review === 'duplicates' && row.duplicates.map((duplicate) => <p key={duplicate.id}>Possible match #{duplicate.id} {duplicate.name}: {duplicate.reasons.join('; ')}</p>)}
         </li>)}

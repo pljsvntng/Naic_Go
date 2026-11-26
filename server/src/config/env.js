@@ -44,6 +44,8 @@ module.exports = {
   requireEmailVerification: process.env.REQUIRE_EMAIL_VERIFICATION === 'true',
   routing: {
     apiKey: (process.env.OPENROUTESERVICE_API_KEY || '').trim(),
+    osrmBaseUrl: (process.env.OSRM_BASE_URL || ((!isProd && process.env.NODE_ENV !== 'test') ? 'https://router.project-osrm.org' : '')).trim().replace(/\/$/, ''),
+    valhallaBaseUrl: (process.env.VALHALLA_BASE_URL || ((!isProd && process.env.NODE_ENV !== 'test') ? 'https://valhalla1.openstreetmap.de' : '')).trim().replace(/\/$/, ''),
   },
   smtp: {
     host: process.env.SMTP_HOST || '',

@@ -8,7 +8,7 @@ import { ConfirmDialog } from '@/shared/components/ui/ConfirmDialog';
 
 /** Small status changer used by several admin tables (with confirmation). */
 
-export function StatusChanger({ row, endpoint, options, onDone, label = 'Change status' }) {
+export function StatusChanger({ row, endpoint, options, onDone, label = 'Status' }) {
   const toast = useToast();
   const [target, setTarget] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -19,7 +19,7 @@ export function StatusChanger({ row, endpoint, options, onDone, label = 'Change 
   };
   return (
     <>
-      <select className="input w-auto py-1.5 text-xs" value="" onChange={(e) => e.target.value && setTarget(e.target.value)} aria-label={label}>
+      <select className="input w-auto min-w-[96px] py-1 text-xs" value="" onChange={(e) => e.target.value && setTarget(e.target.value)} aria-label={label}>
         <option value="">{label}…</option>
         {options.filter((o) => o !== row.status).map((o) => <option key={o} value={o}>{o[0].toUpperCase() + o.slice(1)}</option>)}
       </select>

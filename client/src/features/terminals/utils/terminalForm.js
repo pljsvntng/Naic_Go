@@ -16,7 +16,7 @@ export function terminalForm(record = {}) {
     name: record.name || '', address: record.address || '', barangay: record.barangay || '',
     latitude: record.latitude ?? '', longitude: record.longitude ?? '',
     vehicle_type_ids: record.vehicle_type_ids || [], description: record.description || '', contact_info: record.contact_info || '',
-    status: record.status || 'active', verification_status: record.verification_status || 'unverified',
+    association_name:record.association_name || '', status: record.status === 'inactive' ? 'inactive' : 'active', verification_status: record.verification_status || 'unverified',
     verified_at: record.verified_at || '', verification_source: record.verification_source || '',
     hours_mode: schedule ? 'schedule' : record.operating_hours ? 'text' : 'unknown',
     operating_hours: record.operating_hours || '', days: schedule?.days || [],
@@ -33,7 +33,7 @@ export function terminalForm(record = {}) {
 const coordinate = (value) => value === '' || value === null ? null : Number(value);
 export function terminalPayload(values) {
   return {
-    name: values.name.trim(), address: values.address.trim(), barangay: values.barangay.trim() || null,
+    association_name:values.association_name?.trim() || null, name: values.name.trim(), address: values.address.trim(), barangay: values.barangay.trim() || null,
     latitude: coordinate(values.latitude), longitude: coordinate(values.longitude),
     description: values.description.trim() || null, contact_info: values.contact_info.trim() || null, status: values.status,
     vehicle_type_ids: values.vehicle_type_ids, verification_status: values.verification_status,
@@ -45,6 +45,7 @@ export function terminalPayload(values) {
       opens: values.is_24_hours ? null : values.opens, closes: values.is_24_hours ? null : values.closes,
     } : null,
     duplicates_confirmed: values.duplicates_confirmed,
+    ...(values.publication_action ? { publication_action:values.publication_action,accuracy_confirmed:values.accuracy_confirmed } : {}),
     research: Object.fromEntries(Object.entries(values.research || {}).filter(([key]) => !['terminal_id', 'updated_by', 'updated_at'].includes(key))
       .map(([key, value]) => [key, typeof value === 'string' ? value.trim() || null : value])),
     operator_links: values.operator_links || [],
@@ -52,7 +53,7 @@ export function terminalPayload(values) {
 }
 
 export function hasCoordinates(latitude, longitude) {
-  return latitude !== '' && latitude !== null && longitude !== '' && longitude !== null
+  return latitude !== '' && latitude != null && longitude !== '' && longitude != null
     && Number.isFinite(Number(latitude)) && Number.isFinite(Number(longitude))
     && Math.abs(Number(latitude)) <= 90 && Math.abs(Number(longitude)) <= 180;
 }

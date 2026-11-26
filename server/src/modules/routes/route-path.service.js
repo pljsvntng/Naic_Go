@@ -14,15 +14,17 @@ function validatePath(input, verified=false) {
   if(!input || !Array.isArray(input.segments) || input.segments.length>12) throw ApiError.badRequest('Provide at most 12 route segments.');
   let distance=0;
   for(const s of input.segments) {
+    if(s.duration_seconds != null && (typeof s.duration_seconds!=='number' || !Number.isFinite(s.duration_seconds) || s.duration_seconds<0 || s.duration_basis!=='routing_estimate')) throw ApiError.badRequest('Travel time must be a valid routing estimate.');
     if(!['bus','jeepney','tricycle'].includes(s.type)) throw ApiError.badRequest('Invalid segment transportation type.');
     if(!Array.isArray(s.waypoints) || s.waypoints.length>50 || !s.waypoints.every(point)) throw ApiError.badRequest('Invalid longitude/latitude waypoints.');
     if(s.geometry != null) {
       if(s.geometry.type!=='LineString' || !Array.isArray(s.geometry.coordinates) || s.geometry.coordinates.length<2 || s.geometry.coordinates.length>20000 || !s.geometry.coordinates.every(point)) throw ApiError.badRequest('Invalid GeoJSON LineString.');
-      distance+=lineDistance(s.geometry.coordinates);
+      distance+=typeof s.distance_km==='number' && Number.isFinite(s.distance_km) && s.distance_km>=0?s.distance_km:lineDistance(s.geometry.coordinates);
     }
-    if(verified && (!s.geometry || s.road_reviewed!==true || s.geometry.coordinates.length<3)) throw ApiError.badRequest('Every segment needs a reviewed road trace before verification.');
+    if(verified && (!s.geometry || s.road_reviewed!==true)) throw ApiError.badRequest('Every segment needs a reviewed road trace before verification.');
   }
   if(verified && (!input.segments.length || typeof input.evidence_reference!=='string' || input.evidence_reference.trim().length<10 || input.evidence_reference.length>5000)) throw ApiError.badRequest('Verified routes require road geometry and supporting evidence.');
+  if(verified && distance<.001)throw ApiError.badRequest('A published route needs a nonzero road distance.');
   for(let i=1;i<input.segments.length;i++) {
     if(verified && !Number.isInteger(input.segments[i].transfer_terminal_id)) throw ApiError.badRequest('Select the transfer terminal for each additional segment.');
     const a=input.segments[i-1].geometry?.coordinates.at(-1), b=input.segments[i].geometry?.coordinates[0];
@@ -31,16 +33,17 @@ function validatePath(input, verified=false) {
   return { segments:input.segments,evidence_reference:String(input.evidence_reference||'').slice(0,5000),approved:verified,
     distance_km:input.segments.length && input.segments.every((s)=>s.geometry) ? Number(distance.toFixed(3)) : null };
 }
-async function suggestRoad(waypoints,{apiKey=env.routing.apiKey,fetchRoute=fetch}={}) {
+async function suggestRoad(waypoints,{apiKey=env.routing.apiKey,fetchRoute=fetch,signal}={}) {
   if(!Array.isArray(waypoints)||waypoints.length<2||waypoints.length>50||!waypoints.every(point)) throw ApiError.badRequest('At least two valid road points are required.');
   if(!apiKey) throw new ApiError(503,'Road suggestions are not configured. Set the server OpenRouteService key or import a documented road trace.');
   let response;
-  try { response=await fetchRoute('https://api.openrouteservice.org/v2/directions/driving-car/geojson',{method:'POST',headers:{Authorization:apiKey,'Content-Type':'application/json'},body:JSON.stringify({coordinates:waypoints}),signal:AbortSignal.timeout(12000)}); }
-  catch { throw new ApiError(503,'Road routing could not respond. Your points are retained; no distance was estimated.'); }
+  try { response=await fetchRoute('https://api.openrouteservice.org/v2/directions/driving-car/geojson',{method:'POST',headers:{Authorization:apiKey,'Content-Type':'application/json'},body:JSON.stringify({coordinates:waypoints}),signal:signal?AbortSignal.any([signal,AbortSignal.timeout(12000)]):AbortSignal.timeout(12000)}); }
+  catch(error) { if(signal?.aborted)throw error;throw new ApiError(503,'Road routing could not respond. Your points are retained; no distance was estimated.'); }
   if(!response.ok) throw new ApiError(503,'No road suggestion is available. Review the points or provider configuration.');
-  let geometry; try { geometry=(await response.json()).features?.[0]?.geometry; } catch {}
+  let geometry,summary; try { const feature=(await response.json()).features?.[0];geometry=feature?.geometry;summary=feature?.properties?.summary; } catch {}
+  if(!Number.isFinite(summary?.distance) || summary.distance<0 || !Number.isFinite(summary?.duration) || summary.duration<0)throw new ApiError(502,'Provider returned incomplete road distance or duration.');
   const checked=validatePath({segments:[{type:'bus',waypoints,geometry}]});
   if(!geometry) throw new ApiError(502,'Provider returned no usable road geometry.');
-  return {...checked,geometry,warning:'Suggested driving path only; not an authorized public-transport route.',provider:'openrouteservice'};
+  return {...checked,geometry,distance_km:Number.isFinite(summary?.distance)?summary.distance/1000:checked.distance_km,duration_seconds:Number.isFinite(summary?.duration)?summary.duration:null,duration_basis:Number.isFinite(summary?.duration)?'routing_estimate':null,warning:'Suggested driving path only; not an authorized public-transport route.',provider:'openrouteservice'};
 }
 module.exports={validatePath,suggestRoad,lineDistance,point};

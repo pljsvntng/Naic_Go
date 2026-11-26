@@ -52,6 +52,9 @@ const AdminReportDetail = lazy(() => import('@/features/complaints/pages/AdminRe
 const AdminObstructions = lazy(() => import('@/features/advisories/pages/AdminObstructions'));
 const AdminAnalytics = lazy(() => import('@/features/analytics/pages/AdminAnalytics'));
 const AdminAuditLogs = lazy(() => import('@/features/audit/pages/AdminAuditLogs'));
+const AdminTransportationTypes = lazy(() => import('@/features/transport/pages/AdminTransportationTypes'));
+const AdminAvailability = lazy(() => import('@/features/vehicles/pages/AdminAvailability'));
+const AdminResearch = lazy(() => import('@/features/terminals/pages/AdminResearch'));
 
 export default function App() {
   return (
@@ -114,6 +117,9 @@ export default function App() {
           <Route path="admin/terminals" element={<AdminTerminals />} />
           <Route path="admin/routes" element={<AdminRoutes />} />
           <Route path="admin/fares" element={<AdminFares />} />
+          <Route path="admin/transportation-types" element={<AdminTransportationTypes />} />
+          <Route path="admin/availability" element={<AdminAvailability />} />
+          <Route path="admin/research" element={<AdminResearch />} />
           <Route path="admin/vehicles" element={<AdminVehicles />} />
           <Route path="admin/assignments" element={<AdminAssignments />} />
           <Route path="admin/drivers" element={<AdminDrivers />} />

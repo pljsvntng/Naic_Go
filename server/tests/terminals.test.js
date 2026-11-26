@@ -76,14 +76,11 @@ test('unverified records can omit a pin; partial coordinate pairs are rejected',
   assert.throws(() => service.terminalChanges({ latitude: 14.3, longitude: null }, null, 7), /both latitude and longitude/);
 });
 
-test('verification needs coordinates, source, and date; reviewer cannot be spoofed', () => {
-  const verified = { latitude: 14.3, longitude: 120.7, verification_status: 'verified', verification_source: 'Survey log 12', verified_at: '2020-01-01', verified_by: 999 };
-  assert.equal(service.terminalChanges(verified, null, 7).verified_by, 7);
-  assert.throws(() => service.terminalChanges({ ...verified, latitude: null }, null, 7), /both latitude and longitude/);
-  assert.throws(() => service.terminalChanges({ ...verified, verification_source: '' }, null, 7), /source/);
-  assert.throws(() => service.terminalChanges({ ...verified, verified_at: '2999-01-01' }, null, 7), /date/);
-  const changed = service.terminalChanges({ latitude: 14.4 }, verified, 7);
-  assert.equal(changed.verification_status, 'unverified'); assert.equal(changed.verified_by, null);
+test('optional legacy verification never requires evidence and cannot spoof reviewer identity',()=>{
+ const body={latitude:14.32,longitude:120.77,verification_status:'verified',verified_by:999};
+ const result=service.terminalChanges(body,null,7);assert.equal(result.verified_by,7);assert.equal(result.verified_at,null);
+ assert.throws(()=>service.terminalChanges({...body,latitude:null},null,7),/both latitude and longitude/);
+ const changed=service.terminalChanges({latitude:14.321},body,7);assert.equal(changed.verification_status,'verified');
 });
 
 test('duplicate-check API is administrator-only and validates coordinates', async () => {
@@ -106,7 +103,7 @@ test('create prevents exact duplicates and requires acknowledgement for nearby t
 
 test('verified create stores schedule, a readable hours label, and the authenticated reviewer', async () => {
   const result = await send('post', '/api/admin/terminals', {
-    name: 'Coastal Transport Station', address: 'Documented coastal boarding area', latitude: 14.35, longitude: 120.75,
+    vehicle_type_ids:[1], name: 'Coastal Transport Station', address: 'Documented coastal boarding area', latitude: 14.35, longitude: 120.75,
     verification_status: 'verified', verified_at: '2020-01-01', verification_source: 'On-site survey notes, reference C1', verified_by: 999,
     operating_schedule: { days: ['mon', 'tue'], is_24_hours: false, opens: '06:00', closes: '18:00' },
   });
@@ -125,7 +122,7 @@ test('invalid schedules and incomplete verification cannot be saved through the 
 test('editing a terminal excludes itself and retains existing custom hours', async () => {
   const record = records.at(-1);
   const result = await send('put', `/api/admin/terminals/${record.id}`, {
-    name: record.name, address: record.address, latitude: record.latitude, longitude: record.longitude,
+    vehicle_type_ids:[1], name: record.name, address: record.address, latitude: record.latitude, longitude: record.longitude,
     verification_status: 'unverified', operating_schedule: null, operating_hours: 'Hours posted at terminal',
   });
   assert.equal(result.status, 200, JSON.stringify(result.body));

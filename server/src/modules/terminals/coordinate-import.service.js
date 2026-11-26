@@ -1,6 +1,7 @@
 const dataset = require('../../../../database/research/terminal-coordinates.json');
 const { normalizeName, distanceMetres, duplicateCandidates } = require('./terminal.service');
 const { inNaicArea, publicationIssues } = require('./terminal-policy');
+const { checkMainRoadProximity } = require('./naic-boundary');
 
 const parse = (value) => typeof value === 'string' ? JSON.parse(value) : value;
 function validateCoordinatesDataset(input = dataset) {
@@ -126,10 +127,14 @@ async function validateTerminals(execute) {
     const profile = state.profiles.find((p) => p.terminal_id === terminal.id);
     const reasons = publicationIssues(terminal,profile);
     if (!state.types.some((type) => type.terminal_id === terminal.id)) reasons.push('Supported vehicle type not documented');
+    const geography = (terminal.latitude != null && terminal.longitude != null)
+      ? checkMainRoadProximity(terminal.latitude, terminal.longitude)
+      : null;
     return { id:terminal.id,name:terminal.name,latitude:terminal.latitude,longitude:terminal.longitude,status:terminal.status,
       verification_status:terminal.verification_status,publication_status:profile?.publication_status || 'draft',coordinate_status:profile?.coordinate_status || 'unconfirmed',
       eligible:!reasons.length,reasons,missing_fields:['barangay','operating_hours','latitude','longitude'].filter((field) => terminal[field] == null),
-      duplicates:duplicateCandidates(terminal,state.terminals,terminal.id) };
+      duplicates:duplicateCandidates(terminal,state.terminals,terminal.id),
+      geography };
   });
   return { records,total:records.length,eligible:records.filter((row) => row.eligible).length,
     published:records.filter((row) => row.publication_status === 'published' && row.eligible).length,

@@ -21,5 +21,5 @@ export function subscribeTerminalData(listener) {
   return () => { listeners.delete(listener); if (!listeners.size) { source?.close();source = null; } };
 }
 export function usesTerminalData(url = '') {
-  return /\/(terminals|routes|fares|fare-quote|places|overview|vehicle-types|options|dashboard|research)(\/|$)/.test(url);
+  return /\/(terminals|routes|fares|fare-quote|places|overview|vehicle-types|transportation-types|options|dashboard|research|road-obstructions|obstructions|availability|vehicles|assignments)(\/|$)/.test(url);
 }

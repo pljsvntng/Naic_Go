@@ -18,19 +18,25 @@ const isConfigured = () => Boolean(transporter);
  *  - development: the message (including links) is printed to the server console;
  *  - production: nothing is sent and a warning is logged.
  */
-async function sendMail({ to, subject, text }) {
+async function sendMail({ to, subject, text, html }) {
   if (transporter) {
-    await transporter.sendMail({ from: env.smtp.from, to, subject, text });
-    return true;
+    try {
+      await transporter.sendMail({ from: env.smtp.from, to, subject, text, ...(html ? { html } : {}) });
+      return true;
+    } catch (err) {
+      console.error('[mail] SMTP delivery failed for', to, ':', err.message);
+      if (env.isProd) throw err;
+      return false;
+    }
   }
   if (!env.isProd) {
     console.log('\n========== [DEV EMAIL — SMTP not configured] ==========');
     console.log(`To: ${to}\nSubject: ${subject}\n\n${text}`);
     console.log('=======================================================\n');
-  } else {
-    console.warn('[mail] SMTP not configured; email to', to, 'was not sent.');
+    return false;
   }
-  return false;
+  console.error('[mail] CRITICAL: SMTP is not configured in production; email delivery failed for', to);
+  throw new Error('Email delivery service is not configured on this server.');
 }
 
 module.exports = { sendMail, isConfigured };

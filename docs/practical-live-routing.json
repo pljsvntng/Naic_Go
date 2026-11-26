@@ -1,0 +1,22 @@
+{
+  "origin": "Naic Town Plaza",
+  "destination": "Naic Baby Bus Terminal",
+  "checks": [
+    {
+      "kind": "driving",
+      "result": "pass",
+      "distance_km": 0.8667,
+      "duration_seconds": 56.6,
+      "geometry_points": 23,
+      "provider": "osrm"
+    },
+    {
+      "kind": "walking",
+      "result": "pass",
+      "distance_km": 0.868,
+      "duration_seconds": 615.691,
+      "geometry_points": 23,
+      "provider": "© OpenStreetMap contributors | Valhalla"
+    }
+  ]
+}

@@ -34,8 +34,20 @@ exports.updateVehicle = asyncHandler(async (req, res) => {
 });
 
 exports.reportAvailability = asyncHandler(async (req, res) => {
-  const { vehicle_id, status, terminal_id, note } = req.body;
+  const { vehicle_id } = req.body;
+  let { status, terminal_id, note } = req.body;
   await assertAssigned(req.user.id, vehicle_id);
+  if (req.body.operational_action) {
+    status = req.body.operational_action === 'available' ? 'available' : 'unavailable';
+    if (['on_trip','end_shift'].includes(req.body.operational_action)) {
+      note = `${req.body.operational_action === 'on_trip' ? 'On Trip' : 'End of Shift'}${note ? ': '+note : ''}`.slice(0,255);
+      terminal_id = null;
+    }
+  }
+  if (terminal_id === undefined) {
+    const [assignment] = await query('SELECT terminal_id FROM vehicle_assignments WHERE driver_id=? AND vehicle_id=? AND is_active=1 ORDER BY id DESC LIMIT 1',[req.user.id,vehicle_id]);
+    terminal_id = assignment?.terminal_id || null;
+  }
   const [v] = await query('SELECT status FROM vehicles WHERE id = ?', [vehicle_id]);
   if (v.status !== 'active') throw ApiError.badRequest('This vehicle is not active. Contact the administrator.');
   if (terminal_id && !(await query("SELECT id FROM terminals WHERE id = ? AND status = 'active'", [terminal_id])).length) {

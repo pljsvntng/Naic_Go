@@ -1,4 +1,3 @@
-import ResearchPanel from '@/features/terminals/components/ResearchPanel';
 import { Link } from 'react-router-dom';
 import { Activity, AlertTriangle, Bus, ClipboardCheck, Construction, FileWarning, FlaskConical, Map, Radio, ShieldCheck, Users, UserSquare } from 'lucide-react';
 import { useApi } from '@/shared/hooks/useApi';
@@ -39,7 +38,7 @@ export default function AdminDashboard() {
   return (
     <div>
       <PageHeader title="Transportation overview" subtitle="Overview of NaicGo records, pending reviews and passenger safety reports." />
-      <ResearchPanel />
+      <section className="card mb-5 p-4"><h2 className="mb-3 text-base">Quick actions</h2><div className="flex flex-wrap gap-2">{[['terminals','Add Terminal'],['routes','Add Route'],['fares','Add Fare'],['drivers','Add Driver'],['obstructions','Publish Advisory']].map(([path,label])=><Link key={path} className="btn-primary" to={`/admin/${path}?action=new`}>{label}</Link>)}</div></section>
       {m.demo_records > 0 && (
         <Alert tone="warning" className="mb-6" title="Demonstration records present">
           <span className="flex gap-2"><FlaskConical className="h-4 w-4 shrink-0" />{m.demo_records} terminal/route records are labelled DEMO. Replace them with verified data before the research evaluation.</span>

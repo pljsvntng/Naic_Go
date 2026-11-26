@@ -33,7 +33,7 @@ const limiter = (windowMinutes, max, message) =>
     standardHeaders: 'draft-7',
     legacyHeaders: false,
     message: { success: false, message },
-    skip: () => process.env.NODE_ENV === 'test',
+    skip: () => process.env.NODE_ENV === 'test' && process.env.ENABLE_RATE_LIMIT_TEST !== 'true',
   });
 
 const rateLimiters = {

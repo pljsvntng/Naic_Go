@@ -4,92 +4,53 @@ import { useApi } from '@/shared/hooks/useApi';
 import ResourceManager, { cleanPayload } from '@/shared/components/admin/ResourceManager';
 import { Alert } from '@/shared/components/ui/Alert';
 import { Badge } from '@/shared/components/ui/Badge';
-import { VerificationBadge } from '@/shared/components/ui/VerificationBadge';
-import { FARE_TYPES, PASSENGER_CATEGORIES, formatDate } from '@/shared/utils/format';
+import { FARE_TYPES, PASSENGER_CATEGORIES, formatDate, todayISO } from '@/shared/utils/format';
 
-function FareResearch({ form, vehicleType }) {
-  const [source, setSource] = useState(null);
-  const [error, setError] = useState('');
-  const [busy, setBusy] = useState(false);
-  const { values, setValues } = form;
-  const lookup = async () => {
-    setBusy(true);
-    setError('');
-    setSource(null);
-    try {
-      const response = await api.get('/admin/research/completeness');
-      const key = vehicleType === 'tricycle' ? 'naic-ordinance-19-2025' : 'ltfrb-current-matrices';
-      const { sources, routes } = response.data.data;
-      setSource({ document: sources.find((entry) => entry.source_key === key),
-        route: routes.find((entry) => String(entry.id) === String(values.route_id)) });
-    } catch (failure) {
-      setError(parseError(failure).message);
-    } finally {
-      setBusy(false);
-    }
-  };
-  if (!values.route_id) return null;
-  return <section className="mt-5 space-y-3 rounded-xl border p-3 text-sm">
-    <button type="button" className="btn-secondary" disabled={busy} onClick={lookup}>{busy ? 'Checking fare evidence…' : 'Research & Autofill'}</button>
+function FarePreview({ form,toPayload }) {
+  const [preview,setPreview]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(false);
+  const route=useApi(form.values.fare_type==='stop_to_stop' && form.values.route_id?`/admin/routes/${form.values.route_id}`:null,undefined,{ skip:form.values.fare_type!=='stop_to_stop' || !form.values.route_id });
+  const { accuracy_confirmed,...previewValues }=toPayload(form.values);
+  const key=JSON.stringify(previewValues);
+  return <section className="mt-5 space-y-3 rounded-xl border p-4">
+    {form.values.fare_type==='stop_to_stop' && <div className="grid gap-3 sm:grid-cols-2">{['origin_stop_id','destination_stop_id'].map((name,i)=><label key={name} className="label">{i?'Drop-off stop':'Boarding stop'}<select className="input" value={form.values[name] || ''} onChange={form.set(name)}><option value="">Select stop</option>{(route.data?.stops || []).map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label>)}</div>}
+    {form.values.fare_type==='distance' && <p className="text-sm text-muted">The official tariff calculates the fare using the confirmed route distance. Discounts apply only when they are documented in that tariff.</p>}
+    <button type="button" className="btn-secondary" disabled={busy || !form.values.route_id || !form.values.fare_type} onClick={async()=>{setBusy(true);setError('');try{const r=await api.post('/admin/fares/preview',toPayload(form.values));setPreview({ ...r.data.data,key });}catch(e){setError(parseError(e).message);}finally{setBusy(false);}}}>{busy?'Calculating…':'Preview fare'}</button>
     {error && <Alert tone="danger">{error}</Alert>}
-    {source && <>
-      {source.document && <p><a className="link" href={source.document.document_url} target="_blank" rel="noreferrer">{source.document.document_title}</a></p>}
-      {source.route?.fare != null ? <p>Existing fare evidence: ₱{source.route.fare}. Review its source and applicable fare rule before making a new fare entry.</p> : <>
-        <p>Route-specific fare amount and effective date need verification.</p>
-        {values.verification_status !== 'verified' && <button type="button" className="btn-secondary"
-          onClick={() => setValues((previous) => ({ ...previous, fare_type:'requires_confirmation', amount_min:'', amount_max:'',
-            source:previous.source || source.document?.document_url || '', effective_date:'', verified_at:'', verification_status:'unverified', is_current:false }))}>
-          Apply requires confirmation
-        </button>}
-      </>}
-    </>}
+    {preview?.key===key && <div aria-live="polite"><p className="text-lg font-bold text-maroon">{preview.label}</p><p className="text-sm">Effective {formatDate(preview.effective_date)}</p><p className="break-words text-xs text-muted">{preview.source || 'Source not provided.'}</p><p className="mt-1 text-xs text-muted">Preview only. Save records the amount for this route.</p></div>}
   </section>;
 }
 
 export default function AdminFares() {
-  const opts = useApi('/admin/options');
-  const routes = (opts.data?.routes || []).map((r) => ({ value: r.id, label: `${r.code} — ${r.name}`, vehicleType: r.vehicle_type }));
-  return (
-    <ResourceManager
-      title="Fares" subtitle="Fare amounts and ranges with effective dates, sources and verification. History is preserved."
-      endpoint="/admin/fares" entityName="fare" createLabel="Add fare" searchPlaceholder="Search route code or name"
-      notice={<Alert tone="info" className="mb-4">Adding a new <strong>current</strong> fare automatically moves the previous current fare for the same route and passenger category into history. Use <em>Edit</em> only to correct mistakes.</Alert>}
-      renderFormDetails={(form) => <FareResearch key={form.values.route_id} form={form} vehicleType={routes.find((route) => String(route.value) === String(form.values.route_id))?.vehicleType} />}
-      filters={[
-        { name: 'route_id', label: 'Route', options: routes },
-        { name: 'current', label: 'State', options: [{ value: 'true', label: 'Current' }, { value: 'false', label: 'Historical' }] },
-        { name: 'verification', label: 'Verification', options: ['verified', 'unverified', 'demo'].map((s) => ({ value: s, label: s })) },
-      ]}
-      columns={[
-        { key: 'route', label: 'Route', render: (f) => <div><p className="font-semibold">{f.route_code}</p><p className="text-xs text-muted">{f.route_name}</p></div> },
-        { key: 'passenger_category', label: 'Passenger', render: (f) => `${PASSENGER_CATEGORIES[f.passenger_category]}${f.service_type === 'shared' ? ' · Shared' : f.service_type === 'special' ? ' · Special/private' : ''}` },
-        { key: 'fare', label: 'Fare', render: (f) => <div><p className="font-bold text-maroon">{f.label}</p><p className="text-xs text-muted">{FARE_TYPES[f.fare_type]}</p></div> },
-        { key: 'effective_date', label: 'Effective', render: (f) => formatDate(f.effective_date) },
-        { key: 'verification', label: 'Verification', render: (f) => <div className="space-y-1"><VerificationBadge status={f.verification_status} />{f.needs_reverification && f.is_current && <Badge tone="warning">Re-verify</Badge>}<p className="text-xs text-muted">{formatDate(f.verified_at)}</p></div> },
-        { key: 'is_current', label: 'State', render: (f) => <Badge tone={f.is_current ? 'success' : 'neutral'}>{f.is_current ? 'Current' : f.verification_status === 'unverified' ? 'Needs verification' : 'Historical'}</Badge> },
-        { key: 'source', label: 'Source', render: (f) => <span className="text-xs">{f.source || '—'}</span> },
-      ]}
-      fields={(v) => [
-        { name: 'route_id', label: 'Route', type: 'select', required: true, disabled: Boolean(v.id), options: routes, span: 2 },
-        { name: 'passenger_category', label: 'Passenger category', type: 'select', placeholder: false, options: Object.entries(PASSENGER_CATEGORIES).map(([value, label]) => ({ value, label })) },
-        { name: 'service_type', label: 'Tricycle service', type: 'select', placeholder: false, options: [{ value: 'standard', label: 'Unspecified' }, { value: 'shared', label: 'Shared' }, { value: 'special', label: 'Special/private' }], hidden: (x) => routes.find((route) => String(route.value) === String(x.route_id))?.vehicleType !== 'tricycle' },
-        { name: 'fare_type', label: 'Fare type', type: 'select', required: true, options: Object.entries(FARE_TYPES).map(([value, label]) => ({ value, label })) },
-        { name: 'amount_min', label: v.fare_type === 'range' ? 'Minimum amount (₱)' : 'Amount (₱)', type: 'number', step: '0.01', min: 0, hidden: (x) => x.fare_type === 'requires_confirmation' || !x.fare_type },
-        { name: 'amount_max', label: 'Maximum amount (₱)', type: 'number', step: '0.01', min: 0, hidden: (x) => x.fare_type !== 'range' },
-        { name: 'effective_date', label: 'Effective date', type: 'date' },
-        { name: 'source', label: 'Source', maxLength: 255, hint: 'e.g. LTFRB fare matrix, terminal posting, interview' },
-        { name: 'verification_status', label: 'Verification', type: 'select', placeholder: false, options: [{ value: 'unverified', label: 'Unverified' }, { value: 'verified', label: 'Verified' }, { value: 'demo', label: 'Demo' }] },
-        { name: 'verified_at', label: 'Verification date', type: 'date' },
-        { name: 'is_current', label: 'Publish as the current fare', type: 'checkbox', hidden: (x) => x.verification_status === 'unverified' || x.fare_type === 'requires_confirmation' },
-        { name: 'notes', label: 'Notes', maxLength: 255, span: 2 },
-      ]}
-      emptyForm={{ route_id: '', service_type: 'standard', passenger_category: 'regular', fare_type: '', amount_min: '', amount_max: '', effective_date: '', source: '', verification_status: 'unverified', verified_at: '', is_current: false, notes: '' }}
-      toForm={(f) => ({ id: f.id, route_id: f.route_id, service_type: f.service_type || 'standard', passenger_category: f.passenger_category, fare_type: f.fare_type, amount_min: f.amount_min ?? '', amount_max: f.amount_max ?? '',
-        effective_date: f.effective_date || '', source: f.source || '', verification_status: f.verification_status, verified_at: f.verified_at || '', is_current: f.is_current, notes: f.notes || '' })}
-      toPayload={({ id, ...v }) => cleanPayload({ ...v,
-        service_type: routes.find((route) => String(route.value) === String(v.route_id))?.vehicleType === 'tricycle' ? v.service_type : 'standard',
-        is_current: v.verification_status !== 'unverified' && v.fare_type !== 'requires_confirmation' && v.is_current,
-      }, ['route_id', 'amount_min', 'amount_max'])}
-    />
-  );
+  const opts=useApi('/admin/options'),o=opts.data || { routes:[],vehicleTypes:[],fareRules:[] };
+  const toPayload=({ id,vehicle_type_id,...v })=>cleanPayload({ ...v,service_type:v.fare_type==='special'?'special':v.service_type },['route_id','amount_min','amount_max','fare_rule_id','origin_stop_id','destination_stop_id']);
+  const routes=o.routes.map(r=>({ value:r.id,label:r.name }));
+  return <ResourceManager title="Fares" subtitle="Enter a confirmed fare, review its preview, then save. A source is optional." endpoint="/admin/fares" entityName="fare" createLabel="Add fare"
+    notice={<Alert tone="info" className="mb-4">Publishing replaces the previous fare for the same route, passenger category and service. Previous fares remain in history. No discounts or fare amounts are assumed.</Alert>}
+    filters={[{ name:'route_id',label:'Route',options:routes },{ name:'current',label:'State',options:[{ value:'true',label:'Published' },{ value:'false',label:'Draft or historical' }] }]}
+    columns={[
+      { key:'route_name',label:'Route',className:'min-w-[200px]',render:f=><strong>{f.route_name}</strong> },{ key:'fare',label:'Fare',className:'whitespace-nowrap',render:f=><div className="font-semibold text-maroon">{f.label}<p className="text-xs font-normal text-muted">{FARE_TYPES[f.fare_type]}</p></div> },
+      { key:'passenger_category',label:'Passenger',className:'whitespace-nowrap',render:f=>PASSENGER_CATEGORIES[f.passenger_category] },{ key:'effective_date',label:'Effective',className:'whitespace-nowrap',render:f=>formatDate(f.effective_date) },
+      { key:'is_current',label:'Status',className:'whitespace-nowrap',render:f=><Badge tone={f.is_current && f.public_ready?'success':f.is_current?'warning':'neutral'}>{f.is_current?(f.public_ready?'Published':'Review needed'):f.verification_status==='unverified'?'Draft':'Historical'}</Badge> },
+      { key:'source',label:'Official source',className:'min-w-[150px] max-w-[240px]',render:f=><span className="break-words text-xs">{f.source || 'Not provided'}</span> },
+    ]}
+    fields={v=> {
+      const selected=o.routes.find(r=>String(r.id)===String(v.route_id));
+      const type=o.vehicleTypes.find(t=>String(t.id)===String(v.vehicle_type_id))?.code;
+      return [
+        { name:'vehicle_type_id',label:'Transportation type',type:'select',required:true,options:o.vehicleTypes.map(t=>({ value:t.id,label:t.name })),disabled:Boolean(v.id),reset:['route_id','fare_rule_id','origin_stop_id','destination_stop_id'] },
+        { name:'route_id',label:'Route',type:'search',required:true,disabled:Boolean(v.id),options:o.routes.filter(r=>!type || r.vehicle_type===type).map(r=>({ value:r.id,label:r.name })),reset:['fare_rule_id','origin_stop_id','destination_stop_id'] },
+        { name:'fare_type',label:'Fare type',type:'select',required:true,options:Object.entries(FARE_TYPES).map(([value,label])=>({ value,label })) },
+        { name:'amount_min',label:v.fare_type==='range'?'Minimum amount (₱)':'Fare amount (₱)',type:'number',min:0,step:'0.01',hidden:x=>['distance','requires_confirmation'].includes(x.fare_type) },
+        { name:'amount_max',label:'Maximum amount (₱)',type:'number',min:0,step:'0.01',hidden:x=>x.fare_type!=='range' },
+        { name:'fare_rule_id',label:'Verified official tariff',type:'search',required:v.fare_type==='distance',options:(o.fareRules || []).filter(r=>!selected || r.vehicle_class.includes(selected.vehicle_type)).map(r=>({ value:r.id,label:`${r.document_title} · ${r.vehicle_class} · ${r.effective_from}` })),hidden:x=>x.fare_type!=='distance',hint:'Tariffs are reviewed in Advanced Research and Verification. No unverified rate is used.' },
+        { name:'effective_date',label:'Effective date',type:'date',required:true },{ name:'source',label:'Source or reference (optional)',maxLength:255,span:2,hint:'Optional source, such as a fare matrix or municipal order.' },
+        { name:'passenger_category',label:'Passenger category',type:'select',placeholder:false,additional:true,options:Object.entries(PASSENGER_CATEGORIES).map(([value,label])=>({ value,label })),hint:'Enter only a documented category fare. Discounts are never assumed.' },
+        { name:'service_type',label:'Tricycle service',type:'select',placeholder:false,additional:true,options:[{ value:'standard',label:'Ordinary service' },{ value:'shared',label:'Shared ride' },{ value:'special',label:'Special trip' }],hidden:()=>selected?.vehicle_type!=='tricycle' },
+        { name:'notes',label:'Remarks',maxLength:255,span:2,additional:true },
+      ];
+    }}
+    emptyForm={{ vehicle_type_id:'',route_id:'',passenger_category:'regular',service_type:'standard',fare_type:'fixed',amount_min:'',amount_max:'',fare_rule_id:'',origin_stop_id:'',destination_stop_id:'',effective_date:todayISO(),source:'',notes:'',accuracy_confirmed:false }}
+    toForm={f=>({ ...f,vehicle_type_id:o.vehicleTypes.find(t=>t.code===f.vehicle_type)?.id || '',amount_min:f.amount_min ?? '',amount_max:f.amount_max ?? '',fare_rule_id:f.fare_rule_id || '',origin_stop_id:f.origin_stop_id || '',destination_stop_id:f.destination_stop_id || '',accuracy_confirmed:false })}
+    toPayload={toPayload} renderFormDetails={form=><FarePreview form={form} toPayload={toPayload}/>}
+  />;
 }

@@ -1,113 +1,58 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { ExternalLink, Footprints, LocateFixed, Navigation } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ExternalLink, LocateFixed } from 'lucide-react';
 import api, { parseError } from '@/shared/services/api';
+import { useApi } from '@/shared/hooks/useApi';
 import { googleMapsDirectionsUrl } from '@/shared/components/maps/mapsLoader';
 import { Alert } from '@/shared/components/ui/Alert';
-import { Input } from '@/shared/components/ui/Input';
-import { Spinner } from '@/shared/components/ui/Spinner';
+import { Select } from '@/shared/components/ui/Select';
 import { validLocation, walkingDistance, walkingTime } from '../utils/directions';
+import AddressSearch from './AddressSearch';
 import WalkingDirectionsMap from './WalkingDirectionsMap';
-import MapView from '@/shared/components/maps/MapView';
-import { terminalMarker } from '../utils/terminalMarkers';
-
-export default function TerminalDirections({ terminal }) {
-  const destination = { lat: terminal.latitude, lng: terminal.longitude };
-  const verified = terminal.verification_status === 'verified' && terminal.coordinate_status === 'field_confirmed' && !terminal.is_demo && validLocation(destination);
-  const [start, setStart] = useState({ lat: '', lng: '' });
-  const [route, setRoute] = useState(null);
-  const [consent, setConsent] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [locating, setLocating] = useState(false);
-  const [message, setMessage] = useState('');
-  const [error, setError] = useState('');
-  const pending = useRef(null);
-  const sequence = useRef(0);
-  const alive = useRef(false);
-  const locationSequence = useRef(0);
-  useEffect(() => {
-    alive.current = true;
-    return () => { alive.current = false; pending.current?.abort(); locationSequence.current++; };
-  }, []);
-
-  const clearRoute = useCallback(() => {
-    sequence.current++; pending.current?.abort(); setBusy(false); setRoute(null); setError('');
-  }, []);
-  const chooseStart = useCallback((point) => {
-    locationSequence.current++; setLocating(false);
-    clearRoute(); setStart(point); setMessage('Starting point selected. Choose Show walking route to calculate directions.');
-  }, [clearRoute]);
-  const clearStart = () => {
-    clearRoute(); locationSequence.current++; setLocating(false); setStart({ lat: '', lng: '' }); setConsent(false); setMessage('');
-  };
-  const locate = () => {
-    if (!navigator.geolocation) { setError('Location sharing is unavailable in this browser. Choose a point on the map instead.'); return; }
-    setLocating(true); setError('');
-    const id = ++locationSequence.current;
-    navigator.geolocation.getCurrentPosition((position) => {
-      if (!alive.current || id !== locationSequence.current) return;
-      setLocating(false);
-      chooseStart({ lat: position.coords.latitude.toFixed(7), lng: position.coords.longitude.toFixed(7) });
-      setMessage(`Device location selected (approximately ±${Math.round(position.coords.accuracy)} m). Check the starting point before requesting directions.`);
-    }, (failure) => {
-      if (!alive.current || id !== locationSequence.current) return;
-      setLocating(false);
-      setError(failure.code === 1 ? 'Location permission was denied. You can choose a starting point on the map or enter coordinates instead.' : 'Your location could not be found. Choose a starting point on the map or enter coordinates.');
-    }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
-  };
-  const calculate = async () => {
-    if (!verified || !validLocation(start) || !consent || busy || !terminal.walking_directions_available) return;
-    clearRoute(); const id = ++sequence.current;
-    const controller = new AbortController(); pending.current = controller;
-    setBusy(true);
-    try {
-      const response = await api.post(`/terminals/${terminal.id}/directions`, {
-        latitude: Number(start.lat), longitude: Number(start.lng), routing_consent: true,
-      }, { signal: controller.signal });
-      if (alive.current && id === sequence.current) setRoute(response.data.data);
-    } catch (failure) {
-      if (alive.current && id === sequence.current && !controller.signal.aborted) setError(parseError(failure).message);
-    } finally { if (alive.current && id === sequence.current) setBusy(false); }
-  };
-  const origin = validLocation(start) ? start : null;
-  const googleUrl = verified ? googleMapsDirectionsUrl(origin, destination, 'walking') : null;
-
-  return (
-    <section id="terminal-directions" className="card scroll-mt-6 space-y-4 p-4 sm:p-5" aria-labelledby="walking-directions-title">
-      <div><h2 id="walking-directions-title" className="flex items-center gap-2 text-xl"><Footprints className="h-5 w-5 text-brand" /> Get directions to this terminal</h2>
-        <p className="mt-1 text-sm text-muted">Choose where you will start to see a walking route to the terminal entrance.</p></div>
-      {verified ? <WalkingDirectionsMap destination={destination} start={start} path={route?.path || []} onChooseStart={chooseStart} /> : <MapView markers={[terminalMarker({ ...terminal,vehicle_types:terminal.vehicle_types.map((type) => type.code) })]} />}
-      {!verified ? <Alert tone="warning">Directions will be available once this terminal has a verified, non-demo location. Check the address with terminal staff in the meantime.</Alert> : <>
-        <div className="flex flex-wrap items-center gap-2">
-          <button type="button" className="btn-secondary" onClick={locate} disabled={locating}><LocateFixed className="h-4 w-4" /> {locating ? 'Finding your location…' : 'Use my current location'}</button>
-          <span className="text-xs text-muted">or click the map to choose a starting point.</span>
-          {origin && <button type="button" className="btn-ghost btn-sm" onClick={clearStart}>Clear starting point</button>}
-        </div>
-        <details><summary className="cursor-pointer text-sm font-semibold text-brand">Enter starting coordinates manually</summary>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            <Input label="Starting latitude" type="number" step="any" min={-90} max={90} value={start.lat} onChange={(event) => chooseStart({ ...start, lat: event.target.value })} />
-            <Input label="Starting longitude" type="number" step="any" min={-180} max={180} value={start.lng} onChange={(event) => chooseStart({ ...start, lng: event.target.value })} />
-          </div>
-        </details>
-        {message && <p role="status" className="text-xs text-muted">{message}</p>}
-        {terminal.walking_directions_available ? <>
-          <label className="flex items-start gap-2 text-xs text-muted">
-            <input type="checkbox" className="mt-0.5 rounded text-brand" checked={consent} onChange={(event) => { setConsent(event.target.checked); if (!event.target.checked) clearRoute(); }} />
-            Share my selected starting point with openrouteservice to calculate this walking route. NaicGo does not save this location.
-          </label>
-          <button type="button" className="btn-primary" disabled={!origin || !consent || busy || locating} onClick={calculate}>
-            {busy ? <Spinner className="h-4 w-4 text-white" /> : <Navigation className="h-4 w-4" />}{busy ? 'Finding a walking route…' : 'Show walking route'}
-          </button>
-        </> : <Alert tone="info">In-app walking routes are not enabled yet. You can use Open in Google Maps below for navigation.</Alert>}
-        {error && <Alert tone="danger">{error}</Alert>}
-        {route && <div className="space-y-3 rounded-xl bg-success-50 p-4" aria-live="polite">
-          <h3 className="text-base">{walkingDistance(route.distance_metres)} · About {walkingTime(route.duration_seconds)} walking</h3>
-          <p className="text-xs text-muted">Estimated walking time, without live traffic or guaranteed arrival times. Check street access and conditions as you go.</p>
-          {route.steps.length > 0 && <ol className="list-decimal space-y-2 pl-5 text-sm">{route.steps.map((step, index) => <li key={index}>{step.instruction} <span className="text-xs text-muted">({walkingDistance(step.distance_metres)})</span></li>)}</ol>}
-          <p className="text-xs text-muted">Route: <a className="link" href="https://openrouteservice.org/" target="_blank" rel="noopener noreferrer">© openrouteservice</a> · <a className="link" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></p>
-        </div>}
-        <a className="btn-secondary inline-flex" href={googleUrl} target="_blank" rel="noopener noreferrer"><ExternalLink className="h-4 w-4" /> Open in Google Maps</a>
-        <p className="text-xs text-muted">Google Maps opens separately. If no starting point is selected, it asks for one. This is a walking route to the terminal, not a jeepney, bus, or tricycle service route.</p>
-      </>}
-    </section>
-  );
+export default function TerminalDirections({terminal}) {
+ const destination={lat:terminal.latitude,lng:terminal.longitude};
+ const [profile,setProfile]=useState('walking');
+ const [start,setStart]=useState({lat:'',lng:''}),[route,setRoute]=useState(null),[error,setError]=useState(''),[locating,setLocating]=useState(false),[busy,setBusy]=useState(false),[retry,setRetry]=useState(0);
+ const alive=useRef(false),locationRequest=useRef(0);
+ const terminals=useApi('/terminals',{map:'1'});
+ const choose=point=>{locationRequest.current++;setLocating(false);setStart(point);setRoute(null);setError('');};
+ const locate=()=>{
+  if(!navigator.geolocation){setError('Location access is unavailable. Search or select your starting point on the map.');return;}
+  const id=++locationRequest.current;setLocating(true);setError('');
+  navigator.geolocation.getCurrentPosition(position=>{if(alive.current && locationRequest.current===id)choose({lat:position.coords.latitude,lng:position.coords.longitude});},failure=>{
+   if(alive.current && locationRequest.current===id){setLocating(false);setError(failure.code===1?'Location permission denied. Search, select a terminal or click the map to choose your starting point.':'Your location is unavailable. Select a starting point manually.');}
+  },{enableHighAccuracy:true,timeout:10000,maximumAge:0});
+ };
+ useEffect(()=>{alive.current=true;if(new URLSearchParams(window.location.search).get('directions')==='1')locate();return()=>{alive.current=false;locationRequest.current++;};},[]);
+ useEffect(()=>{
+  const controller=new AbortController();setRoute(null);setError('');
+  if(!validLocation(start) || !validLocation(destination))return()=>controller.abort();
+  const timer=setTimeout(async()=>{
+   setBusy(true);
+   try{const response=await api.post(`/terminals/${terminal.id}/directions`,{latitude:Number(start.lat),longitude:Number(start.lng),profile,routing_consent:true},{signal:controller.signal,timeout:45000});if(!controller.signal.aborted)setRoute(response.data.data);}
+   catch(e){if(!controller.signal.aborted)setError(parseError(e).message);}
+   finally{if(!controller.signal.aborted)setBusy(false);}
+  },400);
+  return()=>{clearTimeout(timer);controller.abort();setBusy(false);};
+ },[start.lat,start.lng,profile,terminal.id,terminal.latitude,terminal.longitude,retry]);
+ const vehicleType=terminal.vehicle_types?.map(t=>typeof t==='string'?t:t.code)[0] || 'bus';
+ const modeLabel=profile==='driving'?'driving':'walking';
+ return <section id="terminal-directions" className="card scroll-mt-6 space-y-4 p-4 sm:p-5" aria-label="Directions to terminal">
+  <div className="flex flex-wrap items-center justify-between gap-2">
+   <h2 className="text-xl">Get Directions</h2>
+   <div className="flex rounded-xl border border-black/10 p-1" role="group" aria-label="Travel mode">
+    <button type="button" className={`btn-sm btn ${profile==='walking'?'bg-maroon text-white':'text-ink'}`} aria-pressed={profile==='walking'} onClick={()=>setProfile('walking')}>Walking</button>
+    <button type="button" className={`btn-sm btn ${profile==='driving'?'bg-maroon text-white':'text-ink'}`} aria-pressed={profile==='driving'} onClick={()=>setProfile('driving')}>Vehicle / Driving</button>
+   </div>
+  </div>
+  <p className="text-sm text-muted">Road-following {modeLabel} directions to {terminal.name}. Choose a starting point to calculate automatically. The selected starting point is sent to the routing provider.</p>
+  <WalkingDirectionsMap destination={destination} start={start} path={route?.path || []} vehicleType={vehicleType} profile={profile} onChooseStart={choose}/>
+  <button type="button" className="btn-primary" disabled={locating} onClick={locate}><LocateFixed className="h-4 w-4"/>{locating?'Finding your location…':'Use my current location'}</button>
+  <AddressSearch publicMode geocodingAvailable={Boolean(terminal.geocoding_available)} onSelect={r=>choose({lat:r.latitude,lng:r.longitude})}/>
+  <Select label="Start from an existing terminal" value="" onChange={e=>{const t=terminals.data?.find(t=>String(t.id)===e.target.value);if(t)choose({lat:t.latitude,lng:t.longitude});}}><option value="">Choose a terminal…</option>{(terminals.data || []).filter(t=>t.id!==terminal.id).map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</Select>
+  <p className="text-xs text-muted">You can also click the map or drag the green starting-point pin to adjust your start location.</p>
+  {busy && <p role="status">Calculating {modeLabel} directions…</p>}
+  {error && <Alert tone="warning">{error} <button type="button" className="link" onClick={()=>setRetry(n=>n+1)}>Retry directions</button></Alert>}
+  {route && <div className="space-y-2 rounded-xl bg-warm p-4" aria-live="polite"><h3>{walkingDistance(route.distance_metres)} · About {walkingTime(route.duration_seconds)} {route.profile==='driving'?'driving':'walking'}</h3><p className="text-xs">{route.profile==='driving'?'Vehicle driving estimate from the routing service. Traffic and local stops may add time.':'Walking estimate from the routing service.'}</p>{route.steps?.length>0 && <ol className="list-decimal space-y-2 pl-5 text-sm">{route.steps.map((s,i)=><li key={i}>{s.instruction}</li>)}</ol>}<p className="text-xs">{route.attribution}</p></div>}
+  <a className="btn-secondary" href={googleMapsDirectionsUrl(validLocation(start)?start:null,destination,profile)} target="_blank" rel="noopener noreferrer"><ExternalLink className="h-4 w-4"/>Open external navigation</a>
+ </section>;
 }

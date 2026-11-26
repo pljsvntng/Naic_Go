@@ -7,7 +7,7 @@
   body { @apply bg-warm text-ink font-sans; line-height: 1.6; }
   #root { min-height: 100dvh; }
   :where(.grid, .flex) > * { min-width: 0; }
-  :where(h1, h2, h3, h4, p, dd, td, a) { overflow-wrap: anywhere; }
+  :where(h1, h2, h3, h4, p, dd, a) { overflow-wrap: break-word; }
   button, input, select, textarea { touch-action: manipulation; }
   button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
   button:not(:disabled), select { cursor: pointer; }
@@ -33,10 +33,12 @@
   .input { @apply min-h-11 w-full min-w-0 max-w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-muted shadow-sm transition focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:bg-black/5; }
   .input-error { @apply border-accent focus:border-accent focus:ring-accent/20; }
   .label { @apply mb-1.5 block text-sm font-semibold text-ink; }
-  .table-base { @apply min-w-full divide-y divide-black/5 text-sm; }
+  .table-base { @apply w-full min-w-full divide-y divide-black/5 text-sm; }
   .table-base th { @apply whitespace-nowrap bg-warm px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted; }
-  .table-base td { @apply px-4 py-3 align-top; }
-  .table-base tbody tr { @apply transition-colors hover:bg-warm; }
+  .table-base td { @apply px-4 py-3.5 align-middle; overflow-wrap: break-word; word-break: normal; }
+  .table-base tbody tr { @apply transition-colors hover:bg-warm/70; }
+  .table-base .btn-sm { @apply min-h-[34px] px-2.5 py-1.5 text-xs whitespace-nowrap; }
+  .table-base .input { @apply min-h-[34px] px-2.5 py-1 text-xs; }
   .link { @apply font-semibold text-brand underline-offset-4 hover:underline; }
   .eyebrow { @apply text-xs font-bold uppercase tracking-[0.16em] text-maroon; }
   .icon-button { @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg hover:bg-black/5; }
@@ -68,6 +70,5 @@
 .leaflet-container a.leaflet-popup-close-button { width: 44px; height: 44px; line-height: 44px; }
 .leaflet-popup-content-wrapper { border-radius: 12px; }
 .transport-map-pin { background: none; border: none; }
-.leaflet-marker-icon.transport-map-cluster { @apply flex items-center justify-center rounded-full border-2 border-white bg-maroon text-sm font-bold text-white shadow-lg; }
 .skeleton { background: linear-gradient(90deg, #f1eeec 25%, #e8e3e0 37%, #f1eeec 63%); background-size: 400% 100%; animation: skel 1.4s ease infinite; }
 @keyframes skel { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }

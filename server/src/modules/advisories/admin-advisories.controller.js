@@ -1,11 +1,42 @@
-const { query } = require('../../config/db');
+const { query, transaction } = require('../../config/db');
 const { ApiError, asyncHandler, ok, created, paginate, pageMeta, likeTerm } = require('../../shared/utils/http');
 const { audit } = require('../../shared/utils/audit');
+const { PUBLICATION_FIELDS, publicationIntent, publicationMetadata } = require('../../shared/utils/publication');
 
 /* ============================ Road obstructions ========================== */
 
 const OBSTRUCTION_FIELDS = ['title', 'location_description', 'latitude', 'longitude', 'description', 'affected_route_id',
-  'reported_at', 'verification_status', 'resolution_status', 'is_published', 'admin_notes'];
+  'category', 'reported_at', 'starts_at', 'expires_at', 'verification_status', 'resolution_status', 'is_published', 'admin_notes', ...PUBLICATION_FIELDS];
+
+exports.resolveObstruction = asyncHandler(async (req,res) => {
+  const result=await query("UPDATE road_obstruction_reports SET resolution_status='resolved',updated_by=? WHERE id=?",[req.user.id,req.params.id]);
+  if(!result.affectedRows)throw ApiError.notFound('Advisory not found.');
+  await audit(req,'obstruction.resolved','road_obstruction',req.params.id);
+  ok(res,{ id:Number(req.params.id),resolution_status:'resolved' });
+});
+
+function prepareAdvisory(body,before,userId) {
+  const b = { ...body };
+  const action = publicationIntent(body);
+  if (action) { b.is_published=action==='publish'; b.verification_status=action==='publish'?'verified':'pending'; }
+  Object.assign(b,publicationMetadata(before,userId,b.is_published===true));
+  if ((b.latitude == null) !== (b.longitude == null)) throw ApiError.badRequest('Select a location on the map or leave both coordinates empty.');
+  return b;
+}
+
+async function saveAlternative(b,conn) {
+  if (!b.alternative_route_id) return;
+  if (!b.affected_route_id || Number(b.affected_route_id) === Number(b.alternative_route_id)) throw ApiError.badRequest('Choose a different alternative route and its affected route.');
+  const [alternative] = await query("SELECT id FROM routes WHERE id=? AND status='active' AND verification_status='verified'",[b.alternative_route_id],conn);
+  if (!alternative) throw ApiError.badRequest('Select a published, confirmed alternative route.');
+  await query('INSERT IGNORE INTO route_alternatives (route_id,alternative_route_id) VALUES (?,?)',[b.affected_route_id,b.alternative_route_id],conn);
+}
+
+function normalizeDateTime(val) {
+  if (!val) return null;
+  const s = String(val).trim();
+  return s.includes('T') ? s.slice(0, 19).replace('T', ' ') : s;
+}
 
 function pickFields(b, keys) {
   const cols = []; const vals = [];
@@ -34,32 +65,47 @@ function checkPublishable(b, current = {}) {
   const verification = b.verification_status ?? current.verification_status ?? 'pending';
   const published = b.is_published ?? Boolean(current.is_published);
   if (published && verification !== 'verified') throw ApiError.badRequest('Only verified obstruction reports can be published.');
+  const startsAt = b.starts_at !== undefined ? b.starts_at : current.starts_at;
+  const expiresAt = b.expires_at !== undefined ? b.expires_at : current.expires_at;
+  if (startsAt && expiresAt && new Date(expiresAt) <= new Date(startsAt)) {
+    throw ApiError.badRequest('Expiration date must be after the start date.');
+  }
 }
 
 exports.createObstruction = asyncHandler(async (req, res) => {
-  const b = { ...req.body };
+  const b = prepareAdvisory(req.body,null,req.user.id);
   if (!b.reported_at) delete b.reported_at; // column default handled below
-  if (b.reported_at && b.reported_at.includes('T')) b.reported_at = b.reported_at.slice(0, 19).replace('T', ' ');
+  if (b.reported_at) b.reported_at = normalizeDateTime(b.reported_at);
+  if (b.starts_at !== undefined) b.starts_at = normalizeDateTime(b.starts_at);
+  if (b.expires_at !== undefined) b.expires_at = normalizeDateTime(b.expires_at);
   checkPublishable(b);
   const { cols, vals } = pickFields(b, OBSTRUCTION_FIELDS);
   if (!b.reported_at) cols.push('reported_at = NOW()');
   cols.push('reported_by = ?', 'reviewed_by = ?'); vals.push(req.user.id, req.user.id);
-  const r = await query(`INSERT INTO road_obstruction_reports SET ${cols.join(', ')}`, vals);
-  await audit(req, 'obstruction.created', 'road_obstruction', r.insertId, { title: b.title, published: b.is_published });
+  const r = await transaction(async conn => {
+    const result = await query(`INSERT INTO road_obstruction_reports SET ${cols.join(', ')}`, vals,conn);
+    await saveAlternative(b,conn); return result;
+  });
+  await audit(req, 'obstruction.created', 'road_obstruction', r.insertId, { title: b.title, category: b.category || 'other', published: b.is_published });
   created(res, { id: r.insertId });
 });
 
 exports.updateObstruction = asyncHandler(async (req, res) => {
   const [o] = await query('SELECT * FROM road_obstruction_reports WHERE id = ?', [req.params.id]);
   if (!o) throw ApiError.notFound('Obstruction report not found.');
-  const b = { ...req.body };
+  const b = prepareAdvisory(req.body,o,req.user.id);
   if (!b.reported_at) delete b.reported_at;
-  if (b.reported_at && b.reported_at.includes('T')) b.reported_at = b.reported_at.slice(0, 19).replace('T', ' ');
+  if (b.reported_at) b.reported_at = normalizeDateTime(b.reported_at);
+  if (b.starts_at !== undefined) b.starts_at = normalizeDateTime(b.starts_at);
+  if (b.expires_at !== undefined) b.expires_at = normalizeDateTime(b.expires_at);
   if (b.verification_status === 'rejected') b.is_published = false;
   checkPublishable(b, o);
   const { cols, vals } = pickFields(b, OBSTRUCTION_FIELDS);
   cols.push('reviewed_by = ?'); vals.push(req.user.id);
-  await query(`UPDATE road_obstruction_reports SET ${cols.join(', ')} WHERE id = ?`, [...vals, o.id]);
+  await transaction(async conn => {
+    await query(`UPDATE road_obstruction_reports SET ${cols.join(', ')} WHERE id = ?`, [...vals, o.id],conn);
+    await saveAlternative(b,conn);
+  });
   await audit(req, 'obstruction.updated', 'road_obstruction', o.id,
     { before: { verification: o.verification_status, resolution: o.resolution_status, published: o.is_published }, changes: b });
   ok(res, { id: o.id });

@@ -1,164 +1,120 @@
-import { useCallback, useId, useState } from 'react';
+import { useCallback, useId, useRef, useState } from 'react';
 import { useApi } from '@/shared/hooks/useApi';
 import { useDebounce } from '@/shared/hooks/useDebounce';
 import { useForm } from '@/shared/hooks/useForm';
-import { parseError } from '@/shared/services/api';
+
+import api, { parseError } from '@/shared/services/api';
 import { Modal } from '@/shared/components/ui/Modal';
 import { Alert } from '@/shared/components/ui/Alert';
 import { Input } from '@/shared/components/ui/Input';
 import { Select } from '@/shared/components/ui/Select';
 import { Textarea } from '@/shared/components/ui/Textarea';
-import { Spinner } from '@/shared/components/ui/Spinner';
+
 import { OPERATING_DAYS, hasCoordinates } from '../utils/terminalForm';
 import TerminalLocationPicker from './TerminalLocationPicker';
-import ResearchAutofill from './ResearchAutofill';
-import TerminalResearchFields from './TerminalResearchFields';
+import AddressSearch from './AddressSearch';
 
-export default function TerminalEditor({ initial, record, vehicleTypes, barangays, operators = [], onClose, onSubmit }) {
-  const { values, setValues, errors, setErrors } = useForm(initial);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(null);
-  const [addressSearch,setAddressSearch]=useState('');
-  const searchedAddress=useDebounce(addressSearch,300);
-  const addressResults=useApi('/admin/terminals',{q:searchedAddress},{skip:searchedAddress.length<3});
-  const formId = useId();
-  const barangaysId = useId();
-  const queryKey = JSON.stringify({ name: values.name.trim(),
-    ...(hasCoordinates(values.latitude, values.longitude) ? { latitude: values.latitude, longitude: values.longitude } : {}),
-    ...(record ? { exclude_id: record.id } : {}),
-  });
-  const debouncedKey = useDebounce(queryKey, 350);
-  const canCheck = values.name.trim().length >= 3 || hasCoordinates(values.latitude, values.longitude);
-  const duplicates = useApi('/admin/terminals/duplicates', JSON.parse(debouncedKey), { skip: !canCheck });
-  const checking = canCheck && (queryKey !== debouncedKey || duplicates.loading);
-  const matches = duplicates.data?.matches || [];
-  const outsideNaic = !checking && duplicates.data?.inside_naic === false;
-  const exactDuplicate = matches.some((match) => match.exact_name);
+export default function TerminalEditor({ initial, record, vehicleTypes, barangays, operators = [], geocodingAvailable = false, onClose, onSubmit }) {
+  const { values,setValues,errors,setErrors } = useForm({ ...initial,accuracy_confirmed:false });
 
-  const change = (name, value) => {
-    setValues((previous) => {
-      const next = { ...previous, [name]: value };
-      if (['name', 'latitude', 'longitude'].includes(name)) next.duplicates_confirmed = false;
-      if (['latitude','longitude','address','name','barangay'].includes(name) && value !== previous[name]) {
-        next.research = { ...previous.research, ...(previous.research.coordinate_status === 'field_confirmed' && ['latitude','longitude'].includes(name) ? { coordinate_status:'map_supported' } : {}) };
+  const [busy,setBusy] = useState(false), [error,setError] = useState(null), [locationMessage,setLocationMessage] = useState('');
+  const [detectedArea,setDetectedArea] = useState({ municipality:'Naic', province:'Cavite' });
+  const saving = useRef(false), locationRequest=useRef(0);
+  const formId=useId(), barangaysId=useId();
+  const queryKey=JSON.stringify({ name:values.name.trim(), ...(hasCoordinates(values.latitude,values.longitude)?{ latitude:values.latitude,longitude:values.longitude }:{}), ...(record?{ exclude_id:record.id }:{}) });
+  const debounced=useDebounce(queryKey,350);
+  const canCheck=values.name.trim().length>=3 || hasCoordinates(values.latitude,values.longitude);
+  const duplicates=useApi('/admin/terminals/duplicates',JSON.parse(debounced),{ skip:!canCheck });
+  const checking=canCheck && (queryKey!==debounced || duplicates.loading);
+  const matches=duplicates.data?.matches || [], exact=matches.some(m=>m.exact_name);
+  const outside=!checking && duplicates.data?.inside_naic===false;
+  const change=(name,value)=> { setValues(v=>({ ...v,[name]:value,accuracy_confirmed:false,...(['name','latitude','longitude'].includes(name)?{ duplicates_confirmed:false }:{}) }));setErrors(e=>({ ...e,[name]:undefined })); };
+  const field=name=>({ value:values[name],error:errors[name],onChange:e=>change(name,e.target.value),disabled:busy });
+  const selectLocation=useCallback(async (latitude,longitude,opts={})=> {
+    const id=++locationRequest.current;
+    setValues(v=>({ ...v,latitude,longitude,duplicates_confirmed:false,accuracy_confirmed:false }));
+    setErrors(e=>({ ...e,latitude:undefined,longitude:undefined }));
+    if (!geocodingAvailable || opts.skipReverse) return;
+    setLocationMessage('Looking up location details for the selected pin…');
+    try {
+      const response=await api.get('/admin/locations/reverse',{ params:{ latitude,longitude } });
+      if (id!==locationRequest.current || saving.current) return;
+      const found=response.data.data[0];
+      if(found) {
+        setValues(v=>({ ...v,
+          address:found.address || v.address || '',
+          barangay:found.barangay || v.barangay || '',
+          research:{ ...v.research, road_name:found.road_name || v.research?.road_name || '', landmark:found.landmark || v.research?.landmark || '' } }));
+        setDetectedArea({ municipality:found.municipality || 'Naic', province:found.province || 'Cavite' });
       }
-      if (['latitude', 'longitude', 'address', 'name', 'barangay'].includes(name) && value !== previous[name] && previous.verification_status === 'verified') {
-        next.verification_status = 'unverified'; next.verified_at = '';
-      }
-      return next;
-    });
-    setErrors((previous) => ({ ...previous, [name]: undefined }));
+      setLocationMessage(found?'Location details populated automatically. Review below or drag the pin to fine-tune.':'No street address returned; you may enter details manually.');
+    } catch(failure) { if(id===locationRequest.current)setLocationMessage(parseError(failure).message); }
+  },[setValues,setErrors,geocodingAvailable]);
+  const close=()=> { if(saving.current)return; if(JSON.stringify({ ...values,accuracy_confirmed:undefined })!==JSON.stringify({ ...initial,accuracy_confirmed:undefined }) && !window.confirm('Discard your unsaved terminal changes?'))return;onClose(); };
+  const submit=async event=> {
+    event.preventDefault(); if(saving.current || checking || exact || outside)return;
+    const action=values.status==='active'?'publish':'inactive';
+    const local={};
+    if(!values.vehicle_type_ids.length)local.vehicle_type_ids='Select at least one transportation type.';
+    if(action==='publish' && !hasCoordinates(values.latitude,values.longitude))local.latitude='Select the terminal location on the map.';
+    if(matches.length && !values.duplicates_confirmed)local.duplicates_confirmed='Confirm this is a separate terminal.';
+    if(Object.keys(local).length){setErrors(local);return;}
+    saving.current=true;setBusy(true);setError(null);locationRequest.current++;
+    try { await onSubmit({ ...values,publication_action:action }); }
+    catch(failure){const p=parseError(failure);setErrors(p.fieldErrors);setError(p.message);if(p.status===409)duplicates.reload();}
+    finally{saving.current=false;setBusy(false);}
   };
-  const field = (name) => ({ value: values[name], error: errors[name], onChange: (event) => change(name, event.target.value), disabled: busy });
-  const selectLocation = useCallback((latitude, longitude) => {
-    setValues((previous) => ({ ...previous, latitude, longitude, duplicates_confirmed: false,
-      research: { ...previous.research, coordinate_status: previous.research.coordinate_status === 'field_confirmed' ? 'map_supported' : previous.research.coordinate_status },
-      ...(previous.verification_status === 'verified' ? { verification_status: 'unverified', verified_at: '' } : {}),
-    }));
-    setErrors((previous) => ({ ...previous, latitude: undefined, longitude: undefined }));
-  }, [setValues, setErrors]);
-  const toggle = (name, value, checked) => change(name, checked ? [...values[name], value] : values[name].filter((item) => item !== value));
-  const submit = async (event) => {
-    event.preventDefault();
-    if (checking || busy || exactDuplicate || outsideNaic || (canCheck && duplicates.error)) return;
-    if (matches.length && !values.duplicates_confirmed) { setErrors({ duplicates_confirmed: 'Review the possible duplicates before saving.' }); return; }
-    if (values.verification_status === 'verified' && (!hasCoordinates(values.latitude, values.longitude) || !values.verified_at || values.verification_source.trim().length < 3)) {
-      setError('Verified terminals need coordinates, a verification date, and a verification source.'); return;
-    }
-    setBusy(true); setError(null);
-    try { await onSubmit(values); }
-    catch (failure) {
-      const parsed = parseError(failure); setErrors(parsed.fieldErrors); setError(parsed.message);
-      if (parsed.status === 409) duplicates.reload();
-    } finally { setBusy(false); }
-  };
-  const close = useCallback(() => { if (!busy) onClose(); }, [busy, onClose]);
-  const blocked = busy || checking || exactDuplicate || outsideNaic || (canCheck && Boolean(duplicates.error));
-
-  return (
-    <Modal open onClose={close} title={record ? 'Edit terminal' : 'Add terminal'} size="xl" footer={<>
-      <button type="button" className="btn-ghost" onClick={close} disabled={busy}>Cancel</button>
-      <button type="submit" className="btn-primary" form={formId} disabled={blocked}>
-        {busy && <Spinner className="h-4 w-4 text-white" />}
-        {checking ? 'Checking duplicates…' : values.verification_status === 'unverified' ? 'Save as unverified' : 'Save terminal'}
-      </button>
-    </>}>
-      <form id={formId} onSubmit={submit} className="space-y-6">
-        {error && <Alert tone="danger">{error}</Alert>}
-        <fieldset disabled={busy} className="grid gap-4 sm:grid-cols-2">
-          <legend className="mb-3 text-base font-bold">Terminal details</legend>
-          <Input label="Terminal name" className="sm:col-span-2" required maxLength={150} minLength={3} {...field('name')} />
-          <Input label="Address / documented location" className="sm:col-span-2" required maxLength={255} minLength={3} {...field('address')} />
-          <Input label="Barangay" list={barangaysId} maxLength={100} hint="Choose a recorded barangay or enter a new one. Suggestions are not an official barangay list." {...field('barangay')} />
-          <datalist id={barangaysId}>{barangays.map((name) => <option key={name} value={name} />)}</datalist>
-          <Select label="Status" {...field('status')}><option value="active">Active</option><option value="inactive">Inactive</option><option value="unknown">Unknown</option><option value="archived">Archived</option></Select>
-          <fieldset className="sm:col-span-2">
-            <legend className="label">Supported vehicle types</legend>
-            <div className="flex flex-wrap gap-4">{vehicleTypes.map((type) => <label key={type.id} className="flex items-center gap-2 text-sm">
-              <input type="checkbox" className="rounded text-brand" checked={values.vehicle_type_ids.includes(type.id)} onChange={(event) => toggle('vehicle_type_ids', type.id, event.target.checked)} />{type.name}
-            </label>)}</div>
-            {errors.vehicle_type_ids && <p className="mt-1 text-xs text-accent" role="alert">{errors.vehicle_type_ids}</p>}
-          </fieldset>
-        </fieldset>
-
-        <section><Input label="Search documented terminal addresses" value={addressSearch} onChange={e=>setAddressSearch(e.target.value)} hint="Search saved names, addresses and landmarks. New addresses still need a confirmed map pin; this does not geocode an approximate boarding location."/>
-          {searchedAddress.length>=3 && <ul>{(addressResults.data||[]).map(t=><li key={t.id}><button type="button" className="btn-secondary my-1 text-left" disabled={t.latitude==null||t.longitude==null} onClick={()=>selectLocation(t.latitude,t.longitude)}>{t.name} · {t.address}{t.latitude==null?' · Location unknown':''}</button></li>)}</ul>}</section>
-        <ResearchAutofill values={values} setValues={setValues} record={record}/>
-        <TerminalLocationPicker latitude={values.latitude} longitude={values.longitude} onChange={selectLocation} disabled={busy} />
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Input label="Latitude" type="number" min={-90} max={90} step="any" placeholder="e.g. 14.3186" {...field('latitude')} />
-          <Input label="Longitude" type="number" min={-180} max={180} step="any" placeholder="e.g. 120.7660" {...field('longitude')} />
+  const blocked=busy || checking || exact || outside;
+  return <Modal open onClose={close} title={record?'Edit terminal':'Add terminal'} size="xl" footer={<>
+    <button type="button" className="btn-ghost" onClick={close} disabled={busy}>Cancel</button>
+    <button type="submit" form={formId} value="publish" className="btn-primary" disabled={blocked}>{busy?'Saving…':'Save Terminal'}</button>
+  </>}>
+    <form id={formId} onSubmit={submit} className="space-y-5">
+      {error && <Alert tone="danger">{error}</Alert>}
+      <fieldset disabled={busy} className="grid gap-4 sm:grid-cols-2"><legend className="mb-3 font-bold">Basic Information</legend>
+        <Input label="Terminal name" required minLength={3} maxLength={150} {...field('name')} />
+        <Input label="Address or location (optional)" maxLength={255} {...field('address')} />
+        <fieldset className="sm:col-span-2"><legend className="label">Transportation type *</legend><div className="flex flex-wrap gap-4">{vehicleTypes.map(t=><label key={t.id} className="flex items-center gap-2 text-sm"><input type="checkbox" checked={values.vehicle_type_ids.includes(t.id)} onChange={e=>change('vehicle_type_ids',e.target.checked?[...values.vehicle_type_ids,t.id]:values.vehicle_type_ids.filter(id=>id!==t.id))} />{t.name}</label>)}</div>{errors.vehicle_type_ids && <p role="alert" className="text-sm text-accent">{errors.vehicle_type_ids}</p>}</fieldset>
+      </fieldset>
+      <AddressSearch geocodingAvailable={geocodingAvailable} disabled={busy} onSelect={r=> {
+        if(r.address || r.barangay || r.road_name || r.landmark) {
+          setValues(v=>({ ...v, address:r.address || v.address, barangay:r.barangay || v.barangay,
+            research:{ ...v.research, road_name:r.road_name || v.research?.road_name || '', landmark:r.landmark || v.research?.landmark || '' } }));
+        }
+        if(r.municipality || r.province) setDetectedArea({ municipality:r.municipality || 'Naic', province:r.province || 'Cavite' });
+        selectLocation(r.latitude,r.longitude,{ skipReverse:Boolean(r.address && (r.barangay || r.road_name)) });
+      }} />
+      <TerminalLocationPicker vehicleType={vehicleTypes.find(t=>t.id===values.vehicle_type_ids[0])?.code || 'bus'} latitude={values.latitude} longitude={values.longitude} onChange={selectLocation} disabled={busy} />
+      {locationMessage && <p role="status" className="text-xs text-muted">{locationMessage}</p>}
+      {errors.latitude && <Alert tone="danger">{errors.latitude}</Alert>}
+      {outside && <Alert tone="danger">Choose a terminal location inside Naic.</Alert>}
+      <section className="rounded-xl border border-black/10 bg-warm/60 p-4" aria-label="Detected location details">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-sm font-bold">Location Details (auto-populated from pin, editable)</h3>
+          <span className="text-xs text-muted">
+            {hasCoordinates(values.latitude,values.longitude) ? `${Number(values.latitude).toFixed(6)}, ${Number(values.longitude).toFixed(6)} · ` : ''}
+            {detectedArea.municipality || 'Naic'}, {detectedArea.province || 'Cavite'}
+          </span>
         </div>
-
-        {outsideNaic && <Alert tone="danger">The pin is outside the mapped Naic municipal boundary.</Alert>}
-        {hasCoordinates(values.latitude, values.longitude) && <p className="text-xs text-muted">Coordinates are stored to seven decimal places. Actual accuracy depends on the source and field evidence.</p>}
-        <div aria-live="polite">
-          {duplicates.error && canCheck && <Alert tone="danger" title="Duplicate check unavailable">{duplicates.error.message} <button type="button" className="link" onClick={duplicates.reload}>Retry</button></Alert>}
-          {!checking && matches.length > 0 && <Alert tone={exactDuplicate ? 'danger' : 'warning'} title={exactDuplicate ? 'This terminal name already exists' : 'Review similar or nearby terminals'}>
-            <ul className="mt-2 space-y-2">{matches.map((match) => <li key={match.id}>
-              <strong>{match.name}</strong> <span className="text-xs">(#{match.id}, {match.status})</span>
-              <p className="text-xs">{match.address} · {match.reasons.join('; ')}{match.distance_metres !== null ? ` (${match.distance_metres} m)` : ''}</p>
-            </li>)}</ul>
-            {exactDuplicate ? <p className="mt-3">Edit the existing record instead of adding it again.</p> : <label className="mt-3 flex items-start gap-2">
-              <input type="checkbox" className="mt-1 rounded text-brand" checked={values.duplicates_confirmed} disabled={busy} onChange={(event) => change('duplicates_confirmed', event.target.checked)} />
-              I reviewed these records and this is a separate terminal.
-            </label>}
-          </Alert>}
-          {errors.duplicates_confirmed && <p className="mt-1 text-xs text-accent" role="alert">{errors.duplicates_confirmed}</p>}
+        <div className="grid gap-3 sm:grid-cols-3">
+          <Input label="Barangay (optional)" list={barangaysId} maxLength={100} {...field('barangay')} /><datalist id={barangaysId}>{barangays.map(b=><option key={b} value={b}/>)}</datalist>
+          <Input label="Road or street (optional)" maxLength={150} value={values.research?.road_name || ''} disabled={busy} onChange={e=>setValues(v=>({...v,research:{...v.research,road_name:e.target.value}}))}/>
+          <Input label="Nearby landmark (optional)" maxLength={255} value={values.research?.landmark || ''} disabled={busy} onChange={e=>setValues(v=>({...v,research:{...v.research,landmark:e.target.value}}))}/>
         </div>
-
-        <fieldset disabled={busy} className="space-y-3 border-t border-black/10 pt-5">
-          <legend className="text-base font-bold">Operating hours</legend>
-          <Select label="How should hours be recorded?" {...field('hours_mode')}>
-            <option value="unknown">Not documented yet</option><option value="schedule">Set operating days and times</option><option value="text">Custom / existing description</option>
-          </Select>
-          {values.hours_mode === 'schedule' && <>
-            <fieldset><legend className="label">Operating days</legend><div className="flex flex-wrap gap-3">{OPERATING_DAYS.map(([day, label]) => <label key={day} className="flex items-center gap-1.5 text-sm">
-              <input type="checkbox" className="rounded text-brand" checked={values.days.includes(day)} onChange={(event) => toggle('days', day, event.target.checked)} />{label}
-            </label>)}</div></fieldset>
-            <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="rounded text-brand" checked={values.is_24_hours} onChange={(event) => change('is_24_hours', event.target.checked)} />Open 24 hours on selected days</label>
-            {!values.is_24_hours && <div className="grid gap-4 sm:grid-cols-2"><Input label="Opening time" type="time" required {...field('opens')} /><Input label="Closing time" type="time" required {...field('closes')} /></div>}
-            <p className="text-xs text-muted">Times are local to Naic. A closing time before opening means the following day.</p>
-          </>}
-          {values.hours_mode === 'text' && <Input label="Operating hours description" maxLength={120} {...field('operating_hours')} />}
-          {errors.operating_schedule && <p className="text-xs text-accent" role="alert">{errors.operating_schedule}</p>}
-        </fieldset>
-
-        <fieldset disabled={busy} className="grid gap-4 border-t border-black/10 pt-5 sm:grid-cols-2">
-          <legend className="text-base font-bold">Verification</legend>
-          <p className="text-xs text-muted sm:col-span-2">Save incomplete records as unverified. Placing or moving a pin does not verify it; editing location details resets verification for review.</p>
-          <Select label="Verification status" {...field('verification_status')}><option value="unverified">Unverified</option><option value="needs_review">Needs Review</option><option value="verified">Verified by administrator</option><option value="demo">Demonstration data</option></Select>
-          {values.verification_status === 'verified' && <Input label="Verification date" type="date" required {...field('verified_at')} />}
-          <Textarea label="Verification source / evidence reference" className="sm:col-span-2" maxLength={500} required={values.verification_status === 'verified'} hint="For example: on-site survey notes, an official terminal record, or a documented source URL." {...field('verification_source')} />
-          <p className="text-xs text-muted sm:col-span-2">{record?.verified_by_name ? `Last verified by ${record.verified_by_name}. ` : ''}When marked verified, the signed-in administrator is recorded as reviewer automatically.</p>
-        </fieldset>
+      </section>
+      {duplicates.error && <Alert tone="warning">The duplicate check is unavailable. Saving will check again on the server. <button type="button" className="link" onClick={duplicates.reload}>Retry</button></Alert>}
+      {!checking && matches.length>0 && <Alert tone={exact?'danger':'warning'} title={exact?'Terminal already exists':'Similar or nearby terminals'}><ul>{matches.map(m=><li key={m.id} className="mt-2 text-sm"><strong>{m.name}</strong> · {m.address}</li>)}</ul>{exact?<p>Edit the existing terminal instead.</p>:<label className="mt-3 flex gap-2 text-sm"><input type="checkbox" checked={values.duplicates_confirmed} onChange={e=>change('duplicates_confirmed',e.target.checked)} />I reviewed these records. This is a separate terminal.</label>}</Alert>}
+      {errors.duplicates_confirmed && <p role="alert" className="text-sm text-accent">{errors.duplicates_confirmed}</p>}
+      <details className="rounded-xl border p-4"><summary className="cursor-pointer font-semibold">Additional Information (optional)</summary><div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <Input label="Association name" maxLength={150} {...field('association_name')} />
+        <Select label="Operational status" {...field('status')}><option value="active">Active</option><option value="inactive">Inactive</option></Select>
         <Input label="Public contact information" maxLength={500} {...field('contact_info')} />
-        <Textarea label="Description / notes" maxLength={3000} {...field('description')} />
-        <TerminalResearchFields research={values.research} links={values.operator_links} operators={operators} errors={errors} disabled={busy} entries={record?.research_entries || []}
-          onResearch={(name, value) => setValues((previous) => ({ ...previous, research: { ...previous.research, [name]:value,
-            ...(['category','jurisdiction_status','road_access','coordinate_status','road_name','landmark','identity_status'].includes(name) ? { publication_status:'draft' } : {}) } }))}
-          onLinks={(links) => change('operator_links', links)} />
-      </form>
-    </Modal>
-  );
+        <Select label="Operating hours" {...field('hours_mode')}><option value="unknown">Add later</option><option value="text">Enter a description</option><option value="schedule">Set days and times</option></Select>
+        {values.hours_mode==='text' && <Input label="Hours description" maxLength={120} {...field('operating_hours')} />}
+        {values.hours_mode==='schedule' && <div className="space-y-3 sm:col-span-2"><div className="flex flex-wrap gap-3">{OPERATING_DAYS.map(([d,l])=><label key={d} className="flex gap-1 text-sm"><input type="checkbox" checked={values.days.includes(d)} onChange={e=>change('days',e.target.checked?[...values.days,d]:values.days.filter(x=>x!==d))}/>{l}</label>)}</div><label className="flex gap-2 text-sm"><input type="checkbox" checked={values.is_24_hours} onChange={e=>change('is_24_hours',e.target.checked)}/>Open 24 hours</label>{!values.is_24_hours && <div className="grid grid-cols-2 gap-3"><Input label="Opening time" type="time" {...field('opens')}/><Input label="Closing time" type="time" {...field('closes')}/></div>}{errors.operating_schedule && <p role="alert">{errors.operating_schedule}</p>}</div>}
+        <Textarea label="Description or remarks" maxLength={3000} className="sm:col-span-2" {...field('description')} />
+      </div></details>
+      <details className="rounded-xl border p-4"><summary className="cursor-pointer font-semibold">Coordinates (optional)</summary><div className="mt-3 grid gap-3 sm:grid-cols-2"><Input label="Latitude" type="number" step="any" {...field('latitude')}/><Input label="Longitude" type="number" step="any" {...field('longitude')}/></div></details>
+    </form>
+  </Modal>;
 }

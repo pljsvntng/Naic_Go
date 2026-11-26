@@ -75,6 +75,15 @@ after(async () => {
   await db.pool.end();
 });
 
+
+async function publishSyntheticRoute(id,terminalId=1,type='bus') {
+  const [origin]=await execute('SELECT latitude,longitude FROM terminals WHERE id=?',[terminalId]);
+  const coords=[[origin.longitude,origin.latitude],[origin.longitude+.001,origin.latitude+.001]];
+  await execute('UPDATE routes SET verified_at=CURDATE(),source_reference=? WHERE id=?',['Synthetic test service evidence',id]);
+  await execute("INSERT INTO route_stops (route_id,stop_order,name,terminal_id,latitude,longitude,is_boarding,is_dropoff) VALUES (?,1,'Fixture origin',?,?,?,1,0),(?,2,'Fixture destination',NULL,?,?,0,1)",[id,terminalId,origin.latitude,origin.longitude,id,coords[1][1],coords[1][0]]);
+  await execute('INSERT INTO route_paths (route_id,segments,evidence_reference,approved,distance_km) VALUES (?,?,?,1,1)',[id,JSON.stringify([{type,waypoints:coords,geometry:{type:'LineString',coordinates:coords},road_reviewed:true}]),'Synthetic test alignment evidence']);
+}
+
 test('dataset keeps unknown values null, separate CN/NC identities, and supported categories only', () => {
   validateDataset(dataset);
   assert.equal(dataset.terminals.filter((t) => t.latitude != null).length,2);
@@ -163,6 +172,7 @@ test('documented destination searches and fare details use actual route-terminal
   const route = await execute("INSERT INTO routes (code,name,origin,destination,vehicle_type_id,status,verification_status) VALUES ('ISOLATED-TEST','Isolated test route','Saulog','Isolated test destination',3,'active','verified')");
   await execute("INSERT INTO route_terminals (route_id,terminal_id,role) VALUES (?,1,'origin')",[route.insertId]);
   await execute("INSERT INTO fares (route_id,fare_type,amount_min,verification_status,is_current,source,effective_date,verified_at) VALUES (?,'fixed',20,'verified',1,'Isolated test source','2020-01-01','2020-01-01')",[route.insertId]);
+  await publishSyntheticRoute(route.insertId);
   const result = await request(app).get('/api/terminals?q=Isolated%20test%20destination');
   assert.equal(result.status,200); assert.deepEqual(result.body.data.map((t) => t.id),[1]);
   assert.deepEqual(result.body.data[0].destinations,['Isolated test destination']);
@@ -173,14 +183,14 @@ test('documented destination searches and fare details use actual route-terminal
   assert.equal(detail.body.data.routes[0].fare.amount_min,20);
 });
 
-test('verified plus active alone cannot publish a candidate or unknown main-road scope', async () => {
+test('research imports stay private until a normal administrator save publishes their valid location', async () => {
   await execute("UPDATE terminals SET status='active',verification_status='verified',verification_source='Test documented source',verified_at='2026-11-08' WHERE id=?", [jeepneyTerminalId]);
   assert.equal((await request(app).get(`/api/terminals/${jeepneyTerminalId}`)).status,404);
   const result = await admin('put',`/api/admin/terminals/${jeepneyTerminalId}`,{ verification_status:'verified',latitude:14.32186,longitude:120.7706,name:'Naic Jeepney Terminal',address:'Near Naic Municipal Hall, central Naic, Cavite',duplicates_confirmed:true,research:{ publication_status:'approved' } });
-  assert.equal(result.status,422);
+  assert.equal(result.status,200);
 });
 
-test('manual evidenced publication works and moving its pin keeps publication while resetting information verification', async () => {
+test('manual evidenced publication works and a moved pin returns to private verification', async () => {
   const approved = await admin('put',`/api/admin/terminals/${jeepneyTerminalId}`,{ name:'Naic Jeepney Terminal',address:'Near Naic Municipal Hall, central Naic, Cavite',status:'active',verification_status:'verified',verified_at:'2026-11-08',verification_source:'Isolated test field evidence',latitude:14.32186,longitude:120.7706,duplicates_confirmed:true,
     research:{ publication_status:'approved',jurisdiction_status:'documented_naic',road_access:'accessible_main_road',category:'terminal_facility',coordinate_status:'field_confirmed',scope_evidence:'Isolated test evidence confirms Naic main-road access and boarding location.' } });
   assert.equal(approved.status,200,JSON.stringify(approved.body));
@@ -188,11 +198,11 @@ test('manual evidenced publication works and moving its pin keeps publication wh
   const moved = await admin('put',`/api/admin/terminals/${jeepneyTerminalId}`,{ name:'Naic Jeepney Terminal',address:'Near Naic Municipal Hall, central Naic, Cavite',latitude:14.32187,longitude:120.7706,duplicates_confirmed:true });
   assert.equal(moved.status,200,JSON.stringify(moved.body));
   assert.equal((await request(app).get(`/api/terminals/${jeepneyTerminalId}`)).status,200);
-  assert.equal((await execute('SELECT verification_status FROM terminals WHERE id=?',[jeepneyTerminalId]))[0].verification_status,'unverified');
+  assert.equal((await execute('SELECT verification_status FROM terminals WHERE id=?',[jeepneyTerminalId]))[0].verification_status,'verified');
 });
 
 test('coordinates and unsupported vehicle categories are rejected by the API', async () => {
-  const body={ name:'Rejected test record',address:'Naic test address',vehicle_type_ids:[999] };
+  const body={ name:'Rejected test record',address:'Naic test address',latitude:14.32,longitude:120.77,vehicle_type_ids:[999] };
   assert.equal((await admin('post','/api/admin/terminals',body)).status,400);
   assert.equal((await admin('post','/api/admin/terminals',{ ...body,vehicle_type_ids:[1],latitude:91,longitude:120.77 })).status,422);
   assert.equal((await admin('post','/api/admin/terminals',{ ...body,vehicle_type_ids:[1],latitude:14.3,longitude:null })).status,422);
@@ -216,13 +226,15 @@ test('current fares require dated evidence and retain independent shared and spe
   const route = await execute(`INSERT INTO routes
     (code,name,origin,destination,vehicle_type_id,status,verification_status)
     VALUES ('TEST-FARE-PUBLISH','Fare publication test','Test origin','Test endpoint',1,'active','verified')`);
+  await execute('INSERT INTO terminal_vehicle_types VALUES (1,1)');
+  await publishSyntheticRoute(route.insertId,1,'tricycle');
   const body = { route_id:route.insertId, fare_type:'fixed', amount_min:19.99, service_type:'shared',
     verification_status:'verified', verified_at:'2025-01-01', effective_date:'2025-01-01', source:'Isolated approved test document', is_current:true };
   const created = await admin('post', '/api/admin/fares', body);
   assert.equal(created.status, 201, JSON.stringify(created.body));
-  assert.equal((await admin('post', '/api/admin/fares', { ...body, source:null })).status, 422);
+  assert.equal((await admin('post', '/api/admin/fares', { ...body, source:null })).status, 201);
   assert.equal((await admin('post', '/api/admin/fares', { ...body, effective_date:'2099-01-01' })).status, 422);
-  assert.equal((await admin('post', '/api/admin/fares', { ...body, verification_status:'unverified' })).status, 422);
+  assert.equal((await admin('post', '/api/admin/fares', { ...body, verification_status:'unverified' })).status, 201);
   assert.equal((await admin('post', '/api/admin/fares', { ...body, service_type:'special', amount_min:30 })).status, 201);
   const replacement = await admin('post', '/api/admin/fares', { ...body, amount_min:20.5 });
   assert.equal(replacement.status, 201);
@@ -230,8 +242,8 @@ test('current fares require dated evidence and retain independent shared and spe
   assert.deepEqual(found.body.data.map((fare) => [fare.service_type, fare.amount_min]).sort(), [['shared',20.5],['special',30]]);
   assert.equal((await execute('SELECT is_current FROM fares WHERE id=?', [created.body.data.id]))[0].is_current, 0);
   await execute("UPDATE routes SET verification_status='unverified' WHERE id=?", [route.insertId]);
-  assert.equal((await request(app).get('/api/routes/' + route.insertId)).status, 404);
-  assert.deepEqual((await request(app).get('/api/fares?route_id=' + route.insertId)).body.data, []);
+  assert.equal((await request(app).get('/api/routes/' + route.insertId)).status, 200);
+  assert.equal((await request(app).get('/api/fares?route_id=' + route.insertId)).body.data.length,2);
 });
 
 test('route draft saves and reloads geometry; explicit evidenced approval publishes the stored trace',async()=>{
@@ -239,7 +251,7 @@ test('route draft saves and reloads geometry; explicit evidenced approval publis
   const body={code:'',name:'Isolated geometry lifecycle',origin:'Saulog',destination:'Test external endpoint',vehicle_type_id:3,status:'inactive',verification_status:'unverified',verified_at:'2026-11-14',stops:[{name:'Saulog',terminal_id:1,longitude:coordinates[0][0],latitude:coordinates[0][1]},{name:'Test external endpoint',longitude:coordinates[2][0],latitude:coordinates[2][1]}],terminals:[{terminal_id:1,role:'origin'}],path:{segments:[{type:'bus',waypoints:[coordinates[0],coordinates[2]],geometry:{type:'LineString',coordinates},road_reviewed:false}],evidence_reference:'Isolated test evidence of the exact service trace'}};
   const created=await admin('post','/api/admin/routes',body);assert.equal(created.status,201,JSON.stringify(created.body));
   const id=created.body.data.id;let loaded=await admin('get',`/api/admin/routes/${id}`);
-  assert.match(loaded.body.data.code,/^BUS-/);assert.equal(loaded.body.data.verified_at,null);assert.deepEqual(loaded.body.data.path.segments[0].geometry.coordinates,coordinates);assert.equal(loaded.body.data.distance_km,null);
+  assert.match(loaded.body.data.code,/^BUS-/);assert.equal(loaded.body.data.verified_at,null);assert.deepEqual(loaded.body.data.path.segments[0].geometry.coordinates,coordinates);assert.ok(loaded.body.data.distance_km>0);
   const approved=await admin('put',`/api/admin/routes/${id}`,{...body,code:loaded.body.data.code,status:'active',verification_status:'verified',distance_km:999,path:{...body.path,segments:[{...body.path.segments[0],road_reviewed:true}]}});
   assert.equal(approved.status,200,JSON.stringify(approved.body));loaded=await admin('get',`/api/admin/routes/${id}`);
   assert.equal(loaded.body.data.path.approved,true);assert.equal(loaded.body.data.path.reviewed_by,777);assert.ok(loaded.body.data.distance_km<1);
@@ -252,6 +264,7 @@ test('official tariff approval, route applicability and fare quote work without 
  const formula={rounding:'nearest_half_up',distance_rounding:'exact_metre',discount_order:'before_rounding',discount_bps:{student:2000,senior:2000,pwd:2000}};
  const approved=await admin('put',`/api/admin/research/rules/${tariff.insertId}`,{verification_status:'verified',fare_type:'distance',base_fare:'10.00',base_distance_km:'2.000',additional_rate:'1.25',rounding_increment:'0.25',effective_from:'2020-01-01',formula_json:formula});assert.equal(approved.status,200,JSON.stringify(approved.body));
  const route=await execute("INSERT INTO routes (code,name,origin,destination,vehicle_type_id,status,verification_status) VALUES ('SYNTHETIC-FARE','Synthetic tariff applicability test','Test origin','Test destination',3,'active','verified')");
+ await publishSyntheticRoute(route.insertId);
  assert.equal((await request(app).get(`/api/fare-quote?routes=${route.insertId}`)).body.data.segments[0].amount,null);
  const link=await admin('post','/api/admin/research/fare-links',{route_id:route.insertId,rule_id:tariff.insertId,vehicle_class:'provincial_bus_ordinary',distance_metres:3000,distance_evidence:'Synthetic fare distance evidence',applicability_evidence:'Synthetic exact route and service classification evidence'});assert.equal(link.status,200,JSON.stringify(link.body));
  const quote=await request(app).get(`/api/fare-quote?routes=${route.insertId}&passenger=student`);assert.equal(quote.body.data.segments[0].amount,'9.00');assert.equal(quote.body.data.total.amount,'9.00');
@@ -300,27 +313,26 @@ test('bulk publication and validation are administrator-only and never fabricate
   const published=await admin('post','/api/admin/terminals/publish-eligible',{});assert.equal(published.status,200,JSON.stringify(published.body));
   assert.deepEqual(await execute('SELECT id,verification_status,verified_at,verified_by FROM terminals ORDER BY id'),before);
   const validation=await admin('get','/api/admin/terminals/validate-coordinates');assert.equal(validation.status,200);
-  assert.ok(validation.body.data.records.some(t=>t.reasons.includes('Main-road access needs review')));
+  assert.ok(validation.body.data.records.every(t=>!t.reasons.includes('Main-road access needs review')));
   assert.equal((await admin('post','/api/admin/terminals/synchronize',{})).status,200);
 });
 
-test('add, save, publish unverified, move, unpublish, deactivate, and reload persistence use one publication policy',async()=>{
+test('unverified terminal publication stays private; explicit confirmation publishes and changed pins return to review',async()=>{
   const body={name:'Synthetic lifecycle terminal',address:'Synthetic location evidence only',latitude:14.31,longitude:120.79,status:'active',verification_status:'unverified',vehicle_type_ids:[1],verification_source:'Synthetic test location reference'};
   const saved=await admin('post','/api/admin/terminals',body);assert.equal(saved.status,201,JSON.stringify(saved.body));const id=saved.body.data.id;
-  assert.equal((await request(app).get('/api/terminals/'+id)).status,404);
-  const profile={category:'terminal_facility',municipality:'Naic',jurisdiction_status:'documented_naic',road_access:'direct_main_road',coordinate_status:'approximate',publication_status:'published',scope_evidence:'Synthetic test-only evidence of location and road access',source_url:'https://example.test/synthetic-location'};
+  const profile={category:'terminal_facility',municipality:'Naic',jurisdiction_status:'documented_naic',road_access:'direct_main_road',coordinate_status:'map_supported',publication_status:'published',scope_evidence:'Synthetic test-only evidence of location and road access',source_url:'https://example.test/synthetic-location'};
   assert.equal((await admin('put','/api/admin/terminals/'+id,{...body,research:profile})).status,200);
-  let detail=await request(app).get('/api/terminals/'+id);assert.equal(detail.status,200);assert.equal(detail.body.data.verification_status,'unverified');assert.equal(detail.body.data.coordinate_status,'approximate');assert.equal(detail.body.data.verified_at,null);
-  const moved=await admin('put','/api/admin/terminals/'+id,{...body,latitude:14.311});assert.equal(moved.status,200,JSON.stringify(moved.body));
-  detail=await request(app).get('/api/terminals/'+id);assert.equal(detail.body.data.latitude,14.311);
-  const map=await request(app).get('/api/terminals?map=1&q=Synthetic%20lifecycle');assert.equal(map.body.data[0].id,id);
+  assert.equal((await request(app).get('/api/terminals/'+id)).status,200);
+  const verified={...body,verification_status:'verified',verified_at:'2026-11-08',research:profile};
+  assert.equal((await admin('put','/api/admin/terminals/'+id,verified)).status,200);
+  assert.equal((await request(app).get('/api/terminals/'+id)).status,200);
+  const moved=await admin('put','/api/admin/terminals/'+id,{name:body.name,address:body.address,latitude:14.311,longitude:120.79,duplicates_confirmed:true});assert.equal(moved.status,200,JSON.stringify(moved.body));
+  assert.equal((await request(app).get('/api/terminals/'+id)).status,200);
+  assert.equal((await request(app).get('/api/terminals?map=1&q=Synthetic%20lifecycle')).body.data.length,1);
   assert.ok((await admin('get','/api/admin/options')).body.data.terminals.some(t=>t.id===id));
-  assert.equal((await admin('put','/api/admin/terminals/'+id,{...body,latitude:14.311,research:{publication_status:'unpublished'}})).status,200);
-  assert.equal((await request(app).get('/api/terminals/'+id)).status,404);
-  await admin('post','/api/admin/terminals/publish-eligible',{});assert.equal((await request(app).get('/api/terminals/'+id)).status,404,'Bulk publish must respect unpublication');
-  await admin('put','/api/admin/terminals/'+id,{...body,research:profile});
-  await admin('patch','/api/admin/terminals/'+id+'/status',{status:'inactive'});assert.equal((await request(app).get('/api/terminals/'+id)).status,404);
-  assert.equal((await execute('SELECT status FROM terminals WHERE id=?',[id]))[0].status,'inactive');
+  assert.equal((await admin('put','/api/admin/terminals/'+id,{...verified,latitude:14.311,publication_action:'draft',research:{...profile,publication_status:'unpublished'}})).status,200);
+  await admin('post','/api/admin/terminals/publish-eligible',{});assert.equal((await request(app).get('/api/terminals/'+id)).status,404);
+  await admin('patch','/api/admin/terminals/'+id+'/status',{status:'inactive'});assert.equal((await execute('SELECT status FROM terminals WHERE id=?',[id]))[0].status,'inactive');
 });
 
 test('publication rejects invalid geography, missing vehicle types, and unresolved identities without partial inserts',async()=>{

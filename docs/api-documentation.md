@@ -1,3 +1,5 @@
+> Current transport workflow: see [practical transportation report](practical-transport-report.md). Normal terminal and route saves publish active records without accuracy_confirmed or evidence. POST /admin/terminals requires name, vehicle_type_ids and a valid Naic latitude/longitude pair; address is optional. POST /admin/routes requires name, vehicle_type_id and origin/destination stops. A stop can reference terminal_id or provide name and coordinates. The origin is an existing Naic terminal. Optional fare saves a regular fixed fare atomically. Generated geometry is publicly available with generated=true; needs_recalculation=true suppresses outdated geometry. GET /locations/search supports public submitted address searches. DELETE /admin/terminals/:id and DELETE /admin/routes/:id safely archive records with dependency checks. Existing auth and role gates remain unchanged.
+
 # NaicGo REST API
 
 Base URL (development): `http://localhost:5000/api` — the React app calls it as `/api` through the Vite proxy.
@@ -225,9 +227,11 @@ All `/admin/research` endpoints require an active administrator. They use the ex
 | GET | `/admin/research/autofill?q=` | Existing terminal matches, source references, vehicle categories and operator associations |
 | GET | `/admin/research/route-autofill?from=&to=` | Existing documented/research corridor matches, including inactive candidates |
 | POST | `/admin/research/sources` | Registers staff-reviewed complete official fare matrix/ordinance evidence |
-| PUT | `/admin/research/rules/:id` | Reviews an existing tariff candidate and invalidates its previous route approvals |
-| POST | `/admin/research/fare-links` | Explicitly approves exact route/service-class applicability and documented fare distance |
-| GET | `/fare-quote?routes=1,2&passenger=student` | Public quote for up to 12 ordered segments; supports regular/student/senior/pwd individually |
+| POST | `/admin/research/pdf-extract` | Uploads an official PDF fare matrix/ordinance (`multipart/form-data`, field `pdf`), archives it by SHA-256, extracts text / runs OCR fallback, and returns parsed candidate fare fields & rows |
+| POST | `/admin/research/pdf-draft-rule` | Saves an administrator-reviewed PDF extraction as a registered `research_sources` record and an `unverified` draft `fare_rules` candidate |
+| PUT | `/admin/research/rules/:id` | Reviews an existing tariff candidate (including optional `special_trip_fare` and `stop_fares` schedule in `formula_json`) and invalidates its previous route approvals |
+| POST | `/admin/research/fare-links` | Explicitly approves exact route/service-class applicability (`operator_id`, `origin_stop_id`, `destination_stop_id`, `service_type`) and documented fare distance |
+| GET | `/fare-quote?routes=1,2&passenger=student` | Public quote for up to 12 ordered segments; supports `regular/student/senior/pwd` plus optional `operator_id`, `origin_stop`, `destination_stop`, and `service_type` (`standard`, `shared`, `special`) |
 
 Source registration requires `document_title`, an official HTTPS `document_url` (`*.gov.ph` or `sbnaic.com`), `source_type` (`fare_matrix` or `ordinance_fulltext`) and a 20–5000 character `evidence_excerpt` containing reviewed provisions/page references. Registration records administrator review; it does not fetch or automatically verify that document.
 
@@ -235,4 +239,45 @@ Tariff review accepts `source_id`, `vehicle_class`, `fare_type` (distance/fixed)
 
 Applicability body: `route_id`, `rule_id`, exact matching `vehicle_class`, `applicability_evidence` (at least 20 characters), integer `distance_metres`, and `distance_evidence` (at least 10 characters). Driving-path length is not automatically a fare distance. Editing a tariff or route clears its links' `approved_by` while retaining their evidence; reapprove them after reviewing the new terms.
 
-Quotes require an active verified route and exactly one currently effective, verified, explicitly approved rule. Tariff dates use Asia/Manila. Overlapping current tariffs with ambiguous applicability, incomplete rules and missing discounts return an unavailable amount. An expired tariff does not mask a distinct current one. Each available segment includes regular/selected passenger amounts, source, effective date, last review and computation metadata. A journey total remains null if any segment is unavailable. Existing manually encoded fares remain managed through the existing fare endpoints.
+Calculated quotes require an active verified route and exactly one currently effective, verified, explicitly approved rule. Tariff dates use Asia/Manila. Overlapping current tariffs with ambiguous applicability, incomplete rules and missing discounts return an unavailable calculated amount. An expired tariff does not mask a distinct current one. When no tariff is selected, a unique confirmed published fixed/special/stop-to-stop fare can supply the exact matching passenger/service/stop-pair quote. Unverified or expired distance tariffs never fall back to a stored calculated amount. A journey total remains null if any segment is unavailable.
+
+## Simplified municipal management
+
+See [the implementation report](system-simplification-report.md) for full field requirements and migration results. Existing terminal/route/fare/advisory create/update endpoints accept `publication_action` (`draft`, `publish`, `inactive`) and `accuracy_confirmed` (boolean). Publishing requires explicit confirmation. Actor identities and review dates come from the authenticated administrator/server; clients cannot choose them. Legacy research endpoints and their independent evidence checks remain available.
+
+New administrator endpoints, all behind authentication, administrator role and active-account checks:
+
+| Method | Endpoint | Body/query |
+| --- | --- | --- |
+| GET/POST | `/admin/transportation-types` | Create with `name`, optional `description`, `is_active`; codes follow the supported category |
+| PUT | `/admin/transportation-types/:id` | `name`, optional `description`, `is_active`; existing relationships are preserved |
+| GET | `/admin/locations/search?q=...` | Submitted search, minimum three characters; requires a configured geocoder |
+| GET | `/admin/locations/reverse?latitude=...&longitude=...` | User-selected point; returns suggested address/barangay |
+| POST | `/admin/fares/preview` | Ordinary fare body; returns amount/label/source/date without storing or publishing |
+| POST | `/admin/drivers` | `full_name`, `username`, `password`, `vehicle_type_id`; optional email/contact and `vehicle_id`, `route_id`, `terminal_id` |
+| PUT | `/admin/drivers/:id` | `full_name`, `vehicle_type_id`, optional email/contact; changing email resets its verification |
+| PATCH | `/admin/obstructions/:id/resolve` | Resolves the notice and records the editor |
+
+Supported daily fare types: `fixed`, `distance`, `minimum`, `stop_to_stop`, `special`, plus retained `range`/`requires_confirmation`. Distance fares require a verified official `fare_rule_id`; stop-to-stop fares require ordered `origin_stop_id` and `destination_stop_id` belonging to the route. Published fares require a source and an effective date not in the future. Publication replaces the current fare for its exact passenger/service/stop-pair context and retains history.
+
+Drivers can optionally supply `operational_action` (`available`, `unavailable`, `on_trip`, `end_shift`) to `POST /driver/availability` together with the existing `vehicle_id`/`status` contract. On Trip and End of Shift map to `unavailable` with a descriptive note. Omitted terminal context is derived from the active assignment; explicit null means the driver is not reporting presence at a terminal.
+
+The existing public terminal event stream also invalidates routes, fares, advisories, type lists and availability after successful relevant writes. Fare previews do not generate publication events.
+
+## Transportation completion review
+
+All endpoints below require an authenticated, active administrator. Paths are relative to `/api`.
+
+| Method | Endpoint | Contract |
+| --- | --- | --- |
+| GET | `/admin/research/completion` | Normalized source proposals, current records, source dates, map/stops, origin dependencies, duplicate warnings, eligibility and a `revision` digest |
+| POST | `/admin/research/completion/run` | Returns 202 with research run ID. Backs up before importing the checked bundle and generating bounded road proposals. Poll the existing `/admin/research/runs/:id` endpoint. |
+| POST | `/admin/research/completion/review` | `{ids:[...],action:'publish'|'reviewed'|'reject',revisions:{'id':'digest'},accuracy_confirmed:true,duplicates_confirmed:true}`; 1–100 unique IDs. Confirmation is required for publication, duplicate acknowledgement when applicable. |
+
+Changed evidence/current records return 409 and require a fresh review. Publication is atomic, processes terminal dependencies first and uses normal route publication gates. Unresolved identities, unsupported evidence targets and conflicting stop orders cannot bulk publish. Reviewing or rejecting evidence leaves operational records unchanged. Several source proposals for one facility count as one published facility. Actor and review dates are server-controlled.
+
+`POST /admin/routes/road-preview` accepts `{waypoints:[[longitude,latitude],...],transport:'bus'|'jeepney'|'tricycle',use_verified:true}` with 2–25 valid road points. It reuses nearby matching verified single-leg service geometry first, then requests configured OSRM for bus/jeepney or restriction-aware Valhalla for tricycle. Responses include `geometry`, measured `distance_km`, optional `duration_seconds`, `duration_basis:'routing_estimate'`, `provider`, `warning`, and `approved:false`. A self-hosted OSRM tricycle provider may replace Valhalla when configured without Valhalla. HTTP 422 indicates unreachable/restricted routing; 503 indicates provider availability/allowance. Known routing failures return actionable messages and no geometry. Client disconnects cancel queued/in-flight requests. Public route detail exposes travel time only from an approved path, explicitly labelled a driving estimate.
+
+`GET /admin/locations/destinations?q=...` searches saved real terminals and documented route stops with coordinates, plus a configured submitted geocoder. It returns `{results:[{name,address,latitude,longitude,terminal_id?}],notice}`. This supports saved destinations outside Naic without inventing coordinates or requiring a public geocoder.
+
+Route stops now preserve supplied paired per-route coordinates, falling back to terminal coordinates only when omitted. Editing a boarding pin does not relocate an existing terminal master pin. Publication retains the existing Naic/linked-terminal/type/250-metre boarding-area/evidence/road-review/accuracy gates. A named manually pinned Naic boarding location can be saved atomically with the route by supplying `origin_location:{address?}` and, where needed, `origin_duplicates_confirmed:true`. `origin_publication_action:'publish'` together with ordinary confirmed route publication explicitly authorizes publication of a draft boarding location and filling a missing master pin. Identity disputes and unsupported transportation types remain blocked. Any route validation failure rolls back the entire operation. No schema migration is required.

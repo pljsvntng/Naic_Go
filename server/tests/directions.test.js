@@ -27,9 +27,9 @@ test('walking requests use longitude/latitude order and keep authorization serve
 
 test('missing credentials and unreliable destinations never contact the provider', async () => {
   let contacted = false;
-  const options = { apiKey: '', fetchRoute: async () => { contacted = true; return success(); } };
+  const options = { apiKey: '', valhallaBaseUrl:'', fetchRoute: async () => { contacted = true; return success(); } };
   await assert.rejects(walkingDirections(start, terminal, options), (error) => error.status === 503);
-  for (const record of [{ ...terminal, latitude: null }, { ...terminal, is_demo: 1 }, { ...terminal, verification_status: 'unverified' }]) {
+  for (const record of [{ ...terminal, latitude: null }, { ...terminal, is_demo: 1 }]) {
     await assert.rejects(walkingDirections(start, record, { ...options, apiKey: 'fixture' }), (error) => error.status === 400);
   }
   assert.equal(contacted, false);
@@ -62,7 +62,7 @@ env.routing.apiKey = 'api-test-server-key';
 global.fetch = async () => { providerCalls++; return success(); };
 db.query = async (sql, params) => {
   assert.match(sql, /^SELECT t\.id,t\.name,t\.latitude,t\.longitude,t\.verification_status,t\.is_demo,p\.coordinate_status FROM terminals t/);
-  assert.ok(sql.includes("pub.publication_status = 'published'"), 'Directions must enforce the same publication policy as the directory');
+  assert.ok(sql.includes("pub.publication_status='published'"), 'Directions must enforce the same publication policy as the directory');
   if (params[0] === 1) return [terminal];
   if (params[0] === 2) return [{ ...terminal, verification_status: 'unverified' }];
   if (params[0] === 3) return [{ ...terminal, is_demo: 1 }];
@@ -88,12 +88,12 @@ test('invalid consent, coordinates, or IDs never reach the provider', async () =
   assert.equal(providerCalls, before);
 });
 
-test('missing, unverified, and demo terminals do not produce navigable routes', async () => {
+test('valid public coordinates support directions without verification; missing and demo records are rejected', async () => {
   const before = providerCalls;
-  for (const [id, status] of [[999, 404], [2, 400], [3, 400], [4,400]]) {
+  for (const [id, status] of [[999, 404], [2, 200], [3, 400], [4,200]]) {
     assert.equal((await request(app).post(`/api/terminals/${id}/directions`).send({ ...start, routing_consent: true })).status, status);
   }
-  assert.equal(providerCalls, before);
+  assert.equal(providerCalls, before+2);
 });
 
 test('frontend location checks and walking estimates handle empty values and real units', async () => {
@@ -102,4 +102,38 @@ test('frontend location checks and walking estimates handle empty values and rea
   assert.equal(validLocation({ lat: 0, lng: 0 }), true); assert.equal(validLocation({ lat: 91, lng: 0 }), false);
   assert.equal(walkingDistance(1200), '1.2 km'); assert.equal(walkingDistance(500), '500 m');
   assert.equal(walkingTime(900), '15 min'); assert.equal(walkingTime(4500), '1 hr 15 min');
+});
+
+test('driving directions profile uses driving-car / auto / OSRM fallback and rejects invalid profiles', async () => {
+  let capturedUrl = '';
+  const route = await walkingDirections({ ...start, profile: 'driving' }, terminal, {
+    apiKey: 'server-key-fixture',
+    fetchRoute: async (url) => { capturedUrl = String(url); return success(); },
+  });
+  assert.equal(capturedUrl, 'https://api.openrouteservice.org/v2/directions/driving-car/geojson');
+  assert.equal(route.profile, 'driving');
+
+  const osrmRoute = await walkingDirections({ ...start, profile: 'driving' }, terminal, {
+    apiKey: '',
+    valhallaBaseUrl: '',
+    osrmBaseUrl: 'https://osrm-dir.example.test',
+    fetchRoute: async () => ({
+      ok: true,
+      json: async () => ({
+        code: 'Ok',
+        routes: [{
+          distance: 1500,
+          duration: 240,
+          geometry: { type: 'LineString', coordinates: [[120.76, 14.31], [120.763, 14.315], [120.766, 14.3186]] },
+          legs: [{ steps: [{ mode: 'driving' }] }],
+        }],
+      }),
+    }),
+  });
+  assert.equal(osrmRoute.profile, 'driving');
+  assert.equal(osrmRoute.distance_metres, 1500);
+  assert.equal(osrmRoute.duration_seconds, 240);
+
+  const invalid = await request(app).post('/api/terminals/1/directions').send({ ...start, profile: 'flying', routing_consent: true });
+  assert.equal(invalid.status, 422);
 });

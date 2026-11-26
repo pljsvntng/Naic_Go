@@ -1,15 +1,17 @@
 const { body, optText, reqText, optDate, optLat, optLng } = require('../../shared/validation/rules');
 
 module.exports = [
-      reqText('name', 'Terminal name', 150, 3), reqText('address', 'Address', 255, 3), optText('barangay', 100),
+      body('publication_action').optional().isIn(['draft','publish','inactive']),
+      body('accuracy_confirmed').optional().isBoolean().toBoolean(),
+      reqText('name', 'Terminal name', 150, 3), optText('address', 255), optText('barangay', 100), optText('association_name', 150),
       optLat('latitude'), optLng('longitude'), optText('description', 3000), optText('operating_hours', 120), optText('contact_info', 500),
       body('status').optional().isIn(['active', 'inactive', 'unknown', 'archived']),
-      body('verification_status').optional().isIn(['verified', 'unverified', 'needs_review', 'demo']),
+      body('verification_status').optional().isIn(['verified', 'unverified', 'needs_review']),
       optDate('verified_at'),
       optText('verification_source', 500),
       body('operating_schedule').optional({ values: 'null' }).isObject().withMessage('Invalid operating schedule.'),
       body('duplicates_confirmed').optional().isBoolean().toBoolean(),
-      body('vehicle_type_ids').optional().isArray().withMessage('Invalid vehicle types.'),
+      body('vehicle_type_ids').optional().isArray({ min:1, max:3 }).withMessage('Invalid vehicle types.'),
       body('vehicle_type_ids.*').isInt({ min: 1 }).toInt(),
       body('research').optional().isObject(),
       body('research.category').optional().isIn(['terminal_facility','loading_point','unknown']),

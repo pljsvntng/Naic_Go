@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { Activity, BarChart3, Bell, Bus, CarFront, ClipboardCheck, ClipboardList, Construction, FileWarning, Flag, Home, Link2, LogOut, Map, Menu, ScrollText, Search, Settings, ShieldCheck, Tag, UserCircle, Users, X } from 'lucide-react';
+import { Activity, BarChart3, Bell, Bus, CarFront, ClipboardCheck, ClipboardList, Construction, FileWarning, Flag, Home, Link2, LogOut, Map, Menu, Radio, ScrollText, Search, Settings, ShieldCheck, Tag, UserCircle, Users, X } from 'lucide-react';
 import { useDialogFocus } from '@/shared/hooks/useDialogFocus';
 import Logo from '@/shared/components/Logo';
 import { Loading } from '@/shared/components/ui/Loading';
@@ -29,17 +29,22 @@ const MENUS = {
     { to: '/admin/terminals', label: 'Terminals', icon: Map },
     { to: '/admin/routes', label: 'Routes', icon: Activity },
     { to: '/admin/fares', label: 'Fares', icon: Tag },
+    { to: '/admin/transportation-types', label: 'Transportation Types', icon: Bus },
     { to: '/admin/vehicles', label: 'Vehicles', icon: Bus },
     { to: '/admin/assignments', label: 'Assignments', icon: Link2 },
-    { to: '/admin/obstructions', label: 'Road Obstructions', icon: Construction },
-    { section: 'People & Safety' },
+    { section: 'User Management' },
     { to: '/admin/drivers', label: 'Drivers', icon: ShieldCheck },
+    { to: '/admin/users?role=commuter', label: 'Commuters', icon: Users },
+    { to: '/admin/users?role=admin', label: 'Administrator Accounts', icon: ShieldCheck },
+    { section: 'Monitoring' },
+    { to: '/admin/availability', label: 'Vehicle Availability', icon: Radio },
+    { to: '/admin/obstructions', label: 'Road Advisories', icon: Construction },
+    { to: '/admin/reports', label: 'Driver Reports', icon: FileWarning },
     { to: '/admin/update-requests', label: 'Update Requests', icon: ClipboardCheck },
-    { to: '/admin/reports', label: 'Passenger Reports', icon: FileWarning },
-    { to: '/admin/users', label: 'User Accounts', icon: Users },
-    { section: 'Oversight' },
+    { section: 'System Administration' },
     { to: '/admin/analytics', label: 'Reports & Analytics', icon: BarChart3 },
-    { to: '/admin/audit-logs', label: 'Audit Logs', icon: ScrollText },
+    { to: '/admin/audit-logs', label: 'Activity Logs', icon: ScrollText },
+    { to: '/admin/research', label: 'Data Review', icon: Search },
     { to: '/notifications', label: 'Notifications', icon: Bell },
     { to: '/admin/profile', label: 'Account Security', icon: Settings },
   ],
@@ -51,7 +56,7 @@ export default function DashboardLayout() {
   const drawer = useDialogFocus(open, () => setOpen(false));
   const location = useLocation();
   const navigate = useNavigate();
-  useEffect(() => { setOpen(false); refresh(); }, [location.pathname, refresh]);
+  useEffect(() => { setOpen(false); refresh(); }, [location.pathname, location.search, refresh]);
 
   const menu = MENUS[user?.role] || [];
   const roleLabel = { commuter: 'Commuter', driver: 'Driver', admin: 'Administrator' }[user?.role];
@@ -65,7 +70,7 @@ export default function DashboardLayout() {
           <p key={i} className="px-3 pb-1 pt-4 text-[11px] font-bold uppercase tracking-wider text-muted">{m.section}</p>
         ) : (
           <NavLink key={m.to} to={m.to} end={m.end}
-            className={({ isActive }) => `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${isActive ? 'bg-maroon-50 text-maroon ring-1 ring-maroon/10' : 'text-muted hover:bg-warm hover:text-ink'}`}>
+            className={({ isActive }) => `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${isActive && (!m.to.includes('?') || new URLSearchParams(location.search).get('role')===new URLSearchParams(m.to.split('?')[1]).get('role')) ? 'bg-maroon-50 text-maroon ring-1 ring-maroon/10' : 'text-muted hover:bg-warm hover:text-ink'}`}>
             <m.icon className="h-[18px] w-[18px] shrink-0" aria-hidden /> <span className="flex-1">{m.label}</span>
             {m.to === '/notifications' && unread > 0 && <span className="rounded-full bg-accent px-2 py-0.5 text-[11px] text-white">{unread}</span>}
           </NavLink>

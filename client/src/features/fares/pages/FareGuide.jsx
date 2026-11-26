@@ -9,7 +9,6 @@ import { ErrorState } from '@/shared/components/ui/ErrorState';
 import { Loading } from '@/shared/components/ui/Loading';
 import { PageHeader } from '@/shared/components/ui/PageHeader';
 import { VehicleTypeChip } from '@/shared/components/ui/VehicleTypeChip';
-import { VerificationBadge } from '@/shared/components/ui/VerificationBadge';
 import { FARE_TYPES, PASSENGER_CATEGORIES, VEHICLE_TYPES, fareText, formatDate } from '@/shared/utils/format';
 
 export default function FareGuide() {
@@ -20,9 +19,9 @@ export default function FareGuide() {
 
   return (
     <div className="container-page py-8">
-      <PageHeader title="Fare Guide" subtitle="Published fares for documented routes, with fare type, effective date and verification status." />
+      <PageHeader title="Fare Guide" subtitle="Route fares and available effective dates." />
       <Alert tone="warning" title="Fares can change" className="mb-6">
-        Always confirm the fare with the driver, conductor or terminal personnel. &ldquo;Requires confirmation&rdquo; means no fixed fare has been verified for that route.
+        Always confirm the fare with the driver, conductor or terminal personnel. Routes without a recorded fare display &ldquo;Fare information unavailable.&rdquo;
       </Alert>
       <div className="card mb-5 grid gap-3 p-4 md:grid-cols-[1fr_200px]">
         <div className="relative">
@@ -37,7 +36,7 @@ export default function FareGuide() {
       {loading ? <Loading /> : error ? <ErrorState error={error} onRetry={reload} /> : (
         <div className="card overflow-x-auto">
           <table className="table-base">
-            <thead><tr><th>Route</th><th>Type</th><th>Origin → Destination</th><th>Passenger</th><th>Fare type</th><th className="text-right">Fare</th><th>Effective</th><th>Source</th><th>Verification</th></tr></thead>
+            <thead><tr><th>Route</th><th>Type</th><th>Origin → Destination</th><th>Passenger</th><th>Fare type</th><th className="text-right">Fare</th><th>Effective</th><th>Source</th></tr></thead>
             <tbody className="divide-y divide-black/5">
               {data.map((f) => (
                 <tr key={f.id}>
@@ -50,10 +49,9 @@ export default function FareGuide() {
                   <td className="whitespace-nowrap">{formatDate(f.effective_date)}</td>
                   <td className="min-w-32 break-words text-xs text-muted">{f.source && /^https?:\/\/[^\s]+$/i.test(f.source)
                     ? <a href={f.source} target="_blank" rel="noreferrer" className="link">Fare source</a> : f.source || 'Not recorded'}</td>
-                  <td className="whitespace-nowrap"><VerificationBadge status={f.verification_status} />{f.verified_at && <span className="ml-1 text-xs text-muted">{formatDate(f.verified_at)}</span>}</td>
                 </tr>
               ))}
-              {!data.length && <tr><td colSpan={9} className="py-10 text-center text-muted">No fares match your search.</td></tr>}
+              {!data.length && <tr><td colSpan={8} className="py-10 text-center text-muted">Fare information unavailable for this search.</td></tr>}
             </tbody>
           </table>
         </div>

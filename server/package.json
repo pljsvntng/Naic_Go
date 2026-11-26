@@ -8,7 +8,7 @@
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "create-admin": "node src/scripts/createAdmin.js",
-    "seed:demo-users": "node src/scripts/seedDemoUsers.js",
+    "test:backup-restore": "node src/scripts/testBackupRestore.js",
     "test": "node --test --test-concurrency=1",
     "test:structure": "node --test tests/structure.test.js",
     "migrate:terminals": "node src/scripts/migrateTerminals.js",
@@ -18,8 +18,12 @@
     "migrate:terminal-publication": "node src/scripts/migrateTerminalPublication.js",
     "import:terminal-coordinates": "node src/scripts/importTerminalCoordinates.js",
     "research:transport": "node src/scripts/runResearchPipeline.js",
+    "research:complete": "node src/scripts/completeTransportData.js",
     "test:terminals": "node --test tests/terminals.test.js",
-    "test:directions": "node --test tests/directions.test.js"
+    "test:directions": "node --test tests/directions.test.js",
+    "migrate:simplification": "node src/scripts/migrateSimplification.js",
+    "cleanup:transport": "node src/scripts/cleanupTransportation.js",
+    "migrate:practical-transport": "node src/scripts/migratePracticalTransport.js"
   },
   "engines": {
     "node": ">=20"

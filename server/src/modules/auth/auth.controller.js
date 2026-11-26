@@ -42,6 +42,7 @@ async function ensureUnique(username, email) {
 
 async function sendVerificationEmail(userId, email, conn) {
   const { token, hash } = makeOneTimeToken();
+  await query('UPDATE email_verification_tokens SET used_at = NOW() WHERE user_id = ? AND used_at IS NULL', [userId], conn);
   await query(
     'INSERT INTO email_verification_tokens (user_id, token_hash, expires_at) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 24 HOUR))',
     [userId, hash], conn
@@ -82,7 +83,7 @@ exports.registerCommuter = asyncHandler(async (req, res) => {
 exports.registerDriver = asyncHandler(async (req, res) => {
   const { full_name, username, email, password, contact_number, vehicle_type, operator_name, association_name, vehicle_details } = req.body;
   await ensureUnique(username, email);
-  const [vt] = await query('SELECT id FROM vehicle_types WHERE code = ?', [vehicle_type]);
+  const [vt] = await query('SELECT id FROM vehicle_types WHERE code = ? AND is_active=1', [vehicle_type]);
   if (!vt) throw ApiError.badRequest('Unknown transportation type.');
   const hash = await bcrypt.hash(password, BCRYPT_ROUNDS);
 
@@ -193,10 +194,13 @@ exports.verifyEmail = asyncHandler(async (req, res) => {
     await query('UPDATE users SET email_verified_at = NOW() WHERE id = ?', [row.user_id], conn);
     await query('UPDATE email_verification_tokens SET used_at = NOW() WHERE user_id = ? AND used_at IS NULL', [row.user_id], conn);
   });
+  req.user = { id: row.user_id };
+  await audit(req, 'auth.email_verified', 'user', row.user_id);
   ok(res, { message: 'Your email address has been verified.' });
 });
 
 exports.resendVerification = asyncHandler(async (req, res) => {
+  if (!req.user.email) throw ApiError.badRequest('Ask the administrator to add an email address before requesting email verification.');
   if (req.user.email_verified_at) return ok(res, { message: 'Your email is already verified.' });
   const send = await sendVerificationEmail(req.user.id, req.user.email);
   send();

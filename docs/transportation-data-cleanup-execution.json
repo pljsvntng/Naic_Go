@@ -1,0 +1,168 @@
+{
+  "applied_at": "2026-11-26T09:58:06.968Z",
+  "backup": {
+    "file": "C:\\projects\\naicgo\\database\\backups\\before-transport-cleanup-2026-11-26T09-58-05-343Z.sql",
+    "bytes": 658527,
+    "sha256": "1d8039c1119b2a9620e1f8dec0c404cd792158b67ac898066d70f1163f324100"
+  },
+  "removed": {
+    "route_research_candidates": 0,
+    "terminal_research_entries": 0,
+    "road_obstruction_reports": 1,
+    "driver_reports": 1,
+    "driver_update_requests": 1,
+    "vehicle_availability_reports": 9,
+    "vehicle_assignments": 4,
+    "vehicles": 5,
+    "fares": 9,
+    "empty_fare_placeholders": 5,
+    "routes": 6,
+    "terminals": 5,
+    "transport_operators": 0,
+    "duplicate_fares": 0
+  },
+  "cascaded": {
+    "driver_reports": 1,
+    "driver_report_history": 1,
+    "driver_update_requests": 1,
+    "fares": 14,
+    "research_reviews": -11,
+    "road_obstruction_reports": 1,
+    "routes": 6,
+    "route_alternatives": 2,
+    "route_stops": 18,
+    "route_terminals": 13,
+    "terminals": 5,
+    "terminal_vehicle_types": 8,
+    "vehicles": 5,
+    "vehicle_assignments": 4,
+    "vehicle_availability_reports": 9
+  },
+  "protected_accounts": 5,
+  "relationships": {
+    "foreign_keys_checked": 85,
+    "orphaned_references": 0
+  },
+  "retained": {
+    "verified_public_terminals": [
+      {
+        "id": 19,
+        "name": "Saulog Transit — Naic Terminal",
+        "latitude": 14.32178,
+        "longitude": 120.77184
+      },
+      {
+        "id": 21,
+        "name": "Naic Jeepney Terminal",
+        "latitude": 14.32186,
+        "longitude": 120.7706
+      }
+    ],
+    "verified_public_routes": [],
+    "verified_public_fares": [],
+    "pending_terminals": [
+      {
+        "id": 1,
+        "name": "Naic Grand Central Terminal",
+        "admin_notes": "Real complex documented by PRA and OTC, but this row reused Demo Terminal A coordinates, barangay, description and hours. Preserve identity and legitimate complex address; require an actual boarding pin."
+      },
+      {
+        "id": 6,
+        "name": "Naic Town Plaza",
+        "admin_notes": "Map source establishes a square, not a designated loading area. Prior field-confirmed claim was inserted by the retired reconciliation script without field evidence. Preserve candidate for municipal boarding authorization and hours review."
+      },
+      {
+        "id": 20,
+        "name": "Naic Baby Bus Terminal",
+        "admin_notes": "Existing source bundle explicitly records no independently established boarding coordinate. Pin is near another station; distinct facility identity and service must be resolved."
+      },
+      {
+        "id": 22,
+        "name": "Naic–Trece Jeepney Terminal",
+        "admin_notes": "May be a boarding bay in Grand Central rather than a separate facility. Keep as an unpublished candidate until physical identity, road access and accurate boarding pin are confirmed. Hours unknown."
+      },
+      {
+        "id": 23,
+        "name": "Naic–Indang Jeepney Terminal",
+        "admin_notes": "Stored coordinate is a Plus Code center, not a verified boarding pin; possibly a Grand Central bay."
+      },
+      {
+        "id": 24,
+        "name": "Naic Grand Central Terminal Extension — Tricycle Terminal",
+        "admin_notes": "Approximate Plus Code center; distinct extension and boarding location unresolved."
+      },
+      {
+        "id": 25,
+        "name": "Ciudad Tricycle Terminal (GASEBO)",
+        "admin_notes": "Directory corroborates the name, but the saved point is a Plus Code center and road-name conflict remains. Preserve private candidate; obtain precise boarding pin."
+      },
+      {
+        "id": 26,
+        "name": "CN TODA Terminal",
+        "admin_notes": "Plus Code center and user-supplied acronym only. Municipality, boarding point and association identity unresolved. Do not merge with NC TODA."
+      },
+      {
+        "id": 27,
+        "name": "NC TODA — BDO Naic",
+        "admin_notes": "User report only. NC and CN are separate unresolved identities. Confirm an authorized boarding area, municipality, road access, TODA identity, barangay, coordinates and hours before publication."
+      },
+      {
+        "id": 28,
+        "name": "Pasinaya Homes North Tricycle Terminal",
+        "admin_notes": null
+      },
+      {
+        "id": 29,
+        "name": "Pasinaya Homes West Tricycle Terminal",
+        "admin_notes": null
+      },
+      {
+        "id": 30,
+        "name": "HVR Tricycle Terminal",
+        "admin_notes": null
+      },
+      {
+        "id": 32,
+        "name": "Hillsview",
+        "admin_notes": null
+      },
+      {
+        "id": 33,
+        "name": "Timalan",
+        "admin_notes": null
+      }
+    ],
+    "pending_routes": [
+      {
+        "id": 11,
+        "code": "BUS-NAIC-PITX-001",
+        "source_reference": "https://www.genesistransportserviceinc.com/\nhttps://pitx.ph/passengers-guide/transport/how-to-get-to-pitx/\nhttps://www.openstreetmap.org/relation/9353211\nhttps://busmaps.com/en/philippines/public_transit-line-28-4244433761-2850522177"
+      },
+      {
+        "id": 12,
+        "code": "JEEP-NAIC-TRECE-001",
+        "source_reference": "https://otc.gov.ph/wp-content/uploads/2022/11/TC-List-as-of-October-2022.pdf\nhttps://www.openstreetmap.org/node/8528036518"
+      },
+      {
+        "id": 13,
+        "code": "JEEP-NAIC-INDANG-001",
+        "source_reference": "https://www.puertoparrot.com/service/show/cavite/indang/81249/indang-naic-jeepney-station"
+      },
+      {
+        "id": 14,
+        "code": "BUS-NAIC-TANZA-001",
+        "source_reference": "User-supplied route research, 2026-11-14. Current authorized service, boarding point and road path require LGU/operator verification. No fare or schedule inferred."
+      },
+      {
+        "id": 15,
+        "code": "NG-OSM-9203459",
+        "source_reference": "https://www.openstreetmap.org/relation/9203459"
+      },
+      {
+        "id": 16,
+        "code": "NG-OSM-17649802",
+        "source_reference": "https://www.openstreetmap.org/relation/17649802"
+      }
+    ]
+  }
+}

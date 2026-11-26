@@ -1,0 +1,38 @@
+{
+  "verified_at": "2026-11-26T04:54:32.506Z",
+  "backend": {
+    "tests": 120,
+    "passed": 120,
+    "failed": 0,
+    "skipped": 0
+  },
+  "frontend": {
+    "tests": 10,
+    "passed": 10,
+    "lint": "passed",
+    "production_build": "passed"
+  },
+  "structure": {
+    "files": 325,
+    "local_imports": 1377,
+    "backend_syntax": "passed"
+  },
+  "browser": {
+    "checks": 48,
+    "errors": [],
+    "widths": [
+      320,
+      390,
+      768,
+      1440
+    ]
+  },
+  "database": {
+    "tables": 37,
+    "foreign_keys": 85,
+    "rows": 284,
+    "restore": "PASS",
+    "backup_sha256": "12eb6119cca37697a3413206f0ef35e421af9ab5f5330d965ec59461a8c3fafe"
+  },
+  "operational_data": "No existing records verified or published by this work; tests used disposable databases."
+}

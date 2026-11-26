@@ -1,0 +1,1018 @@
+{
+  "integrationBranch": "integrate-naicgo",
+  "remoteBase": "ca0484a24b0b9d07c07d36c88dab1a7cac1ce842",
+  "backup": "f4d40dc70eab27415c9b12100de1c9c6c5db93e1",
+  "reference": "56050f5",
+  "referenceIsGitMergeBase": false,
+  "conflicts": 126,
+  "files": [
+    {
+      "file": ".gitignore",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 12,
+      "backupLines": 14,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "README.md",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 95,
+      "backupLines": 123,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "START_HERE.md",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 99,
+      "backupLines": 101,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "client/.env.example",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 14,
+      "backupLines": 8,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "client/package-lock.json",
+      "decision": "local_unchanged_from_reference",
+      "originLines": 3013,
+      "backupLines": 3003,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Lockfile follows reviewed manifest: retain the intentional removal of numbered-cluster dependency."
+    },
+    {
+      "file": "client/package.json",
+      "decision": "reference_merge_clean",
+      "originLines": 28,
+      "backupLines": 31,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Reviewed reference-based merge: teammate behavior already retained or intentionally superseded by simplified workflows."
+    },
+    {
+      "file": "client/src/app/App.jsx",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 137,
+      "backupLines": 143,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "client/src/features/account/pages/AccountSecurity.jsx",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 73,
+      "backupLines": 73,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "client/src/features/advisories/components/ObstructionNotice.jsx",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 31,
+      "backupLines": 46,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "client/src/features/advisories/pages/AdminObstructions.jsx",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 50,
+      "backupLines": 55,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "client/src/features/advisories/pages/Advisories.jsx",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 67,
+      "backupLines": 69,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "client/src/features/assignments/pages/AdminAssignments.jsx",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 64,
+      "backupLines": 66,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "client/src/features/dashboard/pages/AdminDashboard.jsx",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 91,
+      "backupLines": 90,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "client/src/features/dashboard/pages/DriverDashboard.jsx",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 78,
+      "backupLines": 82,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "client/src/features/drivers/pages/AdminDrivers.jsx",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 85,
+      "backupLines": 94,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "client/src/features/fares/OfficialFareQuote.jsx",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 3,
+      "backupLines": 97,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "client/src/features/fares/pages/AdminFares.jsx",
+      "decision": "manual_review",
+      "originLines": 96,
+      "backupLines": 57,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "client/src/features/fares/pages/FareGuide.jsx",
+      "decision": "manual_review",
+      "originLines": 64,
+      "backupLines": 62,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "client/src/features/home/pages/InfoPage.jsx",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 85,
+      "backupLines": 85,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "client/src/features/home/pages/Landing.jsx",
+      "decision": "manual_review",
+      "originLines": 203,
+      "backupLines": 206,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "client/src/features/routes/components/RouteCard.jsx",
+      "decision": "reference_merge_clean",
+      "originLines": 69,
+      "backupLines": 69,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Reviewed reference-based merge: teammate behavior already retained or intentionally superseded by simplified workflows."
+    },
+    {
+      "file": "client/src/features/routes/components/RoutePathEditor.jsx",
+      "decision": "manual_review",
+      "originLines": 54,
+      "backupLines": 168,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "client/src/features/routes/pages/AdminRoutes.jsx",
+      "decision": "manual_review",
+      "originLines": 238,
+      "backupLines": 250,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "client/src/features/routes/pages/RouteDetail.jsx",
+      "decision": "manual_review",
+      "originLines": 181,
+      "backupLines": 195,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "client/src/features/routes/utils/routeMapData.js",
+      "decision": "manual_review",
+      "originLines": 14,
+      "backupLines": 20,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "client/src/features/terminals/components/ResearchPanel.jsx",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 48,
+      "backupLines": 574,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "client/src/features/terminals/components/TerminalDirections.jsx",
+      "decision": "manual_review",
+      "originLines": 114,
+      "backupLines": 59,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "client/src/features/terminals/components/TerminalEditor.jsx",
+      "decision": "manual_review",
+      "originLines": 165,
+      "backupLines": 121,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "client/src/features/terminals/components/TerminalImportPanel.jsx",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 72,
+      "backupLines": 77,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "client/src/features/terminals/components/TerminalLocationPicker.jsx",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 101,
+      "backupLines": 98,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "client/src/features/terminals/components/WalkingDirectionsMap.jsx",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 42,
+      "backupLines": 60,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "client/src/features/terminals/pages/AdminTerminals.jsx",
+      "decision": "reference_merge_clean",
+      "originLines": 60,
+      "backupLines": 54,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Reviewed reference-based merge: teammate behavior already retained or intentionally superseded by simplified workflows."
+    },
+    {
+      "file": "client/src/features/terminals/pages/TerminalDetail.jsx",
+      "decision": "manual_review",
+      "originLines": 107,
+      "backupLines": 101,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "client/src/features/terminals/pages/Terminals.jsx",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 84,
+      "backupLines": 87,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "client/src/features/terminals/utils/terminalForm.js",
+      "decision": "manual_review",
+      "originLines": 59,
+      "backupLines": 60,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "client/src/features/terminals/utils/terminalMarkers.js",
+      "decision": "manual_review",
+      "originLines": 15,
+      "backupLines": 9,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "client/src/features/transport/pages/TransportCategory.jsx",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 116,
+      "backupLines": 114,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "client/src/features/users/pages/AdminUsers.jsx",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 70,
+      "backupLines": 71,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "client/src/features/vehicles/components/AvailabilitySummary.jsx",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 27,
+      "backupLines": 31,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "client/src/features/vehicles/pages/DriverVehicles.jsx",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 142,
+      "backupLines": 142,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "client/src/pages/public/Advisories.jsx",
+      "decision": "added_since_reference",
+      "originLines": 61,
+      "backupLines": 2,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared both added versions: retain current modular entry points, safe schema and newer implementations."
+    },
+    {
+      "file": "client/src/pages/public/FareGuide.jsx",
+      "decision": "added_since_reference",
+      "originLines": 55,
+      "backupLines": 2,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared both added versions: retain current modular entry points, safe schema and newer implementations."
+    },
+    {
+      "file": "client/src/pages/public/InfoPage.jsx",
+      "decision": "added_since_reference",
+      "originLines": 85,
+      "backupLines": 2,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared both added versions: retain current modular entry points, safe schema and newer implementations."
+    },
+    {
+      "file": "client/src/pages/public/Landing.jsx",
+      "decision": "added_since_reference",
+      "originLines": 298,
+      "backupLines": 2,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared both added versions: retain current modular entry points, safe schema and newer implementations."
+    },
+    {
+      "file": "client/src/pages/public/NotFound.jsx",
+      "decision": "added_since_reference",
+      "originLines": 19,
+      "backupLines": 2,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared both added versions: retain current modular entry points, safe schema and newer implementations."
+    },
+    {
+      "file": "client/src/pages/public/RouteDetail.jsx",
+      "decision": "added_since_reference",
+      "originLines": 164,
+      "backupLines": 2,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared both added versions: retain current modular entry points, safe schema and newer implementations."
+    },
+    {
+      "file": "client/src/pages/public/RouteFinder.jsx",
+      "decision": "added_since_reference",
+      "originLines": 170,
+      "backupLines": 2,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared both added versions: retain current modular entry points, safe schema and newer implementations."
+    },
+    {
+      "file": "client/src/pages/public/TerminalDetail.jsx",
+      "decision": "added_since_reference",
+      "originLines": 86,
+      "backupLines": 2,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared both added versions: retain current modular entry points, safe schema and newer implementations."
+    },
+    {
+      "file": "client/src/pages/public/Terminals.jsx",
+      "decision": "added_since_reference",
+      "originLines": 72,
+      "backupLines": 2,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared both added versions: retain current modular entry points, safe schema and newer implementations."
+    },
+    {
+      "file": "client/src/pages/public/TransportCategory.jsx",
+      "decision": "added_since_reference",
+      "originLines": 109,
+      "backupLines": 2,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared both added versions: retain current modular entry points, safe schema and newer implementations."
+    },
+    {
+      "file": "client/src/shared/components/admin/ResourceManager.jsx",
+      "decision": "manual_review",
+      "originLines": 172,
+      "backupLines": 202,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "client/src/shared/components/admin/StatusChanger.jsx",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 32,
+      "backupLines": 32,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "client/src/shared/components/maps/MapView.jsx",
+      "decision": "manual_review",
+      "originLines": 251,
+      "backupLines": 84,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "client/src/shared/components/maps/mapsLoader.js",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 41,
+      "backupLines": 41,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "client/src/shared/components/ui/VehicleIcon.jsx",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 8,
+      "backupLines": 5,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "client/src/shared/layouts/DashboardLayout.jsx",
+      "decision": "reference_merge_clean",
+      "originLines": 117,
+      "backupLines": 122,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Reviewed reference-based merge: teammate behavior already retained or intentionally superseded by simplified workflows."
+    },
+    {
+      "file": "client/src/shared/services/api.js",
+      "decision": "manual_review",
+      "originLines": 59,
+      "backupLines": 63,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "client/src/shared/services/dataEvents.js",
+      "decision": "manual_review",
+      "originLines": 26,
+      "backupLines": 26,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "client/src/shared/styles/index.css",
+      "decision": "reference_merge_clean",
+      "originLines": 74,
+      "backupLines": 75,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Reviewed reference-based merge: teammate behavior already retained or intentionally superseded by simplified workflows."
+    },
+    {
+      "file": "client/src/shared/utils/format.js",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 85,
+      "backupLines": 85,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "client/src/utils/format.js",
+      "decision": "added_since_reference",
+      "originLines": 85,
+      "backupLines": 2,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared both added versions: retain current modular entry points, safe schema and newer implementations."
+    },
+    {
+      "file": "database/naicgo_db.sql",
+      "decision": "reference_merge_clean",
+      "originLines": 657,
+      "backupLines": 690,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Reviewed reference-based merge: teammate behavior already retained or intentionally superseded by simplified workflows."
+    },
+    {
+      "file": "database/schema.sql",
+      "decision": "added_since_reference",
+      "originLines": 479,
+      "backupLines": 690,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared both added versions: retain current modular entry points, safe schema and newer implementations."
+    },
+    {
+      "file": "database/seed.sql",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 130,
+      "backupLines": 4,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "docs/api-documentation.md",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 239,
+      "backupLines": 284,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "docs/file-guide.md",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 84,
+      "backupLines": 84,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "docs/setup-guide.md",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 271,
+      "backupLines": 268,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "docs/testing-checklist.md",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 113,
+      "backupLines": 125,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "scripts/check-route-editor-ui.cjs",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 76,
+      "backupLines": 83,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "server/.env.example",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 46,
+      "backupLines": 62,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "server/package.json",
+      "decision": "reference_merge_clean",
+      "originLines": 46,
+      "backupLines": 50,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Reviewed reference-based merge: teammate behavior already retained or intentionally superseded by simplified workflows."
+    },
+    {
+      "file": "server/src/config/env.js",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 58,
+      "backupLines": 60,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "server/src/controllers/adminTransport.controller.js",
+      "decision": "added_since_reference",
+      "originLines": 386,
+      "backupLines": 9,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared both added versions: retain current modular entry points, safe schema and newer implementations."
+    },
+    {
+      "file": "server/src/controllers/public.controller.js",
+      "decision": "added_since_reference",
+      "originLines": 232,
+      "backupLines": 10,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared both added versions: retain current modular entry points, safe schema and newer implementations."
+    },
+    {
+      "file": "server/src/modules/admin/admin-options.controller.js",
+      "decision": "manual_review",
+      "originLines": 21,
+      "backupLines": 28,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "server/src/modules/advisories/admin-advisories.controller.js",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 67,
+      "backupLines": 113,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "server/src/modules/advisories/obstruction.validators.js",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 12,
+      "backupLines": 18,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "server/src/modules/advisories/public-advisories.controller.js",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 26,
+      "backupLines": 31,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "server/src/modules/assignments/admin-assignments.controller.js",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 62,
+      "backupLines": 50,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "server/src/modules/auth/auth.controller.js",
+      "decision": "reference_merge_clean",
+      "originLines": 220,
+      "backupLines": 224,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Reviewed reference-based merge: teammate behavior already retained or intentionally superseded by simplified workflows."
+    },
+    {
+      "file": "server/src/modules/dashboard/public-overview.controller.js",
+      "decision": "manual_review",
+      "originLines": 31,
+      "backupLines": 32,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "server/src/modules/drivers/admin-drivers.controller.js",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 66,
+      "backupLines": 99,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "server/src/modules/fares/admin-fares.controller.js",
+      "decision": "manual_review",
+      "originLines": 98,
+      "backupLines": 160,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "server/src/modules/fares/fare-engine.js",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 26,
+      "backupLines": 243,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "server/src/modules/fares/fare-publication.js",
+      "decision": "added_since_reference",
+      "originLines": 11,
+      "backupLines": 17,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared both added versions: retain current modular entry points, safe schema and newer implementations."
+    },
+    {
+      "file": "server/src/modules/fares/fare.validators.js",
+      "decision": "manual_review",
+      "originLines": 22,
+      "backupLines": 25,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "server/src/modules/routes/admin-routes.controller.js",
+      "decision": "manual_review",
+      "originLines": 173,
+      "backupLines": 218,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "server/src/modules/routes/public-routes.controller.js",
+      "decision": "manual_review",
+      "originLines": 82,
+      "backupLines": 81,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "server/src/modules/routes/route-path.controller.js",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 4,
+      "backupLines": 38,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "server/src/modules/routes/route-path.service.js",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 47,
+      "backupLines": 50,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "server/src/modules/routes/route.service.js",
+      "decision": "manual_review",
+      "originLines": 241,
+      "backupLines": 255,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "server/src/modules/routes/route.validators.js",
+      "decision": "manual_review",
+      "originLines": 27,
+      "backupLines": 34,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "server/src/modules/terminals/admin-terminals.controller.js",
+      "decision": "manual_review",
+      "originLines": 117,
+      "backupLines": 163,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "server/src/modules/terminals/coordinate-import.service.js",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 156,
+      "backupLines": 161,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "server/src/modules/terminals/directions.controller.js",
+      "decision": "manual_review",
+      "originLines": 16,
+      "backupLines": 15,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "server/src/modules/terminals/directions.service.js",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 55,
+      "backupLines": 130,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "server/src/modules/terminals/directions.validators.js",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 9,
+      "backupLines": 10,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "server/src/modules/terminals/naic-boundary.js",
+      "decision": "added_since_reference",
+      "originLines": 32,
+      "backupLines": 234,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared both added versions: retain current modular entry points, safe schema and newer implementations."
+    },
+    {
+      "file": "server/src/modules/terminals/public-terminals.controller.js",
+      "decision": "manual_review",
+      "originLines": 98,
+      "backupLines": 100,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "server/src/modules/terminals/research-pipeline.controller.js",
+      "decision": "manual_review",
+      "originLines": 55,
+      "backupLines": 409,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "server/src/modules/terminals/research-pipeline.service.js",
+      "decision": "reference_merge_clean",
+      "originLines": 94,
+      "backupLines": 137,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Reviewed reference-based merge: teammate behavior already retained or intentionally superseded by simplified workflows."
+    },
+    {
+      "file": "server/src/modules/terminals/research-suggestions.js",
+      "decision": "added_since_reference",
+      "originLines": 119,
+      "backupLines": 119,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared both added versions: retain current modular entry points, safe schema and newer implementations."
+    },
+    {
+      "file": "server/src/modules/terminals/terminal-connections.service.js",
+      "decision": "manual_review",
+      "originLines": 15,
+      "backupLines": 15,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "server/src/modules/terminals/terminal-events.js",
+      "decision": "manual_review",
+      "originLines": 22,
+      "backupLines": 22,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "server/src/modules/terminals/terminal-policy.js",
+      "decision": "manual_review",
+      "originLines": 54,
+      "backupLines": 28,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "server/src/modules/terminals/terminal-research.service.js",
+      "decision": "reference_merge_clean",
+      "originLines": 89,
+      "backupLines": 85,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Reviewed reference-based merge: teammate behavior already retained or intentionally superseded by simplified workflows."
+    },
+    {
+      "file": "server/src/modules/terminals/terminal.service.js",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 124,
+      "backupLines": 108,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "server/src/modules/terminals/terminal.validators.js",
+      "decision": "manual_review",
+      "originLines": 31,
+      "backupLines": 33,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "server/src/modules/transport/public-transport.controller.js",
+      "decision": "reference_merge_clean",
+      "originLines": 18,
+      "backupLines": 18,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Reviewed reference-based merge: teammate behavior already retained or intentionally superseded by simplified workflows."
+    },
+    {
+      "file": "server/src/modules/vehicles/availability.service.js",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 117,
+      "backupLines": 123,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "server/src/modules/vehicles/availability.validators.js",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 8,
+      "backupLines": 9,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "server/src/modules/vehicles/driver-vehicles.controller.js",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 60,
+      "backupLines": 72,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "server/src/routes/admin.routes.js",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 95,
+      "backupLines": 115,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "server/src/routes/public.routes.js",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 31,
+      "backupLines": 33,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "server/src/scripts/seedDemoUsers.js",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 90,
+      "backupLines": 5,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "server/src/services/availability.service.js",
+      "decision": "added_since_reference",
+      "originLines": 117,
+      "backupLines": 2,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared both added versions: retain current modular entry points, safe schema and newer implementations."
+    },
+    {
+      "file": "server/src/services/route.service.js",
+      "decision": "added_since_reference",
+      "originLines": 218,
+      "backupLines": 2,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared both added versions: retain current modular entry points, safe schema and newer implementations."
+    },
+    {
+      "file": "server/src/shared/middleware/common.js",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 113,
+      "backupLines": 113,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "server/src/shared/utils/mailer.js",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 37,
+      "backupLines": 43,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "server/tests/api.test.js",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 255,
+      "backupLines": 254,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "server/tests/directions.test.js",
+      "decision": "reference_merge_clean",
+      "originLines": 106,
+      "backupLines": 140,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Reviewed reference-based merge: teammate behavior already retained or intentionally superseded by simplified workflows."
+    },
+    {
+      "file": "server/tests/fare-engine.test.js",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 11,
+      "backupLines": 197,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "server/tests/fixtures/api-routes.json",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 518,
+      "backupLines": 608,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "server/tests/research.test.js",
+      "decision": "manual_review",
+      "originLines": 348,
+      "backupLines": 360,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Compared current features and validations: preserve newer simplified UI, routing and administration while retaining teammate capabilities."
+    },
+    {
+      "file": "server/tests/route-path.test.js",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 11,
+      "backupLines": 16,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    },
+    {
+      "file": "server/tests/terminals.test.js",
+      "decision": "origin_unchanged_from_reference",
+      "originLines": 148,
+      "backupLines": 145,
+      "resolution": "backup-naicgo implementation after comparison",
+      "rationale": "Origin file equals historical reference; preserve the newer working implementation."
+    }
+  ]
+}

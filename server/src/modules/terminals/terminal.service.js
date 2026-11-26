@@ -95,27 +95,11 @@ function terminalChanges(body, before, userId) {
     changes.operating_schedule = schedule ? JSON.stringify(schedule) : null;
     if (schedule) changes.operating_hours = scheduleLabel(schedule);
   }
-  // Verification is an explicit staff decision, never a result of placing a pin.
-  const detailsChanged = before && ['name', 'address', 'barangay', 'latitude', 'longitude'].some((key) =>
-    body[key] !== undefined && String(body[key] ?? '') !== String(before[key] ?? ''));
-  const needsReview = detailsChanged && before.verification_status === 'verified' && body.verification_status === undefined;
-  const verification = needsReview ? 'unverified' : body.verification_status ?? before?.verification_status ?? 'unverified';
-  if (needsReview) changes.verification_status = 'unverified';
-  const source = body.verification_source !== undefined ? body.verification_source : before?.verification_source;
-  const date = body.verified_at !== undefined ? body.verified_at : before?.verified_at;
-  if (verification === 'verified') {
-    if (!hasCoordinate(latitude) || !hasCoordinate(longitude)) throw fieldError('latitude', 'Verified terminals need both coordinates.');
-    if (typeof source !== 'string' || source.trim().length < 3) throw fieldError('verification_source', 'Record the source used to verify this terminal.');
-    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-    if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date) || date > today) throw fieldError('verified_at', 'Choose a verification date that is not in the future.');
-    changes.verified_by = userId;
-    changes.verification_source = source.trim();
-  } else {
-    changes.verified_at = null;
-    changes.verified_by = null;
-  }
-  // The authenticated administrator is the only source of reviewer identity.
-  changes.is_demo = verification === 'demo' ? 1 : 0;
+  // Compatibility metadata is retained; it never gates municipal saves.
+  changes.verification_status = body.verification_status || before?.verification_status || 'unverified';
+  changes.verified_by = changes.verification_status==='verified' ? userId : null;
+  changes.verified_at = changes.verification_status==='verified' ? body.verified_at || before?.verified_at || null : null;
+  changes.is_demo = 0;
   return changes;
 }
 

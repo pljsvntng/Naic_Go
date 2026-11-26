@@ -6,15 +6,36 @@ const { pick, getOr404 } = require('../../shared/utils/records');
 const { findDuplicates, assertDuplicateReview, terminalChanges, NEARBY_METRES } = require('./terminal.service');
 const { saveProfile, saveOperatorLinks, enrichTerminals, assertVehicleTypes } = require('./terminal-research.service');
 const { publicationStatus, canPublish, usableCoordinates, inNaicArea } = require('./terminal-policy');
+const { checkMainRoadProximity } = require('./naic-boundary');
+const { PUBLICATION_FIELDS, publicationIntent, publicationMetadata, municipalDate } = require('../../shared/utils/publication');
 
 /* =============================== Terminals =============================== */
 
-const TERMINAL_FIELDS = ['name', 'address', 'barangay', 'latitude', 'longitude', 'description', 'operating_hours', 'contact_info',
-  'status', 'verification_status', 'verified_at', 'operating_schedule', 'verification_source', 'verified_by', 'is_demo'];
+const TERMINAL_FIELDS = ['name', 'address', 'barangay', 'latitude', 'longitude', 'description', 'operating_hours', 'contact_info', 'association_name',
+  'status', 'verification_status', 'verified_at', 'operating_schedule', 'verification_source', 'verified_by', 'is_demo', 'publication_state', ...PUBLICATION_FIELDS];
+
+function municipalTerminal(body, before, userId) {
+  const action = publicationIntent(body, false) || (body.status && body.status !== 'active' ? 'inactive' : 'publish');
+  const next = { ...body, vehicle_type_ids:body.vehicle_type_ids || before?.vehicle_type_ids, publication_state: action === 'publish' ? 'published' : action,
+    status: action === 'publish' ? (body.status || 'active') : 'inactive', is_demo: 0,
+    verification_status:body.verification_status || before?.verification_status || 'unverified',
+    address: body.address?.trim() || [body.research?.road_name, body.barangay, 'Naic', 'Cavite'].filter(Boolean).join(', ') };
+  if (!Array.isArray(next.vehicle_type_ids) || !next.vehicle_type_ids.length) throw new ApiError(422, 'Select a transportation type.');
+  if (!inNaicArea(next)) throw new ApiError(422, 'Select the terminal boarding location on the map inside Naic.');
+  if (next.research) next.research = { ...next.research, publication_status:'draft', municipality:'Naic' };
+  return next;
+}
 
 exports.checkDuplicates = asyncHandler(async (req, res) => {
   const matches = await findDuplicates(req.query, req.query.exclude_id);
-  ok(res, { matches, nearby_metres: NEARBY_METRES, inside_naic: usableCoordinates(req.query) ? inNaicArea(req.query) : null });
+  const hasCoords = usableCoordinates(req.query);
+  const geography = hasCoords ? checkMainRoadProximity(req.query.latitude, req.query.longitude) : null;
+  ok(res, {
+    matches,
+    nearby_metres: NEARBY_METRES,
+    inside_naic: hasCoords ? inNaicArea(req.query) : null,
+    geography,
+  });
 });
 
 exports.listTerminals = asyncHandler(async (req, res) => {
@@ -37,8 +58,8 @@ exports.listTerminals = asyncHandler(async (req, res) => {
     where.push('EXISTS (SELECT 1 FROM terminal_vehicle_types filter_types JOIN vehicle_types filter_vt ON filter_vt.id=filter_types.vehicle_type_id WHERE filter_types.terminal_id=t.id AND filter_vt.code=?)'); params.push(req.query.type);
   }
   if (req.query.location === 'missing') where.push('(t.latitude IS NULL OR t.longitude IS NULL)');
-  if (['draft', 'published', 'unpublished'].includes(publicationStatus(req.query.publication))) {
-    where.push('EXISTS (SELECT 1 FROM terminal_research_profiles filter_profile WHERE filter_profile.terminal_id=t.id AND filter_profile.publication_status=?)'); params.push(publicationStatus(req.query.publication));
+  if (['draft', 'published', 'unpublished','inactive'].includes(publicationStatus(req.query.publication))) {
+    where.push('(t.publication_state=? OR (t.publication_state IS NULL AND EXISTS (SELECT 1 FROM terminal_research_profiles filter_profile WHERE filter_profile.terminal_id=t.id AND filter_profile.publication_status=?)))'); params.push(publicationStatus(req.query.publication),publicationStatus(req.query.publication));
   }
   const order = sortClause(req, { name: 't.name', updated: 't.updated_at', status: 't.status' }, 'name');
   const [{ total }] = await query(`SELECT COUNT(*) AS total FROM terminals t WHERE ${where.join(' AND ')}`, params);
@@ -61,7 +82,8 @@ function assertNaicLocation(terminal) {
 }
 
 exports.createTerminal = asyncHandler(async (req, res) => {
-  const b = terminalChanges(req.body, null, req.user.id);
+  const b = terminalChanges(municipalTerminal(req.body, null, req.user.id), null, req.user.id);
+  Object.assign(b, publicationMetadata(null, req.user.id, b.publication_state === 'published'));
   assertNaicLocation(b);
   await assertDuplicateReview(req.body);
   await assertVehicleTypes(b.vehicle_type_ids);
@@ -79,7 +101,9 @@ exports.createTerminal = asyncHandler(async (req, res) => {
 
 exports.updateTerminal = asyncHandler(async (req, res) => {
   const before = await getOr404('terminals', req.params.id, 'Terminal');
-  const b = terminalChanges(req.body, before, req.user.id);
+  if (!req.body.vehicle_type_ids) before.vehicle_type_ids=(await query('SELECT vehicle_type_id FROM terminal_vehicle_types WHERE terminal_id=?',[before.id])).map(t=>t.vehicle_type_id);
+  const b = terminalChanges(municipalTerminal(req.body, before, req.user.id), before, req.user.id);
+  Object.assign(b, publicationMetadata(before, req.user.id, b.publication_state === 'published'));
   if (['latitude','longitude'].some((key) => b[key] !== undefined && String(b[key]) !== String(before[key]))) assertNaicLocation({ ...before, ...b });
   await assertDuplicateReview({ ...before, ...req.body }, before.id);
   await assertVehicleTypes(b.vehicle_type_ids);
@@ -100,6 +124,12 @@ exports.updateTerminal = asyncHandler(async (req, res) => {
         await saveProfile(before.id, profile, { ...before, ...b }, req.user.id, conn);
       }
     }
+    if (coordinateChanged) {
+      await query('UPDATE route_stops SET latitude=?,longitude=? WHERE terminal_id=?', [b.latitude,b.longitude,before.id], conn);
+      await query('UPDATE route_paths p SET p.needs_recalculation=1 WHERE EXISTS (SELECT 1 FROM route_stops s WHERE s.route_id=p.route_id AND s.terminal_id=?)', [before.id], conn);
+      await query('UPDATE route_fare_rules f SET f.approved_by=NULL WHERE EXISTS (SELECT 1 FROM route_stops s WHERE s.route_id=f.route_id AND s.terminal_id=?)',[before.id],conn);
+      await query('UPDATE routes r SET r.distance_km=NULL WHERE EXISTS (SELECT 1 FROM route_stops s WHERE s.route_id=r.id AND s.terminal_id=?)', [before.id], conn);
+    }
     if (b.operator_links) await saveOperatorLinks(before.id, b.operator_links, conn);
   });
   await audit(req, 'terminal.updated', 'terminal', before.id, { before: { name: before.name, status: before.status, latitude: before.latitude, longitude: before.longitude }, changes: b });
@@ -110,7 +140,23 @@ exports.setTerminalStatus = asyncHandler(async (req, res) => {
   const t = await getOr404('terminals', req.params.id, 'Terminal');
   const status = req.body.status;
   if (!['active', 'inactive', 'unknown', 'archived'].includes(status)) throw ApiError.badRequest('Invalid status.');
-  await query('UPDATE terminals SET status = ? WHERE id = ?', [status, t.id]);
+  if (status === 'active' && !inNaicArea(t)) throw new ApiError(422, 'Select a valid terminal location in Naic before activating.');
+  const state=status === 'active' ? 'published' : 'inactive';
+  await query('UPDATE terminals SET status = ?, updated_by = ?, publication_state = ? WHERE id = ?', [status, req.user.id, state ?? null, t.id]);
   await audit(req, `terminal.${status === 'active' ? 'activated' : status === 'archived' ? 'archived' : 'deactivated'}`, 'terminal', t.id, { from: t.status, to: status });
   ok(res, { id: t.id, status });
+});
+
+// Soft deletion preserves legitimate history and foreign-key references.
+exports.deleteTerminal = asyncHandler(async(req,res)=>{
+ const row=await getOr404('terminals',req.params.id,'terminal');
+ await transaction(async conn=>{
+  const [locked]=await query('SELECT id FROM terminals WHERE id=? FOR UPDATE',[row.id],conn);
+  const [{n}]=await query("SELECT COUNT(*) AS n FROM routes r WHERE r.status='active' AND (EXISTS (SELECT 1 FROM route_terminals rt WHERE rt.route_id=r.id AND rt.terminal_id=?) OR EXISTS (SELECT 1 FROM route_stops rs WHERE rs.route_id=r.id AND rs.terminal_id=?))",[row.id,row.id],conn);
+  if(n)throw new ApiError(409,'Deactivate or reassign the active routes using this terminal before deleting it.');
+  const [{assignments}]=await query('SELECT COUNT(*) AS assignments FROM vehicle_assignments WHERE terminal_id=? AND is_active=1 AND (end_date IS NULL OR end_date>=CURDATE())',[row.id],conn);
+  if(assignments)throw new ApiError(409,'End active assignments before deleting this terminal.');
+  await query("UPDATE terminals SET status='archived',updated_by=?,publication_state='inactive' WHERE id=?",[req.user.id,row.id],conn);
+ });
+ await audit(req,'terminal.deleted','terminal',row.id,{preserved_history:true});ok(res,{id:row.id,archived:true});
 });

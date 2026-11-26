@@ -27,4 +27,6 @@ router.get('/availability', publicAvailability.listAvailability);
 router.get('/road-obstructions', publicAdvisories.listObstructions);
 
 router.get('/fare-quote', require('../modules/terminals/research-pipeline.controller').quote);
+router.get('/locations/search', require('../modules/terminals/geocoding.controller').searchAddress);
+
 module.exports = router;

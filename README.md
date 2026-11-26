@@ -4,6 +4,8 @@
 
 Looking for a file to edit? Use the [file and folder guide](docs/file-guide.md).
 
+For the current terminal, route, mapping and fare workflows, see the [practical transportation development report](docs/practical-transport-report.md). Terminal registration requires a name, transportation type and map pin. Routes use an origin terminal and destination; road suggestions and optional fares are connected automatically. Active administrator saves are immediately public. Research tools remain optional.
+
 For the researched Naic main-road terminal dataset, operator registry, safe import command and verification results, see [terminal research integration](docs/terminal-research-import.md). New candidates remain unpublished until scope and terminal evidence are reviewed.
 
 For the executed source-research workflow, completeness dashboard, official tariff approval and exact-decimal fare engine, see the [Phase 13 implementation and research report](docs/phase13-research-report.md). Run `rtk proxy npm run research:transport --prefix server -- --apply` to back up the local database and repeat the workflow. Current research candidates do not establish publishable route fares.
@@ -21,7 +23,7 @@ NaicGo centralizes information about public transportation terminals, documented
 
 ## Technology
 
-- **Frontend:** React 18 + Vite, Tailwind CSS, React Router, Axios, Lucide icons, Google Maps JavaScript API (Leaflet/OpenStreetMap fallback)
+- **Frontend:** React 18 + Vite, Tailwind CSS, React Router, Axios, custom Philippine vehicle icons, Leaflet/OpenStreetMap
 - **Backend:** Node.js + Express REST API, bcrypt, JWT in HTTP-only cookies, express-validator, Helmet, express-rate-limit, CORS, Multer
 - **Database:** MySQL/MariaDB via XAMPP (`naicgo_db`), mysql2 with parameterized queries
 
@@ -42,12 +44,12 @@ Naic_Go/
       routes/               API URLs grouped by access role
       shared/               Middleware, validation helpers, and utilities
       config/               Environment and database configuration
-      scripts/              Administrator and demo-account setup
+      scripts/              Administrator setup and transportation cleanup
       app.js                Express configuration
       server.js             API entry point
     storage/evidence/       Private complaint attachments
     tests/                  Integration and refactor regression tests
-  database/                 Initial schema and optional demo records
+  database/                 Initial schema and reviewed research evidence
   docs/                     File guide, setup, API, and testing reference
   scripts/                  Source import and syntax verification
   agent/                    Engineering reference document
@@ -60,23 +62,23 @@ Frontend features and backend modules use matching names such as `routes`, `term
 See **[docs/setup-guide.md](docs/setup-guide.md)** for the full guide. Summary:
 
 ```bat
-REM 1. Start MySQL in the XAMPP Control Panel, then import the schema (and optional demo data)
+REM 1. Start MySQL in the XAMPP Control Panel, then import the schema
 cd C:\path\to\naicgo
 C:\xampp\mysql\bin\mysql.exe -u root < database\naicgo_db.sql
-C:\xampp\mysql\bin\mysql.exe -u root naicgo_db < database\seed.sql
 
 REM 2. Backend (edit JWT_SECRET in .env after copying)
 cd server
 copy .env.example .env
 npm install
 npm run create-admin
-npm run seed:demo-users
 npm run dev
 
 REM 3. Frontend (in a new terminal)
 cd client
 copy .env.example .env
 npm install
+npm run lint
+npm test
 npm run dev
 ```
 
@@ -84,11 +86,37 @@ Open http://localhost:5173 (API runs on http://localhost:5000).
 
 ## Data integrity
 
-- All seed records are **fictional demonstration data**, flagged `is_demo = 1` / `verification_status = 'demo'` and shown with a **DEMO** badge. Replace them with researcher-verified data before evaluation.
+- Demo transportation seeds and generation commands are disabled. Public terminals require active status, public visibility, valid Naic coordinates and a supported vehicle type. Administrator saves require no evidence or verification approval. Existing private research candidates retain their visibility.
 - Vehicle availability is **driver-reported**, timestamped and marked *outdated* after `AVAILABILITY_FRESH_MINUTES`. It is not GPS tracking.
-- Google road directions are labelled as distinct from researcher-documented public transport stop sequences.
+- Commuter route maps show saved road geometry and label generated suggestions separately from operator-confirmed paths. Moving a terminal flags connected geometry for recalculation and removes outdated public traces.
 - Failed API calls show error states — the UI never substitutes placeholder data.
 
 ## Scope and limitations
 
-Limited to documented terminals and routes within Naic, Cavite for tricycles, jeepneys and buses. NaicGo does **not** provide real-time GPS tracking, live traffic monitoring, guaranteed arrival times, automatic road-closure detection, guaranteed vehicle counts, or unverified routes outside the municipality.
+Terminals and route origins are in Naic, Cavite; documented destinations may be inside or outside the municipality. Supported transportation types are tricycle, jeepney and bus. Availability comes from actual driver reports. Automatically generated paths are suggestions; no exact official service alignment is claimed.
+
+## Transportation data completion
+
+Open **Admin → Data Review** to inspect researched terminals, linked routes, maps, evidence gaps and source dates together. Import researched updates makes a database backup and fills missing fields while preserving staff-owned records. Eligible records publish only after an administrator confirms their accuracy. Nearby boarding points require a separate identity acknowledgement.
+
+```powershell
+npm run research:complete --prefix server
+npm run research:complete --prefix server -- --apply
+# Optional explicit OSM refresh, then backed-up import:
+npm run research:complete --prefix server -- --refresh --apply
+node server/src/scripts/verifyTransportCompletion.js --reimport
+```
+
+The first command previews the checked bundle. `--no-routing` skips road proposals. Development uses bounded OSRM suggestions for bus/jeepney and Valhalla road exclusions for tricycles. Configure dedicated `OSRM_BASE_URL` and `VALHALLA_BASE_URL` endpoints for production. Generated driving paths and durations are labelled as suggestions, and do not require a separate publication approval. No paid map API is required.
+
+See [the data completion report](transportation-data-completion-report.md) for actual imported counts, source limitations, verification results and the official fare documents still needed. Research bundles import private candidates and never recreate demonstration records.
+
+## Automatic route maps
+
+**Admin → Routes** now uses two draggable pins. Select a saved boarding terminal or name and pin a boarding location, then select/search the destination or place its pin. Routing starts automatically, with road distance and estimated driving time. Optional road adjustments and saved transfer legs are under **Advanced Route Adjustments**. There is no mandatory road drawing, waypoint entry, evidence submission or verification approval.
+
+Review the suggested service alignment and permitted roads before saving. Operator confirmation is optional. Saved geometry and endpoint coordinates restore on reopening and on commuter pages without another routing request. See [the automatic routing implementation and verification notes](docs/automatic-route-generation.md).
+
+## Transportation cleanup
+
+See [the executed cleanup report](transportation-data-cleanup-report.md) for the backup, removals, retained records, evidence limits and validation. `npm run cleanup:transport --prefix server` previews inventory; add `-- --apply` to back up the database and clean confirmed fictional records in one transaction. This command does not seed data.

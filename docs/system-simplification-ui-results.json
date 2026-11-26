@@ -1,0 +1,197 @@
+{
+  "checks": [
+    {
+      "check": "Terminal added and published through dashboard quick action",
+      "result": "pass"
+    },
+    {
+      "check": "Route drawn, reviewed and published without coordinate or JSON input",
+      "result": "pass"
+    },
+    {
+      "check": "Official fare previewed and published with source and automatic review date",
+      "result": "pass"
+    },
+    {
+      "check": "Driver account and complete assignment created in one form without email",
+      "result": "pass"
+    },
+    {
+      "check": "Open guest advisory page updated automatically after publication",
+      "result": "pass"
+    },
+    {
+      "check": "Resolved advisory removed from an already open guest page",
+      "result": "pass"
+    },
+    {
+      "check": "terminals editor 320px",
+      "result": "pass"
+    },
+    {
+      "check": "routes editor 320px",
+      "result": "pass"
+    },
+    {
+      "check": "fares editor 320px",
+      "result": "pass"
+    },
+    {
+      "check": "drivers editor 320px",
+      "result": "pass"
+    },
+    {
+      "check": "obstructions editor 320px",
+      "result": "pass"
+    },
+    {
+      "check": "Guest / 320px",
+      "result": "pass"
+    },
+    {
+      "check": "Guest /terminals 320px",
+      "result": "pass"
+    },
+    {
+      "check": "Guest /routes 320px",
+      "result": "pass"
+    },
+    {
+      "check": "Guest /fares 320px",
+      "result": "pass"
+    },
+    {
+      "check": "Guest /advisories 320px",
+      "result": "pass"
+    },
+    {
+      "check": "terminals editor 390px",
+      "result": "pass"
+    },
+    {
+      "check": "routes editor 390px",
+      "result": "pass"
+    },
+    {
+      "check": "fares editor 390px",
+      "result": "pass"
+    },
+    {
+      "check": "drivers editor 390px",
+      "result": "pass"
+    },
+    {
+      "check": "obstructions editor 390px",
+      "result": "pass"
+    },
+    {
+      "check": "Guest / 390px",
+      "result": "pass"
+    },
+    {
+      "check": "Guest /terminals 390px",
+      "result": "pass"
+    },
+    {
+      "check": "Guest /routes 390px",
+      "result": "pass"
+    },
+    {
+      "check": "Guest /fares 390px",
+      "result": "pass"
+    },
+    {
+      "check": "Guest /advisories 390px",
+      "result": "pass"
+    },
+    {
+      "check": "terminals editor 768px",
+      "result": "pass"
+    },
+    {
+      "check": "routes editor 768px",
+      "result": "pass"
+    },
+    {
+      "check": "fares editor 768px",
+      "result": "pass"
+    },
+    {
+      "check": "drivers editor 768px",
+      "result": "pass"
+    },
+    {
+      "check": "obstructions editor 768px",
+      "result": "pass"
+    },
+    {
+      "check": "Guest / 768px",
+      "result": "pass"
+    },
+    {
+      "check": "Guest /terminals 768px",
+      "result": "pass"
+    },
+    {
+      "check": "Guest /routes 768px",
+      "result": "pass"
+    },
+    {
+      "check": "Guest /fares 768px",
+      "result": "pass"
+    },
+    {
+      "check": "Guest /advisories 768px",
+      "result": "pass"
+    },
+    {
+      "check": "terminals editor 1440px",
+      "result": "pass"
+    },
+    {
+      "check": "routes editor 1440px",
+      "result": "pass"
+    },
+    {
+      "check": "fares editor 1440px",
+      "result": "pass"
+    },
+    {
+      "check": "drivers editor 1440px",
+      "result": "pass"
+    },
+    {
+      "check": "obstructions editor 1440px",
+      "result": "pass"
+    },
+    {
+      "check": "Guest / 1440px",
+      "result": "pass"
+    },
+    {
+      "check": "Guest /terminals 1440px",
+      "result": "pass"
+    },
+    {
+      "check": "Guest /routes 1440px",
+      "result": "pass"
+    },
+    {
+      "check": "Guest /fares 1440px",
+      "result": "pass"
+    },
+    {
+      "check": "Guest /advisories 1440px",
+      "result": "pass"
+    },
+    {
+      "check": "Driver dashboard 390px",
+      "result": "pass"
+    },
+    {
+      "check": "Driver On Trip action reports unavailable with assignment and timestamp",
+      "result": "pass"
+    }
+  ],
+  "errors": []
+}

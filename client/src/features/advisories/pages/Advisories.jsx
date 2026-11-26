@@ -16,6 +16,8 @@ export default function Advisories() {
   const [includeResolved, setIncludeResolved] = useState(false);
   const { data, loading, error, reload } = useApi('/road-obstructions', { include_resolved: includeResolved ? 'true' : undefined });
   const markers = (data || []).filter((o) => o.latitude != null).map((o) => ({ lat: o.latitude, lng: o.longitude, kind: 'obstruction', title: o.title, subtitle: o.location_description }));
+  const alternatives=[...new Map((data || []).flatMap(o=>o.alternatives).map(a=>[a.id,a])).values()];
+  const alternativeSegments=alternatives.flatMap(a=>a.path?.approved?a.path.segments:[]);
 
   return (
     <div className="container-page py-8">
@@ -58,7 +60,7 @@ export default function Advisories() {
               </div>
             ))}
           </div>
-          <div className="lg:sticky lg:top-24 lg:self-start"><div className="card p-3"><MapView markers={markers} height={460} /></div></div>
+          <div className="lg:sticky lg:top-24 lg:self-start"><div className="card p-3"><MapView markers={markers} roadSegments={alternativeSegments} height={460} />{alternativeSegments.length>0 && <p className="mt-2 text-xs text-muted">Lines show the published alternative routes listed in these advisories.</p>}</div></div>
         </div>
       )}
     </div>

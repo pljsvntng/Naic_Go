@@ -1,10 +1,11 @@
-const { query } = require('../../config/db');
+const { query, transaction } = require('../../config/db');
 const { ApiError, asyncHandler, ok, created, paginate, pageMeta, likeTerm } = require('../../shared/utils/http');
 const { audit } = require('../../shared/utils/audit');
 
 const { notifyUser } = require('../../shared/utils/notify');
 
 const { getOr404 } = require('../../shared/utils/records');
+const { assignDriver } = require('./assignment.service');
 
 /* =============================== Assignments ============================= */
 
@@ -29,27 +30,14 @@ exports.listAssignments = asyncHandler(async (req, res) => {
 });
 
 exports.createAssignment = asyncHandler(async (req, res) => {
-  const { driver_id, vehicle_id, route_id, terminal_id, start_date, end_date, notes } = req.body;
-  const [driver] = await query(
-    `SELECT u.id, u.full_name FROM users u JOIN driver_profiles dp ON dp.user_id = u.id
-      WHERE u.id = ? AND u.role = 'driver' AND u.status = 'active' AND dp.approval_status = 'approved'`, [driver_id]);
-  if (!driver) throw ApiError.badRequest('Assignments can only be made to approved, active drivers.');
-  const vehicle = await getOr404('vehicles', vehicle_id, 'Vehicle');
-  if (vehicle.status !== 'active') throw ApiError.badRequest('Only active vehicles can be assigned.');
-  if (route_id) {
-    const route = await getOr404('routes', route_id, 'Route');
-    if (route.vehicle_type_id !== vehicle.vehicle_type_id) throw ApiError.badRequest("The vehicle type does not match the route's transportation type.");
-  }
-  if (terminal_id) await getOr404('terminals', terminal_id, 'Terminal');
-  const dup = await query('SELECT id FROM vehicle_assignments WHERE driver_id = ? AND vehicle_id = ? AND is_active = 1', [driver_id, vehicle_id]);
-  if (dup.length) throw ApiError.conflict('This driver already has an active assignment for this vehicle. End it before creating a new one.');
-  const r = await query(
-    `INSERT INTO vehicle_assignments (driver_id, vehicle_id, route_id, terminal_id, start_date, end_date, is_active, assigned_by, notes)
-     VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?)`,
-    [driver_id, vehicle_id, route_id || null, terminal_id || null, start_date, end_date || null, req.user.id, notes || null]);
-  await audit(req, 'assignment.created', 'vehicle_assignment', r.insertId, { driver_id, vehicle_id, route_id, terminal_id });
-  await notifyUser(driver_id, 'assignment', 'New assignment', `You were assigned to vehicle ${vehicle.identifier}.`, '/driver/assignments');
-  created(res, { id: r.insertId });
+  const { driver_id, vehicle_id, route_id, terminal_id } = req.body;
+  const id=await transaction(async conn => {
+    const assignmentId=await assignDriver(req.body,req.user.id,conn);
+    await notifyUser(driver_id,'assignment','New assignment','Your vehicle assignment has been updated.','/driver/assignments',conn);
+    return assignmentId;
+  });
+  await audit(req,'assignment.created','vehicle_assignment',id,{ driver_id,vehicle_id,route_id,terminal_id });
+  created(res,{ id });
 });
 
 exports.endAssignment = asyncHandler(async (req, res) => {

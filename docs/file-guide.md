@@ -76,7 +76,7 @@ VS Code understands this alias through `client/jsconfig.json`. Use **Ctrl+P** to
 
 ## Verify a change
 
-From the project root, run `node scripts/check-structure.cjs` to check local imports and backend syntax. From `client/`, run `npm.cmd run build`. From `server/`, run `npm.cmd run test:structure` for route and access-control regressions without MySQL.
+From the project root, run `node scripts/check-structure.cjs` to check local imports and backend syntax. From `client/`, run `npm.cmd run lint`, `npm.cmd test`, and `npm.cmd run build`. From `server/`, run `npm.cmd test` (which includes `test:structure`, `fare-engine.test.js`, `api.test.js`, `research.test.js`, and `evaluation.test.js`) and `npm.cmd run test:backup-restore` to verify full SQL backup and restoration into an isolated temporary database.
 
 Keep secrets in local `.env` files. Do not edit generated dependencies or builds. `database/naicgo_db.sql` creates the database and tables for a fresh installation; it does not delete existing databases. Complaint evidence in `server/storage/evidence/` is private.
 

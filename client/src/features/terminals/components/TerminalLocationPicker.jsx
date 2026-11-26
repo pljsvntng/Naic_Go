@@ -1,16 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
+import { vehicleLeafletIcon } from '../utils/vehicleIcons';
 import 'leaflet/dist/leaflet.css';
 import { LocateFixed, MapPin } from 'lucide-react';
 import { NAIC_CENTER } from '@/shared/components/maps/mapsLoader';
 import { hasCoordinates } from '../utils/terminalForm';
 
-const pinIcon = L.divIcon({
-  className: '', iconSize: [28, 36], iconAnchor: [14, 36],
-  html: '<div style="width:28px;height:36px;display:grid;place-items:center;background:#641c2b;color:white;border:2px solid white;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 6px #0005"><span style="transform:rotate(45deg)">●</span></div>',
-});
-
-export default function TerminalLocationPicker({ latitude, longitude, onChange, disabled = false }) {
+export default function TerminalLocationPicker({ latitude, longitude, onChange, disabled = false, vehicleType = 'bus', label = 'Pin the boarding location' }) {
   const container = useRef(null);
   const mapRef = useRef(null);
   const markerRef = useRef(null);
@@ -53,7 +49,7 @@ export default function TerminalLocationPicker({ latitude, longitude, onChange, 
     }
     const point = L.latLng(Number(latitude), Number(longitude));
     if (!markerRef.current) {
-      const marker = L.marker(point, { icon: pinIcon, draggable: !disabled, title: 'Terminal location: drag to adjust', keyboard: true }).addTo(map);
+      const marker = L.marker(point, { icon: vehicleLeafletIcon(L,vehicleType), draggable: !disabled, title: 'Terminal location: drag to adjust', keyboard: true }).addTo(map);
       marker.on('dragend', () => {
         const position = marker.getLatLng();
         changeRef.current(position.lat.toFixed(7), position.lng.toFixed(7));
@@ -61,9 +57,10 @@ export default function TerminalLocationPicker({ latitude, longitude, onChange, 
       });
       markerRef.current = marker;
     } else markerRef.current.setLatLng(point);
+    markerRef.current.setIcon(vehicleLeafletIcon(L,vehicleType));
     if (disabled) markerRef.current.dragging.disable(); else markerRef.current.dragging.enable();
     if (!map.getBounds().contains(point)) map.panTo(point);
-  }, [latitude, longitude, disabled]);
+  }, [latitude, longitude, disabled, vehicleType]);
 
   const locate = () => {
     if (!navigator.geolocation) { setMessage('This browser does not support location sharing. Place the pin manually.'); return; }
@@ -86,15 +83,15 @@ export default function TerminalLocationPicker({ latitude, longitude, onChange, 
   return (
     <section className="space-y-3" aria-label="Terminal location picker">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div><h3 className="flex items-center gap-2 text-base"><MapPin className="h-4 w-4" /> Pin the boarding location</h3>
-          <p className="mt-1 text-xs text-muted">Click the map, then drag the pin to adjust. Coordinates below update automatically.</p></div>
+        <div><h3 className="flex items-center gap-2 text-base"><MapPin className="h-4 w-4" /> {label}</h3>
+          <p className="mt-1 text-xs text-muted">Click the map, then drag the pin to adjust. The location is saved automatically with your record.</p></div>
         <button type="button" className="btn-secondary btn-sm" onClick={locate} disabled={disabled || locating}>
           <LocateFixed className="h-4 w-4" /> {locating ? 'Locating…' : 'Use my current location'}
         </button>
       </div>
       <div ref={container} className="h-72 w-full rounded-xl border border-black/10" role="region" aria-label="Map: click to select a terminal location. Coordinate fields are available below." />
-      <p className="text-xs text-muted" role="status">{message || 'No location is selected automatically. You may also enter coordinates below.'}</p>
-      <p className="text-xs text-muted">A map pin or device location does not verify a terminal. Verification requires a separate administrator decision.</p>
+      <p className="text-xs text-muted" role="status">{message || 'Click the map to choose the location. No pin is selected for you.'}</p>
+      <p className="text-xs text-muted">Review the selected location before using Save Terminal.</p>
     </section>
   );
 }

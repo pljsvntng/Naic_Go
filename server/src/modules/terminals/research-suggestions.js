@@ -15,8 +15,8 @@ let pitxCheck;
 async function lookupMapNodes() {
   if (mapNodes && Date.now() < mapNodes.expires) return mapNodes.promise;
   const ids = Object.values(catalog.sources).flatMap(({ osm_node }) => osm_node ? [osm_node] : []);
-  const url = 'https://api.openstreetmap.org/api/0.6/nodes.json?nodes=' + ids.join(',');
-  const promise = fetch(url, { signal: AbortSignal.timeout(4500), redirect:'error', headers:{ 'User-Agent':'NaicGo research lookup/1.0' } })
+  const url = 'https://www.openstreetmap.org/api/0.6/nodes.json?nodes=' + ids.join(',');
+  const promise = fetch(url, { signal: AbortSignal.timeout(4500), redirect:'follow', headers:{ 'User-Agent':'NaicGo research lookup/1.0' } })
     .then(async (response) => {
       if (!response.ok) throw Error('HTTP ' + response.status);
       return (await response.json()).elements;

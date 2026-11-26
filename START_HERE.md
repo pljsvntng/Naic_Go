@@ -8,13 +8,15 @@ NaicGo has three parts. All three are needed for a working preview:
 | Backend | `server/` | Login, permissions, searches, and saving records |
 | Database | MySQL in XAMPP | Stores accounts, terminals, routes, fares, and reports |
 
+Existing installation: run `npm.cmd run migrate:practical-transport --prefix server -- --apply` from the project folder. This backs up the database and applies only missing additive changes. Do not reimport the initial schema over an existing installation. See [the updated development report](docs/practical-transport-report.md).
+
 ## 1. First-time setup
 
 Skip this section after you have successfully set up the project.
 
 1. Install Node.js and XAMPP. Start **MySQL** in the XAMPP Control Panel.
 2. Import `database/naicgo_db.sql` using phpMyAdmin. **This creates `naicgo_db` and its tables; use it only for a fresh installation. It does not delete an existing database.** Start Apache as well if using phpMyAdmin.
-3. Optionally import `database/seed.sql` into `naicgo_db` for fictional sample routes and terminals.
+3. Transportation demo generation is disabled. Use Add Terminal or Add Route in the administrator dashboard. Active saves appear immediately without a verification step.
 4. Open PowerShell in the project folder and run:
 
    ```powershell
