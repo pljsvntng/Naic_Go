@@ -1,0 +1,97 @@
+{
+  "verified_at": "2026-11-26T09:38:22.024Z",
+  "backend_tests": {
+    "passed": 145,
+    "failed": 0
+  },
+  "automatic_routing_tests": {
+    "passed": 12,
+    "failed": 0
+  },
+  "frontend_tests": {
+    "passed": 12,
+    "failed": 0
+  },
+  "lint": "passed",
+  "production_build": "passed",
+  "source_structure": {
+    "files": 346,
+    "local_imports": 1464,
+    "result": "passed"
+  },
+  "route_editor_browser": {
+    "passed": 19,
+    "errors": 0,
+    "canceled_provider_requests": 1,
+    "actual_osrm_points": 94,
+    "widths": [
+      320,
+      390,
+      768,
+      1440
+    ]
+  },
+  "existing_workflow_browser": {
+    "passed": 48,
+    "errors": 0
+  },
+  "live_smoke": [
+    {
+      "transport": "bus",
+      "provider": "osrm",
+      "approved": false,
+      "points": 94,
+      "distance_km": 3.053,
+      "duration_seconds": 175.1,
+      "costing": "driving"
+    },
+    {
+      "transport": "jeepney",
+      "provider": "osrm",
+      "approved": false,
+      "points": 94,
+      "distance_km": 3.053,
+      "duration_seconds": 175.1,
+      "costing": "driving"
+    },
+    {
+      "transport": "tricycle",
+      "provider": "valhalla",
+      "approved": false,
+      "points": 95,
+      "distance_km": 3.053,
+      "duration_seconds": 468.65,
+      "costing": "motor_scooter"
+    }
+  ],
+  "database": {
+    "schema_changed": false,
+    "operational_transport_records_edited": false,
+    "tables": 37,
+    "terminals": 21,
+    "routes": 12,
+    "route_stops": 53,
+    "route_paths": 3
+  },
+  "running_api": {
+    "health": 200,
+    "database": "ok",
+    "existing_route_11": 200,
+    "approved": true,
+    "stored_road_points": 918
+  },
+  "notes": "Production needs dedicated routing endpoints. Generated paths remain proposals pending municipal review.",
+  "pin_reset_fix": {
+    "initial_failure_reproduced": true,
+    "preview_notifications_excluded_in_client_and_server": true,
+    "unsaved_edits_preserved_during_refresh": true,
+    "marker_instances_preserved": true,
+    "manual_pin_position_stable": true,
+    "backend_regressions": {
+      "passed": 20,
+      "failed": 0
+    },
+    "lint": "passed",
+    "production_build": "passed"
+  }
+}

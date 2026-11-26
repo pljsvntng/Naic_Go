@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-11-26T06:01:35.435Z",
+  "backend_tests": {
+    "passed": 133,
+    "failed": 0
+  },
+  "completion_tests": {
+    "passed": 13,
+    "failed": 0
+  },
+  "frontend_tests": {
+    "passed": 11,
+    "failed": 0
+  },
+  "frontend_lint": "passed",
+  "production_build": "passed",
+  "browser_checks": {
+    "passed": 18,
+    "application_errors": 0
+  },
+  "database": {
+    "tables": 37,
+    "current_rows": 417,
+    "restore_verified_rows": 417,
+    "backup_sha256": "f4d897c050ed58219df46e3e8de860985fc16a49950f0a258b7db0ea1a851467",
+    "protected_records_preserved": true,
+    "idempotence_verified": true,
+    "new_routes_remain_drafts": true
+  },
+  "report": "transportation-data-completion-report.md"
+}

@@ -1,0 +1,34 @@
+{
+  "checked_at": "2026-11-26T07:45:57.083Z",
+  "from": "Saved Saulog Naic terminal coordinates",
+  "to": "Saved Hillsview coordinates",
+  "results": [
+    {
+      "transport": "bus",
+      "provider": "osrm",
+      "approved": false,
+      "points": 94,
+      "distance_km": 3.053,
+      "duration_seconds": 175.1,
+      "costing": "driving"
+    },
+    {
+      "transport": "jeepney",
+      "provider": "osrm",
+      "approved": false,
+      "points": 94,
+      "distance_km": 3.053,
+      "duration_seconds": 175.1,
+      "costing": "driving"
+    },
+    {
+      "transport": "tricycle",
+      "provider": "valhalla",
+      "approved": false,
+      "points": 95,
+      "distance_km": 3.053,
+      "duration_seconds": 468.65,
+      "costing": "motor_scooter"
+    }
+  ]
+}

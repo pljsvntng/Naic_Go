@@ -1,0 +1,46 @@
+{
+  "apply": true,
+  "plan": [
+    "ALTER TABLE routes MODIFY distance_km DECIMAL(9,3) NULL"
+  ],
+  "counts": {
+    "terminals": 16,
+    "routes": 6,
+    "fares": 0
+  },
+  "retainedForReview": [
+    {
+      "id": 1,
+      "name": "Naic Grand Central Terminal",
+      "status": "active",
+      "publication_state": "draft",
+      "verification_status": "needs_review"
+    },
+    {
+      "id": 26,
+      "name": "CN TODA Terminal",
+      "status": "active",
+      "publication_state": "draft",
+      "verification_status": "needs_review"
+    },
+    {
+      "id": 29,
+      "name": "Pasinaya Homes West Tricycle Terminal",
+      "status": "unknown",
+      "publication_state": null,
+      "verification_status": "unverified"
+    },
+    {
+      "id": 30,
+      "name": "HVR Tricycle Terminal",
+      "status": "unknown",
+      "publication_state": null,
+      "verification_status": "unverified"
+    }
+  ],
+  "backup": {
+    "file": "C:\\projects\\naicgo\\database\\backups\\practical-transport-2026-11-26T11-42-23-080Z.sql",
+    "bytes": 708987,
+    "sha256": "9796ee6b657d6966060e70a7895dfc97c8d4c36e845d7f83a2fba33d41749988"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "explorer.compactFolders": false,
+  "explorer.sortOrder": "type",
+  "files.exclude": {
+    "**/node_modules": true,
+    "**/dist": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true
+  }
+}

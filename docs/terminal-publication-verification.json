@@ -1,0 +1,378 @@
+{
+  "verified_at": "2026-11-16T01:40:42.601Z",
+  "mode": "Read-only actual local database and public API; browser verification on a disposable transport-data copy",
+  "stats": {
+    "existing_before_import": 10,
+    "total_terminals": 11,
+    "supplied_coordinate_records": 9,
+    "admin_markers": 8,
+    "public_markers": 2,
+    "approximate_saved_markers": 5,
+    "published": 2,
+    "unverified_all": 8,
+    "unverified_public": 1,
+    "missing_coordinates": 3,
+    "missing_barangays": 8,
+    "missing_operating_hours": 10,
+    "existing_verified_records_preserved": 3,
+    "route_count": 4,
+    "fare_count": 0,
+    "route_paths": 1,
+    "route_terminal_links": [
+      {
+        "route_id": 1,
+        "terminal_id": 1,
+        "role": "origin"
+      },
+      {
+        "route_id": 2,
+        "terminal_id": 2,
+        "role": "origin"
+      },
+      {
+        "route_id": 3,
+        "terminal_id": 5,
+        "role": "origin"
+      },
+      {
+        "route_id": 4,
+        "terminal_id": 6,
+        "role": "origin"
+      }
+    ]
+  },
+  "records": [
+    {
+      "name": "Saulog Transit – Naic Terminal",
+      "id": 1,
+      "supplied_latitude": 14.32178,
+      "supplied_longitude": 120.77184,
+      "saved_latitude": 14.321773,
+      "saved_longitude": 120.77182,
+      "coordinate_classification": "map_supported",
+      "publication_status": "published",
+      "verification_status": "verified",
+      "api_status": 200,
+      "admin_marker": true,
+      "public_marker": true,
+      "browser_marker_test": "Passed on isolated copy of current transport data",
+      "result": "Published; API and browser marker tested",
+      "missing_fields": [
+        "operating_hours"
+      ]
+    },
+    {
+      "name": "Naic Jeepney Terminal",
+      "id": 4,
+      "supplied_latitude": 14.32186,
+      "supplied_longitude": 120.7706,
+      "saved_latitude": 14.32186,
+      "saved_longitude": 120.7706,
+      "coordinate_classification": "map_supported",
+      "publication_status": "published",
+      "verification_status": "unverified",
+      "api_status": 200,
+      "admin_marker": true,
+      "public_marker": true,
+      "browser_marker_test": "Passed on isolated copy of current transport data",
+      "result": "Published; API and browser marker tested",
+      "missing_fields": [
+        "operating_hours"
+      ]
+    },
+    {
+      "name": "Naic Transport Terminal Stop",
+      "id": 3,
+      "supplied_latitude": 14.32095,
+      "supplied_longitude": 120.7681,
+      "saved_latitude": null,
+      "saved_longitude": null,
+      "coordinate_classification": "unconfirmed",
+      "publication_status": "draft",
+      "verification_status": "unverified",
+      "api_status": 404,
+      "admin_marker": false,
+      "public_marker": false,
+      "browser_marker_test": "No separate marker by design",
+      "result": "Possible alias held; candidate coordinates preserved in evidence, not merged or pinned",
+      "missing_fields": [
+        "operating_hours",
+        "latitude",
+        "longitude"
+      ]
+    },
+    {
+      "name": "Naic Grand Terminal",
+      "id": 3,
+      "supplied_latitude": 14.321063,
+      "supplied_longitude": 120.768453,
+      "saved_latitude": null,
+      "saved_longitude": null,
+      "coordinate_classification": "approximate",
+      "publication_status": "draft",
+      "verification_status": "unverified",
+      "api_status": 404,
+      "admin_marker": false,
+      "public_marker": false,
+      "browser_marker_test": "No separate marker by design",
+      "result": "Possible alias held; candidate coordinates preserved in evidence, not merged or pinned",
+      "missing_fields": [
+        "operating_hours",
+        "latitude",
+        "longitude"
+      ]
+    },
+    {
+      "name": "Naic–Indang Jeepney Terminal",
+      "id": 6,
+      "supplied_latitude": 14.321113,
+      "supplied_longitude": 120.768266,
+      "saved_latitude": 14.321113,
+      "saved_longitude": 120.768266,
+      "coordinate_classification": "approximate",
+      "publication_status": "draft",
+      "verification_status": "unverified",
+      "api_status": 404,
+      "admin_marker": true,
+      "public_marker": false,
+      "browser_marker_test": "Passed on isolated copy of current transport data",
+      "result": "Main-road access needs review; Possible duplicate or physical identity needs review",
+      "missing_fields": [
+        "barangay",
+        "operating_hours"
+      ]
+    },
+    {
+      "name": "Naic Grand Central Terminal Extension",
+      "id": 7,
+      "supplied_latitude": 14.320288,
+      "supplied_longitude": 120.767516,
+      "saved_latitude": 14.320288,
+      "saved_longitude": 120.767516,
+      "coordinate_classification": "approximate",
+      "publication_status": "draft",
+      "verification_status": "unverified",
+      "api_status": 404,
+      "admin_marker": true,
+      "public_marker": false,
+      "browser_marker_test": "Passed on isolated copy of current transport data",
+      "result": "Main-road access needs review",
+      "missing_fields": [
+        "barangay",
+        "operating_hours"
+      ]
+    },
+    {
+      "name": "Ciudad Tricycle Terminal (GASEBO)",
+      "id": 8,
+      "supplied_latitude": 14.306163,
+      "supplied_longitude": 120.803953,
+      "saved_latitude": 14.306163,
+      "saved_longitude": 120.803953,
+      "coordinate_classification": "approximate",
+      "publication_status": "unpublished",
+      "verification_status": "verified",
+      "api_status": 404,
+      "admin_marker": true,
+      "public_marker": false,
+      "browser_marker_test": "Passed on isolated copy of current transport data",
+      "result": "Explicitly unpublished; administrator decision preserved",
+      "missing_fields": [
+        "barangay"
+      ]
+    },
+    {
+      "name": "CN TODA Terminal",
+      "id": 9,
+      "supplied_latitude": 14.321838,
+      "supplied_longitude": 120.806953,
+      "saved_latitude": 14.321838,
+      "saved_longitude": 120.806953,
+      "coordinate_classification": "approximate",
+      "publication_status": "draft",
+      "verification_status": "unverified",
+      "api_status": 404,
+      "admin_marker": true,
+      "public_marker": false,
+      "browser_marker_test": "Passed on isolated copy of current transport data",
+      "result": "Naic jurisdiction evidence needs review; Main-road access needs review",
+      "missing_fields": [
+        "barangay",
+        "operating_hours"
+      ]
+    },
+    {
+      "name": "Naic Tricycles Terminal",
+      "id": 11,
+      "supplied_latitude": 14.319013,
+      "supplied_longitude": 120.763703,
+      "saved_latitude": 14.319013,
+      "saved_longitude": 120.763703,
+      "coordinate_classification": "approximate",
+      "publication_status": "draft",
+      "verification_status": "unverified",
+      "api_status": 404,
+      "admin_marker": true,
+      "public_marker": false,
+      "browser_marker_test": "Passed on isolated copy of current transport data",
+      "result": "Main-road access needs review",
+      "missing_fields": [
+        "barangay",
+        "operating_hours"
+      ]
+    },
+    {
+      "name": "Naic–Trece Martires Jeepney Terminal",
+      "id": 5,
+      "supplied_latitude": null,
+      "supplied_longitude": null,
+      "saved_latitude": null,
+      "saved_longitude": null,
+      "coordinate_classification": "unconfirmed",
+      "publication_status": "draft",
+      "verification_status": "unverified",
+      "api_status": 404,
+      "admin_marker": false,
+      "public_marker": false,
+      "browser_marker_test": "No saved coordinate",
+      "result": "Missing, invalid or outside-area coordinates; Main-road access needs review; Coordinate source needs review",
+      "missing_fields": [
+        "barangay",
+        "operating_hours",
+        "latitude",
+        "longitude"
+      ]
+    },
+    {
+      "name": "Naic Baby Bus Terminal",
+      "id": 2,
+      "supplied_latitude": null,
+      "supplied_longitude": null,
+      "saved_latitude": null,
+      "saved_longitude": null,
+      "coordinate_classification": "unconfirmed",
+      "publication_status": "draft",
+      "verification_status": "unverified",
+      "api_status": 404,
+      "admin_marker": false,
+      "public_marker": false,
+      "browser_marker_test": "No saved coordinate",
+      "result": "Missing, invalid or outside-area coordinates; Naic jurisdiction evidence needs review; Main-road access needs review; Coordinate source needs review",
+      "missing_fields": [
+        "barangay",
+        "operating_hours",
+        "latitude",
+        "longitude"
+      ]
+    },
+    {
+      "name": "Naic Grand Central Terminal",
+      "id": 3,
+      "supplied_latitude": null,
+      "supplied_longitude": null,
+      "saved_latitude": null,
+      "saved_longitude": null,
+      "coordinate_classification": "unconfirmed",
+      "publication_status": "draft",
+      "verification_status": "unverified",
+      "api_status": 404,
+      "admin_marker": false,
+      "public_marker": false,
+      "browser_marker_test": "No saved coordinate",
+      "result": "Missing, invalid or outside-area coordinates; Coordinate source needs review; Possible duplicate or physical identity needs review",
+      "missing_fields": [
+        "operating_hours",
+        "latitude",
+        "longitude"
+      ]
+    },
+    {
+      "name": "NC TODA near BDO Naic",
+      "id": 10,
+      "supplied_latitude": null,
+      "supplied_longitude": null,
+      "saved_latitude": 14.321782,
+      "saved_longitude": 120.7715064,
+      "coordinate_classification": "unconfirmed",
+      "publication_status": "draft",
+      "verification_status": "verified",
+      "api_status": 404,
+      "admin_marker": true,
+      "public_marker": false,
+      "browser_marker_test": "Passed on isolated copy of current transport data",
+      "result": "Operational status is inactive or archived; Naic jurisdiction evidence needs review",
+      "missing_fields": [
+        "barangay",
+        "operating_hours"
+      ]
+    }
+  ],
+  "public_api": [
+    {
+      "id": 4,
+      "name": "Naic Jeepney Terminal",
+      "address": "Near Naic Municipal Hall, central Naic, Cavite",
+      "barangay": "Ibayo Silangan",
+      "latitude": 14.32186,
+      "longitude": 120.7706,
+      "operating_hours": null,
+      "status": "unknown",
+      "verification_status": "unverified",
+      "verified_at": null,
+      "is_demo": false,
+      "updated_at": "2026-11-16 09:19:55",
+      "category": "terminal_facility",
+      "road_name": "Sabang Road (secondary road 403)",
+      "landmark": "Naic Municipal Hall",
+      "coordinate_status": "map_supported",
+      "source_url": "https://www.openstreetmap.org/node/8528036518",
+      "publication_status": "published",
+      "vehicle_types": [
+        "jeepney"
+      ],
+      "route_count": 0,
+      "documented_routes": [],
+      "published_fares": [],
+      "destinations": []
+    },
+    {
+      "id": 1,
+      "name": "Saulog",
+      "address": "Tapat ng jabi saka mcdo",
+      "barangay": "sabang",
+      "latitude": 14.321773,
+      "longitude": 120.77182,
+      "operating_hours": null,
+      "status": "active",
+      "verification_status": "verified",
+      "verified_at": "2026-11-14",
+      "is_demo": false,
+      "updated_at": "2026-11-14 11:28:07",
+      "category": "terminal_facility",
+      "road_name": "Antero Soriano Highway",
+      "landmark": "Naic Junction",
+      "coordinate_status": "map_supported",
+      "source_url": "https://www.openstreetmap.org/node/2097822503",
+      "publication_status": "published",
+      "vehicle_types": [
+        "bus"
+      ],
+      "route_count": 1,
+      "documented_routes": [
+        {
+          "id": 1,
+          "code": "BUS-NAIC-PITX-001",
+          "name": "Saulog → PITX, Parañaque",
+          "destination": "PITX, Parañaque",
+          "verification_status": "unverified"
+        }
+      ],
+      "published_fares": [],
+      "destinations": [
+        "PITX, Parañaque"
+      ]
+    }
+  ],
+  "browser_checks_passed": 28,
+  "browser_checks_failed": 0
+}

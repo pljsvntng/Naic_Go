@@ -1,0 +1,150 @@
+{
+  "terminals_researched": 12,
+  "terminals_added": 0,
+  "terminals_updated": 0,
+  "routes_added": 0,
+  "routes_updated": 1,
+  "operators_added": 0,
+  "fare_placeholders_added": 0,
+  "verified_fares_imported": 0,
+  "protected_records": [
+    {
+      "entity": "route",
+      "id": 11
+    }
+  ],
+  "conflicts": [
+    {
+      "key": "osm-node-921127166",
+      "issues": [
+        "Existing research holds this physical identity for review; no record or location changed."
+      ]
+    },
+    {
+      "key": "osm-node-14070110418",
+      "issues": [
+        "Existing research holds this physical identity for review; no record or location changed."
+      ]
+    },
+    {
+      "key": "osm-node-9565571885",
+      "issues": [
+        "Existing research holds this physical identity for review; no record or location changed."
+      ]
+    },
+    {
+      "key": "osm-relation-9298950",
+      "issues": [
+        "A documented, unambiguous Naic boarding terminal is required before this route can be imported."
+      ]
+    }
+  ],
+  "records": [
+    {
+      "entity": "terminal",
+      "key": "osm-node-2097822503",
+      "id": 19,
+      "name": "Saulog Transit — Naic Terminal",
+      "action": "unchanged"
+    },
+    {
+      "entity": "terminal",
+      "key": "osm-node-8528036518",
+      "id": 21,
+      "name": "Naic Jeepney Terminal",
+      "action": "unchanged"
+    },
+    {
+      "entity": "terminal",
+      "key": "osm-node-10982697505",
+      "id": 28,
+      "name": "Pasinaya Homes North Tricycle Terminal",
+      "action": "unchanged"
+    },
+    {
+      "entity": "terminal",
+      "key": "osm-node-10982699705",
+      "id": 29,
+      "name": "Pasinaya Homes West Tricycle Terminal",
+      "action": "unchanged"
+    },
+    {
+      "entity": "terminal",
+      "key": "osm-node-11377445569",
+      "id": 32,
+      "name": "Hillsview",
+      "action": "unchanged"
+    },
+    {
+      "entity": "terminal",
+      "key": "osm-node-13126377836",
+      "id": 30,
+      "name": "HVR Tricycle Terminal",
+      "action": "unchanged"
+    },
+    {
+      "entity": "terminal",
+      "key": "osm-node-14070110416",
+      "id": 33,
+      "name": "Timalan",
+      "action": "unchanged"
+    },
+    {
+      "entity": "terminal",
+      "key": "osm-node-14070110417",
+      "id": 33,
+      "name": "Timalan",
+      "action": "unchanged"
+    },
+    {
+      "entity": "terminal",
+      "key": "osm-node-14070110419",
+      "id": 32,
+      "name": "Hillsview",
+      "action": "unchanged"
+    },
+    {
+      "entity": "route",
+      "key": "osm-relation-9353211",
+      "id": 11,
+      "name": "BUS-NAIC-PITX-001",
+      "action": "administrator record preserved"
+    },
+    {
+      "entity": "route",
+      "key": "osm-relation-9203459",
+      "id": 15,
+      "name": "NG-OSM-9203459",
+      "action": "unchanged"
+    },
+    {
+      "entity": "route",
+      "key": "osm-relation-9353212",
+      "id": 15,
+      "name": "NG-OSM-9203459",
+      "action": "unchanged"
+    },
+    {
+      "entity": "route",
+      "key": "osm-relation-17649802",
+      "id": 16,
+      "name": "NG-OSM-17649802",
+      "action": "missing geometry proposed"
+    }
+  ],
+  "backup": {
+    "file": "C:\\projects\\naicgo\\database\\backups\\transport-completion-2026-11-26T05-37-26-759Z.sql",
+    "bytes": 582283,
+    "sha256": "b5d5e8f92e2dfbb6373873f67a3889a48d6e59867faecd1ae761c360ba572744"
+  },
+  "dataset_version": "naic-transport-completion-2026-11-26-v1",
+  "checked_at": "2026-11-26",
+  "geometry": {
+    "proposed": [
+      "osm-relation-9353211",
+      "osm-relation-17649802"
+    ],
+    "unavailable": []
+  },
+  "completed_at": "2026-11-26T05:37:31.148Z"
+}

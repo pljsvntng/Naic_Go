@@ -1,0 +1,78 @@
+{
+  "checks": [
+    {
+      "check": "Completion endpoints reject guests and non-administrators",
+      "result": "pass"
+    },
+    {
+      "check": "Unified review loads researched terminals, routes and held targets",
+      "result": "pass"
+    },
+    {
+      "check": "Unresolved destination evidence cannot publish from the bulk interface",
+      "result": "pass"
+    },
+    {
+      "check": "Unapproved road proposal is visibly dashed with OpenStreetMap attribution",
+      "result": "pass"
+    },
+    {
+      "check": "Administrator publishes two terminals and their route with one confirmation",
+      "result": "pass"
+    },
+    {
+      "check": "Published route details show classified service, unknown fare and labelled travel-time estimate",
+      "result": "pass"
+    },
+    {
+      "check": "Source URLs remain inside an accessible collapsible section",
+      "result": "pass"
+    },
+    {
+      "check": "Reviewed route uses solid geometry and hides the unused alternatives section",
+      "result": "pass"
+    },
+    {
+      "check": "Route details 320px",
+      "result": "pass"
+    },
+    {
+      "check": "Data review 320px",
+      "result": "pass"
+    },
+    {
+      "check": "Route details 390px",
+      "result": "pass"
+    },
+    {
+      "check": "Data review 390px",
+      "result": "pass"
+    },
+    {
+      "check": "Route details 768px",
+      "result": "pass"
+    },
+    {
+      "check": "Data review 768px",
+      "result": "pass"
+    },
+    {
+      "check": "Route details 1440px",
+      "result": "pass"
+    },
+    {
+      "check": "Data review 1440px",
+      "result": "pass"
+    },
+    {
+      "check": "Correction links open the existing terminal editor directly",
+      "result": "pass"
+    },
+    {
+      "check": "Correction links open the existing route editor directly",
+      "result": "pass"
+    }
+  ],
+  "errors": [],
+  "artifacts": "C:\\Users\\VTCOMP~1\\AppData\\Local\\Temp\\naicgo-transport-completion-ui"
+}

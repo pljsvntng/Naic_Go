@@ -1,0 +1,171 @@
+{
+  "checks": [
+    {
+      "width": 320,
+      "check": "completeness dashboard",
+      "result": "pass"
+    },
+    {
+      "width": 320,
+      "check": "tariff review modal",
+      "result": "pass"
+    },
+    {
+      "width": 320,
+      "check": "bulk research review",
+      "result": "pass"
+    },
+    {
+      "width": 320,
+      "check": "duplicate-safe terminal autofill",
+      "result": "pass"
+    },
+    {
+      "width": 360,
+      "check": "completeness dashboard",
+      "result": "pass"
+    },
+    {
+      "width": 360,
+      "check": "tariff review modal",
+      "result": "pass"
+    },
+    {
+      "width": 360,
+      "check": "bulk research review",
+      "result": "pass"
+    },
+    {
+      "width": 360,
+      "check": "duplicate-safe terminal autofill",
+      "result": "pass"
+    },
+    {
+      "width": 375,
+      "check": "completeness dashboard",
+      "result": "pass"
+    },
+    {
+      "width": 375,
+      "check": "tariff review modal",
+      "result": "pass"
+    },
+    {
+      "width": 375,
+      "check": "bulk research review",
+      "result": "pass"
+    },
+    {
+      "width": 375,
+      "check": "duplicate-safe terminal autofill",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "check": "completeness dashboard",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "check": "tariff review modal",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "check": "bulk research review",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "check": "duplicate-safe terminal autofill",
+      "result": "pass"
+    },
+    {
+      "width": 430,
+      "check": "completeness dashboard",
+      "result": "pass"
+    },
+    {
+      "width": 430,
+      "check": "tariff review modal",
+      "result": "pass"
+    },
+    {
+      "width": 430,
+      "check": "bulk research review",
+      "result": "pass"
+    },
+    {
+      "width": 430,
+      "check": "duplicate-safe terminal autofill",
+      "result": "pass"
+    },
+    {
+      "width": 768,
+      "check": "completeness dashboard",
+      "result": "pass"
+    },
+    {
+      "width": 768,
+      "check": "tariff review modal",
+      "result": "pass"
+    },
+    {
+      "width": 768,
+      "check": "bulk research review",
+      "result": "pass"
+    },
+    {
+      "width": 768,
+      "check": "duplicate-safe terminal autofill",
+      "result": "pass"
+    },
+    {
+      "width": 1024,
+      "check": "completeness dashboard",
+      "result": "pass"
+    },
+    {
+      "width": 1024,
+      "check": "tariff review modal",
+      "result": "pass"
+    },
+    {
+      "width": 1024,
+      "check": "bulk research review",
+      "result": "pass"
+    },
+    {
+      "width": 1024,
+      "check": "duplicate-safe terminal autofill",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "check": "completeness dashboard",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "check": "tariff review modal",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "check": "bulk research review",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "check": "duplicate-safe terminal autofill",
+      "result": "pass"
+    },
+    {
+      "check": "actual research job and progress completion",
+      "run_id": 6,
+      "sources_checked": 7,
+      "result": "pass"
+    }
+  ],
+  "errors": []
+}

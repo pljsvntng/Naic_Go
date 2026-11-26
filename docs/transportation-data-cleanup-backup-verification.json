@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "backup": {
+    "file": "C:\\projects\\naicgo\\database\\backups\\before-transport-cleanup-2026-11-26T09-58-05-343Z.sql",
+    "bytes": 658527,
+    "sha256": "1d8039c1119b2a9620e1f8dec0c404cd792158b67ac898066d70f1163f324100"
+  },
+  "table_count": 37,
+  "rows_verified": 427,
+  "foreign_keys_verified": 85,
+  "exact_row_parity": true,
+  "temporary_database_dropped": true
+}

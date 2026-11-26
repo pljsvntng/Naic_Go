@@ -1,0 +1,86 @@
+{
+  "checks": [
+    {
+      "check": "Unsaved pins, form values and marker instances survive routing and background data refresh",
+      "result": "pass"
+    },
+    {
+      "check": "Existing Saulog/PITX route restores both pins and approved legacy geometry without rerouting or mutation",
+      "result": "pass"
+    },
+    {
+      "check": "Selecting saved terminals automatically generates a road route with separate green and maroon pins",
+      "result": "pass"
+    },
+    {
+      "check": "Origin popup includes boarding name, location and transportation type",
+      "result": "pass"
+    },
+    {
+      "check": "Bus, jeepney and tricycle suggestions use the required route colors",
+      "result": "pass"
+    },
+    {
+      "check": "Draft save and reopen retain both endpoint coordinates, full geometry, measured distance and time without another request",
+      "result": "pass"
+    },
+    {
+      "check": "Published commuter page restores stored road geometry and time without contacting the routing service",
+      "result": "pass"
+    },
+    {
+      "check": "Manual pin placement retains the same marker and screen position after routing finishes",
+      "result": "pass"
+    },
+    {
+      "check": "Two manually selected pins create a linked draft boarding location and route in the same form",
+      "result": "pass"
+    },
+    {
+      "check": "Pin changes debounce, cancel stale generation and replace the road route",
+      "result": "pass"
+    },
+    {
+      "check": "Routing failure retains two pins and draws no straight-line substitute",
+      "result": "pass"
+    },
+    {
+      "check": "Regenerate Route recovers after a provider outage",
+      "result": "pass"
+    },
+    {
+      "check": "Use Terminal Location and Reset Pins remain available without manual road tracing",
+      "result": "pass"
+    },
+    {
+      "check": "Route editor fits 320px",
+      "result": "pass"
+    },
+    {
+      "check": "Route editor fits 390px",
+      "result": "pass"
+    },
+    {
+      "check": "Route editor fits 768px",
+      "result": "pass"
+    },
+    {
+      "check": "Route editor fits 1440px",
+      "result": "pass"
+    },
+    {
+      "check": "A real terminal without coordinates accepts a manual boarding pin and generates the route",
+      "result": "pass"
+    },
+    {
+      "check": "Actual OSRM response renders a detailed road-following Naic preview from saved Saulog/Hillsview coordinates",
+      "result": "pass"
+    }
+  ],
+  "errors": [],
+  "routing_requests": 12,
+  "provider_calls": 9,
+  "canceled_provider_requests": 1,
+  "actual_osrm_geometry_points": 94,
+  "artifacts": "C:\\Users\\VTCOMP~1\\AppData\\Local\\Temp\\naicgo-automatic-route-ui"
+}

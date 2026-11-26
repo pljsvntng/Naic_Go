@@ -1,0 +1,696 @@
+{
+  "executed_at": "2026-11-16T01:19:55.356Z",
+  "authority": "Explicit workspace-owner import and bulk-publication request; local CLI actor, no administrator impersonation",
+  "backup": "C:\\Users\\ading\\Desktop\\School_Files\\Naic_Go\\database\\backups\\before_terminal_publication_2026-11-16T01-19-54-687Z.sql",
+  "imported": {
+    "dataset_version": "naic-coordinates-2026-11-16-v2",
+    "existing_records": 10,
+    "inserted": 1,
+    "updated": 9,
+    "duplicates_skipped": 2,
+    "unchanged": 0,
+    "records": [
+      {
+        "name": "Saulog Transit – Naic Terminal",
+        "id": 1,
+        "action": "verified record preserved; research evidence linked",
+        "supplied_latitude": 14.32178,
+        "supplied_longitude": 120.77184,
+        "saved_latitude": 14.321773,
+        "saved_longitude": 120.77182,
+        "verification_status": "verified"
+      },
+      {
+        "name": "Naic Jeepney Terminal",
+        "id": 4,
+        "action": "existing record completed",
+        "supplied_latitude": 14.32186,
+        "supplied_longitude": 120.7706,
+        "saved_latitude": 14.32186,
+        "saved_longitude": 120.7706,
+        "verification_status": "unverified"
+      },
+      {
+        "name": "Naic–Indang Jeepney Terminal",
+        "id": 6,
+        "action": "existing record completed",
+        "supplied_latitude": 14.321113,
+        "supplied_longitude": 120.768266,
+        "saved_latitude": 14.321113,
+        "saved_longitude": 120.768266,
+        "verification_status": "unverified"
+      },
+      {
+        "name": "Naic Grand Central Terminal Extension",
+        "id": 7,
+        "action": "existing record completed",
+        "supplied_latitude": 14.320288,
+        "supplied_longitude": 120.767516,
+        "saved_latitude": 14.320288,
+        "saved_longitude": 120.767516,
+        "verification_status": "unverified"
+      },
+      {
+        "name": "Ciudad Tricycle Terminal (GASEBO)",
+        "id": 8,
+        "action": "verified record preserved; research evidence linked",
+        "supplied_latitude": 14.306163,
+        "supplied_longitude": 120.803953,
+        "saved_latitude": 14.306163,
+        "saved_longitude": 120.803953,
+        "verification_status": "verified"
+      },
+      {
+        "name": "CN TODA Terminal",
+        "id": 9,
+        "action": "existing record completed",
+        "supplied_latitude": 14.321838,
+        "supplied_longitude": 120.806953,
+        "saved_latitude": 14.321838,
+        "saved_longitude": 120.806953,
+        "verification_status": "unverified"
+      },
+      {
+        "name": "Naic Tricycles Terminal",
+        "id": 11,
+        "action": "inserted unverified",
+        "supplied_latitude": 14.319013,
+        "supplied_longitude": 120.763703,
+        "saved_latitude": 14.319013,
+        "saved_longitude": 120.763703,
+        "verification_status": "unverified"
+      },
+      {
+        "name": "Naic–Trece Martires Jeepney Terminal",
+        "id": 5,
+        "action": "existing record completed",
+        "supplied_latitude": null,
+        "supplied_longitude": null,
+        "saved_latitude": null,
+        "saved_longitude": null,
+        "verification_status": "unverified"
+      },
+      {
+        "name": "Naic Baby Bus Terminal",
+        "id": 2,
+        "action": "existing record completed",
+        "supplied_latitude": null,
+        "supplied_longitude": null,
+        "saved_latitude": null,
+        "saved_longitude": null,
+        "verification_status": "unverified"
+      },
+      {
+        "name": "Naic Grand Central Terminal",
+        "id": 3,
+        "action": "existing record completed",
+        "supplied_latitude": null,
+        "supplied_longitude": null,
+        "saved_latitude": null,
+        "saved_longitude": null,
+        "verification_status": "unverified"
+      },
+      {
+        "name": "NC TODA near BDO Naic",
+        "id": 10,
+        "action": "verified record preserved; research evidence linked",
+        "supplied_latitude": null,
+        "supplied_longitude": null,
+        "saved_latitude": 14.321782,
+        "saved_longitude": 120.7715064,
+        "verification_status": "verified"
+      },
+      {
+        "name": "Naic Transport Terminal Stop",
+        "id": 3,
+        "action": "possible alias held; coordinate retained as evidence only",
+        "alias": true,
+        "supplied_latitude": 14.32095,
+        "supplied_longitude": 120.7681
+      },
+      {
+        "name": "Naic Grand Terminal",
+        "id": 3,
+        "action": "possible alias held; coordinate retained as evidence only",
+        "alias": true,
+        "supplied_latitude": 14.321063,
+        "supplied_longitude": 120.768453
+      }
+    ],
+    "run_id": 1
+  },
+  "published": {
+    "published": [
+      4
+    ],
+    "already_published": [
+      1
+    ],
+    "excluded": [
+      {
+        "id": 2,
+        "name": "Naic Baby Bus Terminal",
+        "reasons": [
+          "Missing, invalid or outside-area coordinates",
+          "Naic jurisdiction evidence needs review",
+          "Main-road access needs review",
+          "Coordinate source needs review"
+        ]
+      },
+      {
+        "id": 3,
+        "name": "Naic Grand Central Terminal",
+        "reasons": [
+          "Missing, invalid or outside-area coordinates",
+          "Coordinate source needs review",
+          "Possible duplicate or physical identity needs review"
+        ]
+      },
+      {
+        "id": 5,
+        "name": "Naic–Trece Jeepney Terminal",
+        "reasons": [
+          "Missing, invalid or outside-area coordinates",
+          "Main-road access needs review",
+          "Coordinate source needs review"
+        ]
+      },
+      {
+        "id": 6,
+        "name": "Naic–Indang Jeepney Terminal",
+        "reasons": [
+          "Main-road access needs review",
+          "Possible duplicate or physical identity needs review"
+        ]
+      },
+      {
+        "id": 7,
+        "name": "Naic Grand Central Terminal Extension — Tricycle Terminal",
+        "reasons": [
+          "Main-road access needs review"
+        ]
+      },
+      {
+        "id": 8,
+        "name": "Ciudad Tricycle Terminal (GASEBO)",
+        "reasons": [
+          "Explicitly unpublished; administrator editor required"
+        ]
+      },
+      {
+        "id": 9,
+        "name": "CN TODA Terminal",
+        "reasons": [
+          "Naic jurisdiction evidence needs review",
+          "Main-road access needs review"
+        ]
+      },
+      {
+        "id": 10,
+        "name": "NC TODA — BDO Naic",
+        "reasons": [
+          "Operational status is inactive or archived",
+          "Naic jurisdiction evidence needs review"
+        ]
+      },
+      {
+        "id": 11,
+        "name": "Naic Tricycles Terminal",
+        "reasons": [
+          "Main-road access needs review"
+        ]
+      }
+    ],
+    "run_id": 2
+  },
+  "validation": {
+    "records": [
+      {
+        "id": 1,
+        "name": "Saulog",
+        "latitude": 14.321773,
+        "longitude": 120.77182,
+        "status": "active",
+        "verification_status": "verified",
+        "publication_status": "published",
+        "coordinate_status": "map_supported",
+        "eligible": true,
+        "reasons": [],
+        "missing_fields": [
+          "operating_hours"
+        ],
+        "duplicates": [
+          {
+            "id": 10,
+            "name": "NC TODA — BDO Naic",
+            "address": "User-reported loading point near BDO Naic, Naic Junction, Naic, Cavite",
+            "status": "inactive",
+            "exact_name": false,
+            "reasons": [
+              "Within 100 metres of this pin"
+            ],
+            "distance_metres": 34
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "name": "Naic Baby Bus Terminal",
+        "latitude": null,
+        "longitude": null,
+        "status": "unknown",
+        "verification_status": "unverified",
+        "publication_status": "draft",
+        "coordinate_status": "unconfirmed",
+        "eligible": false,
+        "reasons": [
+          "Missing, invalid or outside-area coordinates",
+          "Naic jurisdiction evidence needs review",
+          "Main-road access needs review",
+          "Coordinate source needs review"
+        ],
+        "missing_fields": [
+          "barangay",
+          "operating_hours",
+          "latitude",
+          "longitude"
+        ],
+        "duplicates": []
+      },
+      {
+        "id": 3,
+        "name": "Naic Grand Central Terminal",
+        "latitude": null,
+        "longitude": null,
+        "status": "unknown",
+        "verification_status": "unverified",
+        "publication_status": "draft",
+        "coordinate_status": "unconfirmed",
+        "eligible": false,
+        "reasons": [
+          "Missing, invalid or outside-area coordinates",
+          "Coordinate source needs review",
+          "Possible duplicate or physical identity needs review"
+        ],
+        "missing_fields": [
+          "operating_hours",
+          "latitude",
+          "longitude"
+        ],
+        "duplicates": [
+          {
+            "id": 7,
+            "name": "Naic Grand Central Terminal Extension — Tricycle Terminal",
+            "address": "Reported on Naic Market Road, Naic, Cavite",
+            "status": "unknown",
+            "exact_name": false,
+            "reasons": [
+              "Similar terminal name"
+            ],
+            "distance_metres": null
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "name": "Naic Jeepney Terminal",
+        "latitude": 14.32186,
+        "longitude": 120.7706,
+        "status": "unknown",
+        "verification_status": "unverified",
+        "publication_status": "published",
+        "coordinate_status": "map_supported",
+        "eligible": true,
+        "reasons": [],
+        "missing_fields": [
+          "operating_hours"
+        ],
+        "duplicates": [
+          {
+            "id": 10,
+            "name": "NC TODA — BDO Naic",
+            "address": "User-reported loading point near BDO Naic, Naic Junction, Naic, Cavite",
+            "status": "inactive",
+            "exact_name": false,
+            "reasons": [
+              "Within 100 metres of this pin"
+            ],
+            "distance_metres": 98
+          },
+          {
+            "id": 6,
+            "name": "Naic–Indang Jeepney Terminal",
+            "address": "Reported in Ibayo Silangan, Naic, Cavite",
+            "status": "unknown",
+            "exact_name": false,
+            "reasons": [
+              "Similar terminal name"
+            ],
+            "distance_metres": 265
+          },
+          {
+            "id": 5,
+            "name": "Naic–Trece Jeepney Terminal",
+            "address": "Reported at 228 Sabang Road, near Grand Terminal, Naic, Cavite",
+            "status": "unknown",
+            "exact_name": false,
+            "reasons": [
+              "Similar terminal name"
+            ],
+            "distance_metres": null
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "name": "Naic–Trece Jeepney Terminal",
+        "latitude": null,
+        "longitude": null,
+        "status": "unknown",
+        "verification_status": "unverified",
+        "publication_status": "draft",
+        "coordinate_status": "unconfirmed",
+        "eligible": false,
+        "reasons": [
+          "Missing, invalid or outside-area coordinates",
+          "Main-road access needs review",
+          "Coordinate source needs review"
+        ],
+        "missing_fields": [
+          "barangay",
+          "operating_hours",
+          "latitude",
+          "longitude"
+        ],
+        "duplicates": [
+          {
+            "id": 4,
+            "name": "Naic Jeepney Terminal",
+            "address": "Near Naic Municipal Hall, central Naic, Cavite",
+            "status": "unknown",
+            "exact_name": false,
+            "reasons": [
+              "Similar terminal name"
+            ],
+            "distance_metres": null
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "name": "Naic–Indang Jeepney Terminal",
+        "latitude": 14.321113,
+        "longitude": 120.768266,
+        "status": "unknown",
+        "verification_status": "unverified",
+        "publication_status": "draft",
+        "coordinate_status": "approximate",
+        "eligible": false,
+        "reasons": [
+          "Main-road access needs review",
+          "Possible duplicate or physical identity needs review"
+        ],
+        "missing_fields": [
+          "barangay",
+          "operating_hours"
+        ],
+        "duplicates": [
+          {
+            "id": 4,
+            "name": "Naic Jeepney Terminal",
+            "address": "Near Naic Municipal Hall, central Naic, Cavite",
+            "status": "unknown",
+            "exact_name": false,
+            "reasons": [
+              "Similar terminal name"
+            ],
+            "distance_metres": 265
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "name": "Naic Grand Central Terminal Extension — Tricycle Terminal",
+        "latitude": 14.320288,
+        "longitude": 120.767516,
+        "status": "unknown",
+        "verification_status": "unverified",
+        "publication_status": "draft",
+        "coordinate_status": "approximate",
+        "eligible": false,
+        "reasons": [
+          "Main-road access needs review"
+        ],
+        "missing_fields": [
+          "barangay",
+          "operating_hours"
+        ],
+        "duplicates": [
+          {
+            "id": 3,
+            "name": "Naic Grand Central Terminal",
+            "address": "Governor's Drive / Naic Public Market, Ibayo Silangan, Naic, Cavite",
+            "status": "unknown",
+            "exact_name": false,
+            "reasons": [
+              "Similar terminal name"
+            ],
+            "distance_metres": null
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "name": "Ciudad Tricycle Terminal (GASEBO)",
+        "latitude": 14.306163,
+        "longitude": 120.803953,
+        "status": "active",
+        "verification_status": "verified",
+        "publication_status": "unpublished",
+        "coordinate_status": "approximate",
+        "eligible": true,
+        "reasons": [],
+        "missing_fields": [
+          "barangay"
+        ],
+        "duplicates": []
+      },
+      {
+        "id": 9,
+        "name": "CN TODA Terminal",
+        "latitude": 14.321838,
+        "longitude": 120.806953,
+        "status": "unknown",
+        "verification_status": "unverified",
+        "publication_status": "draft",
+        "coordinate_status": "approximate",
+        "eligible": false,
+        "reasons": [
+          "Naic jurisdiction evidence needs review",
+          "Main-road access needs review"
+        ],
+        "missing_fields": [
+          "barangay",
+          "operating_hours"
+        ],
+        "duplicates": []
+      },
+      {
+        "id": 10,
+        "name": "NC TODA — BDO Naic",
+        "latitude": 14.321782,
+        "longitude": 120.7715064,
+        "status": "inactive",
+        "verification_status": "verified",
+        "publication_status": "draft",
+        "coordinate_status": "field_confirmed",
+        "eligible": false,
+        "reasons": [
+          "Operational status is inactive or archived",
+          "Naic jurisdiction evidence needs review"
+        ],
+        "missing_fields": [
+          "barangay",
+          "operating_hours"
+        ],
+        "duplicates": [
+          {
+            "id": 1,
+            "name": "Saulog",
+            "address": "Tapat ng jabi saka mcdo",
+            "status": "active",
+            "exact_name": false,
+            "reasons": [
+              "Within 100 metres of this pin"
+            ],
+            "distance_metres": 34
+          },
+          {
+            "id": 4,
+            "name": "Naic Jeepney Terminal",
+            "address": "Near Naic Municipal Hall, central Naic, Cavite",
+            "status": "unknown",
+            "exact_name": false,
+            "reasons": [
+              "Within 100 metres of this pin"
+            ],
+            "distance_metres": 98
+          }
+        ]
+      },
+      {
+        "id": 11,
+        "name": "Naic Tricycles Terminal",
+        "latitude": 14.319013,
+        "longitude": 120.763703,
+        "status": "unknown",
+        "verification_status": "unverified",
+        "publication_status": "draft",
+        "coordinate_status": "approximate",
+        "eligible": false,
+        "reasons": [
+          "Main-road access needs review"
+        ],
+        "missing_fields": [
+          "barangay",
+          "operating_hours"
+        ],
+        "duplicates": []
+      }
+    ],
+    "total": 11,
+    "eligible": 3,
+    "published": 2,
+    "missing_coordinates": 3,
+    "aliases": [
+      {
+        "research_key": "coordinate-v2-03",
+        "terminal_id": 3,
+        "claimed_name": "Naic Transport Terminal Stop",
+        "resolution": "possible_alias",
+        "evidence_json": {
+          "key": "coordinate-v2-03",
+          "name": "Naic Transport Terminal Stop",
+          "possible_alias_of": "naic-research-03",
+          "address": "Central Naic transport terminal area, Cavite, Philippines",
+          "barangay": null,
+          "vehicle_types": [],
+          "latitude": 14.32095,
+          "longitude": 120.7681,
+          "coordinate_status": "unconfirmed",
+          "category": "loading_point",
+          "jurisdiction_status": "needs_review",
+          "road_access": "needs_review",
+          "sources": [
+            "user"
+          ],
+          "notes": "Previously reported mapped stop; no independently established feature ID. Within Grand complex area. Hold coordinate as evidence only; do not create a duplicate physical marker.",
+          "dataset_version": "naic-coordinates-2026-11-16-v2",
+          "coordinate_classification": "unconfirmed",
+          "source_references": [
+            {
+              "key": "user",
+              "title": "Administrator-requested research dataset, 16 November 2026",
+              "url": null,
+              "limitations": "Research claims, not official or field verification. No operating schedules supplied."
+            }
+          ]
+        },
+        "imported_at": "2026-11-16 09:19:55"
+      },
+      {
+        "research_key": "coordinate-v2-04",
+        "terminal_id": 3,
+        "claimed_name": "Naic Grand Terminal",
+        "resolution": "possible_alias",
+        "evidence_json": {
+          "key": "coordinate-v2-04",
+          "legacy_key": "naic-research-04",
+          "name": "Naic Grand Terminal",
+          "possible_alias_of": "naic-research-03",
+          "address": "Ibayo Silangan, Naic, Cavite, Philippines",
+          "barangay": "Ibayo Silangan",
+          "vehicle_types": [],
+          "latitude": 14.321063,
+          "longitude": 120.768453,
+          "coordinate_status": "approximate",
+          "category": "terminal_facility",
+          "jurisdiction_status": "documented_naic",
+          "road_access": "needs_review",
+          "sources": [
+            "user",
+            "directory",
+            "pra"
+          ],
+          "notes": "Approximate Plus Code center. Bus and jeepney assignments subject to confirmation. Possible Grand Central alias; store candidate coordinate in evidence without asserting physical identity or creating a second marker.",
+          "dataset_version": "naic-coordinates-2026-11-16-v2",
+          "coordinate_classification": "approximate",
+          "source_references": [
+            {
+              "key": "user",
+              "title": "Administrator-requested research dataset, 16 November 2026",
+              "url": null,
+              "limitations": "Research claims, not official or field verification. No operating schedules supplied."
+            },
+            {
+              "key": "directory",
+              "title": "Naic terminal directory",
+              "url": "https://www.cybo.com/PH/naic/buses-and-trains/",
+              "limitations": "Secondary directory. Grand aliases unresolved; not proof of an exact entrance or current service."
+            },
+            {
+              "key": "pra",
+              "title": "PRA social development report: Grand Central at Naic Public Market, Ibayo Silangan",
+              "url": "https://www.pea.gov.ph/wp-content/uploads/2024/04/PRA_5-Year_Social_Development_and_Management_Program_d.pdf",
+              "limitations": "Supports complex address and historical transport functions, not exact boarding coordinates or current schedules."
+            }
+          ]
+        },
+        "imported_at": "2026-11-16 09:19:55"
+      },
+      {
+        "research_key": "naic-research-04",
+        "terminal_id": 3,
+        "claimed_name": "Naic Grand Terminal",
+        "resolution": "possible_alias",
+        "evidence_json": {
+          "key": "naic-research-04",
+          "entry": 4,
+          "name": "Naic Grand Terminal",
+          "possible_alias_of": "naic-research-03",
+          "address": "Ibayo Silangan, Naic, Cavite",
+          "barangay": "Ibayo Silangan",
+          "vehicle_types": [
+            "bus",
+            "jeepney"
+          ],
+          "latitude": null,
+          "longitude": null,
+          "plus_code": "8QC9+C9J",
+          "sources": [
+            "user",
+            "grand_directory"
+          ],
+          "notes": "Do not assert an exact merge: identity is unresolved. Secondary listing uses 8QC9+C9G. Retain both plus-code claims for LGU review without decoding a pin or creating a second facility.",
+          "dataset_version": "naic-main-roads-2026-11-14-v1",
+          "reviewed_on": "2026-11-14",
+          "source_references": [
+            {
+              "key": "user",
+              "title": "User-supplied initial Naic terminal research",
+              "url": null,
+              "limitations": "Initial claims requiring administrator or LGU confirmation."
+            },
+            {
+              "key": "grand_directory",
+              "title": "Naic transport listings",
+              "url": "https://www.cybo.com/PH/naic/buses-and-trains/",
+              "limitations": "Secondary directory lists Grand Central on Governor's Drive and Grand Terminal at 8QC9+C9G, differing from supplied C9J. These may be the same complex; identity remains unresolved."
+            }
+          ]
+        },
+        "imported_at": "2026-11-14 11:32:57"
+      }
+    ]
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "verified_at": "2026-11-26T13:29:02.124Z",
+  "source_database": "naicgo_db",
+  "temporary_restore_database": "naicgo_restore_verify_c3a791a0bec6",
+  "temporary_database_dropped": true,
+  "backup_file": "database/backups/naicgo_verified_backup_2026-11-26T13-28-57-828Z.sql",
+  "backup_size_bytes": 722679,
+  "backup_sha256": "77936b11bcdad401f1866cda09aedc1ed80a8a08db61990cfb99d05d481cbac8",
+  "table_count": 37,
+  "foreign_key_count": 85,
+  "total_rows_verified": 415,
+  "relational_integrity_checks_passed": 5,
+  "status": "PASS",
+  "tables": [
+    {
+      "table": "audit_logs",
+      "columns": 9,
+      "rows": 82,
+      "data_sha256": "8d066dff51ea77cf",
+      "parity": "exact_match"
+    },
+    {
+      "table": "commuter_profiles",
+      "columns": 5,
+      "rows": 1,
+      "data_sha256": "c04cc21b08b79739",
+      "parity": "exact_match"
+    },
+    {
+      "table": "driver_profiles",
+      "columns": 12,
+      "rows": 4,
+      "data_sha256": "ca2a31d4f43d42cc",
+      "parity": "exact_match"
+    },
+    {
+      "table": "driver_report_evidence",
+      "columns": 8,
+      "rows": 0,
+      "data_sha256": "4f53cda18c2baa0c",
+      "parity": "exact_match"
+    },
+    {
+      "table": "driver_report_history",
+      "columns": 9,
+      "rows": 0,
+      "data_sha256": "4f53cda18c2baa0c",
+      "parity": "exact_match"
+    },
+    {
+      "table": "driver_reports",
+      "columns": 24,
+      "rows": 0,
+      "data_sha256": "4f53cda18c2baa0c",
+      "parity": "exact_match"
+    },
+    {
+      "table": "driver_update_requests",
+      "columns": 13,
+      "rows": 0,
+      "data_sha256": "4f53cda18c2baa0c",
+      "parity": "exact_match"
+    },
+    {
+      "table": "email_verification_tokens",
+      "columns": 6,
+      "rows": 1,
+      "data_sha256": "8011a45935d25844",
+      "parity": "exact_match"
+    },
+    {
+      "table": "fare_rules",
+      "columns": 18,
+      "rows": 10,
+      "data_sha256": "224c86e4ede30faf",
+      "parity": "exact_match"
+    },
+    {
+      "table": "fares",
+      "columns": 22,
+      "rows": 5,
+      "data_sha256": "f21332a7eaaa95f5",
+      "parity": "exact_match"
+    },
+    {
+      "table": "notifications",
+      "columns": 8,
+      "rows": 4,
+      "data_sha256": "78a992e3cb72ff2e",
+      "parity": "exact_match"
+    },
+    {
+      "table": "operator_vehicle_types",
+      "columns": 2,
+      "rows": 5,
+      "data_sha256": "38962da2f3c25f24",
+      "parity": "exact_match"
+    },
+    {
+      "table": "password_reset_tokens",
+      "columns": 6,
+      "rows": 0,
+      "data_sha256": "4f53cda18c2baa0c",
+      "parity": "exact_match"
+    },
+    {
+      "table": "research_reviews",
+      "columns": 11,
+      "rows": 56,
+      "data_sha256": "043442d154e509b4",
+      "parity": "exact_match"
+    },
+    {
+      "table": "research_runs",
+      "columns": 5,
+      "rows": 0,
+      "data_sha256": "4f53cda18c2baa0c",
+      "parity": "exact_match"
+    },
+    {
+      "table": "research_sources",
+      "columns": 17,
+      "rows": 56,
+      "data_sha256": "07dd8efb29b2b9f8",
+      "parity": "exact_match"
+    },
+    {
+      "table": "road_obstruction_reports",
+      "columns": 24,
+      "rows": 0,
+      "data_sha256": "4f53cda18c2baa0c",
+      "parity": "exact_match"
+    },
+    {
+      "table": "route_alternatives",
+      "columns": 5,
+      "rows": 0,
+      "data_sha256": "4f53cda18c2baa0c",
+      "parity": "exact_match"
+    },
+    {
+      "table": "route_fare_rules",
+      "columns": 10,
+      "rows": 0,
+      "data_sha256": "4f53cda18c2baa0c",
+      "parity": "exact_match"
+    },
+    {
+      "table": "route_paths",
+      "columns": 8,
+      "rows": 6,
+      "data_sha256": "8f65eba6386716e0",
+      "parity": "exact_match"
+    },
+    {
+      "table": "route_research_candidates",
+      "columns": 6,
+      "rows": 17,
+      "data_sha256": "b5ad54e9a7d53974",
+      "parity": "exact_match"
+    },
+    {
+      "table": "route_stops",
+      "columns": 10,
+      "rows": 35,
+      "data_sha256": "5890d0a4d1b57565",
+      "parity": "exact_match"
+    },
+    {
+      "table": "route_terminals",
+      "columns": 3,
+      "rows": 8,
+      "data_sha256": "501a6fcad509e12e",
+      "parity": "exact_match"
+    },
+    {
+      "table": "routes",
+      "columns": 24,
+      "rows": 6,
+      "data_sha256": "62f77bc4faa427a5",
+      "parity": "exact_match"
+    },
+    {
+      "table": "terminal_import_mutex",
+      "columns": 1,
+      "rows": 1,
+      "data_sha256": "bb41eeeedb7789a3",
+      "parity": "exact_match"
+    },
+    {
+      "table": "terminal_import_runs",
+      "columns": 7,
+      "rows": 2,
+      "data_sha256": "ea6b71695d9b297e",
+      "parity": "exact_match"
+    },
+    {
+      "table": "terminal_operators",
+      "columns": 5,
+      "rows": 3,
+      "data_sha256": "22cf4eab5178a292",
+      "parity": "exact_match"
+    },
+    {
+      "table": "terminal_research_entries",
+      "columns": 6,
+      "rows": 41,
+      "data_sha256": "b9c16c38bcab379f",
+      "parity": "exact_match"
+    },
+    {
+      "table": "terminal_research_profiles",
+      "columns": 17,
+      "rows": 16,
+      "data_sha256": "95b3d236bdfd87b4",
+      "parity": "exact_match"
+    },
+    {
+      "table": "terminal_vehicle_types",
+      "columns": 2,
+      "rows": 17,
+      "data_sha256": "0045e73d554a39e9",
+      "parity": "exact_match"
+    },
+    {
+      "table": "terminals",
+      "columns": 24,
+      "rows": 16,
+      "data_sha256": "72e8609f7921f752",
+      "parity": "exact_match"
+    },
+    {
+      "table": "transport_operators",
+      "columns": 20,
+      "rows": 6,
+      "data_sha256": "1c6095e714c43bdc",
+      "parity": "exact_match"
+    },
+    {
+      "table": "users",
+      "columns": 12,
+      "rows": 6,
+      "data_sha256": "27a9d77fc8d3d08d",
+      "parity": "exact_match"
+    },
+    {
+      "table": "vehicle_assignments",
+      "columns": 12,
+      "rows": 1,
+      "data_sha256": "d7eafecbac540a49",
+      "parity": "exact_match"
+    },
+    {
+      "table": "vehicle_availability_reports",
+      "columns": 7,
+      "rows": 6,
+      "data_sha256": "177014f2449c9df7",
+      "parity": "exact_match"
+    },
+    {
+      "table": "vehicle_types",
+      "columns": 5,
+      "rows": 3,
+      "data_sha256": "c2f12d4b75264b56",
+      "parity": "exact_match"
+    },
+    {
+      "table": "vehicles",
+      "columns": 10,
+      "rows": 1,
+      "data_sha256": "335820d42a768b99",
+      "parity": "exact_match"
+    }
+  ]
+}

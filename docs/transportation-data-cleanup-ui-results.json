@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "checks": [
+    "/",
+    "/terminals",
+    "/routes",
+    "/fares",
+    "/transport/bus",
+    "/transport/jeepney",
+    "/transport/tricycle",
+    "/advisories",
+    "/terminals/19",
+    "/terminals/21",
+    "/routes?from=ImpossiblePlaceCleanupCheck",
+    "/fares",
+    "/commuter/dashboard",
+    "/driver/dashboard",
+    "/admin/dashboard",
+    "/admin/terminals",
+    "/admin/routes",
+    "/admin/fares",
+    "/admin/vehicles",
+    "/admin/assignments",
+    "/admin/research",
+    "/terminals",
+    "/terminals"
+  ],
+  "errors": [],
+  "artifacts": "C:\\Users\\VTCOMP~1\\AppData\\Local\\Temp\\naicgo-cleanup-ui"
+}
