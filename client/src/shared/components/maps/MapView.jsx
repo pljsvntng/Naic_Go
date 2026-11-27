@@ -30,13 +30,19 @@ function infoNode(m) {
 // Compatibility props such as cluster/leafletOnly are deliberately ignored.
 // Each terminal vehicle remains an individual marker at every zoom level.
 export default function MapView({markers=[],path=[],roadSegments=[],height=380,zoom=14,className='',showLegend=true,focusMarker=null,emptyMessage}) {
- const el=useRef(null),map=useRef(null),layers=useRef(null),pins=useRef([]);
+ const el=useRef(null),map=useRef(null),layers=useRef(null),pins=useRef([]),viewBounds=useRef([]);
  const key=JSON.stringify([markers,path,roadSegments,zoom]);
  useEffect(()=>{
   const m=L.map(el.current,{maxZoom:19,scrollWheelZoom:false,zoomAnimation:false,markerZoomAnimation:false}).setView(NAIC_CENTER,zoom);map.current=m;
   layers.current=L.featureGroup().addTo(m);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(m);
-  const observer=new ResizeObserver(()=>m.invalidateSize({pan:false}));observer.observe(el.current);
+  const observer=new ResizeObserver(()=>{
+   m.invalidateSize({pan:false});
+   // A mobile panel can be hidden when geometry arrives. Fit again after its
+   // actual dimensions are known so neither selected endpoint is clipped.
+   if(el.current.clientWidth>0 && el.current.clientHeight>0 && viewBounds.current.length>1)
+    m.fitBounds(L.latLngBounds(viewBounds.current),{padding:[45,55],maxZoom:16,animate:false});
+  });observer.observe(el.current);
   return()=>{observer.disconnect();m.remove();map.current=null;layers.current=null;pins.current=[];};
  },[]);
  useEffect(()=>{
@@ -57,11 +63,12 @@ export default function MapView({markers=[],path=[],roadSegments=[],height=380,z
   }
   for(const segment of roadSegments)if(segment.geometry?.type==='LineString') {
    const points=segment.geometry.coordinates.map(([lng,lat])=>[lat,lng]);
-   L.polyline(points,{color:TRANSPORT_COLORS[segment.type] || '#800020',weight:5,dashArray:segment.road_reviewed===false?'7 6':undefined}).addTo(g);bounds.push(...points);
+   L.polyline(points,{color:segment.type==='walking'?'#64748b':TRANSPORT_COLORS[segment.type] || '#800020',weight:5,dashArray:segment.road_reviewed===false?'7 6':undefined}).addTo(g);bounds.push(...points);
   }
   // A supplied stop sequence is explicitly labelled; never called road directions.
   if(path.filter(valid).length>1){const points=path.filter(valid).map(ll);L.polyline(points,{color:'#800020',dashArray:'5 8',weight:3}).addTo(g);bounds.push(...points);}
-  if(bounds.length>1)m.fitBounds(L.latLngBounds(bounds),{padding:[45,55],maxZoom:16,animate:false});else if(bounds[0])m.setView(bounds[0],zoom,{animate:false});
+  viewBounds.current=bounds;
+  if(el.current.clientWidth>0 && el.current.clientHeight>0){if(bounds.length>1)m.fitBounds(L.latLngBounds(bounds),{padding:[45,55],maxZoom:16,animate:false});else if(bounds[0])m.setView(bounds[0],zoom,{animate:false});}
   const legs=L.layerGroup().addTo(m);
   const separate=()=>{
    legs.clearLayers();const placed=[];

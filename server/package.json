@@ -23,7 +23,8 @@
     "test:directions": "node --test tests/directions.test.js",
     "migrate:simplification": "node src/scripts/migrateSimplification.js",
     "cleanup:transport": "node src/scripts/cleanupTransportation.js",
-    "migrate:practical-transport": "node src/scripts/migratePracticalTransport.js"
+    "migrate:practical-transport": "node src/scripts/migratePracticalTransport.js",
+    "migrate:route-finder": "node src/scripts/migrateRouteFinder.js"
   },
   "engines": {
     "node": ">=20"

@@ -133,6 +133,7 @@ CREATE TABLE routes (
   vehicle_type_id     TINYINT UNSIGNED NOT NULL,
   distance_km         DECIMAL(9,3) NULL,
   description         TEXT NULL,
+  bidirectional       TINYINT(1) NOT NULL DEFAULT 0,
   requires_transfer   TINYINT(1) NOT NULL DEFAULT 0,
   transfer_notes       VARCHAR(255) NULL,
   operator_id          INT UNSIGNED NULL,

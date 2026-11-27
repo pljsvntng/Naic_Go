@@ -1,31 +1,55 @@
 const { query } = require('../../config/db');
-const { ApiError, asyncHandler, ok, likeTerm } = require('../../shared/utils/http');
+const { ApiError, asyncHandler, ok } = require('../../shared/utils/http');
 const routeService = require('./route.service');
 const availability = require('../vehicles/availability.service');
-const { publicTerminalSql } = require('../terminals/terminal-policy');
 
 const TYPES = ['tricycle', 'jeepney', 'bus'];
-const typeParam = (req) => (TYPES.includes(req.query.type) ? req.query.type : undefined);
 
-exports.searchRoutes = asyncHandler(async (req, res) => {
-  const from = String(req.query.from || '').trim().slice(0, 120);
-  const to = String(req.query.to || '').trim().slice(0, 120);
-  const terminalId = parseInt(req.query.terminal, 10) || undefined;
-  const maxFare = parseFloat(req.query.maxFare) || undefined;
-  const availableOnly = req.query.available === 'true';
-  const { results, connections } = await routeService.search({ from, to, type: typeParam(req), terminalId, maxFare, availableOnly });
-  const obstructions = await routeService.activeObstructions(results.map((r) => r.id));
-  const out = results.map((r) => ({ ...r, obstructions: obstructions.filter((o) => o.affected_route_id === r.id) }));
-
-  // When nothing matches, offer documented routes that touch either place so the commuter has a next step.
-  let suggestions = [];
-  if (!out.length && !connections.length && (from || to)) {
-    const all = await routeService.loadRoutes({ type: typeParam(req) });
-    suggestions = all.filter((r) =>
-      [from, to].filter(Boolean).some((p) => routeService.placeMatches(p, r.origin, r.destination, ...r.stops.map((s) => s.name)))
-    ).slice(0, 6);
+function searchParams(values) {
+  const parsed = { from: String(values.from || '').trim().slice(0,255), to: String(values.to || '').trim().slice(0,255),
+    type: values.type || undefined, availableOnly: values.available === 'true' };
+  if (parsed.type && !TYPES.includes(parsed.type)) throw ApiError.badRequest('Choose a supported transportation type.');
+  const positiveId = key => {
+    if (values[key] == null || values[key] === '') return undefined;
+    if (!/^\d+$/.test(String(values[key])) || !Number.isSafeInteger(Number(values[key])) || Number(values[key]) < 1) throw ApiError.badRequest('Select a valid location.');
+    return Number(values[key]);
+  };
+  parsed.terminalId = positiveId('terminal');
+  if (values.maxFare != null && values.maxFare !== '') {
+    parsed.maxFare = Number(values.maxFare);
+    if (!Number.isFinite(parsed.maxFare) || parsed.maxFare < 0) throw ApiError.badRequest('Enter a valid maximum fare.');
   }
-  ok(res, { results: out, connections, suggestions }, { count: out.length, query: { from, to, type: typeParam(req) || null, terminal: terminalId || null } });
+  for (const side of ['from','to']) {
+    const point = { terminal_id: positiveId(side+'TerminalId'), stop_id: positiveId(side+'StopId') };
+    const lat = values[side+'Lat'], lng = values[side+'Lng'];
+    if ((lat != null && lat !== '') || (lng != null && lng !== '')) {
+      const { usableCoordinates } = require('../terminals/terminal-policy');
+      if (!usableCoordinates({latitude:lat,longitude:lng})) throw ApiError.badRequest('Choose valid location coordinates.');
+      point.latitude = Number(lat); point.longitude = Number(lng);
+    }
+    parsed[side+'Location'] = point;
+  }
+  return parsed;
+}
+exports.searchRoutes = asyncHandler(async (req, res) => {
+  const params = searchParams(req.query);
+  const data = await routeService.search(params);
+  const ids = [...new Set([...data.results.map(r=>r.id),...data.connections.flatMap(c=>c.legs.map(l=>l.id))])];
+  const obstructions = await routeService.activeObstructions(ids);
+  const attach = r => ({ ...r, obstructions: obstructions.filter(o=>o.affected_route_id===r.id) });
+  data.results = data.results.map(attach);
+  data.connections = data.connections.map(c=>({...c,legs:c.legs.map(attach)}));
+  ok(res, data, { count: data.results.length, query: { from:params.from,to:params.to,type:params.type || null } });
+});
+
+exports.journeyDirections = asyncHandler(async (req,res) => {
+  if (!req.body.search || typeof req.body.search !== 'object' || Array.isArray(req.body.search)) throw ApiError.badRequest('Provide the selected journey search.');
+  const data = await routeService.search(searchParams(req.body.search));
+  const journeys = [...data.results,...data.connections];
+  const selected = req.body.journey_id ? journeys.find(j=>j.journey_id===req.body.journey_id) : null;
+  if (req.body.journey_id && !selected) throw ApiError.notFound('This journey has changed. Search again for current services.');
+  if (!selected && (!data.resolved.from || !data.resolved.to)) throw ApiError.badRequest('Select locations with coordinates to generate directions.');
+  ok(res, await require('./journey.service').directions(selected,data.resolved));
 });
 
 exports.getRoute = asyncHandler(async (req, res) => {
@@ -65,16 +89,8 @@ exports.routeAlternatives = asyncHandler(async (req, res) => {
 /* --------------------------------- Fares --------------------------------- */
 
 exports.places = asyncHandler(async (req, res) => {
-  const q = String(req.query.q || '').trim();
-  const l = likeTerm(q);
-  const rows = await query(
-    `SELECT t.name, 'terminal' AS kind FROM terminals t WHERE ${publicTerminalSql('t')} AND (? = '' OR t.name LIKE ? OR t.barangay LIKE ?)
-     UNION SELECT DISTINCT s.name, 'stop' FROM route_stops s JOIN routes r ON r.id = s.route_id AND ${routeService.publicRouteSql()} WHERE (? = '' OR s.name LIKE ?)
-     UNION SELECT DISTINCT origin, 'place' FROM routes r WHERE ${routeService.publicRouteSql()} AND (? = '' OR origin LIKE ?)
-     UNION SELECT DISTINCT destination, 'place' FROM routes r WHERE ${routeService.publicRouteSql()} AND (? = '' OR destination LIKE ?)
-     LIMIT 40`,
-    [q, l, l, q, l, q, l, q, l]
-  );
-  const seen = new Set();
-  ok(res, rows.filter((r) => (seen.has(r.name) ? false : seen.add(r.name))).slice(0, 15));
+  const q = String(req.query.q || '').trim().slice(0,150);
+  const routes = await routeService.loadRoutes();
+  const places = await require('./journey.service').locations(routes);
+  ok(res, require('./journey.service').searchLocations(places,q));
 });

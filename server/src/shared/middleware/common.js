@@ -37,6 +37,7 @@ const limiter = (windowMinutes, max, message) =>
   });
 
 const rateLimiters = {
+  journeyDirections: limiter(60, 240, 'Too many directions requests. Please try again later.'),
   api: limiter(15, 1000, 'Too many requests. Please try again later.'),
   auth: limiter(15, 20, 'Too many login or registration attempts. Please wait 15 minutes and try again.'),
   passwordReset: limiter(60, 5, 'Too many password reset requests. Please try again later.'),

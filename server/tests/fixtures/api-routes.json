@@ -85,6 +85,11 @@
     "handler": "getWalkingDirections"
   },
   {
+    "method": "POST",
+    "path": "/journeys/directions",
+    "handler": "journeyDirections"
+  },
+  {
     "method": "GET",
     "path": "/routes",
     "handler": "searchRoutes"

@@ -12,7 +12,7 @@ const { pick, getOr404 } = require('../../shared/utils/records');
 
 const { validatePath } = require('./route-path.service');
 const ROUTE_FIELDS = ['code', 'name', 'origin', 'destination', 'vehicle_type_id', 'distance_km', 'description',
-  'requires_transfer', 'transfer_notes', 'status', 'verification_status', 'verified_at', 'operator_id', 'operating_hours', 'source_reference', 'destination_scope', 'is_demo', ...PUBLICATION_FIELDS];
+  'requires_transfer', 'bidirectional', 'transfer_notes', 'status', 'verification_status', 'verified_at', 'operator_id', 'operating_hours', 'source_reference', 'destination_scope', 'is_demo', ...PUBLICATION_FIELDS];
 
 exports.listRoutes = asyncHandler(async (req, res) => {
   const { page, pageSize, offset } = paginate(req, 20);
@@ -103,15 +103,32 @@ async function writeRouteChildren(conn, routeId, b) {
   await query('INSERT INTO route_paths (route_id,segments,evidence_reference,approved,distance_km,reviewed_by) VALUES (?,?,?,?,?,?) ON DUPLICATE KEY UPDATE segments=VALUES(segments),evidence_reference=VALUES(evidence_reference),approved=VALUES(approved),needs_recalculation=0,distance_km=VALUES(distance_km),reviewed_by=VALUES(reviewed_by)',[routeId,JSON.stringify(b.path.segments),b.path.evidence_reference,b.path.approved?1:0,b.path.distance_km,b.path.approved?b.path.reviewed_by:null],conn);
 
   if (Array.isArray(b.stops)) {
-    await query('DELETE FROM route_stops WHERE route_id = ?', [routeId], conn);
+    const existing = await query('SELECT * FROM route_stops WHERE route_id=? ORDER BY stop_order FOR UPDATE',[routeId],conn);
+    const retained = new Set(), changedScope = [];
+    // Keep stop identities across edits so public selections and stop-specific
+    // fares retain their foreign keys. Temporary orders permit safe reordering.
+    for (let i=0;i<existing.length;i++) await query('UPDATE route_stops SET stop_order=? WHERE id=?',[60000+i,existing[i].id],conn);
     let order = 1;
     for (const s of b.stops) {
-      await query(
-        `INSERT INTO route_stops (route_id, stop_order, name, terminal_id, latitude, longitude, is_boarding, is_dropoff, notes)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        [routeId, order++, s.name, s.terminal_id || null, s.latitude ?? null, s.longitude ?? null,
-         s.is_boarding === false ? 0 : 1, s.is_dropoff === false ? 0 : 1, s.notes || null], conn);
+      const old = existing.find(x=>!retained.has(x.id) && Number(s.id)===x.id)
+        || existing.find(x=>!retained.has(x.id) && (s.terminal_id ? Number(s.terminal_id)===Number(x.terminal_id) : !x.terminal_id && normalizeName(s.name)===normalizeName(x.name)));
+      const values = [order++,s.name,s.terminal_id || null,s.latitude ?? null,s.longitude ?? null,
+        s.is_boarding === false || s.is_boarding === 0 ? 0 : 1,s.is_dropoff === false || s.is_dropoff === 0 ? 0 : 1,s.notes || null];
+      if(old) {
+        retained.add(old.id);
+        const sameTerminal = s.terminal_id && Number(s.terminal_id)===Number(old.terminal_id);
+        const moved = require('./journey.service').distance(old,s) > .25;
+        if(!sameTerminal && (Number(s.terminal_id || 0)!==Number(old.terminal_id || 0) || normalizeName(s.name)!==normalizeName(old.name) || moved)) changedScope.push(old.id);
+        await query('UPDATE route_stops SET stop_order=?,name=?,terminal_id=?,latitude=?,longitude=?,is_boarding=?,is_dropoff=?,notes=? WHERE id=? AND route_id=?',[...values,old.id,routeId],conn);
+      } else await query('INSERT INTO route_stops (stop_order,name,terminal_id,latitude,longitude,is_boarding,is_dropoff,notes,route_id) VALUES (?,?,?,?,?,?,?,?,?)',[...values,routeId],conn);
     }
+    const removed=existing.filter(s=>!retained.has(s.id)).map(s=>s.id);
+    const invalidScopes=[...removed,...changedScope];
+    if(invalidScopes.length) await query("UPDATE fares SET is_current=0 WHERE route_id=? AND fare_type='stop_to_stop' AND (origin_stop_id IN (?) OR destination_stop_id IN (?))",[routeId,invalidScopes,invalidScopes],conn);
+    if(removed.length) {
+      await query('DELETE FROM route_stops WHERE route_id=? AND id IN (?)',[routeId,removed],conn);
+    }
+    await query("UPDATE fares f JOIN route_stops a ON a.id=f.origin_stop_id JOIN route_stops z ON z.id=f.destination_stop_id SET f.is_current=0 WHERE f.route_id=? AND f.fare_type='stop_to_stop' AND a.stop_order>=z.stop_order",[routeId],conn);
   }
   if (Array.isArray(b.terminals)) {
     await query('DELETE FROM route_terminals WHERE route_id = ?', [routeId], conn);

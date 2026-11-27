@@ -1,0 +1,8 @@
+{
+  "url": "http://localhost:5174/routes?from=Hillsview&fromTerminalId=32&to=Indang&toStopId=71",
+  "directApi": true,
+  "directionsApi": true,
+  "runtimeErrors": [],
+  "registeredSegments": 2,
+  "polylineCount": 9
+}

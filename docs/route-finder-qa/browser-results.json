@@ -1,0 +1,62 @@
+{
+  "checks": [
+    {
+      "check": "Guest selects actual database suggestions; IDs survive submission; registered route, road polyline and both endpoint markers appear",
+      "result": "pass"
+    },
+    {
+      "check": "Route finder and map fit 320 px",
+      "result": "pass"
+    },
+    {
+      "check": "Route finder and map fit 390 px",
+      "result": "pass"
+    },
+    {
+      "check": "Route finder and map fit 768 px",
+      "result": "pass"
+    },
+    {
+      "check": "Route finder and map fit 1440 px",
+      "result": "pass"
+    },
+    {
+      "check": "Swap preserves destination identity and does not fabricate a reverse service",
+      "result": "pass"
+    },
+    {
+      "check": "Actual Hillsview bus → walking transfer → Naic–Indang jeepney timeline appears",
+      "result": "pass"
+    },
+    {
+      "check": "Routing outage offers Retry directions while retaining the registered service and saved map",
+      "result": "pass"
+    },
+    {
+      "check": "Directions retry recovers",
+      "result": "pass"
+    },
+    {
+      "check": "Denied location permission leaves terminal and address search usable",
+      "result": "pass"
+    },
+    {
+      "check": "Permitted current location retains real coordinates and finds the registered boarding service",
+      "result": "pass"
+    },
+    {
+      "check": "Search API failure is displayed as a technical error, not an empty transportation result",
+      "result": "pass"
+    },
+    {
+      "check": "Existing registered commuter can run the same public route search",
+      "result": "pass"
+    },
+    {
+      "check": "No browser runtime errors",
+      "result": "pass"
+    }
+  ],
+  "errors": [],
+  "records": "Existing database records; no transportation data inserted or modified. Provider outage tests explicitly simulated."
+}

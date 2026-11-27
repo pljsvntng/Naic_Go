@@ -116,7 +116,7 @@ test('minimum and stop-to-stop fares preserve their meaning and validate the sto
   assert.equal((await send('post','/admin/fares',{ ...body,fare_type:'stop_to_stop',origin_stop_id:stops[1].id,destination_stop_id:stops[0].id })).status,422);
   const pair=await send('post','/admin/fares',{ ...body,fare_type:'stop_to_stop',origin_stop_id:stops[0].id,destination_stop_id:stops[1].id });assert.equal(pair.status,201,JSON.stringify(pair.body));
   assert.equal((await send('put','/admin/routes/'+routeId,route())).status,200);
-  assert.ok(!(await request(app).get('/api/fares').query({ route_id:routeId })).body.data.some(f=>f.id===pair.body.data.id));
+  assert.ok((await request(app).get('/api/fares').query({ route_id:routeId })).body.data.some(f=>f.id===pair.body.data.id), 'An unchanged route retains valid stop-specific fares and stable stop IDs');
 });
 test('administrator driver creation is atomic, optional email remains absent, and assignments use existing IDs',async()=>{
   const vehicle=await db.query("INSERT INTO vehicles (identifier,vehicle_type_id,status) VALUES ('SYNTHETIC-BUS',3,'active')");vehicleId=vehicle.insertId;

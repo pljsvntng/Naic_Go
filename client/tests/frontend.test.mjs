@@ -311,3 +311,12 @@ test('vehicle pin markup, directions profile switcher, and route preview/regener
  assert.match(adminRoutesCode,/Regenerate Route/);
  assert.match(adminRoutesCode,/Recalculate route/);
 });
+import { locationFromParams, locationParams } from '../src/features/routes/utils/searchLocation.js';
+test('route selection round-trips stable IDs and paired coordinates through URLs and clears identity on edited text',()=>{
+  const selected={name:'Naic–Indang Jeepney Terminal',terminal_id:23,latitude:14.3211016,longitude:120.7682654};
+  const params=locationParams('from',selected);
+  assert.equal(params.fromTerminalId,'23');assert.equal(params.fromLng,'120.7682654');
+  assert.equal(locationFromParams(params,'from').terminal_id,'23');
+  assert.deepEqual(locationParams('from',{name:'Edited text'}),{from:'Edited text'});
+  assert.deepEqual(locationParams('to',{name:'Indang',stop_id:71}),{to:'Indang',toStopId:'71'});
+});

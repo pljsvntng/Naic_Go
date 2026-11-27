@@ -1,0 +1,72 @@
+{
+  "checks": [
+    {
+      "name": "Registered Naic–Indang",
+      "status": 200,
+      "registered_routes": [
+        "JEEP-NAIC-INDANG-001"
+      ],
+      "road_segments": [
+        {
+          "type": "jeepney",
+          "geometry_points": 390
+        }
+      ],
+      "distance_km": 19.912,
+      "duration_seconds": 1352.9,
+      "warnings": [],
+      "suggested_navigation": false
+    },
+    {
+      "name": "Suggested reverse navigation, no transit",
+      "status": 200,
+      "registered_routes": [],
+      "road_segments": [
+        {
+          "type": "navigation",
+          "geometry_points": 375
+        }
+      ],
+      "distance_km": 19.611,
+      "duration_seconds": 3305.733,
+      "warnings": [],
+      "suggested_navigation": true
+    },
+    {
+      "name": "Hillsview bus and Indang jeepney transfer",
+      "status": 200,
+      "registered_routes": [
+        "NG-OSM-9203459",
+        "JEEP-NAIC-INDANG-001"
+      ],
+      "road_segments": [
+        {
+          "type": "walking",
+          "geometry_points": 4
+        },
+        {
+          "type": "bus",
+          "geometry_points": 86
+        },
+        {
+          "type": "walking",
+          "geometry_points": 26
+        },
+        {
+          "type": "jeepney",
+          "geometry_points": 390
+        }
+      ],
+      "distance_km": 23.543,
+      "duration_seconds": null,
+      "warnings": [],
+      "suggested_navigation": false
+    }
+  ],
+  "counts": {
+    "terminals": 16,
+    "routes": 6,
+    "fares": 5
+  },
+  "provider": "Real configured OpenStreetMap-compatible providers and existing database geometries. No provider mocks."
+}

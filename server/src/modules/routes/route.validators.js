@@ -13,7 +13,7 @@ module.exports = [
       body('vehicle_type_id').isInt({ min: 1 }).withMessage('Select a transportation type.').toInt(),
       body('fare').optional({values:'null'}).isFloat({min:0,max:99999}).isDecimal({decimal_digits:'0,2'}).toFloat(),
       body('distance_km').optional({ values: 'falsy' }).isFloat({ min: 0, max: 999 }).withMessage('Invalid distance.').toFloat(),
-      optText('description', 3000), optBool('requires_transfer'), optText('transfer_notes', 255),
+      optText('description', 3000), optBool('requires_transfer'), optBool('bidirectional'), optText('transfer_notes', 255),
       body('status').optional().isIn(['active', 'inactive', 'suspended', 'archived']),
       body('verification_status').optional().isIn(['verified', 'unverified']),
       optDate('verified_at'), optText('source_reference', 1000), optText('operating_hours', 500),

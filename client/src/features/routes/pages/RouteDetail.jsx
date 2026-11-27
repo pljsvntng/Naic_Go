@@ -1,3 +1,4 @@
+import { useJourneyDirections } from '../hooks/useJourneyDirections';
 import OfficialFareQuote from '@/features/fares/OfficialFareQuote';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, CalendarCheck, Info, MapPin, Shuffle } from 'lucide-react';
@@ -22,10 +23,13 @@ import { FARE_TYPES, PASSENGER_CATEGORIES, fareText, formatDate, timeAgo } from 
 export default function RouteDetail() {
   const { id } = useParams();
   const { data: r, loading, error, reload } = useApi(`/routes/${id}`);
+  const fromStop=r?.stops?.[0],toStop=r?.stops?.at(-1);
+  const navigation=useJourneyDirections({fromStopId:fromStop?.id,toStopId:toStop?.id},fromStop && toStop ? `${r.id}:${fromStop.id}:${toStop.id}:0`:undefined, Boolean(fromStop && toStop && (!r.path?.segments?.length || r.path?.needs_recalculation)), r);
   if (loading) return <div className="container-page py-10"><Loading rows={4} /></div>;
   if (error) return <div className="container-page py-10"><ErrorState error={error} onRetry={error.status === 404 ? undefined : reload} /></div>;
 
-  const { markers, path, roadSegments } = routeMapData(r);
+  const { markers, path, roadSegments: savedSegments } = routeMapData(r);
+  const roadSegments=navigation.data?.roadSegments || savedSegments;
   const sources=routeSources(r.source_reference), duration=routeDuration(r.path);
   const obstructionMarkers = r.obstructions.filter((o) => o.latitude != null).map((o) => ({ lat: o.latitude, lng: o.longitude, kind: 'obstruction', title: o.title, subtitle: o.location_description }));
 
@@ -62,7 +66,9 @@ export default function RouteDetail() {
             {r.path?.generated && <p className="p-2 text-sm text-muted">Automatically generated road suggestion. The public transportation service may follow different roads.</p>}
             {r.terminals.find(t=>t.role==='origin') && <Link className="btn-primary mb-3" to={`/terminals/${r.terminals.find(t=>t.role==='origin').id}?directions=1#terminal-directions`}>Get Directions to boarding terminal</Link>}
             <MapView markers={[...markers, ...obstructionMarkers]} path={path} roadSegments={roadSegments} height={380} />
-            {!roadSegments.length && <p className="p-2 text-sm text-muted">Road route unavailable or awaiting recalculation. Terminal locations remain available.</p>}
+            {navigation.loading && <p className="p-2 text-sm text-muted">Generating road-following directions…</p>}
+            {(navigation.error || navigation.data?.warnings?.length>0) && <div className="p-2 text-sm" role="alert"><p>{navigation.error?.message || navigation.data.warnings.join(' ')}</p><button className="btn-secondary btn-sm mt-2" onClick={navigation.retry}>Retry directions</button></div>}
+            {!roadSegments.length && !navigation.loading && <p className="p-2 text-sm text-muted">Road route unavailable or awaiting recalculation. Terminal locations remain available.</p>}
           </section>
 
           <section className="card p-5" aria-labelledby="stops-h">

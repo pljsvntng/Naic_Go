@@ -1,0 +1,211 @@
+{
+  "date": "2026-11-27",
+  "timezone": "Asia/Manila",
+  "preview": "http://localhost:5174/routes",
+  "root_cause": [
+    "Reproduced the real Hillsview → Naic–Indang Terminal failure. The previous matcher required text matches or an identical shared stop/terminal and only explored two rides. It could not connect the registered bus drop-off at Naic Junction to the nearby jeepney boarding terminal.",
+    "Autocomplete returned names only and discarded database identity, vehicle type and coordinates. Route-name and symmetric substring matching could also falsely return an outbound service for a reverse search.",
+    "Connection searches reloaded all transportation types and accepted a journey when only one leg matched the requested type. Fare and availability filters did not apply consistently to connections.",
+    "Administrator route edits deleted and recreated stops, breaking stable selections and stop-specific fare relationships. Numeric zero boarding/drop-off flags could also be saved as enabled.",
+    "Public-route search had no coordinate-based nearby access or public journey navigation fallback. Existing evidence and verification gates were inspected; the current implementation already allowed unverified administrator-managed published records, so those were not the cause of this reproduced failure."
+  ],
+  "frontend_fixes": [
+    "Database-backed keyboard-operable location suggestions show terminal name, vehicle types and location; selections retain terminal/stop IDs and coordinates through search, swapping and URL reloads.",
+    "Partial, case-insensitive searches include saved terminal addresses, barangays, landmarks and registered destination stops. Explicit external address search uses the existing configured geocoder; current location has success and permission-denied states.",
+    "Responsive journey cards show boarding/drop-off points, vehicle-specific colors, ordered walking/ride segments, transfers, supported fares, known distance/time, availability, road notices, View Route and Get Directions.",
+    "Distinct loading, empty, API-error and routing-error states; nearby terminals, relevant registered services, alternative-type availability, clear-location/filter actions and retry controls.",
+    "Leaflet refits geometry after a hidden mobile map panel becomes visible or changes size, keeping both endpoints within the viewport."
+  ],
+  "backend_fixes": [
+    "Fresh public database snapshot on each search; selected IDs take precedence over client-supplied labels and master-terminal coordinates cannot be overridden.",
+    "Strict location/type/fare parameter validation. Guest and authenticated commuter use the same public endpoints; administrative authorization is preserved.",
+    "POST /api/journeys/directions revalidates a selected journey against current public data. Technical provider failures are returned separately from registered transportation information.",
+    "Existing terminal/route/fare publication and change events continue refreshing public views, and autocomplete now subscribes to those changes."
+  ],
+  "database_improvements": {
+    "migration": "npm run migrate:route-finder -- --apply (run from server). Applied locally after a verified mysqldump backup; repeat runs are idempotent.",
+    "schema": "Added routes.bidirectional TINYINT(1) NOT NULL DEFAULT 0 in both identical installation schemas. Existing services remain one-way unless explicitly changed by an administrator.",
+    "relationships": "Route edits reconcile existing stop records instead of deleting all IDs. Terminal links remain synchronized by the existing transactional save. Valid stop-specific fares retain their foreign keys; removed/changed/reordered-incompatibly stop scopes retire affected fares without deleting their history.",
+    "records_preserved": {
+      "terminals": 16,
+      "routes": 6,
+      "fares": 5
+    },
+    "no_fake_transportation": "Real-record API, browser and live-provider acceptance tests did not insert or modify application transportation records. Existing isolated CRUD tests use disposable databases, and pure graph tests use in-memory fixtures only."
+  },
+  "matching_algorithm": {
+    "approach": "Bounded breadth-first exploration of ordered boarding/drop-off stops from registered routes, ranked by transfers and walking proximity. Duplicate and dominated service combinations are removed.",
+    "limits": {
+      "registered_rides": 3,
+      "endpoint_proximity_km": 1,
+      "transfer_proximity_km": 0.5,
+      "nearby_terminal_listing_km": 3,
+      "explored_states": 12000
+    },
+    "direction": "Forward stop order and boarding/drop-off permissions are respected. Explicit bidirectionality reverses stop order and permissions; otherwise no reverse service is inferred.",
+    "fares": "Full-route fares are not assumed for partial or reverse journeys. A matching published stop-pair fare is used when available. Every leg must satisfy fare/availability/type constraints.",
+    "connections": "Shared terminal IDs or bounded spatial proximity identify transfer candidates. Walking is explicit and pedestrian access requires confirmation when directions are unavailable. No new ride connection is inferred from proximity alone."
+  },
+  "automatic_directions": {
+    "geometry": "Saved registered geometry takes priority. Partial single-trace rides use a validated road-polyline slice. Missing/stale geometry uses existing OpenStreetMap-compatible routing; no straight line is presented as a road route.",
+    "providers": "Existing OSRM-compatible driving and Valhalla/ORS pedestrian services. Tricycle navigation preserves the existing restriction-aware provider path.",
+    "failure": "Unavailable segments produce warnings and Retry directions while keeping registered services and available saved geometry visible. Generic navigation is explicitly labeled as suggested road navigation, without an implied PUV service or fare.",
+    "live_evidence": {
+      "checks": [
+        {
+          "name": "Registered Naic–Indang",
+          "status": 200,
+          "registered_routes": [
+            "JEEP-NAIC-INDANG-001"
+          ],
+          "road_segments": [
+            {
+              "type": "jeepney",
+              "geometry_points": 390
+            }
+          ],
+          "distance_km": 19.912,
+          "duration_seconds": 1352.9,
+          "warnings": [],
+          "suggested_navigation": false
+        },
+        {
+          "name": "Suggested reverse navigation, no transit",
+          "status": 200,
+          "registered_routes": [],
+          "road_segments": [
+            {
+              "type": "navigation",
+              "geometry_points": 375
+            }
+          ],
+          "distance_km": 19.611,
+          "duration_seconds": 3305.733,
+          "warnings": [],
+          "suggested_navigation": true
+        },
+        {
+          "name": "Hillsview bus and Indang jeepney transfer",
+          "status": 200,
+          "registered_routes": [
+            "NG-OSM-9203459",
+            "JEEP-NAIC-INDANG-001"
+          ],
+          "road_segments": [
+            {
+              "type": "walking",
+              "geometry_points": 4
+            },
+            {
+              "type": "bus",
+              "geometry_points": 86
+            },
+            {
+              "type": "walking",
+              "geometry_points": 26
+            },
+            {
+              "type": "jeepney",
+              "geometry_points": 390
+            }
+          ],
+          "distance_km": 23.543,
+          "duration_seconds": null,
+          "warnings": [],
+          "suggested_navigation": false
+        }
+      ],
+      "counts": {
+        "terminals": 16,
+        "routes": 6,
+        "fares": 5
+      },
+      "provider": "Real configured OpenStreetMap-compatible providers and existing database geometries. No provider mocks."
+    },
+    "running_preview": {
+      "url": "http://localhost:5174/routes?from=Hillsview&fromTerminalId=32&to=Indang&toStopId=71",
+      "directApi": true,
+      "directionsApi": true,
+      "runtimeErrors": [],
+      "registeredSegments": 2,
+      "polylineCount": 9
+    }
+  },
+  "files_modified": [
+    "client/src/features/routes/components/PlaceInput.jsx",
+    "client/src/features/routes/components/RouteSearchForm.jsx",
+    "client/src/features/routes/pages/AdminRoutes.jsx",
+    "client/src/features/routes/pages/RouteDetail.jsx",
+    "client/src/features/routes/pages/RouteFinder.jsx",
+    "client/src/shared/components/maps/MapView.jsx",
+    "client/tests/frontend.test.mjs",
+    "database/naicgo_db.sql",
+    "database/schema.sql",
+    "server/package.json",
+    "server/src/modules/routes/admin-routes.controller.js",
+    "server/src/modules/routes/public-routes.controller.js",
+    "server/src/modules/routes/route.service.js",
+    "server/src/modules/routes/route.validators.js",
+    "server/src/routes/public.routes.js",
+    "server/src/shared/middleware/common.js",
+    "server/tests/fixtures/api-routes.json",
+    "server/tests/practical-transport.test.js",
+    "server/tests/simplification.test.js",
+    "client/src/features/routes/components/JourneyCard.jsx",
+    "client/src/features/routes/hooks/useJourneyDirections.js",
+    "client/src/features/routes/utils/searchLocation.js",
+    "docs/route-finder-qa/browser-results.json",
+    "docs/route-finder-qa/connecting-journey.png",
+    "docs/route-finder-qa/live-routing-results.json",
+    "docs/route-finder-qa/route-1440.png",
+    "docs/route-finder-qa/route-320.png",
+    "docs/route-finder-qa/route-390.png",
+    "docs/route-finder-qa/route-768.png",
+    "docs/route-finder-qa/running-preview.json",
+    "docs/route-finder-qa/updated-preview.png",
+    "scripts/check-route-finder.cjs",
+    "server/src/modules/routes/journey.service.js",
+    "server/src/scripts/migrateRouteFinder.js",
+    "server/tests/journey.test.js",
+    "server/tests/route-finder-records.test.js",
+    "docs/route-finder-verification.json"
+  ],
+  "tests": {
+    "frontend": {
+      "lint": "187 modules and 919 imports verified; zero errors",
+      "unit_tests": 16,
+      "production_build": "passed",
+      "command": "npm run verify:build"
+    },
+    "backend": {
+      "syntax": "155 JavaScript source files parsed successfully; the repository has no separate backend lint script.",
+      "suite": "npm test",
+      "passed": 177,
+      "failed": 0,
+      "skipped": 0,
+      "log": "server/test-route-finder-complete.log"
+    },
+    "browser": {
+      "passed": 14,
+      "failed": 0,
+      "runtime_errors": [],
+      "widths": [
+        320,
+        390,
+        768,
+        1440
+      ],
+      "evidence": "docs/route-finder-qa/browser-results.json",
+      "command": "node scripts/check-route-finder.cjs"
+    },
+    "targeted_stop_identity_and_fare_tests": "30 passed; zero failures"
+  },
+  "remaining_limitations": [
+    "The actual database has no registered tricycle route. Tricycle terminals remain searchable; the application does not invent tricycle services or fares.",
+    "Arbitrary external address/landmark lookup requires GEOCODING_BASE_URL to be configured. Database-backed places work independently of external geocoding.",
+    "Walking distances used for candidate selection are proximity distances, not verified pedestrian distances. Provider-derived walking paths are shown when available; otherwise access must be confirmed.",
+    "Journeys are bounded to three registered service records. Missing fare, saved-route timing, waiting time, or vehicle availability stays unknown rather than being fabricated.",
+    "Existing route/station publication statuses, valid coordinates, municipal origin boundaries, active vehicle types, demo exclusion and access controls are preserved. Publishing a terminal alone does not establish a transportation service.",
+    "Automatic approval review rejected restarting the original port-5000 API process with reason blocked by policy. The updated app runs alongside it at localhost:5174 with the updated API at localhost:5001. No deployment or commit was performed."
+  ]
+}

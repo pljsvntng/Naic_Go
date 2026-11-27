@@ -19,6 +19,7 @@ router.get('/terminals', publicTerminals.listTerminals);
 router.get('/terminals/events', publicTerminals.terminalEvents);
 router.get('/terminals/:id', v.idParam(), validate, publicTerminals.getTerminal);
 router.post('/terminals/:id/directions', rateLimiters.directions, directionsValidators, validate, directions.getWalkingDirections);
+router.post('/journeys/directions', rateLimiters.journeyDirections, publicRoutes.journeyDirections);
 router.get('/routes', publicRoutes.searchRoutes);
 router.get('/routes/:id', v.idParam(), validate, publicRoutes.getRoute);
 router.get('/routes/:id/alternatives', v.idParam(), validate, publicRoutes.routeAlternatives);

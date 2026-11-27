@@ -51,6 +51,23 @@ test('two terminal IDs generate a public suggested road route and optional fare 
  const count=providerCalls;await request(app).get('/api/routes/'+routeId);assert.equal(providerCalls,count);
  assert.equal((await send('post','/admin/routes',{name:'Duplicate route',vehicle_type_id:3,stops:[{name:'A',terminal_id:origin},{name:'B',terminal_id:destination}]})).status,409);
 });
+test('administrator route edits retain stop IDs, numeric boarding flags and stop-specific fare relationships',async()=>{
+ const route=(await send('get','/admin/routes/'+routeId)).body.data;
+ const stops=route.stops.map((s,i)=>({...s,is_boarding:i===0?1:0,is_dropoff:i===0?0:1}));
+ const ids=stops.map(s=>s.id);
+ const inserted=await db.query("INSERT INTO fares (route_id,passenger_category,service_type,fare_type,amount_min,effective_date,is_current,verification_status,origin_stop_id,destination_stop_id) VALUES (?,'student','standard','stop_to_stop',20,CURDATE(),1,'unverified',?,?)",[routeId,ids[0],ids[1]]);
+ const body={name:route.name,vehicle_type_id:route.vehicle_type_id,stops,path:route.path,bidirectional:true};
+ assert.equal((await send('put','/admin/routes/'+routeId,body)).status,200);
+ const updated=(await send('get','/admin/routes/'+routeId)).body.data;
+ assert.deepEqual(updated.stops.map(s=>s.id),ids);
+ assert.equal(updated.stops[0].is_dropoff,0);assert.equal(updated.stops[1].is_boarding,0);
+ const [fare]=await db.query('SELECT origin_stop_id,destination_stop_id,is_current FROM fares WHERE id=?',[inserted.insertId]);
+ assert.deepEqual(fare,{origin_stop_id:ids[0],destination_stop_id:ids[1],is_current:1});
+ const reverse=await request(app).get('/api/routes').query({fromStopId:ids[1],toStopId:ids[0]});
+ assert.ok(reverse.body.data.results.some(r=>r.id===routeId && r.match.reverse));
+ assert.equal((await send('put','/admin/routes/'+routeId,{...body,bidirectional:false})).status,200);
+ assert.equal((await request(app).get('/api/routes').query({fromStopId:ids[1],toStopId:ids[0]})).body.data.results.length,0);
+});
 test('walking directions use a pedestrian provider without verification approval',async()=>{
  const r=await request(app).post('/api/terminals/'+origin+'/directions').send({latitude:14.32,longitude:120.77,routing_consent:true});assert.equal(r.status,200,JSON.stringify(r.body));assert.equal(r.body.data.profile,'walking');assert.equal(r.body.data.distance_metres,1234);assert.equal(r.body.data.duration_seconds,456);assert.equal(r.body.data.path.length,3);
  assert.equal((await request(app).post('/api/terminals/'+origin+'/directions').send({latitude:null,longitude:120.77,routing_consent:true})).status,422);

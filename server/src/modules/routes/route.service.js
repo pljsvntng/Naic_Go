@@ -70,7 +70,7 @@ async function loadRoutes({ type, terminalId, ids, includeInactive = false } = {
   }
   const routes = await query(
     `SELECT r.id, r.code, r.name, r.origin, r.destination, r.distance_km, r.description, r.requires_transfer,
-            r.transfer_notes, o.id AS operator_id, r.operating_hours, r.source_reference, r.destination_scope,
+            r.transfer_notes, r.bidirectional, o.id AS operator_id, r.operating_hours, r.source_reference, r.destination_scope,
             o.name AS operator_name, o.acronym AS operator_acronym, o.verification_status AS operator_verification, r.status, r.verification_status, r.verified_at, r.is_demo, r.updated_at,
             vt.id AS vehicle_type_id, vt.code AS vehicle_type, vt.name AS vehicle_type_name
        FROM routes r JOIN vehicle_types vt ON vt.id = r.vehicle_type_id LEFT JOIN transport_operators o ON o.id=r.operator_id ${includeInactive ? '' : "AND o.status='active' AND o.verification_status='verified'"}
@@ -95,7 +95,7 @@ async function loadRoutes({ type, terminalId, ids, includeInactive = false } = {
         WHERE rt.route_id IN (?) ${includeInactive ? '' : `AND ${publicTerminalSql('t')}`} ORDER BY FIELD(rt.role,'origin','intermediate','destination'), t.name`, [routeIds]),
     query(
       `SELECT f.id, f.route_id, f.passenger_category, f.service_type, f.fare_type, f.amount_min, f.amount_max, f.effective_date, f.source,
-              f.verification_status, f.verified_at, f.notes, f.updated_at
+              f.verification_status, f.verified_at, f.notes, f.updated_at, f.origin_stop_id, f.destination_stop_id
          FROM fares f JOIN routes r ON r.id=f.route_id WHERE f.route_id IN (?) AND ${includeInactive ? 'f.is_current = 1' : publicFareSql()}
         ORDER BY FIELD(passenger_category,'regular','student','senior_pwd')`, [routeIds]),
   ]);
@@ -105,7 +105,8 @@ async function loadRoutes({ type, terminalId, ids, includeInactive = false } = {
   const s = byRoute(stops), t = byRoute(terms), f = byRoute(fares);
   return routes.map((r) => {
     const routeFares = (f[r.id] || []).map((x) => ({ ...x, label: fareLabel(x) }));
-    const regular = routeFares.find((x) => x.passenger_category === 'regular' && x.service_type !== 'special') || null;
+    const regular = routeFares.find((x) => x.passenger_category === 'regular' && x.service_type !== 'special'
+      && (x.fare_type !== 'stop_to_stop' || (x.origin_stop_id===s[r.id]?.[0]?.id && x.destination_stop_id===s[r.id]?.at(-1)?.id))) || null;
     const lastUpdate = [r.updated_at, ...routeFares.map((x) => x.updated_at)].filter(Boolean).sort().pop();
     return {
       ...r,
@@ -119,6 +120,7 @@ async function loadRoutes({ type, terminalId, ids, includeInactive = false } = {
           { type, geometry, road_reviewed, transfer_terminal_id, transfer_terminal_name }
         )) };})(),
       requires_transfer: Boolean(r.requires_transfer),
+      bidirectional: Boolean(r.bidirectional),
       is_demo: Boolean(r.is_demo),
       stops: s[r.id] || [],
       terminals: t[r.id] || [],
@@ -130,93 +132,25 @@ async function loadRoutes({ type, terminalId, ids, includeInactive = false } = {
   });
 }
 
-/** Index of the first stop matching `from` and last stop matching `to`. Origin/destination text also count. */
-function locate(route, text, mode) {
-  const stops = route.stops;
-  if (mode === 'from') {
-    if (placeMatches(text, route.origin) && (!stops[0] || stops[0].is_boarding)) return { order: stops[0]?.stop_order ?? 0, stop: stops[0] || { name: route.origin } };
-    if (placeMatches(text,route.name)) return {order:stops[0]?.stop_order ?? 0,stop:stops[0] || {name:route.origin}};
-    const st = stops.find((x) => x.is_boarding && placeMatches(text, x.name, x.terminal_name, x.terminal_address, x.terminal_barangay, x.terminal_landmark));
-    return st ? { order: st.stop_order, stop: st } : null;
-  }
-  if (placeMatches(text, route.destination) && (!stops.length || stops.at(-1).is_dropoff)) {
-    const last = stops[stops.length - 1];
-    return { order: last?.stop_order ?? 1e6, stop: last || { name: route.destination } };
-  }
-  const st = [...stops].reverse().find((x) => x.is_dropoff && placeMatches(text, x.name, x.terminal_name, x.terminal_address, x.terminal_barangay, x.terminal_landmark));
-  return st ? { order: st.stop_order, stop: st } : null;
-}
-
-const stopKey = (s) => (s.terminal_id ? `t:${s.terminal_id}` : `n:${norm(s.name)}`);
-
-/**
- * Search documented routes.
- * - Direct routes: `from` occurs before `to` along the documented stop order.
- * - Connections: two documented routes that share a documented stop/terminal (only when both
- *   inputs are given). These are labelled as connections that require a transfer.
- */
-async function search({ from, to, type, terminalId, maxFare, availableOnly }) {
-  const routes = await loadRoutes({ type, terminalId });
-  const direct = [];
-  for (const r of routes) {
-    if (!from && to && placeMatches(to,r.name)) {direct.push({...r,match:{kind:r.requires_transfer?'documented_transfer':'direct',boarding:r.origin,dropoff:r.destination}});continue;}
-    const a = from ? locate(r, from, 'from') : null;
-    const b = to ? locate(r, to, 'to') : null;
-    if (from && !a) continue;
-    if (to && !b) continue;
-    if (a && b && !(a.order < b.order)) continue;
-    direct.push({
-      ...r,
-      match: { kind: r.requires_transfer ? 'documented_transfer' : 'direct',
-        boarding: a?.stop?.name || r.origin, dropoff: b?.stop?.name || r.destination },
-    });
-  }
-
-  let connections = [];
-  if (from && to) {
-    const all = type || terminalId ? await loadRoutes({}) : routes;
-    const firstLegs = all.map((r) => ({ r, a: locate(r, from, 'from') })).filter((x) => x.a);
-    const secondLegs = all.map((r) => ({ r, b: locate(r, to, 'to') })).filter((x) => x.b);
-    const directIds = new Set(direct.map((d) => d.id));
-    for (const { r: r1, a } of firstLegs) {
-      for (const { r: r2, b } of secondLegs) {
-        if (r1.id === r2.id || directIds.has(r1.id) || directIds.has(r2.id)) continue;
-        if (type && r1.vehicle_type !== type && r2.vehicle_type !== type) continue;
-        const after = r1.stops.filter((s) => s.is_dropoff && s.stop_order > a.order);
-        const before = new Map(r2.stops.filter((s) => s.is_boarding && s.stop_order < b.order).map((s) => [stopKey(s), s]));
-        const shared = after.find((s) => before.has(stopKey(s)));
-        if (!shared) continue;
-        connections.push({
-          kind: 'connection',
-          transfer_at: shared.terminal_name || shared.name,
-          legs: [
-            { ...r1, match: { boarding: a.stop.name, dropoff: shared.name } },
-            { ...r2, match: { boarding: before.get(stopKey(shared)).name, dropoff: b.stop.name } },
-          ],
-        });
-        if (connections.length >= 6) break;
-      }
-      if (connections.length >= 6) break;
-    }
-  }
-
-  // Attach driver-reported availability.
-  const ids = [...new Set([...direct.map((r) => r.id), ...connections.flatMap((c) => c.legs.map((l) => l.id))])];
-  const avail = await availability.byRoutes(ids);
-  const withAvail = (r) => ({ ...r, availability: avail.get(r.id) });
-  let results = direct.map(withAvail);
-  connections = connections.map((c) => ({ ...c, legs: c.legs.map(withAvail) }));
-
-  if (maxFare) {
-    results = results.filter((r) => r.fare && r.fare.fare_type !== 'requires_confirmation' && Number(r.fare.amount_min) <= maxFare);
-  }
-  if (availableOnly) {
-    results = results.filter((r) => r.availability && r.availability.available > 0);
-  }
-  results.sort((x, y) => (x.match.kind === 'direct' ? 0 : 1) - (y.match.kind === 'direct' ? 0 : 1)
-    || (Number(x.fare?.amount_min) || 9999) - (Number(y.fare?.amount_min) || 9999));
-
-  return { results, connections };
+/** Search the current database snapshot without depending on external routing. */
+async function search({ from = '', to = '', fromLocation = {}, toLocation = {}, type, terminalId, maxFare, availableOnly } = {}) {
+  const journey = require('./journey.service');
+  const allRoutes = await loadRoutes();
+  const allPlaces = await journey.locations(allRoutes);
+  const inputs = { from: { name: from, ...fromLocation }, to: { name: to, ...toLocation } };
+  const resolved = { from: journey.resolve(allPlaces, inputs.from), to: journey.resolve(allPlaces, inputs.to) };
+  const avail = await availability.byRoutes(allRoutes.map(r => r.id));
+  const routes = allRoutes.filter(r => !type || r.vehicle_type === type).map(r => ({ ...r, availability: avail.get(r.id) }));
+  const matched = journey.plan(routes, inputs, resolved, { terminalId, maxFare, availableOnly });
+  const nearby = allPlaces.filter(p => p.kind === 'terminal').map(p => ({ ...p,
+    proximity_km: Math.min(journey.distance(resolved.from, p), journey.distance(resolved.to, p)) }))
+    .filter(p => p.proximity_km <= 3).sort((a,b) => a.proximity_km-b.proximity_km).slice(0,6);
+  const empty = !matched.results.length && !matched.connections.length;
+  const suggestions = empty ? allRoutes.filter(r => r.stops.some(s =>
+    [from,to].filter(Boolean).some(text => journey.matches(text,s.name)) || nearby.some(p => Number(p.terminal_id) === Number(s.terminal_id)))).slice(0,6) : [];
+  const otherTypes = empty && type ? journey.plan(allRoutes.map(r=>({...r,availability:avail.get(r.id)})),inputs,resolved,{terminalId,maxFare,availableOnly}) : null;
+  return { ...matched, resolved, nearby_terminals: nearby, suggestions,
+    alternative_types_available: Boolean(otherTypes && (otherTypes.results.length || otherTypes.connections.length)) };
 }
 
 /** Published, verified, unresolved, and non-expired obstruction notices affecting the given routes. */
