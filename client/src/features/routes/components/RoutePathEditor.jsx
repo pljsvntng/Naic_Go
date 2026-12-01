@@ -102,6 +102,7 @@ export default function RoutePathEditor({value,onChange,terminals,transport,requ
       marker.setIcon(vehicleLeafletIcon(L,transport));
       if(disabled)marker.dragging.disable();else marker.dragging.enable();
       marker.getElement()?.setAttribute('title',title);
+      marker.getElement()?.setAttribute('aria-label',title);
       const info=document.createElement('div');
       for(const text of [`${role==='origin'?'Boarding':'Drop-off'}: ${stop.name || 'Selected location'}`,terminals.find(t=>String(t.id)===String(stop.terminal_id))?.address || stop.notes || 'Map-selected location',`Transportation: ${transport}`,`${p[1].toFixed(6)}, ${p[0].toFixed(6)}`]){const row=document.createElement('div');row.textContent=text;info.appendChild(row);}
       if(marker.getPopup())marker.setPopupContent(info);else marker.bindPopup(info,{autoPan:false});

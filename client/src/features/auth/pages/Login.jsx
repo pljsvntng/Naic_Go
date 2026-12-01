@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { validPasswordInput, PASSWORD_HINT } from '@/features/auth/utils/registration';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Eye, EyeOff, LogIn } from 'lucide-react';
 import AuthShell, { safeRedirect } from '@/features/auth/components/AuthShell';
@@ -23,6 +24,7 @@ export default function Login() {
 
   const submit = async (e) => {
     e.preventDefault();
+    if (!validPasswordInput(values.password)) return setErrors({ password: PASSWORD_HINT + ' Use password recovery for a longer legacy password.' });
     setBusy(true); setError(null);
     try {
       const user = await login(values.identifier.trim(), values.password);

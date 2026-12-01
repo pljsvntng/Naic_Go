@@ -1,0 +1,14 @@
+{
+  "checks": [
+    {
+      "id": "LIVE-GEOCODER",
+      "module": "maps",
+      "name": "Configured geocoder submitted address search",
+      "status": "PASSED",
+      "evidence": {
+        "results": 1,
+        "validCoordinates": true
+      }
+    }
+  ]
+}

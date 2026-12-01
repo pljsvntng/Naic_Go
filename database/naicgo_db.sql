@@ -3,7 +3,7 @@
 -- MySQL / MariaDB schema (XAMPP compatible: MariaDB 10.4+ / MySQL 8+)
 -- Fresh installation: mysql -u root -p < database/naicgo_db.sql
 -- phpMyAdmin: open Import and select this file; no database selection needed.
--- Creates naicgo_db, its 37 tables, and the three supported vehicle types.
+-- Creates naicgo_db, its 38 tables, and the three supported vehicle types.
 -- This is a schema/reference-data file, not a backup of live project records.
 -- No existing database or tables are dropped. Use only for a fresh installation.
 -- No transportation demo records are seeded. Import sourced candidates as private drafts.
@@ -24,6 +24,7 @@ CREATE TABLE users (
   username         VARCHAR(40)  NOT NULL,
   email            VARCHAR(190) NOT NULL,
   password_hash    VARCHAR(100) NOT NULL,
+  session_version  INT UNSIGNED NOT NULL DEFAULT 0,
   full_name        VARCHAR(120) NOT NULL,
   role             ENUM('commuter','driver','admin') NOT NULL,
   status           ENUM('active','pending','suspended','rejected','inactive') NOT NULL DEFAULT 'active',
@@ -466,6 +467,7 @@ CREATE TABLE audit_logs (
 CREATE TABLE password_reset_tokens (
   id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   user_id    INT UNSIGNED NOT NULL,
+  target_email VARCHAR(190) NULL,
   token_hash CHAR(64) NOT NULL,
   expires_at DATETIME NOT NULL,
   used_at    DATETIME NULL,
@@ -481,6 +483,7 @@ CREATE TABLE password_reset_tokens (
 CREATE TABLE email_verification_tokens (
   id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   user_id    INT UNSIGNED NOT NULL,
+  target_email VARCHAR(190) NULL,
   token_hash CHAR(64) NOT NULL,
   expires_at DATETIME NOT NULL,
   used_at    DATETIME NULL,
@@ -688,3 +691,28 @@ ALTER TABLE road_obstruction_reports ADD COLUMN published_at DATETIME NULL;
 ALTER TABLE fares ADD COLUMN fare_rule_id INT UNSIGNED NULL, ADD CONSTRAINT fk_fares_fare_rule_id FOREIGN KEY (fare_rule_id) REFERENCES fare_rules(id) ON DELETE SET NULL;
 ALTER TABLE fares ADD COLUMN origin_stop_id INT UNSIGNED NULL, ADD CONSTRAINT fk_fares_origin_stop_id FOREIGN KEY (origin_stop_id) REFERENCES route_stops(id) ON DELETE SET NULL;
 ALTER TABLE fares ADD COLUMN destination_stop_id INT UNSIGNED NULL, ADD CONSTRAINT fk_fares_destination_stop_id FOREIGN KEY (destination_stop_id) REFERENCES route_stops(id) ON DELETE SET NULL;
+
+-- Revoked JWTs are retained until their signed expiry.
+CREATE TABLE revoked_sessions (
+ session_id CHAR(64) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+ expires_at DATETIME NOT NULL,
+ KEY idx_revoked_expiry (expires_at)
+) ENGINE=InnoDB;
+
+-- New writes must contain a bounded array of segment objects. Detailed GeoJSON validation remains in the application.
+ALTER TABLE route_paths ADD CONSTRAINT chk_route_segment_objects CHECK (
+  JSON_TYPE(segments) = 'ARRAY'
+  AND JSON_LENGTH(segments) <= 12
+  AND (JSON_LENGTH(segments) <= 0 OR JSON_TYPE(JSON_EXTRACT(segments, '$[0]')) = 'OBJECT')
+  AND (JSON_LENGTH(segments) <= 1 OR JSON_TYPE(JSON_EXTRACT(segments, '$[1]')) = 'OBJECT')
+  AND (JSON_LENGTH(segments) <= 2 OR JSON_TYPE(JSON_EXTRACT(segments, '$[2]')) = 'OBJECT')
+  AND (JSON_LENGTH(segments) <= 3 OR JSON_TYPE(JSON_EXTRACT(segments, '$[3]')) = 'OBJECT')
+  AND (JSON_LENGTH(segments) <= 4 OR JSON_TYPE(JSON_EXTRACT(segments, '$[4]')) = 'OBJECT')
+  AND (JSON_LENGTH(segments) <= 5 OR JSON_TYPE(JSON_EXTRACT(segments, '$[5]')) = 'OBJECT')
+  AND (JSON_LENGTH(segments) <= 6 OR JSON_TYPE(JSON_EXTRACT(segments, '$[6]')) = 'OBJECT')
+  AND (JSON_LENGTH(segments) <= 7 OR JSON_TYPE(JSON_EXTRACT(segments, '$[7]')) = 'OBJECT')
+  AND (JSON_LENGTH(segments) <= 8 OR JSON_TYPE(JSON_EXTRACT(segments, '$[8]')) = 'OBJECT')
+  AND (JSON_LENGTH(segments) <= 9 OR JSON_TYPE(JSON_EXTRACT(segments, '$[9]')) = 'OBJECT')
+  AND (JSON_LENGTH(segments) <= 10 OR JSON_TYPE(JSON_EXTRACT(segments, '$[10]')) = 'OBJECT')
+  AND (JSON_LENGTH(segments) <= 11 OR JSON_TYPE(JSON_EXTRACT(segments, '$[11]')) = 'OBJECT')
+);

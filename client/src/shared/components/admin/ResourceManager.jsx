@@ -128,7 +128,8 @@ export default function ResourceManager({
   const [editing, setEditing] = useState(null); // null | 'new' | row
   const [searchParams,setSearchParams] = useSearchParams();
   // Dashboard quick actions open the existing editor rather than another screen.
-  const quickCreate = searchParams.get('action') === 'new' && canCreate;
+  const allowCreate = typeof canCreate === 'function' ? canCreate(data || []) : canCreate;
+  const quickCreate = searchParams.get('action') === 'new' && allowCreate;
   const editId=endpoint==='/admin/terminals' && canEdit && /^\d+$/.test(searchParams.get('edit') || '')?Number(searchParams.get('edit')):null;
   const linkedRecord=useApi(endpoint,{ map:'1' },{ skip:!editId });
   const target = editing || (quickCreate ? 'new' : editId ? linkedRecord.data?.find(row=>row.id===editId) : null);
@@ -158,7 +159,7 @@ export default function ResourceManager({
 
   return (
     <div>
-      <PageHeader title={title} subtitle={subtitle} actions={canCreate && <button className="btn-primary" onClick={() => setEditing('new')}><Plus className="h-4 w-4" /> {createLabel}</button>} />
+      <PageHeader title={title} subtitle={subtitle} actions={allowCreate && !loading && <button className="btn-primary" onClick={() => setEditing('new')}><Plus className="h-4 w-4" /> {createLabel}</button>} />
       {notice}
       {editId && linkedRecord.error && <ErrorState error={linkedRecord.error} onRetry={linkedRecord.reload}/>}
       <div className="card mb-4 flex flex-col gap-3 p-4 xl:flex-row xl:flex-wrap xl:items-center">

@@ -3,10 +3,11 @@ const { query } = require('../../config/db');
 const { asyncHandler, ok } = require('../../shared/utils/http');
 
 const { ASSIGNMENT_SQL } = require('../assignments/assignment-access');
+const { effectiveAssignmentSql } = require('../assignments/assignment-policy');
 
 exports.dashboard = asyncHandler(async (req, res) => {
   const [assignments, latest, [pending], [unread], recentDecisions] = await Promise.all([
-    query(`${ASSIGNMENT_SQL} AND va.is_active = 1 ORDER BY va.start_date DESC`, [req.user.id]),
+    query(`${ASSIGNMENT_SQL} AND ${effectiveAssignmentSql()} AND v.status='active' AND vt.is_active=1 ORDER BY va.start_date DESC`, [req.user.id]),
     query(
       `SELECT var.id, var.vehicle_id, var.status, var.note, var.reported_at, v.identifier AS vehicle_identifier,
               t.name AS terminal_name, TIMESTAMPDIFF(MINUTE, var.reported_at, NOW()) AS minutes_ago

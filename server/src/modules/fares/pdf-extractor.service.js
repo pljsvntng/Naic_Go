@@ -173,6 +173,7 @@ function extractTextFromPdfBuffer(buffer) {
 
   const fullText = extractedStreams
     .join('\n')
+    // eslint-disable-next-line no-control-regex -- Deliberately strip PDF control bytes from extracted text.
     .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, ' ')
     .replace(/[ \t]{2,}/g, ' ')
     .replace(/\n{3,}/g, '\n\n')

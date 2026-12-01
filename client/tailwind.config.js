@@ -9,7 +9,7 @@ export default {
         accent: { DEFAULT: '#B42336', 50: '#FEF2F2' },
         warm: '#F8F9FA',
         ink: '#202124',
-        muted: '#64748B',
+        muted: '#526176',
         success: { DEFAULT: '#1A6B47', 50: '#E9F5EF' },
         warning: { DEFAULT: '#D99A27', 50: '#FDF5E6', 700: '#8A5E0F' },
       },

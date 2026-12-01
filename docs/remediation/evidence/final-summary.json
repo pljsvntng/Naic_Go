@@ -1,0 +1,189 @@
+{
+  "date": "2026-11-28",
+  "runtime": {
+    "sha256": "d702daa815eabbff763c7d3808e235cf031cf2ca70211b56847bc72f51e240e5",
+    "version": "24.22.1",
+    "source": "https://nodejs.org/dist/v24.22.1/win-x64/node.exe"
+  },
+  "counts": {
+    "backend": {
+      "total": 202,
+      "passed": 202,
+      "failed": 0,
+      "skipped": 0
+    },
+    "frontend": {
+      "total": 17,
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0
+    },
+    "browser": {
+      "total": 394,
+      "passed": 394,
+      "failed": 0,
+      "skipped": 0
+    },
+    "total": 613,
+    "passed": 613,
+    "failed": 0
+  },
+  "audits": {
+    "server": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "client": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  },
+  "findings": [
+    {
+      "id": "NG-001",
+      "severity": "HIGH",
+      "status": "FIXED AND VERIFIED"
+    },
+    {
+      "id": "NG-002",
+      "severity": "HIGH",
+      "status": "FIXED AND VERIFIED"
+    },
+    {
+      "id": "NG-003",
+      "severity": "MEDIUM",
+      "status": "FIXED AND VERIFIED"
+    },
+    {
+      "id": "NG-004",
+      "severity": "MEDIUM",
+      "status": "FIXED AND VERIFIED"
+    },
+    {
+      "id": "NG-005",
+      "severity": "HIGH",
+      "status": "FIXED AND VERIFIED"
+    },
+    {
+      "id": "NG-006",
+      "severity": "MEDIUM",
+      "status": "FIXED AND VERIFIED"
+    },
+    {
+      "id": "NG-007",
+      "severity": "MEDIUM",
+      "status": "FIXED AND VERIFIED"
+    },
+    {
+      "id": "NG-008",
+      "severity": "HIGH",
+      "status": "FIXED AND VERIFIED"
+    },
+    {
+      "id": "NG-009",
+      "severity": "MEDIUM",
+      "status": "FIXED AND VERIFIED"
+    },
+    {
+      "id": "NG-010",
+      "severity": "MEDIUM",
+      "status": "FIXED AND VERIFIED"
+    },
+    {
+      "id": "NG-011",
+      "severity": "MEDIUM",
+      "status": "FIXED AND VERIFIED"
+    },
+    {
+      "id": "NG-012",
+      "severity": "HIGH",
+      "status": "FIXED AND VERIFIED"
+    },
+    {
+      "id": "NG-013",
+      "severity": "HIGH",
+      "status": "FIXED AND VERIFIED"
+    },
+    {
+      "id": "NG-014",
+      "severity": "MEDIUM",
+      "status": "FIXED AND VERIFIED"
+    },
+    {
+      "id": "NG-015",
+      "severity": "MEDIUM",
+      "status": "FIXED AND VERIFIED"
+    },
+    {
+      "id": "NG-016",
+      "severity": "MEDIUM",
+      "status": "FIXED AND VERIFIED"
+    },
+    {
+      "id": "NG-017",
+      "severity": "HIGH",
+      "status": "PARTIALLY FIXED"
+    },
+    {
+      "id": "NG-018",
+      "severity": "MEDIUM",
+      "status": "FIXED AND VERIFIED"
+    },
+    {
+      "id": "NG-019",
+      "severity": "MEDIUM",
+      "status": "PARTIALLY FIXED"
+    },
+    {
+      "id": "NG-020",
+      "severity": "LOW",
+      "status": "FIXED AND VERIFIED"
+    },
+    {
+      "id": "NG-021",
+      "severity": "LOW",
+      "status": "FIXED AND VERIFIED"
+    },
+    {
+      "id": "NG-022",
+      "severity": "ENHANCEMENT",
+      "status": "FIXED AND VERIFIED"
+    },
+    {
+      "id": "NG-023",
+      "severity": "ENHANCEMENT",
+      "status": "IMPLEMENTED BUT NOT FULLY VERIFIED"
+    },
+    {
+      "id": "NG-024",
+      "severity": "LOW",
+      "status": "PARTIALLY FIXED"
+    }
+  ],
+  "publicRoutes": 9,
+  "benchmarks": {
+    "before": {
+      "dataAccessBytes": 113369,
+      "suggestionCount": 16,
+      "samples": 25,
+      "medianMs": 50.58550000000014,
+      "p95Ms": 67.1298999999999
+    },
+    "after": {
+      "dataAccessBytes": 7029,
+      "suggestionCount": 16,
+      "samples": 25,
+      "medianMs": 34.82310000000052,
+      "p95Ms": 37.79569999999967
+    },
+    "conditions": "Same process/pool, unchanged installed public dataset, alternating order, 5 warmup iterations then 25 samples each. Before=full route snapshot; after=focused projection. Local concurrent verification may influence absolute timings."
+  }
+}

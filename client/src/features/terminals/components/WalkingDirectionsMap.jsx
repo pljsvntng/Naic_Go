@@ -35,15 +35,23 @@ export default function WalkingDirectionsMap({ destination, start, path = [], ve
   useEffect(() => {
     const group = overlays.current;
     if (!group || !map.current) return;
+    const restoreStartFocus=group.getLayers().some(layer=>layer.options?.draggable && layer.getElement?.()===document.activeElement);
     group.clearLayers();
-    if (validLocation(destination)) L.marker([Number(destination.lat), Number(destination.lng)], { icon: vehicleLeafletIcon(L, vehicleType), zIndexOffset: 1000 })
+    if (validLocation(destination)) L.marker([Number(destination.lat), Number(destination.lng)], { icon: vehicleLeafletIcon(L, vehicleType), title:'Terminal destination', alt:'Terminal destination', interactive:false, keyboard:false, zIndexOffset: 1000 })
       .bindTooltip('Terminal destination', { permanent: true, direction: 'top', offset: [0, -44] }).addTo(group);
     if (validLocation(start)) {
-      const startMarker = L.marker([Number(start.lat), Number(start.lng)], { icon: startPinIcon(), draggable: true, zIndexOffset: 900 })
+      const startMarker = L.marker([Number(start.lat), Number(start.lng)], { icon: startPinIcon(), draggable: true, title:'Starting point: use arrow keys to adjust', keyboard:true, zIndexOffset: 900 })
         .bindTooltip('Starting point', { permanent: true, direction: 'bottom', offset: [0, 10] }).addTo(group);
       startMarker.on('dragend', () => {
         const pos = startMarker.getLatLng();
         choose.current?.({ lat: pos.lat.toFixed(7), lng: pos.lng.toFixed(7) });
+      });
+      const element=startMarker.getElement();
+      element?.setAttribute('aria-label','Starting point: use arrow keys to adjust');
+      if(restoreStartFocus)element?.focus({preventScroll:true});
+      element?.addEventListener('keydown',event=>{
+        const delta={ArrowUp:[.0001,0],ArrowDown:[-.0001,0],ArrowLeft:[0,-.0001],ArrowRight:[0,.0001]}[event.key];
+        if(delta){event.preventDefault();event.stopPropagation();const p=startMarker.getLatLng();choose.current?.({lat:(p.lat+delta[0]).toFixed(7),lng:(p.lng+delta[1]).toFixed(7)});}
       });
     }
     if (path.length > 1) L.polyline(path.map((point) => [point.lat, point.lng]), {

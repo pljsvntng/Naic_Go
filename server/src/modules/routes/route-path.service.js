@@ -14,6 +14,7 @@ function validatePath(input, verified=false) {
   if(!input || !Array.isArray(input.segments) || input.segments.length>12) throw ApiError.badRequest('Provide at most 12 route segments.');
   let distance=0;
   for(const s of input.segments) {
+    if (!s || typeof s!=='object' || Array.isArray(s)) throw ApiError.badRequest('Each route segment must be an object.');
     if(s.duration_seconds != null && (typeof s.duration_seconds!=='number' || !Number.isFinite(s.duration_seconds) || s.duration_seconds<0 || s.duration_basis!=='routing_estimate')) throw ApiError.badRequest('Travel time must be a valid routing estimate.');
     if(!['bus','jeepney','tricycle'].includes(s.type)) throw ApiError.badRequest('Invalid segment transportation type.');
     if(!Array.isArray(s.waypoints) || s.waypoints.length>50 || !s.waypoints.every(point)) throw ApiError.badRequest('Invalid longitude/latitude waypoints.');
@@ -33,6 +34,20 @@ function validatePath(input, verified=false) {
   return { segments:input.segments,evidence_reference:String(input.evidence_reference||'').slice(0,5000),approved:verified,
     distance_km:input.segments.length && input.segments.every((s)=>s.geometry) ? Number(distance.toFixed(3)) : null };
 }
+// A damaged historical record is isolated without discarding its service/stops.
+function readSegments(value) {
+  try {
+    const segments = typeof value==='string' ? JSON.parse(value) : value;
+    if (!Array.isArray(segments) || segments.length>12) return null;
+    for (const segment of segments) {
+      if (!segment || typeof segment!=='object' || !['bus','jeepney','tricycle'].includes(segment.type)) return null;
+      const g=segment.geometry;
+      if (g!=null && (g.type!=='LineString' || !Array.isArray(g.coordinates) || g.coordinates.length<2 || g.coordinates.length>20000 || !g.coordinates.every(point))) return null;
+      if (segment.waypoints!=null && (!Array.isArray(segment.waypoints) || segment.waypoints.length>50 || !segment.waypoints.every(point))) return null;
+    }
+    return segments;
+  } catch { return null; }
+}
 async function suggestRoad(waypoints,{apiKey=env.routing.apiKey,fetchRoute=fetch,signal}={}) {
   if(!Array.isArray(waypoints)||waypoints.length<2||waypoints.length>50||!waypoints.every(point)) throw ApiError.badRequest('At least two valid road points are required.');
   if(!apiKey) throw new ApiError(503,'Road suggestions are not configured. Set the server OpenRouteService key or import a documented road trace.');
@@ -46,4 +61,4 @@ async function suggestRoad(waypoints,{apiKey=env.routing.apiKey,fetchRoute=fetch
   if(!geometry) throw new ApiError(502,'Provider returned no usable road geometry.');
   return {...checked,geometry,distance_km:Number.isFinite(summary?.distance)?summary.distance/1000:checked.distance_km,duration_seconds:Number.isFinite(summary?.duration)?summary.duration:null,duration_basis:Number.isFinite(summary?.duration)?'routing_estimate':null,warning:'Suggested driving path only; not an authorized public-transport route.',provider:'openrouteservice'};
 }
-module.exports={validatePath,suggestRoad,lineDistance,point};
+module.exports={validatePath,suggestRoad,lineDistance,point,readSegments};

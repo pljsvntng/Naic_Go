@@ -1,9 +1,13 @@
 const { query } = require('../../config/db');
 const { ApiError } = require('../../shared/utils/http');
+const { effectiveAssignmentSql, eligibleDriverSql } = require('./assignment-policy');
 
 /** Vehicles this driver currently has an ACTIVE assignment for. */
 async function assignedVehicleIds(driverId) {
-  const rows = await query('SELECT DISTINCT vehicle_id FROM vehicle_assignments WHERE driver_id = ? AND is_active = 1', [driverId]);
+  const rows = await query(`SELECT DISTINCT va.vehicle_id FROM vehicle_assignments va
+    JOIN vehicles v ON v.id=va.vehicle_id AND v.status='active'
+    JOIN vehicle_types vt ON vt.id=v.vehicle_type_id AND vt.is_active=1
+    WHERE va.driver_id=? AND ${effectiveAssignmentSql()} AND ${eligibleDriverSql()}`, [driverId]);
   return rows.map((r) => r.vehicle_id);
 }
 

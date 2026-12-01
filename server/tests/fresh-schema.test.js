@@ -17,7 +17,7 @@ test('both fresh-install schema files create complete research and municipal str
   const connection=await mysql.createConnection({ host:env.db.host,port:env.db.port,user:env.db.user,password:env.db.password,multipleStatements:true });
   try{
     await connection.query(sql);
-    const [tables]=await connection.query('SHOW TABLES');assert.equal(tables.length,37);
+    const [tables]=await connection.query('SHOW TABLES');assert.equal(tables.length,38);
     const [columns]=await connection.query('SHOW COLUMNS FROM terminals');assert.ok(columns.some(c=>c.Field==='publication_state' && c.Null==='YES'));
     const [rules]=await connection.query('SHOW COLUMNS FROM fares');assert.ok(rules.find(c=>c.Field==='fare_type').Type.includes('stop_to_stop'));
     const [keys]=await connection.query("SELECT COUNT(*) AS n FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA=? AND REFERENCED_TABLE_NAME IS NOT NULL",[name]);assert.ok(keys[0].n>=80);

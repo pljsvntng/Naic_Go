@@ -1,0 +1,2313 @@
+{
+  "at": "2026-11-28T00:45:54.841Z",
+  "counts": {
+    "audit_logs": 102,
+    "commuter_profiles": 3,
+    "driver_profiles": 4,
+    "driver_report_evidence": 0,
+    "driver_report_history": 5,
+    "driver_reports": 1,
+    "driver_update_requests": 0,
+    "email_verification_tokens": 5,
+    "fare_rules": 10,
+    "fares": 8,
+    "notifications": 8,
+    "operator_vehicle_types": 5,
+    "password_reset_tokens": 0,
+    "research_reviews": 56,
+    "research_runs": 0,
+    "research_sources": 56,
+    "road_obstruction_reports": 1,
+    "route_alternatives": 0,
+    "route_fare_rules": 0,
+    "route_paths": 9,
+    "route_research_candidates": 17,
+    "route_stops": 41,
+    "route_terminals": 13,
+    "routes": 9,
+    "terminal_import_mutex": 1,
+    "terminal_import_runs": 2,
+    "terminal_operators": 3,
+    "terminal_research_entries": 41,
+    "terminal_research_profiles": 16,
+    "terminal_vehicle_types": 17,
+    "terminals": 16,
+    "transport_operators": 6,
+    "users": 8,
+    "vehicle_assignments": 1,
+    "vehicle_availability_reports": 6,
+    "vehicle_types": 3,
+    "vehicles": 1
+  },
+  "hashes": {
+    "audit_logs": "ec1aea1b8bb625093eaa386b54198f74f32ce605450b7c47d277d87035aa8ff5",
+    "commuter_profiles": "ea8c82dca7ed405e174f61ffe67458b8f3749ee9c082c6e61fa242c8bca7d128",
+    "driver_profiles": "016ee9f7a4e7ad766ba823f97d6405c4ad1de827a3ba25e112019634859b813c",
+    "driver_report_evidence": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "driver_report_history": "17ea09c45d1e168c37097a8e2025e8198d66144a3b6db64b9d5f3f3da5ea0a65",
+    "driver_reports": "019d1d2ee09b5a10b7a7bdcc06770502648854e8ac3ceeb9a320be0d787dd190",
+    "driver_update_requests": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "email_verification_tokens": "cf90b727a23059867dd89467732024421d3066fbf0653fcd1ae7e3084e72528f",
+    "fare_rules": "224c86e4ede30faf5d026ea409693792e577670ccde7d23a46daec8b4847c7f1",
+    "fares": "e3207907ca76e98b1d43ea0ac11f7742face17a4b2617ab720dd6134748af7f0",
+    "notifications": "713bfa38fa53b6f96de943d307067867a43f9f08df4ae015d774d5e945b5dd19",
+    "operator_vehicle_types": "38962da2f3c25f24af3534e8ef1abc63df14d8a1d380cd906dcb1a84a31a6811",
+    "password_reset_tokens": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "research_reviews": "043442d154e509b4c898adb801c5e9ae06b693cb380235556f9eca1c489a0f2c",
+    "research_runs": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "research_sources": "07dd8efb29b2b9f85f2c045f18addd41f7f07575a343778ceb971e322df99028",
+    "road_obstruction_reports": "8e581a14321c3179cb73b637c677cf8ac99b9082257bbd54c07d5ae18699ef7b",
+    "route_alternatives": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "route_fare_rules": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "route_paths": "2632c515a078e38e6c75c0a9c7707591cb850038b67bb4f8d78fc4c5f952c06e",
+    "route_research_candidates": "b5ad54e9a7d53974ae7d7525f8da17ff619f6659ecb0c74cd263e033617d00ec",
+    "route_stops": "125f1bf7df5a50d3a4aaefbaa285b11c4ff561882b69394aef1370219ddfe0ea",
+    "route_terminals": "761ab38d6cfe837231ae99e81423529af4546bfc0d5b2270f8fd98f48f161e1b",
+    "routes": "a35dadb670c6b0a5ba4a04ec7fbde945f06aed1a33b5954d00afd5e981fa7ae3",
+    "terminal_import_mutex": "bb41eeeedb7789a3482cc74a1ac8d84effb2a508b753948130e3958c39004120",
+    "terminal_import_runs": "ea6b71695d9b297ebdb402c4a3b8182cab9f3da9fe3a699194d96ff5ca8e1414",
+    "terminal_operators": "22cf4eab5178a2925de1a121e420346cfcc7090e862a04f69eb74d4c22fe9a01",
+    "terminal_research_entries": "b9c16c38bcab379f00551fb8d4e73ae9d74cc4bb1be73f7ad4da6e5045a3cc95",
+    "terminal_research_profiles": "130a03feeaee858bc5a298e8451452c9041888932ea7966816c3345d7f4dcad2",
+    "terminal_vehicle_types": "0045e73d554a39e981b2a9d7c9bfc545d48585b07ca997f6c52a16cb700dfdf8",
+    "terminals": "988ede4dabdd7fd65f72c8ceb57be6a97c9f86e1e66a05c9d4350d206e9810d7",
+    "transport_operators": "1c6095e714c43bdc1ebfab9c03570894bf53249fee659f68d5530c563838879c",
+    "users": "f4a949de1987dedb2f5ab0857a7480d41b5fbf7513ebb69da9dda92056b21776",
+    "vehicle_assignments": "d7eafecbac540a49ca6de916af220a5f1930cd84e6543931c0ee53654af8d978",
+    "vehicle_availability_reports": "177014f2449c9df796db2746f3f73ec196d4469cf11d85ec5ff1a7fa4c314bb7",
+    "vehicle_types": "c2f12d4b75264b568742ce19a8d0c7860b69f8f37af90b626b99b2e235152819",
+    "vehicles": "335820d42a768b99f42f15faf7de429f953d196ddb23eb783b98e46f0603bdb7"
+  },
+  "orphans": [],
+  "indexes": {
+    "audit_logs": [
+      {
+        "name": "PRIMARY",
+        "column": "id",
+        "unique": true
+      },
+      {
+        "name": "idx_audit_action",
+        "column": "action",
+        "unique": false
+      },
+      {
+        "name": "idx_audit_entity",
+        "column": "entity_type",
+        "unique": false
+      },
+      {
+        "name": "idx_audit_entity",
+        "column": "entity_id",
+        "unique": false
+      },
+      {
+        "name": "idx_audit_created",
+        "column": "created_at",
+        "unique": false
+      },
+      {
+        "name": "fk_audit_actor",
+        "column": "actor_id",
+        "unique": false
+      }
+    ],
+    "commuter_profiles": [
+      {
+        "name": "PRIMARY",
+        "column": "user_id",
+        "unique": true
+      }
+    ],
+    "driver_profiles": [
+      {
+        "name": "PRIMARY",
+        "column": "user_id",
+        "unique": true
+      },
+      {
+        "name": "idx_dp_approval",
+        "column": "approval_status",
+        "unique": false
+      },
+      {
+        "name": "fk_dp_vtype",
+        "column": "vehicle_type_id",
+        "unique": false
+      },
+      {
+        "name": "fk_dp_reviewer",
+        "column": "reviewed_by",
+        "unique": false
+      }
+    ],
+    "driver_report_evidence": [
+      {
+        "name": "PRIMARY",
+        "column": "id",
+        "unique": true
+      },
+      {
+        "name": "uq_evidence_stored",
+        "column": "stored_name",
+        "unique": true
+      },
+      {
+        "name": "fk_ev_report",
+        "column": "report_id",
+        "unique": false
+      },
+      {
+        "name": "fk_ev_user",
+        "column": "uploaded_by",
+        "unique": false
+      }
+    ],
+    "driver_report_history": [
+      {
+        "name": "PRIMARY",
+        "column": "id",
+        "unique": true
+      },
+      {
+        "name": "idx_drh_report",
+        "column": "report_id",
+        "unique": false
+      },
+      {
+        "name": "idx_drh_report",
+        "column": "created_at",
+        "unique": false
+      },
+      {
+        "name": "fk_drh_actor",
+        "column": "actor_id",
+        "unique": false
+      }
+    ],
+    "driver_reports": [
+      {
+        "name": "PRIMARY",
+        "column": "id",
+        "unique": true
+      },
+      {
+        "name": "uq_driver_reports_ref",
+        "column": "reference_no",
+        "unique": true
+      },
+      {
+        "name": "idx_dr_commuter",
+        "column": "commuter_id",
+        "unique": false
+      },
+      {
+        "name": "idx_dr_status",
+        "column": "status",
+        "unique": false
+      },
+      {
+        "name": "idx_dr_category",
+        "column": "category",
+        "unique": false
+      },
+      {
+        "name": "idx_dr_created",
+        "column": "created_at",
+        "unique": false
+      },
+      {
+        "name": "fk_dr_vtype",
+        "column": "vehicle_type_id",
+        "unique": false
+      },
+      {
+        "name": "fk_dr_vehicle",
+        "column": "vehicle_id",
+        "unique": false
+      },
+      {
+        "name": "fk_dr_driver",
+        "column": "driver_id",
+        "unique": false
+      },
+      {
+        "name": "fk_dr_route",
+        "column": "route_id",
+        "unique": false
+      },
+      {
+        "name": "fk_dr_terminal",
+        "column": "terminal_id",
+        "unique": false
+      },
+      {
+        "name": "fk_dr_admin",
+        "column": "assigned_admin_id",
+        "unique": false
+      }
+    ],
+    "driver_update_requests": [
+      {
+        "name": "PRIMARY",
+        "column": "id",
+        "unique": true
+      },
+      {
+        "name": "idx_dur_status",
+        "column": "status",
+        "unique": false
+      },
+      {
+        "name": "idx_dur_driver",
+        "column": "driver_id",
+        "unique": false
+      },
+      {
+        "name": "fk_dur_reviewer",
+        "column": "reviewer_id",
+        "unique": false
+      }
+    ],
+    "email_verification_tokens": [
+      {
+        "name": "PRIMARY",
+        "column": "id",
+        "unique": true
+      },
+      {
+        "name": "uq_evt_hash",
+        "column": "token_hash",
+        "unique": true
+      },
+      {
+        "name": "idx_evt_user",
+        "column": "user_id",
+        "unique": false
+      }
+    ],
+    "fare_rules": [
+      {
+        "name": "PRIMARY",
+        "column": "id",
+        "unique": true
+      },
+      {
+        "name": "rule_key",
+        "column": "rule_key",
+        "unique": true
+      },
+      {
+        "name": "source_id",
+        "column": "source_id",
+        "unique": false
+      },
+      {
+        "name": "reviewed_by",
+        "column": "reviewed_by",
+        "unique": false
+      }
+    ],
+    "fares": [
+      {
+        "name": "PRIMARY",
+        "column": "id",
+        "unique": true
+      },
+      {
+        "name": "idx_fares_route_current",
+        "column": "route_id",
+        "unique": false
+      },
+      {
+        "name": "idx_fares_route_current",
+        "column": "is_current",
+        "unique": false
+      },
+      {
+        "name": "fk_fares_creator",
+        "column": "created_by",
+        "unique": false
+      },
+      {
+        "name": "idx_fares_current_service",
+        "column": "route_id",
+        "unique": false
+      },
+      {
+        "name": "idx_fares_current_service",
+        "column": "passenger_category",
+        "unique": false
+      },
+      {
+        "name": "idx_fares_current_service",
+        "column": "service_type",
+        "unique": false
+      },
+      {
+        "name": "idx_fares_current_service",
+        "column": "is_current",
+        "unique": false
+      },
+      {
+        "name": "fk_fares_updated_by",
+        "column": "updated_by",
+        "unique": false
+      },
+      {
+        "name": "fk_fares_published_by",
+        "column": "published_by",
+        "unique": false
+      },
+      {
+        "name": "fk_fares_fare_rule_id",
+        "column": "fare_rule_id",
+        "unique": false
+      },
+      {
+        "name": "fk_fares_origin_stop_id",
+        "column": "origin_stop_id",
+        "unique": false
+      },
+      {
+        "name": "fk_fares_destination_stop_id",
+        "column": "destination_stop_id",
+        "unique": false
+      }
+    ],
+    "notifications": [
+      {
+        "name": "PRIMARY",
+        "column": "id",
+        "unique": true
+      },
+      {
+        "name": "idx_notif_user",
+        "column": "user_id",
+        "unique": false
+      },
+      {
+        "name": "idx_notif_user",
+        "column": "read_at",
+        "unique": false
+      }
+    ],
+    "operator_vehicle_types": [
+      {
+        "name": "PRIMARY",
+        "column": "operator_id",
+        "unique": true
+      },
+      {
+        "name": "PRIMARY",
+        "column": "vehicle_type_id",
+        "unique": true
+      },
+      {
+        "name": "fk_ovt_type",
+        "column": "vehicle_type_id",
+        "unique": false
+      }
+    ],
+    "password_reset_tokens": [
+      {
+        "name": "PRIMARY",
+        "column": "id",
+        "unique": true
+      },
+      {
+        "name": "uq_prt_hash",
+        "column": "token_hash",
+        "unique": true
+      },
+      {
+        "name": "idx_prt_user",
+        "column": "user_id",
+        "unique": false
+      }
+    ],
+    "research_reviews": [
+      {
+        "name": "PRIMARY",
+        "column": "id",
+        "unique": true
+      },
+      {
+        "name": "identity_key",
+        "column": "identity_key",
+        "unique": true
+      },
+      {
+        "name": "source_id",
+        "column": "source_id",
+        "unique": false
+      },
+      {
+        "name": "reviewed_by",
+        "column": "reviewed_by",
+        "unique": false
+      },
+      {
+        "name": "idx_research_queue",
+        "column": "review_status",
+        "unique": false
+      },
+      {
+        "name": "idx_research_queue",
+        "column": "entity_type",
+        "unique": false
+      }
+    ],
+    "research_runs": [
+      {
+        "name": "PRIMARY",
+        "column": "id",
+        "unique": true
+      },
+      {
+        "name": "actor_id",
+        "column": "actor_id",
+        "unique": false
+      }
+    ],
+    "research_sources": [
+      {
+        "name": "PRIMARY",
+        "column": "id",
+        "unique": true
+      },
+      {
+        "name": "source_key",
+        "column": "source_key",
+        "unique": true
+      }
+    ],
+    "road_obstruction_reports": [
+      {
+        "name": "PRIMARY",
+        "column": "id",
+        "unique": true
+      },
+      {
+        "name": "idx_ror_public",
+        "column": "is_published",
+        "unique": false
+      },
+      {
+        "name": "idx_ror_public",
+        "column": "verification_status",
+        "unique": false
+      },
+      {
+        "name": "idx_ror_public",
+        "column": "resolution_status",
+        "unique": false
+      },
+      {
+        "name": "idx_ror_route",
+        "column": "affected_route_id",
+        "unique": false
+      },
+      {
+        "name": "fk_ror_reporter",
+        "column": "reported_by",
+        "unique": false
+      },
+      {
+        "name": "fk_ror_reviewer",
+        "column": "reviewed_by",
+        "unique": false
+      },
+      {
+        "name": "fk_road_obstruction_reports_created_by",
+        "column": "created_by",
+        "unique": false
+      },
+      {
+        "name": "fk_road_obstruction_reports_updated_by",
+        "column": "updated_by",
+        "unique": false
+      },
+      {
+        "name": "fk_road_obstruction_reports_published_by",
+        "column": "published_by",
+        "unique": false
+      }
+    ],
+    "route_alternatives": [
+      {
+        "name": "PRIMARY",
+        "column": "id",
+        "unique": true
+      },
+      {
+        "name": "uq_route_alt",
+        "column": "route_id",
+        "unique": true
+      },
+      {
+        "name": "uq_route_alt",
+        "column": "alternative_route_id",
+        "unique": true
+      },
+      {
+        "name": "fk_ra_alt",
+        "column": "alternative_route_id",
+        "unique": false
+      }
+    ],
+    "route_fare_rules": [
+      {
+        "name": "PRIMARY",
+        "column": "route_id",
+        "unique": true
+      },
+      {
+        "name": "PRIMARY",
+        "column": "rule_id",
+        "unique": true
+      },
+      {
+        "name": "rule_id",
+        "column": "rule_id",
+        "unique": false
+      },
+      {
+        "name": "operator_id",
+        "column": "operator_id",
+        "unique": false
+      },
+      {
+        "name": "origin_stop_id",
+        "column": "origin_stop_id",
+        "unique": false
+      },
+      {
+        "name": "destination_stop_id",
+        "column": "destination_stop_id",
+        "unique": false
+      },
+      {
+        "name": "approved_by",
+        "column": "approved_by",
+        "unique": false
+      }
+    ],
+    "route_paths": [
+      {
+        "name": "PRIMARY",
+        "column": "route_id",
+        "unique": true
+      },
+      {
+        "name": "reviewed_by",
+        "column": "reviewed_by",
+        "unique": false
+      }
+    ],
+    "route_research_candidates": [
+      {
+        "name": "PRIMARY",
+        "column": "research_key",
+        "unique": true
+      },
+      {
+        "name": "route_id",
+        "column": "route_id",
+        "unique": false
+      },
+      {
+        "name": "origin_terminal_id",
+        "column": "origin_terminal_id",
+        "unique": false
+      },
+      {
+        "name": "vehicle_type_id",
+        "column": "vehicle_type_id",
+        "unique": false
+      }
+    ],
+    "route_stops": [
+      {
+        "name": "PRIMARY",
+        "column": "id",
+        "unique": true
+      },
+      {
+        "name": "uq_route_stop_order",
+        "column": "route_id",
+        "unique": true
+      },
+      {
+        "name": "uq_route_stop_order",
+        "column": "stop_order",
+        "unique": true
+      },
+      {
+        "name": "idx_route_stops_name",
+        "column": "name",
+        "unique": false
+      },
+      {
+        "name": "fk_rs_terminal",
+        "column": "terminal_id",
+        "unique": false
+      }
+    ],
+    "route_terminals": [
+      {
+        "name": "PRIMARY",
+        "column": "route_id",
+        "unique": true
+      },
+      {
+        "name": "PRIMARY",
+        "column": "terminal_id",
+        "unique": true
+      },
+      {
+        "name": "idx_rt_terminal",
+        "column": "terminal_id",
+        "unique": false
+      }
+    ],
+    "routes": [
+      {
+        "name": "PRIMARY",
+        "column": "id",
+        "unique": true
+      },
+      {
+        "name": "uq_routes_code",
+        "column": "code",
+        "unique": true
+      },
+      {
+        "name": "idx_routes_type_status",
+        "column": "vehicle_type_id",
+        "unique": false
+      },
+      {
+        "name": "idx_routes_type_status",
+        "column": "status",
+        "unique": false
+      },
+      {
+        "name": "idx_routes_origin",
+        "column": "origin",
+        "unique": false
+      },
+      {
+        "name": "idx_routes_destination",
+        "column": "destination",
+        "unique": false
+      },
+      {
+        "name": "fk_routes_operator",
+        "column": "operator_id",
+        "unique": false
+      },
+      {
+        "name": "fk_routes_created_by",
+        "column": "created_by",
+        "unique": false
+      },
+      {
+        "name": "fk_routes_updated_by",
+        "column": "updated_by",
+        "unique": false
+      },
+      {
+        "name": "fk_routes_published_by",
+        "column": "published_by",
+        "unique": false
+      }
+    ],
+    "terminal_import_mutex": [
+      {
+        "name": "PRIMARY",
+        "column": "id",
+        "unique": true
+      }
+    ],
+    "terminal_import_runs": [
+      {
+        "name": "PRIMARY",
+        "column": "id",
+        "unique": true
+      },
+      {
+        "name": "fk_terminal_import_admin",
+        "column": "administrator_id",
+        "unique": false
+      }
+    ],
+    "terminal_operators": [
+      {
+        "name": "PRIMARY",
+        "column": "terminal_id",
+        "unique": true
+      },
+      {
+        "name": "PRIMARY",
+        "column": "operator_id",
+        "unique": true
+      },
+      {
+        "name": "idx_terminal_operator_reverse",
+        "column": "operator_id",
+        "unique": false
+      }
+    ],
+    "terminal_research_entries": [
+      {
+        "name": "PRIMARY",
+        "column": "research_key",
+        "unique": true
+      },
+      {
+        "name": "idx_research_terminal",
+        "column": "terminal_id",
+        "unique": false
+      }
+    ],
+    "terminal_research_profiles": [
+      {
+        "name": "PRIMARY",
+        "column": "terminal_id",
+        "unique": true
+      },
+      {
+        "name": "idx_terminal_publication_scope",
+        "column": "publication_status",
+        "unique": false
+      },
+      {
+        "name": "idx_terminal_publication_scope",
+        "column": "jurisdiction_status",
+        "unique": false
+      },
+      {
+        "name": "idx_terminal_publication_scope",
+        "column": "road_access",
+        "unique": false
+      },
+      {
+        "name": "fk_research_reviewer",
+        "column": "updated_by",
+        "unique": false
+      }
+    ],
+    "terminal_vehicle_types": [
+      {
+        "name": "PRIMARY",
+        "column": "terminal_id",
+        "unique": true
+      },
+      {
+        "name": "PRIMARY",
+        "column": "vehicle_type_id",
+        "unique": true
+      },
+      {
+        "name": "fk_tvt_vtype",
+        "column": "vehicle_type_id",
+        "unique": false
+      }
+    ],
+    "terminals": [
+      {
+        "name": "PRIMARY",
+        "column": "id",
+        "unique": true
+      },
+      {
+        "name": "uq_terminals_name",
+        "column": "name",
+        "unique": true
+      },
+      {
+        "name": "idx_terminals_status",
+        "column": "status",
+        "unique": false
+      },
+      {
+        "name": "fk_terminal_verifier",
+        "column": "verified_by",
+        "unique": false
+      },
+      {
+        "name": "fk_terminals_created_by",
+        "column": "created_by",
+        "unique": false
+      },
+      {
+        "name": "fk_terminals_updated_by",
+        "column": "updated_by",
+        "unique": false
+      },
+      {
+        "name": "fk_terminals_published_by",
+        "column": "published_by",
+        "unique": false
+      }
+    ],
+    "transport_operators": [
+      {
+        "name": "PRIMARY",
+        "column": "id",
+        "unique": true
+      },
+      {
+        "name": "uq_operator_identity",
+        "column": "identity_key",
+        "unique": true
+      },
+      {
+        "name": "uq_operator_research",
+        "column": "research_key",
+        "unique": true
+      },
+      {
+        "name": "fk_operator_reviewer",
+        "column": "verified_by",
+        "unique": false
+      }
+    ],
+    "users": [
+      {
+        "name": "PRIMARY",
+        "column": "id",
+        "unique": true
+      },
+      {
+        "name": "uq_users_username",
+        "column": "username",
+        "unique": true
+      },
+      {
+        "name": "uq_users_email",
+        "column": "email",
+        "unique": true
+      },
+      {
+        "name": "idx_users_role_status",
+        "column": "role",
+        "unique": false
+      },
+      {
+        "name": "idx_users_role_status",
+        "column": "status",
+        "unique": false
+      }
+    ],
+    "vehicle_assignments": [
+      {
+        "name": "PRIMARY",
+        "column": "id",
+        "unique": true
+      },
+      {
+        "name": "idx_va_driver_active",
+        "column": "driver_id",
+        "unique": false
+      },
+      {
+        "name": "idx_va_driver_active",
+        "column": "is_active",
+        "unique": false
+      },
+      {
+        "name": "idx_va_vehicle_active",
+        "column": "vehicle_id",
+        "unique": false
+      },
+      {
+        "name": "idx_va_vehicle_active",
+        "column": "is_active",
+        "unique": false
+      },
+      {
+        "name": "idx_va_route",
+        "column": "route_id",
+        "unique": false
+      },
+      {
+        "name": "fk_va_terminal",
+        "column": "terminal_id",
+        "unique": false
+      },
+      {
+        "name": "fk_va_assigner",
+        "column": "assigned_by",
+        "unique": false
+      }
+    ],
+    "vehicle_availability_reports": [
+      {
+        "name": "PRIMARY",
+        "column": "id",
+        "unique": true
+      },
+      {
+        "name": "idx_var_vehicle_time",
+        "column": "vehicle_id",
+        "unique": false
+      },
+      {
+        "name": "idx_var_vehicle_time",
+        "column": "reported_at",
+        "unique": false
+      },
+      {
+        "name": "idx_var_time",
+        "column": "reported_at",
+        "unique": false
+      },
+      {
+        "name": "fk_var_driver",
+        "column": "driver_id",
+        "unique": false
+      },
+      {
+        "name": "fk_var_terminal",
+        "column": "terminal_id",
+        "unique": false
+      }
+    ],
+    "vehicle_types": [
+      {
+        "name": "PRIMARY",
+        "column": "id",
+        "unique": true
+      },
+      {
+        "name": "uq_vehicle_types_code",
+        "column": "code",
+        "unique": true
+      }
+    ],
+    "vehicles": [
+      {
+        "name": "PRIMARY",
+        "column": "id",
+        "unique": true
+      },
+      {
+        "name": "uq_vehicles_identifier",
+        "column": "identifier",
+        "unique": true
+      },
+      {
+        "name": "idx_vehicles_type_status",
+        "column": "vehicle_type_id",
+        "unique": false
+      },
+      {
+        "name": "idx_vehicles_type_status",
+        "column": "status",
+        "unique": false
+      }
+    ]
+  },
+  "checks": {
+    "invalidStops": [],
+    "duplicateTerminalNames": [],
+    "duplicateCurrentFares": [],
+    "crossRouteFareStops": [],
+    "assignmentTypeMismatch": [],
+    "demoCounts": {
+      "terminals": 0,
+      "routes": 0,
+      "vehicles": 0,
+      "road_obstruction_reports": 0
+    },
+    "userRoles": [
+      {
+        "role": "commuter",
+        "status": "active",
+        "n": 3
+      },
+      {
+        "role": "driver",
+        "status": "active",
+        "n": 4
+      },
+      {
+        "role": "admin",
+        "status": "active",
+        "n": 1
+      }
+    ],
+    "passwordStorage": [
+      {
+        "users": 8,
+        "non_bcrypt": 0
+      }
+    ],
+    "checkConstraints": [
+      {
+        "TABLE_NAME": "fares",
+        "CONSTRAINT_NAME": "chk_fare_amounts",
+        "CHECK_CLAUSE": "(`amount_min` is null or `amount_min` >= 0) and (`amount_max` is null or `amount_max` >= 0) and (`amount_min` is null or `amount_max` is null or `amount_max` >= `amount_min`)"
+      },
+      {
+        "TABLE_NAME": "fare_rules",
+        "CONSTRAINT_NAME": "formula_json",
+        "CHECK_CLAUSE": "json_valid(`formula_json`)"
+      },
+      {
+        "TABLE_NAME": "research_reviews",
+        "CONSTRAINT_NAME": "proposal_json",
+        "CHECK_CLAUSE": "json_valid(`proposal_json`)"
+      },
+      {
+        "TABLE_NAME": "research_runs",
+        "CONSTRAINT_NAME": "summary_json",
+        "CHECK_CLAUSE": "json_valid(`summary_json`)"
+      },
+      {
+        "TABLE_NAME": "route_alternatives",
+        "CONSTRAINT_NAME": "chk_ra_not_self",
+        "CHECK_CLAUSE": "`route_id` <> `alternative_route_id`"
+      },
+      {
+        "TABLE_NAME": "route_paths",
+        "CONSTRAINT_NAME": "segments",
+        "CHECK_CLAUSE": "json_valid(`segments`)"
+      },
+      {
+        "TABLE_NAME": "terminals",
+        "CONSTRAINT_NAME": "operating_schedule",
+        "CHECK_CLAUSE": "json_valid(`operating_schedule`)"
+      },
+      {
+        "TABLE_NAME": "terminals",
+        "CONSTRAINT_NAME": "chk_terminal_lat",
+        "CHECK_CLAUSE": "`latitude` is null or `latitude` between -90 and 90"
+      },
+      {
+        "TABLE_NAME": "terminals",
+        "CONSTRAINT_NAME": "chk_terminal_lng",
+        "CHECK_CLAUSE": "`longitude` is null or `longitude` between -180 and 180"
+      },
+      {
+        "TABLE_NAME": "terminal_import_runs",
+        "CONSTRAINT_NAME": "report_json",
+        "CHECK_CLAUSE": "json_valid(`report_json`)"
+      },
+      {
+        "TABLE_NAME": "terminal_import_runs",
+        "CONSTRAINT_NAME": "before_json",
+        "CHECK_CLAUSE": "json_valid(`before_json`)"
+      },
+      {
+        "TABLE_NAME": "terminal_research_entries",
+        "CONSTRAINT_NAME": "evidence_json",
+        "CHECK_CLAUSE": "json_valid(`evidence_json`)"
+      },
+      {
+        "TABLE_NAME": "transport_operators",
+        "CONSTRAINT_NAME": "evidence_json",
+        "CHECK_CLAUSE": "json_valid(`evidence_json`)"
+      }
+    ]
+  },
+  "foreignKeyCount": 85,
+  "terminals": [
+    {
+      "id": 1,
+      "name": "Naic Grand Central Terminal",
+      "status": "active",
+      "verification_status": "needs_review",
+      "publication_state": "published",
+      "has_publisher": 1,
+      "latitude": 14.320957,
+      "longitude": 120.7681507,
+      "is_demo": 0,
+      "is_public": 1,
+      "research_publication": "draft",
+      "coordinate_status": "unconfirmed",
+      "vehicle_types": "jeepney,bus",
+      "linked_stops": 1
+    },
+    {
+      "id": 6,
+      "name": "Naic Town Plaza",
+      "status": "active",
+      "verification_status": "verified",
+      "publication_state": "published",
+      "has_publisher": 1,
+      "latitude": 14.3192365,
+      "longitude": 120.7639825,
+      "is_demo": 0,
+      "is_public": 1,
+      "research_publication": "draft",
+      "coordinate_status": "map_supported",
+      "vehicle_types": "tricycle",
+      "linked_stops": 1
+    },
+    {
+      "id": 19,
+      "name": "Saulog Transit — Naic Terminal",
+      "status": "active",
+      "verification_status": "verified",
+      "publication_state": "published",
+      "has_publisher": 0,
+      "latitude": 14.32178,
+      "longitude": 120.77184,
+      "is_demo": 0,
+      "is_public": 1,
+      "research_publication": "published",
+      "coordinate_status": "map_supported",
+      "vehicle_types": "bus",
+      "linked_stops": 1
+    },
+    {
+      "id": 20,
+      "name": "Naic Baby Bus Terminal",
+      "status": "active",
+      "verification_status": "verified",
+      "publication_state": "published",
+      "has_publisher": 1,
+      "latitude": 14.3220181,
+      "longitude": 120.7705271,
+      "is_demo": 0,
+      "is_public": 1,
+      "research_publication": "draft",
+      "coordinate_status": "unconfirmed",
+      "vehicle_types": "bus",
+      "linked_stops": 1
+    },
+    {
+      "id": 21,
+      "name": "Naic Jeepney Terminal",
+      "status": "active",
+      "verification_status": "verified",
+      "publication_state": "published",
+      "has_publisher": 0,
+      "latitude": 14.32186,
+      "longitude": 120.7706,
+      "is_demo": 0,
+      "is_public": 1,
+      "research_publication": "published",
+      "coordinate_status": "map_supported",
+      "vehicle_types": "jeepney",
+      "linked_stops": 0
+    },
+    {
+      "id": 22,
+      "name": "Naic–Trece Jeepney Terminal",
+      "status": "active",
+      "verification_status": "verified",
+      "publication_state": "published",
+      "has_publisher": 1,
+      "latitude": 14.3219171,
+      "longitude": 120.770613,
+      "is_demo": 0,
+      "is_public": 1,
+      "research_publication": "draft",
+      "coordinate_status": "unconfirmed",
+      "vehicle_types": "jeepney",
+      "linked_stops": 1
+    },
+    {
+      "id": 23,
+      "name": "Naic–Indang Jeepney Terminal",
+      "status": "active",
+      "verification_status": "verified",
+      "publication_state": "published",
+      "has_publisher": 1,
+      "latitude": 14.3211016,
+      "longitude": 120.7682654,
+      "is_demo": 0,
+      "is_public": 1,
+      "research_publication": "draft",
+      "coordinate_status": "map_supported",
+      "vehicle_types": "jeepney",
+      "linked_stops": 1
+    },
+    {
+      "id": 24,
+      "name": "Naic Grand Central Terminal Extension — Tricycle Terminal",
+      "status": "active",
+      "verification_status": "verified",
+      "publication_state": "published",
+      "has_publisher": 1,
+      "latitude": 14.320957,
+      "longitude": 120.7681587,
+      "is_demo": 0,
+      "is_public": 1,
+      "research_publication": "draft",
+      "coordinate_status": "unconfirmed",
+      "vehicle_types": "tricycle",
+      "linked_stops": 0
+    },
+    {
+      "id": 25,
+      "name": "Ciudad Tricycle Terminal (GASEBO)",
+      "status": "active",
+      "verification_status": "verified",
+      "publication_state": "published",
+      "has_publisher": 1,
+      "latitude": 14.3061363,
+      "longitude": 120.8039582,
+      "is_demo": 0,
+      "is_public": 1,
+      "research_publication": "draft",
+      "coordinate_status": "unconfirmed",
+      "vehicle_types": "tricycle",
+      "linked_stops": 0
+    },
+    {
+      "id": 26,
+      "name": "CN TODA Terminal",
+      "status": "active",
+      "verification_status": "needs_review",
+      "publication_state": "published",
+      "has_publisher": 1,
+      "latitude": 14.3073604,
+      "longitude": 120.7676078,
+      "is_demo": 0,
+      "is_public": 1,
+      "research_publication": "draft",
+      "coordinate_status": "unconfirmed",
+      "vehicle_types": "tricycle",
+      "linked_stops": 0
+    },
+    {
+      "id": 27,
+      "name": "NC TODA — BDO Naic",
+      "status": "active",
+      "verification_status": "verified",
+      "publication_state": "published",
+      "has_publisher": 1,
+      "latitude": 14.3217853,
+      "longitude": 120.7714927,
+      "is_demo": 0,
+      "is_public": 1,
+      "research_publication": "draft",
+      "coordinate_status": "unconfirmed",
+      "vehicle_types": "tricycle",
+      "linked_stops": 2
+    },
+    {
+      "id": 28,
+      "name": "Pasinaya Homes North Tricycle Terminal",
+      "status": "active",
+      "verification_status": "verified",
+      "publication_state": "published",
+      "has_publisher": 1,
+      "latitude": 14.3350988,
+      "longitude": 120.7860249,
+      "is_demo": 0,
+      "is_public": 1,
+      "research_publication": "draft",
+      "coordinate_status": "map_supported",
+      "vehicle_types": "tricycle",
+      "linked_stops": 0
+    },
+    {
+      "id": 29,
+      "name": "Pasinaya Homes West Tricycle Terminal",
+      "status": "archived",
+      "verification_status": "unverified",
+      "publication_state": "inactive",
+      "has_publisher": 0,
+      "latitude": 14.3227821,
+      "longitude": 120.8027145,
+      "is_demo": 0,
+      "is_public": 0,
+      "research_publication": "draft",
+      "coordinate_status": "map_supported",
+      "vehicle_types": "tricycle",
+      "linked_stops": 0
+    },
+    {
+      "id": 30,
+      "name": "HVR Tricycle Terminal",
+      "status": "active",
+      "verification_status": "unverified",
+      "publication_state": "published",
+      "has_publisher": 1,
+      "latitude": 14.3402185,
+      "longitude": 120.7915955,
+      "is_demo": 0,
+      "is_public": 1,
+      "research_publication": "draft",
+      "coordinate_status": "unconfirmed",
+      "vehicle_types": "tricycle",
+      "linked_stops": 0
+    },
+    {
+      "id": 32,
+      "name": "Hillsview",
+      "status": "active",
+      "verification_status": "verified",
+      "publication_state": "published",
+      "has_publisher": 1,
+      "latitude": 14.3406334,
+      "longitude": 120.791221,
+      "is_demo": 0,
+      "is_public": 1,
+      "research_publication": "draft",
+      "coordinate_status": "map_supported",
+      "vehicle_types": "bus",
+      "linked_stops": 3
+    },
+    {
+      "id": 33,
+      "name": "Timalan",
+      "status": "inactive",
+      "verification_status": "unverified",
+      "publication_state": "draft",
+      "has_publisher": 0,
+      "latitude": 14.3329134,
+      "longitude": 120.7832837,
+      "is_demo": 0,
+      "is_public": 0,
+      "research_publication": "draft",
+      "coordinate_status": "map_supported",
+      "vehicle_types": "bus",
+      "linked_stops": 2
+    }
+  ],
+  "routes": [
+    {
+      "id": 11,
+      "code": "BUS-NAIC-PITX-001",
+      "name": "Saulog Transit — Naic Terminal → PITX, Parañaque",
+      "origin": "Saulog Transit — Naic Terminal",
+      "destination": "PITX, Parañaque",
+      "status": "active",
+      "verification_status": "verified",
+      "is_demo": 0,
+      "bidirectional": 0,
+      "distance_km": 34.51,
+      "is_public": 1,
+      "type": "bus",
+      "stops": 2,
+      "terminals": 1,
+      "path_approved": 1,
+      "needs_recalculation": 0,
+      "segments": 1
+    },
+    {
+      "id": 12,
+      "code": "JEEP-NAIC-TRECE-001",
+      "name": "Naic–Trece Jeepney Terminal → Trece Martires",
+      "origin": "Naic–Trece Jeepney Terminal",
+      "destination": "Trece Martires",
+      "status": "active",
+      "verification_status": "verified",
+      "is_demo": 0,
+      "bidirectional": 0,
+      "distance_km": 12.59,
+      "is_public": 1,
+      "type": "jeepney",
+      "stops": 2,
+      "terminals": 1,
+      "path_approved": 1,
+      "needs_recalculation": 0,
+      "segments": 1
+    },
+    {
+      "id": 13,
+      "code": "JEEP-NAIC-INDANG-001",
+      "name": "Naic–Indang Jeepney Terminal → Indang",
+      "origin": "Naic–Indang Jeepney Terminal",
+      "destination": "Indang",
+      "status": "active",
+      "verification_status": "verified",
+      "is_demo": 0,
+      "bidirectional": 0,
+      "distance_km": 19.91,
+      "is_public": 1,
+      "type": "jeepney",
+      "stops": 2,
+      "terminals": 1,
+      "path_approved": 1,
+      "needs_recalculation": 0,
+      "segments": 1
+    },
+    {
+      "id": 14,
+      "code": "BUS-NAIC-TANZA-001",
+      "name": "Naic Baby Bus Terminal → Tanza, Cavite",
+      "origin": "Naic Baby Bus Terminal",
+      "destination": "Tanza, Cavite",
+      "status": "active",
+      "verification_status": "verified",
+      "is_demo": 0,
+      "bidirectional": 0,
+      "distance_km": 11.9,
+      "is_public": 1,
+      "type": "bus",
+      "stops": 2,
+      "terminals": 1,
+      "path_approved": 1,
+      "needs_recalculation": 0,
+      "segments": 1
+    },
+    {
+      "id": 15,
+      "code": "NG-OSM-9203459",
+      "name": "Hillsview → Naic Junction",
+      "origin": "Hillsview",
+      "destination": "Naic Junction",
+      "status": "active",
+      "verification_status": "verified",
+      "is_demo": 0,
+      "bidirectional": 0,
+      "distance_km": 2.94,
+      "is_public": 1,
+      "type": "bus",
+      "stops": 3,
+      "terminals": 2,
+      "path_approved": 1,
+      "needs_recalculation": 0,
+      "segments": 1
+    },
+    {
+      "id": 16,
+      "code": "NG-OSM-17649802",
+      "name": "Hillsview → Zapote Terminal",
+      "origin": "Hillsview",
+      "destination": "Zapote Terminal",
+      "status": "active",
+      "verification_status": "verified",
+      "is_demo": 0,
+      "bidirectional": 0,
+      "distance_km": 25.4,
+      "is_public": 1,
+      "type": "bus",
+      "stops": 24,
+      "terminals": 2,
+      "path_approved": 1,
+      "needs_recalculation": 0,
+      "segments": 1
+    },
+    {
+      "id": 17,
+      "code": "TRICYCLE-A17A5030-2EBF-4DF6",
+      "name": "Naic to Maragondon",
+      "origin": "NC TODA — BDO Naic",
+      "destination": "Maragondon, Cavite, Calabarzon, 4112, Philippines",
+      "status": "active",
+      "verification_status": "unverified",
+      "is_demo": 0,
+      "bidirectional": 1,
+      "distance_km": 7.02,
+      "is_public": 1,
+      "type": "tricycle",
+      "stops": 2,
+      "terminals": 1,
+      "path_approved": 1,
+      "needs_recalculation": 0,
+      "segments": 1
+    },
+    {
+      "id": 18,
+      "code": "TRICYCLE-0AB24D31-BD99-4996",
+      "name": "Naic Town Plaza – NC TODA — BDO Naic",
+      "origin": "Naic Town Plaza",
+      "destination": "NC TODA — BDO Naic",
+      "status": "active",
+      "verification_status": "unverified",
+      "is_demo": 0,
+      "bidirectional": 1,
+      "distance_km": 0.974,
+      "is_public": 1,
+      "type": "tricycle",
+      "stops": 2,
+      "terminals": 2,
+      "path_approved": 1,
+      "needs_recalculation": 0,
+      "segments": 1
+    },
+    {
+      "id": 19,
+      "code": "BUS-88F630AA-BADA-4D59",
+      "name": "Hillsview – Naic Town Plaza",
+      "origin": "Hillsview",
+      "destination": "Naic Grand Central Terminal",
+      "status": "active",
+      "verification_status": "unverified",
+      "is_demo": 0,
+      "bidirectional": 1,
+      "distance_km": 3.501,
+      "is_public": 1,
+      "type": "bus",
+      "stops": 2,
+      "terminals": 2,
+      "path_approved": 1,
+      "needs_recalculation": 0,
+      "segments": 1
+    }
+  ],
+  "stops": [
+    {
+      "id": 66,
+      "route_id": 11,
+      "stop_order": 1,
+      "name": "Saulog Transit — Naic Terminal",
+      "terminal_id": 19,
+      "latitude": 14.32178,
+      "longitude": 120.77184,
+      "is_boarding": 1,
+      "is_dropoff": 0
+    },
+    {
+      "id": 67,
+      "route_id": 11,
+      "stop_order": 2,
+      "name": "PITX, Parañaque",
+      "terminal_id": null,
+      "latitude": 14.5109693,
+      "longitude": 120.9916823,
+      "is_boarding": 0,
+      "is_dropoff": 1
+    },
+    {
+      "id": 72,
+      "route_id": 12,
+      "stop_order": 1,
+      "name": "Naic–Trece Jeepney Terminal",
+      "terminal_id": 22,
+      "latitude": 14.3219171,
+      "longitude": 120.770613,
+      "is_boarding": 1,
+      "is_dropoff": 0
+    },
+    {
+      "id": 73,
+      "route_id": 12,
+      "stop_order": 2,
+      "name": "Trece Martires",
+      "terminal_id": null,
+      "latitude": 14.2814621,
+      "longitude": 120.8670008,
+      "is_boarding": 0,
+      "is_dropoff": 1
+    },
+    {
+      "id": 70,
+      "route_id": 13,
+      "stop_order": 1,
+      "name": "Naic–Indang Jeepney Terminal",
+      "terminal_id": 23,
+      "latitude": 14.3211016,
+      "longitude": 120.7682654,
+      "is_boarding": 1,
+      "is_dropoff": 0
+    },
+    {
+      "id": 71,
+      "route_id": 13,
+      "stop_order": 2,
+      "name": "Indang",
+      "terminal_id": null,
+      "latitude": 14.1965602,
+      "longitude": 120.8777753,
+      "is_boarding": 0,
+      "is_dropoff": 1
+    },
+    {
+      "id": 68,
+      "route_id": 14,
+      "stop_order": 1,
+      "name": "Naic Baby Bus Terminal",
+      "terminal_id": 20,
+      "latitude": 14.3220181,
+      "longitude": 120.7705271,
+      "is_boarding": 1,
+      "is_dropoff": 0
+    },
+    {
+      "id": 69,
+      "route_id": 14,
+      "stop_order": 2,
+      "name": "Tanza, Cavite",
+      "terminal_id": null,
+      "latitude": 14.3912867,
+      "longitude": 120.8509988,
+      "is_boarding": 0,
+      "is_dropoff": 1
+    },
+    {
+      "id": 98,
+      "route_id": 15,
+      "stop_order": 1,
+      "name": "Hillsview",
+      "terminal_id": 32,
+      "latitude": 14.3400533,
+      "longitude": 120.790928,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 99,
+      "route_id": 15,
+      "stop_order": 2,
+      "name": "Timalan",
+      "terminal_id": 33,
+      "latitude": 14.3329134,
+      "longitude": 120.7832837,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 100,
+      "route_id": 15,
+      "stop_order": 3,
+      "name": "Naic Junction",
+      "terminal_id": null,
+      "latitude": 14.3218978,
+      "longitude": 120.7718226,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 74,
+      "route_id": 16,
+      "stop_order": 1,
+      "name": "Hillsview",
+      "terminal_id": 32,
+      "latitude": 14.3406334,
+      "longitude": 120.791221,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 75,
+      "route_id": 16,
+      "stop_order": 2,
+      "name": "Timalan",
+      "terminal_id": 33,
+      "latitude": 14.3331557,
+      "longitude": 120.7838,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 76,
+      "route_id": 16,
+      "stop_order": 3,
+      "name": "Crossing Capipisa",
+      "terminal_id": null,
+      "latitude": 14.3509574,
+      "longitude": 120.797675,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 77,
+      "route_id": 16,
+      "stop_order": 4,
+      "name": "Calibuyo",
+      "terminal_id": null,
+      "latitude": 14.3600062,
+      "longitude": 120.8095952,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 78,
+      "route_id": 16,
+      "stop_order": 5,
+      "name": "Tanza Doctors Hospital",
+      "terminal_id": null,
+      "latitude": 14.3661734,
+      "longitude": 120.8177537,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 79,
+      "route_id": 16,
+      "stop_order": 6,
+      "name": "Sahud Ulan",
+      "terminal_id": null,
+      "latitude": 14.3711725,
+      "longitude": 120.8243824,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 80,
+      "route_id": 16,
+      "stop_order": 7,
+      "name": "Montaño Cemetery",
+      "terminal_id": null,
+      "latitude": 14.3775906,
+      "longitude": 120.8329038,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 81,
+      "route_id": 16,
+      "stop_order": 8,
+      "name": "Amaya",
+      "terminal_id": null,
+      "latitude": 14.3808446,
+      "longitude": 120.837194,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 82,
+      "route_id": 16,
+      "stop_order": 9,
+      "name": "Tanza General Hospital",
+      "terminal_id": null,
+      "latitude": 14.3900211,
+      "longitude": 120.8493394,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 83,
+      "route_id": 16,
+      "stop_order": 10,
+      "name": "SM City Tanza",
+      "terminal_id": null,
+      "latitude": 14.3913023,
+      "longitude": 120.8510517,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 84,
+      "route_id": 16,
+      "stop_order": 11,
+      "name": "Puregold Tanza",
+      "terminal_id": null,
+      "latitude": 14.3931728,
+      "longitude": 120.8545627,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 85,
+      "route_id": 16,
+      "stop_order": 12,
+      "name": "Robinsons Place General Trias",
+      "terminal_id": null,
+      "latitude": 14.3957118,
+      "longitude": 120.865016,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 86,
+      "route_id": 16,
+      "stop_order": 13,
+      "name": "CEPZA Gate 5",
+      "terminal_id": null,
+      "latitude": 14.4157966,
+      "longitude": 120.880888,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 87,
+      "route_id": 16,
+      "stop_order": 14,
+      "name": "Crossing Kalayaan",
+      "terminal_id": null,
+      "latitude": 14.4284831,
+      "longitude": 120.8941361,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 88,
+      "route_id": 16,
+      "stop_order": 15,
+      "name": "Crossing Gahak",
+      "terminal_id": null,
+      "latitude": 14.4385271,
+      "longitude": 120.9088607,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 89,
+      "route_id": 16,
+      "stop_order": 16,
+      "name": "Zeus",
+      "terminal_id": null,
+      "latitude": 14.4478843,
+      "longitude": 120.9159842,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 90,
+      "route_id": 16,
+      "stop_order": 17,
+      "name": "SM City Bacoor",
+      "terminal_id": null,
+      "latitude": 14.4455805,
+      "longitude": 120.9510183,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 91,
+      "route_id": 16,
+      "stop_order": 18,
+      "name": "Panapaan Junction",
+      "terminal_id": null,
+      "latitude": 14.4458774,
+      "longitude": 120.9532542,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 92,
+      "route_id": 16,
+      "stop_order": 19,
+      "name": "Panapaan",
+      "terminal_id": null,
+      "latitude": 14.4514064,
+      "longitude": 120.9558369,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 93,
+      "route_id": 16,
+      "stop_order": 20,
+      "name": "Niog",
+      "terminal_id": null,
+      "latitude": 14.4548752,
+      "longitude": 120.9575012,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 94,
+      "route_id": 16,
+      "stop_order": 21,
+      "name": "Bacoor Junction",
+      "terminal_id": null,
+      "latitude": 14.4585843,
+      "longitude": 120.9592959,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 95,
+      "route_id": 16,
+      "stop_order": 22,
+      "name": "Zapote Kabila",
+      "terminal_id": null,
+      "latitude": 14.4622863,
+      "longitude": 120.9636509,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 96,
+      "route_id": 16,
+      "stop_order": 23,
+      "name": "Zapote Public Market",
+      "terminal_id": null,
+      "latitude": 14.4629288,
+      "longitude": 120.9646344,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 97,
+      "route_id": 16,
+      "stop_order": 24,
+      "name": "Zapote Terminal",
+      "terminal_id": null,
+      "latitude": 14.4645629,
+      "longitude": 120.9673288,
+      "is_boarding": 0,
+      "is_dropoff": 1
+    },
+    {
+      "id": 101,
+      "route_id": 17,
+      "stop_order": 1,
+      "name": "NC TODA — BDO Naic",
+      "terminal_id": 27,
+      "latitude": 14.3217853,
+      "longitude": 120.7714927,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 102,
+      "route_id": 17,
+      "stop_order": 2,
+      "name": "Maragondon, Cavite, Calabarzon, 4112, Philippines",
+      "terminal_id": null,
+      "latitude": 14.274129,
+      "longitude": 120.7349233,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 103,
+      "route_id": 18,
+      "stop_order": 1,
+      "name": "Naic Town Plaza",
+      "terminal_id": 6,
+      "latitude": 14.3192365,
+      "longitude": 120.7639825,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 104,
+      "route_id": 18,
+      "stop_order": 2,
+      "name": "NC TODA — BDO Naic",
+      "terminal_id": 27,
+      "latitude": 14.3217853,
+      "longitude": 120.7714927,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 105,
+      "route_id": 19,
+      "stop_order": 1,
+      "name": "Hillsview",
+      "terminal_id": 32,
+      "latitude": 14.3406334,
+      "longitude": 120.791221,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    },
+    {
+      "id": 106,
+      "route_id": 19,
+      "stop_order": 2,
+      "name": "Naic Grand Central Terminal",
+      "terminal_id": 1,
+      "latitude": 14.320957,
+      "longitude": 120.7681507,
+      "is_boarding": 1,
+      "is_dropoff": 1
+    }
+  ],
+  "fares": [
+    {
+      "id": 18,
+      "route_id": 11,
+      "fare_type": "fixed",
+      "passenger_category": "regular",
+      "service_type": "standard",
+      "amount_min": 103,
+      "amount_max": 103,
+      "is_current": 1,
+      "verification_status": "unverified",
+      "effective_date": "2026-11-26",
+      "origin_stop_id": null,
+      "destination_stop_id": null
+    },
+    {
+      "id": 22,
+      "route_id": 12,
+      "fare_type": "fixed",
+      "passenger_category": "regular",
+      "service_type": "standard",
+      "amount_min": 30,
+      "amount_max": 30,
+      "is_current": 1,
+      "verification_status": "unverified",
+      "effective_date": "2026-11-26",
+      "origin_stop_id": null,
+      "destination_stop_id": null
+    },
+    {
+      "id": 21,
+      "route_id": 13,
+      "fare_type": "fixed",
+      "passenger_category": "regular",
+      "service_type": "standard",
+      "amount_min": 50,
+      "amount_max": 50,
+      "is_current": 1,
+      "verification_status": "unverified",
+      "effective_date": "2026-11-26",
+      "origin_stop_id": null,
+      "destination_stop_id": null
+    },
+    {
+      "id": 19,
+      "route_id": 14,
+      "fare_type": "fixed",
+      "passenger_category": "regular",
+      "service_type": "standard",
+      "amount_min": 45,
+      "amount_max": 45,
+      "is_current": 1,
+      "verification_status": "unverified",
+      "effective_date": "2026-11-26",
+      "origin_stop_id": null,
+      "destination_stop_id": null
+    },
+    {
+      "id": 20,
+      "route_id": 15,
+      "fare_type": "fixed",
+      "passenger_category": "regular",
+      "service_type": "standard",
+      "amount_min": 27,
+      "amount_max": 27,
+      "is_current": 1,
+      "verification_status": "unverified",
+      "effective_date": "2026-11-26",
+      "origin_stop_id": null,
+      "destination_stop_id": null
+    },
+    {
+      "id": 23,
+      "route_id": 17,
+      "fare_type": "fixed",
+      "passenger_category": "regular",
+      "service_type": "standard",
+      "amount_min": 30,
+      "amount_max": 30,
+      "is_current": 1,
+      "verification_status": "unverified",
+      "effective_date": "2026-11-27",
+      "origin_stop_id": null,
+      "destination_stop_id": null
+    },
+    {
+      "id": 24,
+      "route_id": 18,
+      "fare_type": "fixed",
+      "passenger_category": "regular",
+      "service_type": "standard",
+      "amount_min": 25,
+      "amount_max": 25,
+      "is_current": 1,
+      "verification_status": "unverified",
+      "effective_date": "2026-11-27",
+      "origin_stop_id": null,
+      "destination_stop_id": null
+    },
+    {
+      "id": 25,
+      "route_id": 19,
+      "fare_type": "fixed",
+      "passenger_category": "regular",
+      "service_type": "standard",
+      "amount_min": 15,
+      "amount_max": 15,
+      "is_current": 1,
+      "verification_status": "unverified",
+      "effective_date": "2026-11-27",
+      "origin_stop_id": null,
+      "destination_stop_id": null
+    }
+  ],
+  "queryPlans": {
+    "routeSearch": [
+      {
+        "id": 1,
+        "select_type": "PRIMARY",
+        "table": "r",
+        "type": "ALL",
+        "possible_keys": "PRIMARY,idx_routes_type_status",
+        "key": null,
+        "key_len": null,
+        "ref": null,
+        "rows": "8",
+        "Extra": "Using where"
+      },
+      {
+        "id": 1,
+        "select_type": "PRIMARY",
+        "table": "boarding",
+        "type": "eq_ref",
+        "possible_keys": "uq_route_stop_order,fk_rs_terminal",
+        "key": "uq_route_stop_order",
+        "key_len": "6",
+        "ref": "naicgo_db.r.id,func",
+        "rows": "1",
+        "Extra": "Using where"
+      },
+      {
+        "id": 1,
+        "select_type": "PRIMARY",
+        "table": "boarding_type",
+        "type": "eq_ref",
+        "possible_keys": "PRIMARY,fk_tvt_vtype",
+        "key": "PRIMARY",
+        "key_len": "5",
+        "ref": "naicgo_db.boarding.terminal_id,naicgo_db.r.vehicle_type_id",
+        "rows": "1",
+        "Extra": "Using index"
+      },
+      {
+        "id": 1,
+        "select_type": "PRIMARY",
+        "table": "boarding_terminal",
+        "type": "eq_ref",
+        "possible_keys": "PRIMARY,idx_terminals_status",
+        "key": "PRIMARY",
+        "key_len": "4",
+        "ref": "naicgo_db.boarding.terminal_id",
+        "rows": "1",
+        "Extra": "Using where"
+      },
+      {
+        "id": 1,
+        "select_type": "PRIMARY",
+        "table": "dropoff",
+        "type": "eq_ref",
+        "possible_keys": "uq_route_stop_order",
+        "key": "uq_route_stop_order",
+        "key_len": "6",
+        "ref": "naicgo_db.r.id,func",
+        "rows": "1",
+        "Extra": "Using index condition; Using where"
+      },
+      {
+        "id": 1,
+        "select_type": "PRIMARY",
+        "table": "active_type",
+        "type": "ALL",
+        "possible_keys": "PRIMARY",
+        "key": null,
+        "key_len": null,
+        "ref": null,
+        "rows": "3",
+        "Extra": "Using where; Using join buffer (flat, BNL join)"
+      },
+      {
+        "id": 8,
+        "select_type": "DEPENDENT SUBQUERY",
+        "table": "last_stop",
+        "type": "ref",
+        "possible_keys": "uq_route_stop_order",
+        "key": "uq_route_stop_order",
+        "key_len": "4",
+        "ref": "naicgo_db.r.id",
+        "rows": "2",
+        "Extra": "Using index"
+      },
+      {
+        "id": 6,
+        "select_type": "DEPENDENT SUBQUERY",
+        "table": "public_types",
+        "type": "ref",
+        "possible_keys": "PRIMARY,fk_tvt_vtype",
+        "key": "PRIMARY",
+        "key_len": "4",
+        "ref": "naicgo_db.boarding_terminal.id",
+        "rows": "1",
+        "Extra": "Using index"
+      },
+      {
+        "id": 6,
+        "select_type": "DEPENDENT SUBQUERY",
+        "table": "public_vt",
+        "type": "eq_ref",
+        "possible_keys": "PRIMARY,uq_vehicle_types_code",
+        "key": "PRIMARY",
+        "key_len": "1",
+        "ref": "naicgo_db.public_types.vehicle_type_id",
+        "rows": "1",
+        "Extra": "Using where"
+      },
+      {
+        "id": 5,
+        "select_type": "DEPENDENT SUBQUERY",
+        "table": "pub",
+        "type": "eq_ref",
+        "possible_keys": "PRIMARY,idx_terminal_publication_scope",
+        "key": "PRIMARY",
+        "key_len": "4",
+        "ref": "naicgo_db.boarding_terminal.id",
+        "rows": "1",
+        "Extra": "Using where"
+      },
+      {
+        "id": 4,
+        "select_type": "DEPENDENT SUBQUERY",
+        "table": "first_stop",
+        "type": "ref",
+        "possible_keys": "uq_route_stop_order",
+        "key": "uq_route_stop_order",
+        "key_len": "4",
+        "ref": "naicgo_db.r.id",
+        "rows": "2",
+        "Extra": "Using index"
+      }
+    ],
+    "publicTerminals": [
+      {
+        "id": 1,
+        "select_type": "PRIMARY",
+        "table": "t",
+        "type": "ALL",
+        "possible_keys": "PRIMARY,idx_terminals_status",
+        "key": null,
+        "key_len": null,
+        "ref": null,
+        "rows": "16",
+        "Extra": "Using where"
+      },
+      {
+        "id": 1,
+        "select_type": "PRIMARY",
+        "table": "<subquery3>",
+        "type": "eq_ref",
+        "possible_keys": "distinct_key",
+        "key": "distinct_key",
+        "key_len": "4",
+        "ref": "func",
+        "rows": "1",
+        "Extra": ""
+      },
+      {
+        "id": 3,
+        "select_type": "MATERIALIZED",
+        "table": "public_vt",
+        "type": "ALL",
+        "possible_keys": "PRIMARY,uq_vehicle_types_code",
+        "key": null,
+        "key_len": null,
+        "ref": null,
+        "rows": "3",
+        "Extra": "Using where"
+      },
+      {
+        "id": 3,
+        "select_type": "MATERIALIZED",
+        "table": "public_types",
+        "type": "ref",
+        "possible_keys": "PRIMARY,fk_tvt_vtype",
+        "key": "fk_tvt_vtype",
+        "key_len": "1",
+        "ref": "naicgo_db.public_vt.id",
+        "rows": "2",
+        "Extra": "Using index"
+      },
+      {
+        "id": 2,
+        "select_type": "MATERIALIZED",
+        "table": "pub",
+        "type": "ref",
+        "possible_keys": "PRIMARY,idx_terminal_publication_scope",
+        "key": "idx_terminal_publication_scope",
+        "key_len": "1",
+        "ref": "const",
+        "rows": "2",
+        "Extra": "Using where; Using index"
+      }
+    ]
+  }
+}

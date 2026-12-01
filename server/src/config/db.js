@@ -12,7 +12,14 @@ const pool = mysql.createPool({
   namedPlaceholders: false,
   dateStrings: true,       // return DATE/DATETIME as strings (avoids timezone shifts)
   decimalNumbers: true,    // DECIMAL -> JS number for coordinates/fares
-  timezone: 'local',
+  timezone: '+08:00',
+});
+// Use the municipal clock for SQL NOW/CURDATE as well as JS-bound Date values.
+// A numeric offset works without MySQL named-timezone tables.
+pool.on('connection', connection => {
+  connection.query("SET time_zone = '+08:00'", error => {
+    if (error) connection.destroy();
+  });
 });
 
 /**

@@ -10,7 +10,7 @@ The research does **not** establish a complete current Naic fare matrix or addit
 
 ## Existing-system analysis
 
-The frontend uses React 18, Vite, Tailwind, React Router, Axios and Lucide. The backend uses Express and MySQL/MariaDB with mysql2 parameterized operations, role guards, validation and audit logs. Google Maps remains the primary display provider with the existing Leaflet/OpenStreetMap fallback. The existing OpenRouteService integration provides separately labelled walking/driving suggestions; its road distance is not an approved fare distance.
+The frontend uses React 18, Vite, Tailwind, React Router, Axios and Lucide. The backend uses Express and MySQL/MariaDB with mysql2 parameterized operations, role guards, validation and audit logs. The current display uses Leaflet/OpenStreetMap; OSRM and Valhalla provide road proposals (superseding the original Google-capable implementation). The existing OpenRouteService integration provides separately labelled walking/driving suggestions; its road distance is not an approved fare distance.
 
 Inspected terminal/route CRUD, Add Terminal and Add Route forms, validators, terminal publication policy, ordered stops, route-terminal links, transport operators, fare history, driver/vehicle assignment and availability, public route search/transfers, migrations, seed data and environment configuration. No credentials are included in this report.
 

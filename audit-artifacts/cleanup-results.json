@@ -1,0 +1,8 @@
+{
+  "removedIsolatedDatabases": [
+    "naicgo_audit_85d5249a694fc481",
+    "naicgo_audit_39f8b6290c539f0e"
+  ],
+  "temporaryFixtureCredentialsRemoved": true,
+  "installedDatabaseNotTargeted": true
+}

@@ -1,0 +1,400 @@
+{
+  "checks": [
+    {
+      "id": "RESTORE-audit_logs",
+      "module": "database",
+      "name": "Backup/restore parity for audit_logs",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 0,
+        "restoredRows": 0
+      }
+    },
+    {
+      "id": "RESTORE-commuter_profiles",
+      "module": "database",
+      "name": "Backup/restore parity for commuter_profiles",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 0,
+        "restoredRows": 0
+      }
+    },
+    {
+      "id": "RESTORE-driver_profiles",
+      "module": "database",
+      "name": "Backup/restore parity for driver_profiles",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 0,
+        "restoredRows": 0
+      }
+    },
+    {
+      "id": "RESTORE-driver_report_evidence",
+      "module": "database",
+      "name": "Backup/restore parity for driver_report_evidence",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 0,
+        "restoredRows": 0
+      }
+    },
+    {
+      "id": "RESTORE-driver_report_history",
+      "module": "database",
+      "name": "Backup/restore parity for driver_report_history",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 0,
+        "restoredRows": 0
+      }
+    },
+    {
+      "id": "RESTORE-driver_reports",
+      "module": "database",
+      "name": "Backup/restore parity for driver_reports",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 0,
+        "restoredRows": 0
+      }
+    },
+    {
+      "id": "RESTORE-driver_update_requests",
+      "module": "database",
+      "name": "Backup/restore parity for driver_update_requests",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 0,
+        "restoredRows": 0
+      }
+    },
+    {
+      "id": "RESTORE-email_verification_tokens",
+      "module": "database",
+      "name": "Backup/restore parity for email_verification_tokens",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 0,
+        "restoredRows": 0
+      }
+    },
+    {
+      "id": "RESTORE-fare_rules",
+      "module": "database",
+      "name": "Backup/restore parity for fare_rules",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 10,
+        "restoredRows": 10
+      }
+    },
+    {
+      "id": "RESTORE-fares",
+      "module": "database",
+      "name": "Backup/restore parity for fares",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 8,
+        "restoredRows": 8
+      }
+    },
+    {
+      "id": "RESTORE-notifications",
+      "module": "database",
+      "name": "Backup/restore parity for notifications",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 0,
+        "restoredRows": 0
+      }
+    },
+    {
+      "id": "RESTORE-operator_vehicle_types",
+      "module": "database",
+      "name": "Backup/restore parity for operator_vehicle_types",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 5,
+        "restoredRows": 5
+      }
+    },
+    {
+      "id": "RESTORE-password_reset_tokens",
+      "module": "database",
+      "name": "Backup/restore parity for password_reset_tokens",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 0,
+        "restoredRows": 0
+      }
+    },
+    {
+      "id": "RESTORE-research_reviews",
+      "module": "database",
+      "name": "Backup/restore parity for research_reviews",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 56,
+        "restoredRows": 56
+      }
+    },
+    {
+      "id": "RESTORE-research_runs",
+      "module": "database",
+      "name": "Backup/restore parity for research_runs",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 0,
+        "restoredRows": 0
+      }
+    },
+    {
+      "id": "RESTORE-research_sources",
+      "module": "database",
+      "name": "Backup/restore parity for research_sources",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 56,
+        "restoredRows": 56
+      }
+    },
+    {
+      "id": "RESTORE-road_obstruction_reports",
+      "module": "database",
+      "name": "Backup/restore parity for road_obstruction_reports",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 1,
+        "restoredRows": 1
+      }
+    },
+    {
+      "id": "RESTORE-route_alternatives",
+      "module": "database",
+      "name": "Backup/restore parity for route_alternatives",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 0,
+        "restoredRows": 0
+      }
+    },
+    {
+      "id": "RESTORE-route_fare_rules",
+      "module": "database",
+      "name": "Backup/restore parity for route_fare_rules",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 0,
+        "restoredRows": 0
+      }
+    },
+    {
+      "id": "RESTORE-route_paths",
+      "module": "database",
+      "name": "Backup/restore parity for route_paths",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 9,
+        "restoredRows": 9
+      }
+    },
+    {
+      "id": "RESTORE-route_research_candidates",
+      "module": "database",
+      "name": "Backup/restore parity for route_research_candidates",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 17,
+        "restoredRows": 17
+      }
+    },
+    {
+      "id": "RESTORE-route_stops",
+      "module": "database",
+      "name": "Backup/restore parity for route_stops",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 41,
+        "restoredRows": 41
+      }
+    },
+    {
+      "id": "RESTORE-route_terminals",
+      "module": "database",
+      "name": "Backup/restore parity for route_terminals",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 13,
+        "restoredRows": 13
+      }
+    },
+    {
+      "id": "RESTORE-routes",
+      "module": "database",
+      "name": "Backup/restore parity for routes",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 9,
+        "restoredRows": 9
+      }
+    },
+    {
+      "id": "RESTORE-terminal_import_mutex",
+      "module": "database",
+      "name": "Backup/restore parity for terminal_import_mutex",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 1,
+        "restoredRows": 1
+      }
+    },
+    {
+      "id": "RESTORE-terminal_import_runs",
+      "module": "database",
+      "name": "Backup/restore parity for terminal_import_runs",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 0,
+        "restoredRows": 0
+      }
+    },
+    {
+      "id": "RESTORE-terminal_operators",
+      "module": "database",
+      "name": "Backup/restore parity for terminal_operators",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 3,
+        "restoredRows": 3
+      }
+    },
+    {
+      "id": "RESTORE-terminal_research_entries",
+      "module": "database",
+      "name": "Backup/restore parity for terminal_research_entries",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 41,
+        "restoredRows": 41
+      }
+    },
+    {
+      "id": "RESTORE-terminal_research_profiles",
+      "module": "database",
+      "name": "Backup/restore parity for terminal_research_profiles",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 16,
+        "restoredRows": 16
+      }
+    },
+    {
+      "id": "RESTORE-terminal_vehicle_types",
+      "module": "database",
+      "name": "Backup/restore parity for terminal_vehicle_types",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 17,
+        "restoredRows": 17
+      }
+    },
+    {
+      "id": "RESTORE-terminals",
+      "module": "database",
+      "name": "Backup/restore parity for terminals",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 16,
+        "restoredRows": 16
+      }
+    },
+    {
+      "id": "RESTORE-transport_operators",
+      "module": "database",
+      "name": "Backup/restore parity for transport_operators",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 6,
+        "restoredRows": 6
+      }
+    },
+    {
+      "id": "RESTORE-users",
+      "module": "database",
+      "name": "Backup/restore parity for users",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 8,
+        "restoredRows": 8
+      }
+    },
+    {
+      "id": "RESTORE-vehicle_assignments",
+      "module": "database",
+      "name": "Backup/restore parity for vehicle_assignments",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 0,
+        "restoredRows": 0
+      }
+    },
+    {
+      "id": "RESTORE-vehicle_availability_reports",
+      "module": "database",
+      "name": "Backup/restore parity for vehicle_availability_reports",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 0,
+        "restoredRows": 0
+      }
+    },
+    {
+      "id": "RESTORE-vehicle_types",
+      "module": "database",
+      "name": "Backup/restore parity for vehicle_types",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 3,
+        "restoredRows": 3
+      }
+    },
+    {
+      "id": "RESTORE-vehicles",
+      "module": "database",
+      "name": "Backup/restore parity for vehicles",
+      "status": "PASSED",
+      "evidence": {
+        "originalRows": 0,
+        "restoredRows": 0
+      }
+    },
+    {
+      "id": "SCHEMA-PARITY",
+      "module": "database",
+      "name": "Installed table columns match fresh schema",
+      "status": "PASSED",
+      "evidence": {
+        "differentTables": [],
+        "columnOrderOnly": [
+          "fares",
+          "route_paths",
+          "routes",
+          "terminal_research_profiles",
+          "terminals",
+          "transport_operators"
+        ]
+      }
+    }
+  ],
+  "schemaDifferences": [],
+  "columnOrderDifferences": [
+    "fares",
+    "route_paths",
+    "routes",
+    "terminal_research_profiles",
+    "terminals",
+    "transport_operators"
+  ]
+}

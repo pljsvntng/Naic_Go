@@ -2,6 +2,9 @@ const path = require('path');
 require('dotenv').config({ path: path.resolve(__dirname, '../../.env') });
 
 const isProd = process.env.NODE_ENV === 'production';
+if (isProd && !require('./runtime').supportedRuntime()) {
+  throw new Error('Production requires patched Node.js 24.22.1+ (24.x) or 26.12.1+ (26.x). See .node-version.');
+}
 
 function required(name, fallback) {
   const v = process.env[name];

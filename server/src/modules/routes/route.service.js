@@ -111,7 +111,8 @@ async function loadRoutes({ type, terminalId, ids, includeInactive = false } = {
     return {
       ...r,
       path: (()=>{const p=paths.find((p)=>p.route_id===r.id); if(!p) return null;
-        const segments=typeof p.segments==='string'?JSON.parse(p.segments):p.segments;
+        const segments=require('./route-path.service').readSegments(p.segments);
+        if (!segments) return includeInactive ? { needs_recalculation:true, segments:[], approved:false, warning:'Stored road geometry is invalid. Regenerate it; service records and stops are retained.' } : null;
         if (includeInactive) return { ...p, segments, approved: Boolean(p.approved) };
         if (p.needs_recalculation) return { needs_recalculation:true,segments:[],approved:false };
         if (!segments.length || !segments.every(s=>s.geometry)) return null;

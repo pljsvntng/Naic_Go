@@ -1,0 +1,1 @@
+import{j as s}from"./index-BQH4qCux.js";import{F as m}from"./Field-T5Hxhbcn.js";function d({label:t,error:i,hint:e,required:a,className:n,children:o,...l}){return s.jsx(m,{label:t,error:i,hint:e,required:a,className:n,children:(r,c)=>s.jsx("select",{id:r,className:`input ${i?"input-error":""}`,"aria-describedby":c,"aria-invalid":!!i,required:a,...l,children:o})})}export{d as S};

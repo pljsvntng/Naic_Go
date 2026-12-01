@@ -1,7 +1,6 @@
 const { body, param, query } = require('express-validator');
+const { strongPassword, PASSWORD_MESSAGE } = require('./password');
 
-const PASSWORD_RULE = { minLength: 8, minLowercase: 1, minUppercase: 1, minNumbers: 1, minSymbols: 0 };
-const PASSWORD_MSG = 'Password must be at least 8 characters and include uppercase, lowercase and a number.';
 const COMPLAINT_CATEGORIES = ['scam_fraud', 'overcharging', 'misconduct_harassment', 'unsafe_driving',
   'route_deviation', 'discrimination', 'other'];
 const VEHICLE_TYPES = ['tricycle', 'jeepney', 'bus'];
@@ -18,7 +17,7 @@ const optLat = (field) => body(field).optional({ values: 'null' }).isFloat({ min
 const optLng = (field) => body(field).optional({ values: 'null' }).isFloat({ min: -180, max: 180 }).withMessage('Longitude must be between -180 and 180.').toFloat();
 
 const passwordConfirm = (pwField, confirmField) => [
-  body(pwField).isString().isStrongPassword(PASSWORD_RULE).withMessage(PASSWORD_MSG),
+  body(pwField).custom(strongPassword).withMessage(PASSWORD_MESSAGE),
   body(confirmField).custom((v, { req }) => v === req.body[pwField]).withMessage('Passwords do not match.'),
 ];
 

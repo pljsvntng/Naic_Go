@@ -100,16 +100,16 @@ export default function PublicLayout() {
         <div className="container-page grid gap-10 py-12 md:grid-cols-4">
           <div className="md:col-span-2">
             <Logo light />
-            <p className="mt-3 max-w-md text-sm text-white/75">
+            <p className="mt-3 max-w-md text-sm text-white/90">
               NaicGo is a web-based public transportation terminal route guide for commuters in Naic, Cavite — an academic research system.
             </p>
-            <p className="mt-3 max-w-md text-xs text-white/60">
+            <p className="mt-3 max-w-md text-xs text-white/85">
               Information may change. Fares, routes and vehicle availability should be confirmed with transportation personnel. Availability is driver-reported, not GPS tracking.
             </p>
           </div>
           <div>
             <h2 className="text-sm font-bold uppercase tracking-wide text-white/90">Explore</h2>
-            <ul className="mt-3 space-y-2 text-sm text-white/75">
+            <ul className="mt-3 space-y-2 text-sm text-white/90">
               <li><Link to="/routes" className="hover:text-white">Route Finder</Link></li>
               <li><Link to="/terminals" className="hover:text-white">Terminal Directory</Link></li>
               <li><Link to="/fares" className="hover:text-white">Fare Guide</Link></li>
@@ -119,7 +119,7 @@ export default function PublicLayout() {
           </div>
           <div>
             <h2 className="text-sm font-bold uppercase tracking-wide text-white/90">About</h2>
-            <ul className="mt-3 space-y-2 text-sm text-white/75">
+            <ul className="mt-3 space-y-2 text-sm text-white/90">
               <li><Link to="/about" className="hover:text-white">About NaicGo</Link></li>
               <li><Link to="/contact" className="hover:text-white">Contact</Link></li>
               <li><Link to="/privacy" className="hover:text-white">Privacy Policy</Link></li>
@@ -128,7 +128,7 @@ export default function PublicLayout() {
           </div>
         </div>
         <div className="border-t border-white/10">
-          <div className="container-page flex flex-col gap-1 py-4 text-xs text-white/60 sm:flex-row sm:justify-between">
+          <div className="container-page flex flex-col gap-1 py-4 text-xs text-white/85 sm:flex-row sm:justify-between">
             <p>© {new Date().getFullYear()} NaicGo · Development of a Web-Based Public Transportation Terminal Route Guide for Commuters in Naic, Cavite</p>
             <p>Academic research project</p>
           </div>

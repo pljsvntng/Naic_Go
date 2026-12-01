@@ -40,7 +40,7 @@ export default function TerminalDetail() {
           <TerminalDirections key={t.id} terminal={t} />
           <section>
             <h2 className="text-xl">Routes from this terminal</h2>
-            {t.routes.length === 0 ? <div className="mt-3"><EmptyState title="No documented routes yet" /></div> : (
+            {t.routes.length === 0 ? <div className="mt-3"><EmptyState title="No registered transportation service documented">This terminal has no linked public route in NaicGo. Nearby walking access may still be available; road directions do not establish a transportation service.</EmptyState></div> : (
               <div className="mt-3 space-y-4">{t.routes.map((r) => <RouteCard key={r.id} route={r} />)}</div>
             )}
           </section>
@@ -52,7 +52,6 @@ export default function TerminalDetail() {
               <div className="flex justify-between gap-3"><dt className="text-muted">Barangay / area</dt><dd className="text-right font-semibold">{t.barangay || '—'}</dd></div>
               {t.landmark && <div className="flex justify-between gap-3"><dt className="text-muted">Nearby landmark</dt><dd className="text-right font-semibold">{t.landmark}</dd></div>}
               {t.road_name && <div className="flex justify-between gap-3"><dt className="text-muted">Main road / access</dt><dd className="text-right font-semibold">{t.road_name}</dd></div>}
-              {false && <div className="flex justify-between gap-3"><dt className="text-muted">Location type</dt><dd className="text-right font-semibold">{t.category.replaceAll('_',' ')}</dd></div>}
               <div className="flex justify-between gap-3"><dt className="flex items-center gap-1 text-muted"><Clock className="h-3.5 w-3.5" /> Hours</dt><dd className="text-right font-semibold">{t.operating_hours || 'Operating hours not documented.'}</dd></div>
               <div className="flex justify-between gap-3"><dt className="text-muted">Coordinates</dt><dd className="text-right font-semibold">{hasCoords ? `${Number(t.latitude).toFixed(5)}, ${Number(t.longitude).toFixed(5)}` : 'Not available'}</dd></div>
               <div className="flex justify-between gap-3"><dt className="text-muted">Last updated</dt><dd className="font-semibold">{formatDate(t.updated_at)}</dd></div>

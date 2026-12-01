@@ -138,6 +138,7 @@ async function importCompletion(dataset,execute,actorId=null) {
     else if(item.geometry && !(await execute('SELECT route_id FROM route_paths WHERE route_id=?',[row.id])).length) {
       const segment={ type:item.vehicle_type,waypoints:[[originPoint.longitude,originPoint.latitude],[item.stops.at(-1).longitude,item.stops.at(-1).latitude]],geometry:item.geometry,road_reviewed:false,
         provider:item.geometry_kind==='proposed'?'osrm':'openstreetmap',source_url:item.source_url,duration_seconds:item.duration_seconds ?? null,duration_basis:item.duration_seconds!=null?'routing_estimate':null };
+      require('../routes/route-path.service').validatePath({segments:[segment]});
       await execute('INSERT INTO route_paths (route_id,segments,evidence_reference,approved,distance_km) VALUES (?,?,?,0,?)',[row.id,JSON.stringify([segment]),item.source_url+'; unconfirmed service geometry. '+item.issues.join(' '),item.distance_km]);
       report.routes_updated++;action=action==='added as draft'?action:'missing geometry proposed';
     }

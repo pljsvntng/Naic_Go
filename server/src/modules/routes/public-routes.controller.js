@@ -90,7 +90,7 @@ exports.routeAlternatives = asyncHandler(async (req, res) => {
 
 exports.places = asyncHandler(async (req, res) => {
   const q = String(req.query.q || '').trim().slice(0,150);
-  const routes = await routeService.loadRoutes();
+  const routes = await require('./location-projection').locationRoutes();
   const places = await require('./journey.service').locations(routes);
   ok(res, require('./journey.service').searchLocations(places,q));
 });

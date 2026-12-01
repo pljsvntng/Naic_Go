@@ -1,0 +1,239 @@
+{
+  "backup": {
+    "file": "C:\\projects\\naicgo\\database\\backups\\remediation-verified-2026-11-28T03-41-31-045Z.sql",
+    "bytes": 744367,
+    "sha256": "4cc5c3541b252f149d8fbb24a0bb449047e16e0722f23b724db58f866a84feaa"
+  },
+  "tables": [
+    {
+      "table": "audit_logs",
+      "rows": 102,
+      "sha256": "630c86047e68db5a6cf51440374a139485fdf4b51f78f7b138b55947b33425c2",
+      "restored": true
+    },
+    {
+      "table": "commuter_profiles",
+      "rows": 3,
+      "sha256": "e9540318ee9c3a7789d28005ac2290d65f3767103f64770213e37b5f735887af",
+      "restored": true
+    },
+    {
+      "table": "driver_profiles",
+      "rows": 4,
+      "sha256": "1799fe28a92e291357975fc9da69665028c40b678e44b5c5df0f032717683a57",
+      "restored": true
+    },
+    {
+      "table": "driver_report_evidence",
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "restored": true
+    },
+    {
+      "table": "driver_report_history",
+      "rows": 5,
+      "sha256": "aea42eb9c3fcb6efcd83568ee2a9ff487bd7980c9bb0a497b84e4f954c331a89",
+      "restored": true
+    },
+    {
+      "table": "driver_reports",
+      "rows": 1,
+      "sha256": "8092faa074046cc5ed287ead38b8e987e43782dfd19da230c0bf339bfa27b3fd",
+      "restored": true
+    },
+    {
+      "table": "driver_update_requests",
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "restored": true
+    },
+    {
+      "table": "email_verification_tokens",
+      "rows": 5,
+      "sha256": "a54ee7891ea2aa10fb7b466c6d4e049e9b3e4b16d78c62bf03d60ce1a94beae6",
+      "restored": true
+    },
+    {
+      "table": "fare_rules",
+      "rows": 10,
+      "sha256": "f511fe5d724ba811725ebfd8307c2136470d0aa459097ef1a16dfc4f033a4f42",
+      "restored": true
+    },
+    {
+      "table": "fares",
+      "rows": 8,
+      "sha256": "cf975c211ebb05c78c914f118eb38d5b905ee15cab0b50483d1585a6e67df4b1",
+      "restored": true
+    },
+    {
+      "table": "notifications",
+      "rows": 8,
+      "sha256": "17e1920391469187a32550896f8510a6c668539b609ada365f8ecd30ede2dde4",
+      "restored": true
+    },
+    {
+      "table": "operator_vehicle_types",
+      "rows": 5,
+      "sha256": "35be306f50abb1e69174c6514fa8d9221e17f8bf179662d4d93a9c63cb5b5947",
+      "restored": true
+    },
+    {
+      "table": "password_reset_tokens",
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "restored": true
+    },
+    {
+      "table": "research_reviews",
+      "rows": 56,
+      "sha256": "471cd63a91ac63c268953f6dd2e6c4095b4cbab92f42c0853edc315beede7f3d",
+      "restored": true
+    },
+    {
+      "table": "research_runs",
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "restored": true
+    },
+    {
+      "table": "research_sources",
+      "rows": 56,
+      "sha256": "7db42977c79d8e4450c5328504773921d60530ea7a856cbfcc5bf7a9d791bf9f",
+      "restored": true
+    },
+    {
+      "table": "revoked_sessions",
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "restored": true
+    },
+    {
+      "table": "road_obstruction_reports",
+      "rows": 1,
+      "sha256": "389a3d746a6672f0c43f56c091c9c61cbd479e7ea711ce1b215753037977af5a",
+      "restored": true
+    },
+    {
+      "table": "route_alternatives",
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "restored": true
+    },
+    {
+      "table": "route_fare_rules",
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "restored": true
+    },
+    {
+      "table": "route_paths",
+      "rows": 9,
+      "sha256": "3eda8f672990aaab71664b675fe045a6296bbc39a486a1b41f8642905f9a57bc",
+      "restored": true
+    },
+    {
+      "table": "route_research_candidates",
+      "rows": 17,
+      "sha256": "aea5371f22b07005fa0b77e37e4c464f1f9f4da15d5463a760316320fc394566",
+      "restored": true
+    },
+    {
+      "table": "route_stops",
+      "rows": 41,
+      "sha256": "1421a3919eccf821ae00d8cc47f4c30441e6cd286a90da9126bca80778539074",
+      "restored": true
+    },
+    {
+      "table": "route_terminals",
+      "rows": 13,
+      "sha256": "723e1d0f3e37b0363c577070c54ffb9bf7cf0d6fb709d0c27f743bb694759743",
+      "restored": true
+    },
+    {
+      "table": "routes",
+      "rows": 9,
+      "sha256": "e1573e70483cc4492cdfbab1df0b7531381e08dd336bf216cbf0b8dfa204f396",
+      "restored": true
+    },
+    {
+      "table": "terminal_import_mutex",
+      "rows": 1,
+      "sha256": "2382d8ae2c7ad46b1e01f82007505427d4485cb5b825bcd9a73bb9c85996a807",
+      "restored": true
+    },
+    {
+      "table": "terminal_import_runs",
+      "rows": 2,
+      "sha256": "c7f169f75ecddc0244e1c7ab7be53122fa1561bf5726fe2c46e73555f307a053",
+      "restored": true
+    },
+    {
+      "table": "terminal_operators",
+      "rows": 3,
+      "sha256": "a54963b010ce18c51c641abc69c0ce98d569f0e2f9ba22d7a96aa73a85dfe507",
+      "restored": true
+    },
+    {
+      "table": "terminal_research_entries",
+      "rows": 41,
+      "sha256": "3652a7bb1c567aa95cab247cd462d147c75687ed176d8a853b2a4fcda897f2e2",
+      "restored": true
+    },
+    {
+      "table": "terminal_research_profiles",
+      "rows": 16,
+      "sha256": "0312fa1563b4befc259fea78ff129219a3c96d269d9cda69a26d2bda5955a7d8",
+      "restored": true
+    },
+    {
+      "table": "terminal_vehicle_types",
+      "rows": 17,
+      "sha256": "c41726c63ef5bf17548cc3e90832553db2d236828a27f279958a5ea79561fc3c",
+      "restored": true
+    },
+    {
+      "table": "terminals",
+      "rows": 16,
+      "sha256": "996cd0073dac410a12d81cde5db72b7dab7b50f657a93d1c92b34d203fb21b62",
+      "restored": true
+    },
+    {
+      "table": "transport_operators",
+      "rows": 6,
+      "sha256": "9091cf34fdf532854ddee879c1a2ab31ee2fc69723744420092f8844248eed7a",
+      "restored": true
+    },
+    {
+      "table": "users",
+      "rows": 8,
+      "sha256": "93706a139ff45db26afd7d06eadb63907eec2100a190fe6c85cce22779729555",
+      "restored": true
+    },
+    {
+      "table": "vehicle_assignments",
+      "rows": 1,
+      "sha256": "2b78f45c2e7ab516ea97e7788fbc3cff144d02243fdd845817daeeb33c87dffb",
+      "restored": true
+    },
+    {
+      "table": "vehicle_availability_reports",
+      "rows": 6,
+      "sha256": "9d1a303afd7ecbe2b4d15bc108a2a70497e332ae9af5d9e9b3e9210e817b04ce",
+      "restored": true
+    },
+    {
+      "table": "vehicle_types",
+      "rows": 3,
+      "sha256": "240393535cf7cc4f258489c7cbd58320907c0a3ce1a32b596f6d01a47f2230b6",
+      "restored": true
+    },
+    {
+      "table": "vehicles",
+      "rows": 1,
+      "sha256": "6ad3fa2a9ba0fdcc972da204806c588067f2bf4d1db15a7dd4935631397eeb01",
+      "restored": true
+    }
+  ],
+  "foreignKeyOrphans": [],
+  "foreignKeyChecks": 85
+}

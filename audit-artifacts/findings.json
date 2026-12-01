@@ -1,0 +1,602 @@
+[
+  {
+    "id": "NG-001",
+    "title": "Sessions survive logout, password change and password reset",
+    "severity": "HIGH",
+    "kind": "Confirmed security defect",
+    "module": "Authentication",
+    "locations": [
+      {
+        "file": "server/src/modules/auth/auth.controller.js",
+        "line": 140
+      },
+      {
+        "file": "server/src/modules/auth/auth.controller.js",
+        "line": 170
+      },
+      {
+        "file": "server/src/modules/auth/auth.controller.js",
+        "line": 210
+      },
+      {
+        "file": "server/src/shared/utils/tokens.js",
+        "line": 6
+      }
+    ],
+    "steps": "In the disposable database, register and capture the session cookie. Log out; replay it at GET /api/auth/me. Repeat after PATCH /api/auth/password and POST /api/auth/reset-password.",
+    "expected": "Logout invalidates that session; password recovery invalidates previously issued sessions. Password changes provide a defined session-revocation policy.",
+    "actual": "Every captured cookie continued to authenticate with HTTP 200. Clearing the browser cookie works, but the server still accepts copies.",
+    "evidence": "api-security-results.json: SEC-01, SEC-02, SEC-03. Browser logout itself passed FLOW-REGISTER.",
+    "cause": "JWT validation checks signature/expiry and current account status, without a session identifier, revocation record, credential version or password-change cutoff.",
+    "solution": "Add revocable sessions or a credential/session version. Revoke the current session on logout and all old sessions after recovery; define password-change behavior and expire/replace the browser cookie.",
+    "difficulty": "Medium–High; approximately 2–3 engineering days plus regression testing.",
+    "dependencies": "Requires a schema migration and coordinated token issuance/validation changes; existing sessions should be deliberately invalidated."
+  },
+  {
+    "id": "NG-002",
+    "title": "A password-reset token succeeds twice under concurrency",
+    "severity": "HIGH",
+    "kind": "Confirmed security defect",
+    "module": "Password recovery",
+    "locations": [
+      {
+        "file": "server/src/modules/auth/auth.controller.js",
+        "line": 170
+      }
+    ],
+    "steps": "Insert a synthetic valid reset token in the isolated database. Send two simultaneous reset requests with that token and different valid passwords.",
+    "expected": "Exactly one request succeeds; the other reports an expired/used token.",
+    "actual": "Both returned HTTP 200. The final password depends on the last update.",
+    "evidence": "api-security-results.json: SEC-04; statuses 200,200.",
+    "cause": "The token is selected before the transaction and expensive password hash; the transactional UPDATE does not atomically claim a still-unused token.",
+    "solution": "Atomically consume the token inside the same transaction as the password change, using a row lock or a conditional UPDATE with affected-row verification. Include session revocation.",
+    "difficulty": "Medium; 1 day.",
+    "dependencies": "Coordinate with NG-001; test concurrent reset requests and rollback after a failed password update."
+  },
+  {
+    "id": "NG-003",
+    "title": "Long passwords authenticate with a different suffix after byte 72",
+    "severity": "MEDIUM",
+    "kind": "Confirmed security defect",
+    "module": "Password validation",
+    "locations": [
+      {
+        "file": "server/src/shared/validation/rules.js",
+        "line": 20
+      },
+      {
+        "file": "server/src/modules/auth/auth.controller.js",
+        "line": 124
+      }
+    ],
+    "steps": "Register a synthetic password with a 72-byte prefix plus a suffix. Log in with the same prefix and a different suffix.",
+    "expected": "A different accepted password must fail authentication, or over-limit input must be rejected consistently before hashing.",
+    "actual": "The different password returned HTTP 200.",
+    "evidence": "api-security-results.json: SEC-05. bcrypt 6.0.0 is installed.",
+    "cause": "The application accepts passwords beyond bcrypt’s 72-byte input boundary without a matching validation policy.",
+    "solution": "Define a byte-aware, consistent password policy for every creation/change/reset/login path, or migrate to an appropriate password hash with a documented migration strategy. Avoid silently changing hashes for existing users.",
+    "difficulty": "Medium; 1–2 days.",
+    "dependencies": "Unicode passwords require byte-length tests; review existing long-password accounts and recovery behavior."
+  },
+  {
+    "id": "NG-004",
+    "title": "Registration accepts passwords that login refuses",
+    "severity": "MEDIUM",
+    "kind": "Confirmed functional defect",
+    "module": "Registration/login",
+    "locations": [
+      {
+        "file": "server/src/shared/validation/rules.js",
+        "line": 20
+      },
+      {
+        "file": "server/src/modules/auth/auth.validators.js",
+        "line": 15
+      }
+    ],
+    "steps": "Register a valid 201-character password, then log in using exactly the registered password.",
+    "expected": "Creation and login share a supported input-length range.",
+    "actual": "Registration returned 201; login returned 422.",
+    "evidence": "api-security-results.json: SEC-06.",
+    "cause": "Shared password creation rules lack an upper bound, while login has a 200-character upper bound.",
+    "solution": "Use one password-input contract in backend and frontend and apply the hashing boundary decision from NG-003.",
+    "difficulty": "Low–Medium; half a day.",
+    "dependencies": "Must include driver/admin-created accounts and reset/change-password validators."
+  },
+  {
+    "id": "NG-005",
+    "title": "Future and expired assignments grant current driver permissions",
+    "severity": "HIGH",
+    "kind": "Confirmed authorization defect",
+    "module": "Driver assignments and availability",
+    "locations": [
+      {
+        "file": "server/src/modules/assignments/assignment-access.js",
+        "line": 5
+      },
+      {
+        "file": "server/src/modules/vehicles/availability.service.js",
+        "line": 61
+      },
+      {
+        "file": "server/src/modules/assignments/assignment.service.js",
+        "line": 22
+      }
+    ],
+    "steps": "Give a synthetic approved driver an is_active=1 assignment starting ten days in the future. Report availability. Repeat with an assignment that ended ten days ago.",
+    "expected": "Operational access follows the assignment’s effective date interval and active state.",
+    "actual": "Both assignments authorized HTTP 201 availability writes.",
+    "evidence": "api-security-results.json: DATA-01; api-extra-results.json: EXPIRED-ASSIGNMENT.",
+    "cause": "Access and availability queries use is_active without start_date/end_date eligibility. Assignment creation always stores is_active=1.",
+    "solution": "Centralize current-assignment eligibility with municipal-date boundaries and reuse it for reads, edits, reporting, dashboards and public availability. Define historical assignment behavior.",
+    "difficulty": "Medium; 1–2 days.",
+    "dependencies": "Audit existing future/expired assignments without deleting them. Verify inclusive end-date rules and timezone boundaries."
+  },
+  {
+    "id": "NG-006",
+    "title": "An old email-verification link verifies a replacement address",
+    "severity": "MEDIUM",
+    "kind": "Confirmed account-integrity defect",
+    "module": "Driver email management",
+    "locations": [
+      {
+        "file": "server/src/modules/drivers/admin-drivers.controller.js",
+        "line": 32
+      },
+      {
+        "file": "server/src/modules/auth/auth.controller.js",
+        "line": 187
+      }
+    ],
+    "steps": "Create an email-verification token for a synthetic driver’s old address. Change that driver’s email through the admin endpoint, then redeem the old token.",
+    "expected": "The old token cannot establish ownership of the replacement address.",
+    "actual": "HTTP 200 set email_verified_at for the changed email.",
+    "evidence": "api-extra-results.json: EMAIL-OLD-TOKEN.",
+    "cause": "Tokens bind to user_id, and the email-change transaction clears verification time without invalidating the previous token or binding it to an address/version.",
+    "solution": "Invalidate verification tokens during email change and bind new tokens to the target email or an email version. Review outstanding reset links under the same policy.",
+    "difficulty": "Medium; 1 day.",
+    "dependencies": "Existing verification links may need expiration; reset-link behavior after an email change is a related review item, not separately reproduced here."
+  },
+  {
+    "id": "NG-007",
+    "title": "Suspended-driver reports remain public terminal availability",
+    "severity": "MEDIUM",
+    "kind": "Confirmed data-synchronization defect",
+    "module": "Public availability",
+    "locations": [
+      {
+        "file": "server/src/modules/vehicles/availability.service.js",
+        "line": 73
+      },
+      {
+        "file": "server/src/modules/vehicles/availability.service.js",
+        "line": 92
+      },
+      {
+        "file": "server/src/modules/users/admin-users.controller.js",
+        "line": 29
+      }
+    ],
+    "steps": "In the isolated database, report a vehicle available at terminal 19, then suspend its reporting driver through the admin API. Query public availability for that terminal.",
+    "expected": "Suspension ends the driver’s effective operational contribution, or the retained historical report is explicitly excluded from current availability.",
+    "actual": "The vehicle still appeared as fresh terminal availability after its assignments were ended.",
+    "evidence": "api-extra-results.json: PUBLIC-SUSPENDED.",
+    "cause": "Terminal availability can match the latest report directly, independent of an active assignment or the reporting driver’s current eligibility.",
+    "solution": "Define eligible public reports and join/check current driver and assignment state consistently. Preserve report history; exclude invalidated reports from current counts.",
+    "difficulty": "Medium; 1 day.",
+    "dependencies": "Vehicle reassignment and replacement-driver reports need regression cases; do not remove historical reports."
+  },
+  {
+    "id": "NG-008",
+    "title": "One malformed stored path breaks the complete route-search response",
+    "severity": "HIGH",
+    "kind": "Confirmed robustness defect under injected corruption",
+    "module": "Routing/database",
+    "locations": [
+      {
+        "file": "server/src/modules/routes/route.service.js",
+        "line": 117
+      },
+      {
+        "file": "database/schema.sql",
+        "line": 582
+      }
+    ],
+    "steps": "Only in an isolated database, set route 11 path segments to the valid JSON value [null], then GET /api/routes.",
+    "expected": "Invalid geometry is rejected at persistence boundaries or quarantined per record; healthy services remain searchable.",
+    "actual": "The database accepted [null]; route search returned HTTP 500 with a null.geometry TypeError in the server log.",
+    "evidence": "api-security-results.json: DATA-03 and DATA-04. No malformed path was found in the installed data.",
+    "cause": "JSON validity does not enforce segment shape, and the read mapper dereferences each segment without defensive shape validation.",
+    "solution": "Validate segment structure on every import/write, defensively validate stored data on reads, and exclude/quarantine a corrupt path while preserving the healthy route catalog. Add a suitable database shape check where supported.",
+    "difficulty": "Medium; 1–2 days.",
+    "dependencies": "Keep legitimate route records and report the damaged record to staff. An external unauthenticated write exploit was not established."
+  },
+  {
+    "id": "NG-009",
+    "title": "Extreme pagination creates an SQL parse error and HTTP 500",
+    "severity": "MEDIUM",
+    "kind": "Confirmed input-validation defect",
+    "module": "Shared pagination/public API",
+    "locations": [
+      {
+        "file": "server/src/shared/utils/http.js",
+        "line": 27
+      },
+      {
+        "file": "server/src/modules/terminals/public-terminals.controller.js",
+        "line": 53
+      }
+    ],
+    "steps": "GET /api/terminals?page= followed by 100 digit 9 characters.",
+    "expected": "Reject out-of-range pagination with 400/422 or safely bound it.",
+    "actual": "HTTP 500; the SQL OFFSET became a scientific-notation value rejected by MariaDB.",
+    "evidence": "api-extra-results.json: INPUT-PAGE.",
+    "cause": "parseInt plus arithmetic accepts values outside a safe integer/SQL offset range.",
+    "solution": "Validate integer syntax and Number.isSafeInteger, cap page/offset, and apply one bounded contract to every paginated endpoint.",
+    "difficulty": "Low; half a day.",
+    "dependencies": "Retest pageSize, negative/empty values and normal last-page behavior; this is not a demonstrated SQL injection."
+  },
+  {
+    "id": "NG-010",
+    "title": "Analytics accepts impossible dates and can return misleading empty reports",
+    "severity": "MEDIUM",
+    "kind": "Confirmed validation defect",
+    "module": "Admin analytics",
+    "locations": [
+      {
+        "file": "server/src/modules/analytics/analytics.controller.js",
+        "line": 84
+      }
+    ],
+    "steps": "As an isolated administrator, GET /api/admin/analytics/terminals?from=2026-99-99&to=2026-00-00.",
+    "expected": "Validate actual calendar dates and range order, and explain invalid input.",
+    "actual": "The request returned HTTP 200 instead of a validation error.",
+    "evidence": "api-security-results.json: DATA-02. Installed MariaDB SQL mode is non-strict.",
+    "cause": "Date validation checks only a digit-pattern shape; invalid date comparisons are delegated to the database.",
+    "solution": "Use strict date validation, require from <= to, and return field-level errors. Consider a compatible strict SQL mode after testing migrations/imports.",
+    "difficulty": "Low; half a day.",
+    "dependencies": "Check CSV and JSON paths, leap days and Manila date defaults."
+  },
+  {
+    "id": "NG-011",
+    "title": "Successful login responses lack explicit no-store protection",
+    "severity": "MEDIUM",
+    "kind": "Confirmed security-hardening gap",
+    "module": "Authentication HTTP responses",
+    "locations": [
+      {
+        "file": "server/src/modules/auth/auth.controller.js",
+        "line": 116
+      },
+      {
+        "file": "server/src/modules/auth/auth.controller.js",
+        "line": 29
+      }
+    ],
+    "steps": "Log in with a valid synthetic account and inspect Cache-Control on the HTTP 200 JSON response.",
+    "expected": "Authentication/session responses explicitly prevent caching of account/session-related output.",
+    "actual": "The successful response had no Cache-Control: no-store header.",
+    "evidence": "api-security-results.json: SEC-12. Authenticated read middleware and logout already set no-store.",
+    "cause": "The login/registration response path does not use the authenticated response middleware’s cache policy.",
+    "solution": "Apply a consistent no-store policy to authentication, token and account-sensitive responses; verify behavior behind the actual production proxy.",
+    "difficulty": "Low; a few hours.",
+    "dependencies": "No cached credential leak was demonstrated; cookies remain HttpOnly and SameSite=Lax."
+  },
+  {
+    "id": "NG-012",
+    "title": "The backend installs a Nodemailer version with high-severity advisories",
+    "severity": "HIGH",
+    "kind": "Confirmed vulnerable dependency; exploitability not demonstrated",
+    "module": "Backend dependencies",
+    "locations": [
+      {
+        "file": "server/package.json",
+        "line": 45
+      }
+    ],
+    "steps": "Run npm audit --json --prefix server against the installed lockfile.",
+    "expected": "The deployable dependency set has no unresolved high advisories, or a documented reachability/mitigation decision.",
+    "actual": "Nodemailer 7.0.13 was flagged HIGH; the backend audit reported one affected package.",
+    "evidence": "server-npm-audit.json; examples include GHSA-p6gq-j5cr-w38f. Registry response preserved in full.",
+    "cause": "The installed version is in affected ranges. Current mail code uses fixed message construction; raw/JSON transport attack inputs were not demonstrated reachable.",
+    "solution": "Review the saved advisories, upgrade to an appropriate patched supported release, and regression-test SMTP, recipients, text/HTML composition and failure handling. Do not run audit fix --force blindly.",
+    "difficulty": "Medium; 1 day plus SMTP validation.",
+    "dependencies": "The registry proposes a major upgrade. Real SMTP credentials/service are required to complete delivery regression testing."
+  },
+  {
+    "id": "NG-013",
+    "title": "Frontend tooling and router dependencies have unresolved advisories",
+    "severity": "HIGH",
+    "kind": "Confirmed vulnerable dependencies; deployment exposure varies",
+    "module": "Frontend dependencies",
+    "locations": [
+      {
+        "file": "client/package.json",
+        "line": 7
+      },
+      {
+        "file": "client/package.json",
+        "line": 21
+      }
+    ],
+    "steps": "Run npm audit --json --prefix client.",
+    "expected": "Resolve high tooling advisories and review runtime router advisories before release.",
+    "actual": "Vite 5.4.21 was HIGH; esbuild 0.21.5, react-router and react-router-dom 6.30.6 were MODERATE. Four affected packages were counted, not four independent exploits.",
+    "evidence": "client-npm-audit.json; includes GHSA-587h-7wmj-h5pm, GHSA-67mh-4wv8-2f99, GHSA-wrjc-x8rr-h8h6 and GHSA-337j-9hxr-rhxg.",
+    "cause": "Installed versions match advisory ranges. Vite/esbuild findings chiefly concern development tooling; SSR hydration was not found in this SPA.",
+    "solution": "Plan compatible patched upgrades with routing/build/browser regressions. Keep the development server private and deploy the built frontend through suitable hosting.",
+    "difficulty": "Medium–High; 1–3 days.",
+    "dependencies": "Suggested remediation includes major Vite/router changes; do not equate every advisory with a reachable production exploit."
+  },
+  {
+    "id": "NG-014",
+    "title": "Repeated text contrast failures affect public pages",
+    "severity": "MEDIUM",
+    "kind": "Confirmed accessibility defect",
+    "module": "Public UI",
+    "locations": [
+      {
+        "file": "client/src/shared/layouts/PublicLayout.jsx",
+        "line": 106
+      },
+      {
+        "file": "client/tailwind.config.js",
+        "line": 12
+      }
+    ],
+    "steps": "Run axe WCAG A/AA checks at 390px on the public page catalog; inspect the home introduction and footer text.",
+    "expected": "Normal-sized text meets a contrast ratio of at least 4.5:1 for the tested AA criterion.",
+    "actual": "Twenty page scans had contrast violations. One measured example was 4.3:1 for #64748b on #fbf1f4.",
+    "evidence": "browser-results.json accessibility entries: 20 color-contrast violations, with affected HTML/targets and measured ratios.",
+    "cause": "Muted/transparent text colors are reused on backgrounds that do not provide sufficient contrast.",
+    "solution": "Adjust semantic foreground/background color pairs and footer text opacity, then rerun axe and visual review across states.",
+    "difficulty": "Low–Medium; half a day.",
+    "dependencies": "Keep brand colors where possible; check disabled text, hover states and existing screenshots."
+  },
+  {
+    "id": "NG-015",
+    "title": "The terminal directions marker lacks an accessible button name",
+    "severity": "MEDIUM",
+    "kind": "Confirmed accessibility defect",
+    "module": "Terminal directions map",
+    "locations": [
+      {
+        "file": "client/src/features/terminals/components/WalkingDirectionsMap.jsx",
+        "line": 39
+      }
+    ],
+    "steps": "Open /terminals/19 at 390px and inspect the keyboard-focusable destination marker with axe.",
+    "expected": "A focusable marker exposed as a button has a meaningful accessible name and appropriate interaction semantics.",
+    "actual": "axe aria-command-name flagged the marker: it has role=button and tabindex=0 without a usable name.",
+    "evidence": "browser-results.json: /terminals/19 aria-command-name; exact affected marker HTML is stored.",
+    "cause": "The Leaflet divIcon marker is created without an accessible label/title appropriate to its interactive DOM role.",
+    "solution": "Provide a stable accessible name, and remove interactive semantics if it has no action. Verify keyboard and screen-reader behavior for origin/destination/start markers.",
+    "difficulty": "Low; a few hours.",
+    "dependencies": "Leaflet generates marker DOM; test updates and regenerated markers, not just initial rendering."
+  },
+  {
+    "id": "NG-016",
+    "title": "The contact page still exposes an instruction to replace placeholder content",
+    "severity": "MEDIUM",
+    "kind": "Confirmed incomplete content",
+    "module": "Public contact/support",
+    "locations": [
+      {
+        "file": "client/src/features/home/pages/InfoPage.jsx",
+        "line": 29
+      }
+    ],
+    "steps": "Open /contact on mobile or desktop.",
+    "expected": "Show a real approved support office/address or contact channel.",
+    "actual": "The page tells researchers to replace the paragraph with the official project email/office before evaluation.",
+    "evidence": "Source line and guest-_contact-390.png / guest-_contact-1440.png. Contact route rendered in all seven widths.",
+    "cause": "Final public support information has not been supplied.",
+    "solution": "Obtain the approved municipal/project support details and replace the placeholder after approval. Do not invent a contact address.",
+    "difficulty": "Low implementation effort; dependent on the owner supplying content.",
+    "dependencies": "Support ownership, complaint follow-up and account-correction workflows need a real destination."
+  },
+  {
+    "id": "NG-017",
+    "title": "Email verification and account recovery have no configured delivery service",
+    "severity": "HIGH",
+    "kind": "Confirmed local configuration gap; live delivery BLOCKED",
+    "module": "Authentication/email operations",
+    "locations": [
+      {
+        "file": "server/src/shared/utils/mailer.js",
+        "line": 32
+      },
+      {
+        "file": "server/src/config/env.js",
+        "line": 51
+      }
+    ],
+    "steps": "Register or request password recovery with the current local configuration. Observe the development mail fallback.",
+    "expected": "A deployment intended for outside users delivers the verification/reset message to their mailbox.",
+    "actual": "SMTP is unconfigured. The exercised development flow prints the message locally; a real mailbox delivery test could not run.",
+    "evidence": "environment.json: smtpConfigured=false; server test mail fallback was observed. No actual secret or link is included in this report.",
+    "cause": "SMTP configuration is absent. In production the mailer throws; auth callers catch/log delivery errors while retaining generic request responses.",
+    "solution": "Configure an approved email service and sender, test delivery/bounces/provider errors, and monitor delivery failures. Preserve anti-enumeration responses while making operational failures visible to maintainers.",
+    "difficulty": "Medium operational effort; roughly 1 day once credentials and sender approval exist.",
+    "dependencies": "This is a production-readiness blocker, not proof that a configured SMTP integration is broken. No paid service is required by the recommendation."
+  },
+  {
+    "id": "NG-018",
+    "title": "Fare calculator hides service errors as unavailable fare data",
+    "severity": "MEDIUM",
+    "kind": "Confirmed error-state defect",
+    "module": "Fare UI",
+    "locations": [
+      {
+        "file": "client/src/features/fares/OfficialFareQuote.jsx",
+        "line": 72
+      }
+    ],
+    "steps": "Intercept /api/fare-quote with a synthetic HTTP 503, open /routes/11, and expand the stop-to-stop/discounted tariff calculator.",
+    "expected": "Show the failed-request state with a useful retry, distinguishing failure from a successful response with no fare data.",
+    "actual": "It displays Fare information unavailable and omits the API error/retry.",
+    "evidence": "browser-state-results.json: FARE-ERROR; fare-error-390.png.",
+    "cause": "The component reads loading/data but never renders result.error or a retry action.",
+    "solution": "Render the shared error state and result.reload when the quote request fails; keep the empty-data message for successful null quotes.",
+    "difficulty": "Low; a few hours.",
+    "dependencies": "Preserve fixed/range/discount semantics and avoid substituting guessed fares."
+  },
+  {
+    "id": "NG-019",
+    "title": "Six public terminals have no linked public route service",
+    "severity": "MEDIUM",
+    "kind": "Confirmed dataset coverage gap; not proof of missing real-world service",
+    "module": "Terminals/routes",
+    "locations": [
+      {
+        "file": "server/src/modules/routes/route.service.js",
+        "line": 36
+      },
+      {
+        "file": "server/src/modules/routes/journey.service.js",
+        "line": 15
+      }
+    ],
+    "steps": "Inspect terminal-to-stop links for public terminals 21, 24, 25, 26, 28 and 30; apply a strict preferred-terminal filter for a terminal without linked service.",
+    "expected": "A route guide makes documented service coverage clear and only offers journeys supported by registered directional service records.",
+    "actual": "All six are public locations but have no route_stops association to a public route. A terminal pin alone cannot establish a ride. Nearby walking access may still produce other-terminal results.",
+    "evidence": "database-before.json and transport-data-results.json terminalPairs. Terminal 21 to PITX actually returned route 11 through nearby access; it must not be reported as universally broken.",
+    "cause": "Terminal publication and route registration are separate. Location verification/publication does not create route topology, direction, boarding/drop-off permissions or fares.",
+    "solution": "Show explicit service-coverage status and obtain authoritative route/stop data from operators or municipal staff. Link documented existing services only after review. Never invent connectivity or turn every pin pair into a public-transport route.",
+    "difficulty": "Medium implementation; data gathering is externally dependent.",
+    "dependencies": "Preserve legitimate terminals; six additional documented service records are not automatically required or justified."
+  },
+  {
+    "id": "NG-020",
+    "title": "Add transportation type has no successful supported option in the installed catalog",
+    "severity": "LOW",
+    "kind": "Confirmed workflow dead end",
+    "module": "Municipal transportation-type management",
+    "locations": [
+      {
+        "file": "client/src/features/transport/pages/AdminTransportationTypes.jsx",
+        "line": 5
+      },
+      {
+        "file": "server/src/modules/transport/admin-types.controller.js",
+        "line": 8
+      }
+    ],
+    "steps": "Use the offered Add transportation type operation with Bus, Jeepney and Tricycle in the standard installed catalog.",
+    "expected": "Offer an achievable action, or direct staff to edit/reactivate the supported existing categories.",
+    "actual": "All three allowed names returned 409 because they already exist; an unsupported Taxi correctly returned 400.",
+    "evidence": "api-extra-results.json: TYPE-CREATE and TYPE-SCOPE; all three supported catalog entries exist.",
+    "cause": "The UI exposes generic create while the backend allows only three codes, all already seeded with unique code constraints.",
+    "solution": "Hide creation when all supported codes exist, or present a controlled restore/missing-category action. Keep the established three-type scope.",
+    "difficulty": "Low; half a day.",
+    "dependencies": "Do not open arbitrary transport categories without icon, route-policy and validation support."
+  },
+  {
+    "id": "NG-021",
+    "title": "Unused legacy Google Maps implementations and setup wording contradict current mapping",
+    "severity": "LOW",
+    "kind": "Confirmed documentation/code-maintenance inconsistency",
+    "module": "Documentation/legacy frontend",
+    "locations": [
+      {
+        "file": "START_HERE.md",
+        "line": 48
+      },
+      {
+        "file": "client/src/components/maps/MapView.jsx",
+        "line": 8
+      },
+      {
+        "file": "client/src/shared/components/maps/MapView.jsx",
+        "line": 38
+      }
+    ],
+    "steps": "Read START_HERE.md and compare the legacy components/maps directory with the active shared/components/maps import graph.",
+    "expected": "Documentation identifies the actual Leaflet/OpenStreetMap implementation and does not imply a key or paid API is needed.",
+    "actual": "Setup still mentions an optional Google key/fallback, and a separate unreachable Google-capable map implementation remains. The active application used OSM successfully.",
+    "evidence": "structure-results.json import graph; live map tile tests and browser screenshots.",
+    "cause": "Refactoring retained compatibility paths and some full older implementations while setup prose lagged behind.",
+    "solution": "Correct the setup guide and inventory legacy imports before removing redundant implementations in an approved cleanup. Preserve OSM and necessary compatibility shims.",
+    "difficulty": "Low–Medium; half a day.",
+    "dependencies": "Graph analysis is conservative; 58 client files were unreachable from main, many intentionally re-exporting compatibility modules. This is not proof every file is dead."
+  },
+  {
+    "id": "NG-022",
+    "title": "Autocomplete repeatedly loads the complete route/geometry snapshot",
+    "severity": "ENHANCEMENT",
+    "kind": "Measured optimization opportunity",
+    "module": "API/database performance",
+    "locations": [
+      {
+        "file": "server/src/modules/routes/public-routes.controller.js",
+        "line": 93
+      },
+      {
+        "file": "client/src/features/routes/components/PlaceInput.jsx",
+        "line": 18
+      }
+    ],
+    "steps": "Exercise the two location inputs, then measure loadRoutes, route search and places calls against the installed nine-route dataset.",
+    "expected": "Location suggestions use a small bounded projection and scale with a larger municipal catalog.",
+    "actual": "Each places lookup loads all public routes, stops, fares and saved paths before projecting locations. Fifteen local samples produced places median about 201ms and p95 about 655ms during concurrent audit work.",
+    "evidence": "transport-data-results.json benchmarks; public-routes.controller.js places handler.",
+    "cause": "The readable small-dataset search architecture is also used for high-frequency location suggestions.",
+    "solution": "Add a focused location projection or safely invalidated cache, share in-flight saved-location requests, and measure representative larger datasets before changing the planner.",
+    "difficulty": "Medium; 1–2 days.",
+    "dependencies": "Preserve terminal mutation invalidation, stable stop IDs and publication gates. These timings are not a production load benchmark."
+  },
+  {
+    "id": "NG-023",
+    "title": "Quality gates do not cover semantic linting, types or a committed browser CI pipeline",
+    "severity": "ENHANCEMENT",
+    "kind": "Confirmed tooling gap",
+    "module": "Code quality/testing",
+    "locations": [
+      {
+        "file": "client/scripts/lint.mjs",
+        "line": 2
+      },
+      {
+        "file": "client/package.json",
+        "line": 10
+      },
+      {
+        "file": "server/package.json",
+        "line": 12
+      }
+    ],
+    "steps": "Inspect package scripts, the custom lint implementation and the project’s tracked CI/browser configuration.",
+    "expected": "Release checks reliably include the desired static rules and reproducible browser regressions, with documented limitations.",
+    "actual": "The custom lint compiled 187 modules and resolved 919 imports but does not implement several advertised accessibility/semantic checks. No TypeScript project/typecheck or tracked CI workflow was found; browser checks rely on an externally installed Playwright.",
+    "evidence": "client-lint.log; structure-results.json; package scripts and project inventory.",
+    "cause": "The current scripts emphasize syntax/import safety and historical one-off verification artifacts.",
+    "solution": "Document the real lint scope, add selected meaningful semantic/accessibility rules and versioned browser tooling/CI, and include the newly reproduced defects as regressions. A TypeScript migration is optional.",
+    "difficulty": "Medium; 1–3 days.",
+    "dependencies": "Do not weaken existing database isolation; avoid tests that only mirror implementation."
+  },
+  {
+    "id": "NG-024",
+    "title": "A saved route’s display name disagrees with its endpoint fields",
+    "severity": "LOW",
+    "kind": "Confirmed data inconsistency; intended label requires staff confirmation",
+    "module": "Route content",
+    "locations": [
+      {
+        "file": "client/src/features/routes/components/RouteCard.jsx",
+        "line": 23
+      },
+      {
+        "file": "server/src/modules/routes/admin-routes.controller.js",
+        "line": 68
+      }
+    ],
+    "steps": "Inspect installed route 19 on the home page, route list or admin Routes page.",
+    "expected": "The public title accurately describes the staff-approved service or is clearly a distinct service name.",
+    "actual": "Its name is Hillsview – Naic Town Plaza, while the saved destination and final linked terminal are Naic Grand Central Terminal.",
+    "evidence": "transport-data-results.json paths[route 19]; home/admin route screenshots.",
+    "cause": "Suspected retained custom name after an endpoint edit. The audit cannot determine which real-world endpoint/title is authoritative.",
+    "solution": "Ask municipal staff to confirm the service identity and correct the reviewed field. Optionally warn about a retained autogenerated-looking name after endpoint edits.",
+    "difficulty": "Low code effort; external confirmation needed.",
+    "dependencies": "Do not automatically rename the route or move its endpoint; legitimate records were left unchanged."
+  }
+]

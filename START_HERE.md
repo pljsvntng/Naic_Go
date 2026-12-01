@@ -45,7 +45,7 @@ Skip this section after you have successfully set up the project.
    npm.cmd install
    ```
 
-Keep `VITE_API_BASE_URL=/api` in `client/.env`. A Google Maps key is optional; without it, the site uses its OpenStreetMap fallback.
+Keep `VITE_API_BASE_URL=/api` in `client/.env`. All in-app maps use Leaflet with OpenStreetMap tiles. OSRM generates bus/jeepney road proposals and Valhalla supports tricycle restrictions and walking directions. No Google Maps API key or paid mapping subscription is required.
 
 Only copy the `.env.example` files during initial setup. Repeating that step overwrites your saved settings.
 

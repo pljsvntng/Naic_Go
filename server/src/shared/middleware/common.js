@@ -72,7 +72,6 @@ function notFound(req, res) {
   res.status(404).json({ success: false, message: 'Endpoint not found.' });
 }
 
-// eslint-disable-next-line no-unused-vars
 function errorHandler(err, req, res, next) {
   if (err instanceof multer.MulterError) {
     const msg = err.code === 'LIMIT_FILE_SIZE'
@@ -87,6 +86,9 @@ function errorHandler(err, req, res, next) {
   }
   if (err.type === 'entity.parse.failed') {
     return res.status(400).json({ success: false, message: 'Malformed JSON body.' });
+  }
+  if (err.code === 'ER_CONSTRAINT_FAILED' || err.code === 'ER_CHECK_CONSTRAINT_VIOLATED') {
+    return res.status(422).json({success:false,message:'This record violates a data validation rule. Review its fields.'});
   }
   if (err.code === 'ER_DUP_ENTRY') {
     return res.status(409).json({ success: false, message: 'A record with the same unique value already exists.' });

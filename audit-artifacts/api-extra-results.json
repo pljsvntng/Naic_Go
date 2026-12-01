@@ -1,0 +1,53 @@
+{
+  "checks": [
+    {
+      "id": "INPUT-PAGE",
+      "module": "validation",
+      "name": "Extreme pagination rejected without an internal server error",
+      "status": "FAILED",
+      "evidence": "Extreme page returns HTTP 500"
+    },
+    {
+      "id": "TYPE-CREATE",
+      "module": "admin",
+      "name": "Offered add-type operation has a valid supported name",
+      "status": "FAILED",
+      "evidence": "All supported add-type names rejected: 409,409,409"
+    },
+    {
+      "id": "TYPE-SCOPE",
+      "module": "admin",
+      "name": "Unsupported transportation type rejected",
+      "status": "PASSED",
+      "evidence": 400
+    },
+    {
+      "id": "EXPIRED-ASSIGNMENT",
+      "module": "availability",
+      "name": "Expired assignments do not authorize availability updates",
+      "status": "FAILED",
+      "evidence": "Expired assignment accepted availability: HTTP 201"
+    },
+    {
+      "id": "EMAIL-OLD-TOKEN",
+      "module": "authentication",
+      "name": "Changing driver email invalidates old email-verification links",
+      "status": "FAILED",
+      "evidence": "Link issued to old address verifies changed address: HTTP 200"
+    },
+    {
+      "id": "PUBLIC-SUSPENDED",
+      "module": "availability",
+      "name": "Suspending a driver removes their terminal availability",
+      "status": "FAILED",
+      "evidence": "Suspended driver still contributes fresh terminal availability despite ended assignments"
+    },
+    {
+      "id": "PROFILE-SUSPENDED",
+      "module": "authorization",
+      "name": "Suspended driver cannot update a profile or inject a role",
+      "status": "PASSED",
+      "evidence": 401
+    }
+  ]
+}

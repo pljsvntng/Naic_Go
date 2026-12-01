@@ -1,0 +1,764 @@
+{
+  "config": {
+    "argv": [
+      "C:\\projects\\naicgo\\.tools\\node-v24.22.1\\node.exe",
+      "C:\\projects\\naicgo\\client\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "e2e/final-flows.spec.js",
+      "--project=chromium",
+      "--project=firefox",
+      "--project=webkit"
+    ],
+    "configFile": "C:\\projects\\naicgo\\client\\playwright.config.js",
+    "rootDir": "C:/projects/naicgo/client/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": "C:\\projects\\naicgo\\client\\e2e\\cleanup.js",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/projects/naicgo/client/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/projects/naicgo/client/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "C:/projects/naicgo/client/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "C:/projects/naicgo/client/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "C:/projects/naicgo/client/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "C:/projects/naicgo/client/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\projects\\naicgo\\client\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "C:\\projects\\naicgo\\client\\e2e",
+        "snapshotDir": "C:\\projects\\naicgo\\client\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4188",
+          "headless": true,
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "browserName": "chromium",
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\projects\\naicgo\\client\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "firefox",
+        "testDir": "C:\\projects\\naicgo\\client\\e2e",
+        "snapshotDir": "C:\\projects\\naicgo\\client\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4188",
+          "headless": true,
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "browserName": "firefox"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "firefox"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\projects\\naicgo\\client\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "webkit",
+        "testDir": "C:\\projects\\naicgo\\client\\e2e",
+        "snapshotDir": "C:\\projects\\naicgo\\client\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4188",
+          "headless": true,
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "browserName": "webkit"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "webkit"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../docs/remediation/evidence/browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "final-flows.spec.js",
+      "file": "final-flows.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "terminal create, edit and archive retain the map pin and historical record",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 13877,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m404\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m404\u001b[39m\n    at C:\\projects\\naicgo\\client\\e2e\\final-flows.spec.js:19:85",
+                    "location": {
+                      "file": "C:\\projects\\naicgo\\client\\e2e\\final-flows.spec.js",
+                      "column": 85,
+                      "line": 19
+                    },
+                    "snippet": " \u001b[90m 17 |\u001b[39m   page\u001b[33m.\u001b[39monce(\u001b[32m'dialog'\u001b[39m\u001b[33m,\u001b[39mdialog\u001b[33m=>\u001b[39mdialog\u001b[33m.\u001b[39maccept())\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'row'\u001b[39m)\u001b[33m.\u001b[39mfilter({hasText\u001b[33m:\u001b[39m\u001b[32m'Synthetic browser terminal updated'\u001b[39m})\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Delete'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 18 |\u001b[39m   \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m(\u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39mrequest\u001b[33m.\u001b[39mget(\u001b[32m'/api/terminals/'\u001b[39m\u001b[33m+\u001b[39mterminal\u001b[33m.\u001b[39mid))\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBe(\u001b[35m404\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 19 |\u001b[39m   expect((\u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39mrequest\u001b[33m.\u001b[39mget(\u001b[32m'/api/admin/terminals/'\u001b[39m\u001b[33m+\u001b[39mterminal\u001b[33m.\u001b[39mid))\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 20 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 21 |\u001b[39m test(\u001b[32m'route create/edit/archive generates a synthetic road proposal and retains both named pins'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m,\u001b[39mcontext})\u001b[33m=>\u001b[39m{\n \u001b[90m 22 |\u001b[39m   \u001b[36mawait\u001b[39m login(context)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\projects\\naicgo\\client\\e2e\\final-flows.spec.js",
+                        "column": 85,
+                        "line": 19
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m404\u001b[39m\n\n  17 |   page.once('dialog',dialog=>dialog.accept());await page.getByRole('row').filter({hasText:'Synthetic browser terminal updated'}).getByRole('button',{name:'Delete',exact:true}).click();\n  18 |   await expect.poll(async()=>(await context.request.get('/api/terminals/'+terminal.id)).status()).toBe(404);\n> 19 |   expect((await context.request.get('/api/admin/terminals/'+terminal.id)).status()).toBe(200);\n     |                                                                                     ^\n  20 | });\n  21 | test('route create/edit/archive generates a synthetic road proposal and retains both named pins',async({page,context})=>{\n  22 |   await login(context);\n    at C:\\projects\\naicgo\\client\\e2e\\final-flows.spec.js:19:85"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T03:44:28.110Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\projects\\naicgo\\client\\test-results\\final-flows-terminal-creat-303b0-p-pin-and-historical-record-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\projects\\naicgo\\client\\test-results\\final-flows-terminal-creat-303b0-p-pin-and-historical-record-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\projects\\naicgo\\client\\test-results\\final-flows-terminal-creat-303b0-p-pin-and-historical-record-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\projects\\naicgo\\client\\e2e\\final-flows.spec.js",
+                    "column": 85,
+                    "line": 19
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "92afc9ccafc3032efcc0-72d653cea5be31856e39",
+          "file": "final-flows.spec.js",
+          "line": 9,
+          "column": 1
+        },
+        {
+          "title": "route create/edit/archive generates a synthetic road proposal and retains both named pins",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11871,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T03:44:45.550Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "92afc9ccafc3032efcc0-0fbb09952d2c2b045891",
+          "file": "final-flows.spec.js",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "fare creation, preview and edit publish real entered amounts while retaining history",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9059,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T03:44:58.315Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "92afc9ccafc3032efcc0-0cf44b169b539dcce1c7",
+          "file": "final-flows.spec.js",
+          "line": 39,
+          "column": 1
+        },
+        {
+          "title": "driver create/edit, assignment create/end and driver reporting work through browser controls",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11744,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T03:45:07.413Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "92afc9ccafc3032efcc0-4c7bd2a42e86fd7085e8",
+          "file": "final-flows.spec.js",
+          "line": 47,
+          "column": 1
+        },
+        {
+          "title": "advisory publish, edit and resolve preserve a clear administrative workflow",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8876,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T03:45:19.197Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "92afc9ccafc3032efcc0-feae8bed2890bcde74a4",
+          "file": "final-flows.spec.js",
+          "line": 60,
+          "column": 1
+        },
+        {
+          "title": "@crossbrowser starting-point keyboard adjustment retains focus after marker regeneration",
+          "ok": true,
+          "tags": [
+            "crossbrowser"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3918,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T03:45:28.108Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8065,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T03:46:14.471Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4531,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T03:46:45.811Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "92afc9ccafc3032efcc0-80e7e0f8299cccaa9e1f",
+          "file": "final-flows.spec.js",
+          "line": 66,
+          "column": 1
+        },
+        {
+          "title": "bounded concurrent read requests return valid JSON without server errors",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3352,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T03:45:32.059Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "92afc9ccafc3032efcc0-edb9ae2a3f3a030c04b7",
+          "file": "final-flows.spec.js",
+          "line": 70,
+          "column": 1
+        },
+        {
+          "title": "@crossbrowser registration, password change, revoked-cookie replay and fresh login",
+          "ok": false,
+          "tags": [
+            "crossbrowser"
+          ],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 17942,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/commuter\\/dashboard$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:4188/commuter/profile\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 10000ms\u001b[22m\n\u001b[2m    6 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m      - unexpected value \"http://127.0.0.1:4188/login?redirect=%2Fcommuter%2Fprofile\"\u001b[22m\n\u001b[2m    17 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:4188/commuter/profile\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/commuter\\/dashboard$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:4188/commuter/profile\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 10000ms\u001b[22m\n\u001b[2m    6 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m      - unexpected value \"http://127.0.0.1:4188/login?redirect=%2Fcommuter%2Fprofile\"\u001b[22m\n\u001b[2m    17 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:4188/commuter/profile\"\u001b[22m\n\n    at C:\\projects\\naicgo\\client\\e2e\\final-flows.spec.js:84:238",
+                    "location": {
+                      "file": "C:\\projects\\naicgo\\client\\e2e\\final-flows.spec.js",
+                      "column": 238,
+                      "line": 84
+                    },
+                    "snippet": " \u001b[90m 82 |\u001b[39m   \u001b[36mawait\u001b[39m ready(page\u001b[33m,\u001b[39m\u001b[32m'/commuter/profile'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Current password'\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mfalse\u001b[39m})\u001b[33m.\u001b[39mfill(\u001b[32m'SyntheticTest123!'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'New password *'\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mfill(\u001b[32m'ChangedSynthetic123!'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Confirm new password'\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mfalse\u001b[39m})\u001b[33m.\u001b[39mfill(\u001b[32m'ChangedSynthetic123!'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Update password'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/login(?:\\?|$)/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 83 |\u001b[39m   expect((\u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39mrequest\u001b[33m.\u001b[39mget(\u001b[32m'/api/auth/me'\u001b[39m\u001b[33m,\u001b[39m{headers\u001b[33m:\u001b[39m{\u001b[33mCookie\u001b[39m\u001b[33m:\u001b[39m\u001b[32m'naicgo_session='\u001b[39m\u001b[33m+\u001b[39mcaptured}}))\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBe(\u001b[35m401\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 84 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Username or email'\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mfalse\u001b[39m})\u001b[33m.\u001b[39mfill(username)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Password *'\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mfill(\u001b[32m'ChangedSynthetic123!'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Log in'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/commuter\\/dashboard$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 85 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 86 |\u001b[39m test(\u001b[32m'final assignment and driver screens retain all seven responsive widths'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m,\u001b[39mcontext})\u001b[33m=>\u001b[39m{\n \u001b[90m 87 |\u001b[39m   \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m role \u001b[36mof\u001b[39m [\u001b[32m'driver'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'admin'\u001b[39m]){"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\projects\\naicgo\\client\\e2e\\final-flows.spec.js",
+                        "column": 238,
+                        "line": 84
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/commuter\\/dashboard$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:4188/commuter/profile\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 10000ms\u001b[22m\n\u001b[2m    6 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m      - unexpected value \"http://127.0.0.1:4188/login?redirect=%2Fcommuter%2Fprofile\"\u001b[22m\n\u001b[2m    17 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:4188/commuter/profile\"\u001b[22m\n\n\n  82 |   await ready(page,'/commuter/profile');await page.getByLabel('Current password',{exact:false}).fill('SyntheticTest123!');await page.getByLabel('New password *',{exact:true}).fill('ChangedSynthetic123!');await page.getByLabel('Confirm new password',{exact:false}).fill('ChangedSynthetic123!');await page.getByRole('button',{name:'Update password',exact:true}).click();await expect(page).toHaveURL(/\\/login(?:\\?|$)/);\n  83 |   expect((await context.request.get('/api/auth/me',{headers:{Cookie:'naicgo_session='+captured}})).status()).toBe(401);\n> 84 |   await page.getByLabel('Username or email',{exact:false}).fill(username);await page.getByLabel('Password *',{exact:true}).fill('ChangedSynthetic123!');await page.getByRole('button',{name:'Log in',exact:true}).click();await expect(page).toHaveURL(/\\/commuter\\/dashboard$/);\n     |                                                                                                                                                                                                                                              ^\n  85 | });\n  86 | test('final assignment and driver screens retain all seven responsive widths',async({page,context})=>{\n  87 |   for(const role of ['driver','admin']){\n    at C:\\projects\\naicgo\\client\\e2e\\final-flows.spec.js:84:238"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T03:45:35.441Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\projects\\naicgo\\client\\test-results\\final-flows--crossbrowser--08a24-okie-replay-and-fresh-login-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\projects\\naicgo\\client\\test-results\\final-flows--crossbrowser--08a24-okie-replay-and-fresh-login-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\projects\\naicgo\\client\\test-results\\final-flows--crossbrowser--08a24-okie-replay-and-fresh-login-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\projects\\naicgo\\client\\e2e\\final-flows.spec.js",
+                    "column": 238,
+                    "line": 84
+                  }
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 18865,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/commuter\\/dashboard$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:4188/commuter/profile\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 10000ms\u001b[22m\n\u001b[2m    3 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m      - unexpected value \"http://127.0.0.1:4188/login?redirect=%2Fcommuter%2Fprofile\"\u001b[22m\n\u001b[2m    18 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:4188/commuter/profile\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/commuter\\/dashboard$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:4188/commuter/profile\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 10000ms\u001b[22m\n\u001b[2m    3 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m      - unexpected value \"http://127.0.0.1:4188/login?redirect=%2Fcommuter%2Fprofile\"\u001b[22m\n\u001b[2m    18 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:4188/commuter/profile\"\u001b[22m\n\n    at C:\\projects\\naicgo\\client\\e2e\\final-flows.spec.js:84:238",
+                    "location": {
+                      "file": "C:\\projects\\naicgo\\client\\e2e\\final-flows.spec.js",
+                      "column": 238,
+                      "line": 84
+                    },
+                    "snippet": " \u001b[90m 82 |\u001b[39m   \u001b[36mconst\u001b[39m captured\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39mcookies())\u001b[33m.\u001b[39mfind(c\u001b[33m=>\u001b[39mc\u001b[33m.\u001b[39mname\u001b[33m===\u001b[39m\u001b[32m'naicgo_session'\u001b[39m)\u001b[33m.\u001b[39mvalue\u001b[33m;\u001b[39m\n \u001b[90m 83 |\u001b[39m   \u001b[36mawait\u001b[39m ready(page\u001b[33m,\u001b[39m\u001b[32m'/commuter/profile'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Current password'\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mfalse\u001b[39m})\u001b[33m.\u001b[39mfill(\u001b[32m'SyntheticTest123!'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'New password *'\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mfill(\u001b[32m'ChangedSynthetic123!'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Confirm new password'\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mfalse\u001b[39m})\u001b[33m.\u001b[39mfill(\u001b[32m'ChangedSynthetic123!'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Update password'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/login(?:\\?|$)/\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 84 |\u001b[39m   expect((\u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39mrequest\u001b[33m.\u001b[39mget(\u001b[32m'/api/auth/me'\u001b[39m\u001b[33m,\u001b[39m{headers\u001b[33m:\u001b[39m{\u001b[33mCookie\u001b[39m\u001b[33m:\u001b[39m\u001b[32m'naicgo_session='\u001b[39m\u001b[33m+\u001b[39mcaptured}}))\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBe(\u001b[35m401\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 85 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Username or email'\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mfalse\u001b[39m})\u001b[33m.\u001b[39mfill(username)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Password *'\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mfill(\u001b[32m'ChangedSynthetic123!'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Log in'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/commuter\\/dashboard$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 86 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 87 |\u001b[39m test(\u001b[32m'final assignment and driver screens retain all seven responsive widths'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m,\u001b[39mcontext})\u001b[33m=>\u001b[39m{"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\projects\\naicgo\\client\\e2e\\final-flows.spec.js",
+                        "column": 238,
+                        "line": 84
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/commuter\\/dashboard$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:4188/commuter/profile\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 10000ms\u001b[22m\n\u001b[2m    3 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m      - unexpected value \"http://127.0.0.1:4188/login?redirect=%2Fcommuter%2Fprofile\"\u001b[22m\n\u001b[2m    18 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:4188/commuter/profile\"\u001b[22m\n\n\n  82 |   const captured=(await context.cookies()).find(c=>c.name==='naicgo_session').value;\n  83 |   await ready(page,'/commuter/profile');await page.getByLabel('Current password',{exact:false}).fill('SyntheticTest123!');await page.getByLabel('New password *',{exact:true}).fill('ChangedSynthetic123!');await page.getByLabel('Confirm new password',{exact:false}).fill('ChangedSynthetic123!');await page.getByRole('button',{name:'Update password',exact:true}).click();await expect(page).toHaveURL(/\\/login(?:\\?|$)/);\n> 84 |   expect((await context.request.get('/api/auth/me',{headers:{Cookie:'naicgo_session='+captured}})).status()).toBe(401);\n     |                                                                                                                        ^\n  85 |   await page.getByLabel('Username or email',{exact:false}).fill(username);await page.getByLabel('Password *',{exact:true}).fill('ChangedSynthetic123!');await page.getByRole('button',{name:'Log in',exact:true}).click();await expect(page).toHaveURL(/\\/commuter\\/dashboard$/);\n  86 | });\n  87 | test('final assignment and driver screens retain all seven responsive widths',async({page,context})=>{\n    at C:\\projects\\naicgo\\client\\e2e\\final-flows.spec.js:84:238"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T03:46:23.992Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\projects\\naicgo\\client\\test-results\\final-flows--crossbrowser--08a24-okie-replay-and-fresh-login-firefox\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\projects\\naicgo\\client\\test-results\\final-flows--crossbrowser--08a24-okie-replay-and-fresh-login-firefox\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\projects\\naicgo\\client\\test-results\\final-flows--crossbrowser--08a24-okie-replay-and-fresh-login-firefox\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\projects\\naicgo\\client\\e2e\\final-flows.spec.js",
+                    "column": 238,
+                    "line": 84
+                  }
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 18137,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/commuter\\/dashboard$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:4188/commuter/profile\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 10000ms\u001b[22m\n\u001b[2m    4 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m      - unexpected value \"http://127.0.0.1:4188/login?redirect=%2Fcommuter%2Fprofile\"\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:4188/commuter/profile\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/commuter\\/dashboard$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:4188/commuter/profile\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 10000ms\u001b[22m\n\u001b[2m    4 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m      - unexpected value \"http://127.0.0.1:4188/login?redirect=%2Fcommuter%2Fprofile\"\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:4188/commuter/profile\"\u001b[22m\n\n    at C:\\projects\\naicgo\\client\\e2e\\final-flows.spec.js:84:238",
+                    "location": {
+                      "file": "C:\\projects\\naicgo\\client\\e2e\\final-flows.spec.js",
+                      "column": 238,
+                      "line": 84
+                    },
+                    "snippet": " \u001b[90m 82 |\u001b[39m   \u001b[36mconst\u001b[39m captured\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39mcookies())\u001b[33m.\u001b[39mfind(c\u001b[33m=>\u001b[39mc\u001b[33m.\u001b[39mname\u001b[33m===\u001b[39m\u001b[32m'naicgo_session'\u001b[39m)\u001b[33m.\u001b[39mvalue\u001b[33m;\u001b[39m\n \u001b[90m 83 |\u001b[39m   \u001b[36mawait\u001b[39m ready(page\u001b[33m,\u001b[39m\u001b[32m'/commuter/profile'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Current password'\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mfalse\u001b[39m})\u001b[33m.\u001b[39mfill(\u001b[32m'SyntheticTest123!'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'New password *'\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mfill(\u001b[32m'ChangedSynthetic123!'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Confirm new password'\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mfalse\u001b[39m})\u001b[33m.\u001b[39mfill(\u001b[32m'ChangedSynthetic123!'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Update password'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/login(?:\\?|$)/\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 84 |\u001b[39m   expect((\u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39mrequest\u001b[33m.\u001b[39mget(\u001b[32m'/api/auth/me'\u001b[39m\u001b[33m,\u001b[39m{headers\u001b[33m:\u001b[39m{\u001b[33mCookie\u001b[39m\u001b[33m:\u001b[39m\u001b[32m'naicgo_session='\u001b[39m\u001b[33m+\u001b[39mcaptured}}))\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBe(\u001b[35m401\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 85 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Username or email'\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mfalse\u001b[39m})\u001b[33m.\u001b[39mfill(username)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Password *'\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mfill(\u001b[32m'ChangedSynthetic123!'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Log in'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/commuter\\/dashboard$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 86 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 87 |\u001b[39m test(\u001b[32m'final assignment and driver screens retain all seven responsive widths'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m,\u001b[39mcontext})\u001b[33m=>\u001b[39m{"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\projects\\naicgo\\client\\e2e\\final-flows.spec.js",
+                        "column": 238,
+                        "line": 84
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/commuter\\/dashboard$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:4188/commuter/profile\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 10000ms\u001b[22m\n\u001b[2m    4 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m      - unexpected value \"http://127.0.0.1:4188/login?redirect=%2Fcommuter%2Fprofile\"\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:4188/commuter/profile\"\u001b[22m\n\n\n  82 |   const captured=(await context.cookies()).find(c=>c.name==='naicgo_session').value;\n  83 |   await ready(page,'/commuter/profile');await page.getByLabel('Current password',{exact:false}).fill('SyntheticTest123!');await page.getByLabel('New password *',{exact:true}).fill('ChangedSynthetic123!');await page.getByLabel('Confirm new password',{exact:false}).fill('ChangedSynthetic123!');await page.getByRole('button',{name:'Update password',exact:true}).click();await expect(page).toHaveURL(/\\/login(?:\\?|$)/);\n> 84 |   expect((await context.request.get('/api/auth/me',{headers:{Cookie:'naicgo_session='+captured}})).status()).toBe(401);\n     |                                                                                                                        ^\n  85 |   await page.getByLabel('Username or email',{exact:false}).fill(username);await page.getByLabel('Password *',{exact:true}).fill('ChangedSynthetic123!');await page.getByRole('button',{name:'Log in',exact:true}).click();await expect(page).toHaveURL(/\\/commuter\\/dashboard$/);\n  86 | });\n  87 | test('final assignment and driver screens retain all seven responsive widths',async({page,context})=>{\n    at C:\\projects\\naicgo\\client\\e2e\\final-flows.spec.js:84:238"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T03:46:50.524Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\projects\\naicgo\\client\\test-results\\final-flows--crossbrowser--08a24-okie-replay-and-fresh-login-webkit\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\projects\\naicgo\\client\\test-results\\final-flows--crossbrowser--08a24-okie-replay-and-fresh-login-webkit\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\projects\\naicgo\\client\\test-results\\final-flows--crossbrowser--08a24-okie-replay-and-fresh-login-webkit\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\projects\\naicgo\\client\\e2e\\final-flows.spec.js",
+                    "column": 238,
+                    "line": 84
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "92afc9ccafc3032efcc0-563cc590bb48a48c09a1",
+          "file": "final-flows.spec.js",
+          "line": 77,
+          "column": 1
+        },
+        {
+          "title": "final assignment and driver screens retain all seven responsive widths",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14075,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T03:45:56.231Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "92afc9ccafc3032efcc0-099722e1913beb7c36ac",
+          "file": "final-flows.spec.js",
+          "line": 86,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-28T03:44:18.294Z",
+    "duration": 172072.91,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

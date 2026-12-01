@@ -19,16 +19,18 @@ async function loadUser(req) {
   }
   const rows = await query(
     `SELECT u.id, u.username, u.email, u.full_name, u.role, u.status, u.email_verified_at,
-            dp.approval_status
+            dp.approval_status, u.session_version
        FROM users u
        LEFT JOIN driver_profiles dp ON dp.user_id = u.id
-      WHERE u.id = ? LIMIT 1`,
-    [payload.sub]
+      WHERE u.id = ? AND u.session_version = ?
+        AND NOT EXISTS (SELECT 1 FROM revoked_sessions WHERE session_id = ? AND expires_at > NOW()) LIMIT 1`,
+    [payload.sub, payload.sv, payload.jti]
   );
   const user = rows[0];
   if (!user) return null;
   // Only active accounts and drivers awaiting approval keep a session.
   if (!['active', 'pending'].includes(user.status)) return null;
+  req.session = payload;
   return user;
 }
 

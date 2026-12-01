@@ -29,12 +29,12 @@ function ask(question, { hidden = false } = {}) {
     rl.question(question, (answer) => {
       rl.close();
       if (hidden) process.stdout.write('\n');
-      resolve(answer.trim());
+      resolve(hidden ? answer : answer.trim());
     });
   });
 }
 
-const strong = (p) => p.length >= 10 && /[a-z]/.test(p) && /[A-Z]/.test(p) && /\d/.test(p);
+const { strongPassword: strong, PASSWORD_MESSAGE } = require('../shared/validation/password');
 
 (async () => {
   try {
@@ -47,11 +47,11 @@ const strong = (p) => p.length >= 10 && /[a-z]/.test(p) && /[A-Z]/.test(p) && /\
 
     let password = process.env.ADMIN_PASSWORD;
     if (!password) {
-      password = await ask('Password (min 10 chars, upper, lower, number): ', { hidden: true });
+      password = await ask('Password (8+ characters, upper, lower, number, max 72 bytes): ', { hidden: true });
       const confirm = await ask('Confirm password: ', { hidden: true });
       if (password !== confirm) throw new Error('Passwords do not match.');
     }
-    if (!strong(password)) throw new Error('Password must be at least 10 characters with uppercase, lowercase and a number.');
+    if (!strong(password)) throw new Error(PASSWORD_MESSAGE);
 
     const existing = await query('SELECT id FROM users WHERE username = ? OR email = ?', [username, email]);
     if (existing.length) throw new Error('A user with that username or email already exists.');

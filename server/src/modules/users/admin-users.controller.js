@@ -29,7 +29,7 @@ exports.setUserStatus = asyncHandler(async (req, res) => {
   if (u.role === 'driver' && status === 'active' && u.approval_status !== 'approved') {
     throw ApiError.badRequest('Approve the driver application instead of activating the account directly.');
   }
-  await query('UPDATE users SET status = ? WHERE id = ?', [status, u.id]);
+  await query('UPDATE users SET status = ?, session_version = session_version + 1 WHERE id = ?', [status, u.id]);
   if (status !== 'active' && u.role === 'driver') {
     await query('UPDATE vehicle_assignments SET is_active = 0, end_date = COALESCE(end_date, CURDATE()) WHERE driver_id = ? AND is_active = 1', [u.id]);
   }

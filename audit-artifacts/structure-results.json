@@ -1,0 +1,814 @@
+{
+  "syntax": [
+    {
+      "file": "server/src/app.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/config/db.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/config/env.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/controllers/adminPeople.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/controllers/adminReports.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/controllers/adminTransport.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/controllers/auth.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/controllers/commuter.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/controllers/driver.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/controllers/notification.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/controllers/public.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/middleware/auth.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/middleware/common.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/account/commuter-profile.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/account/driver-profile.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/account/profile.validators.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/admin/admin-options.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/advisories/admin-advisories.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/advisories/obstruction.validators.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/advisories/public-advisories.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/analytics/analytics.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/assignments/admin-assignments.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/assignments/assignment-access.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/assignments/assignment.service.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/assignments/assignment.validators.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/assignments/driver-assignments.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/audit/audit.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/auth/auth.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/auth/auth.validators.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/complaints/admin-complaints.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/complaints/commuter-complaints.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/complaints/complaint.constants.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/complaints/complaint.validators.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/dashboard/admin-dashboard.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/dashboard/driver-dashboard.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/dashboard/public-overview.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/drivers/admin-drivers.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/drivers/driver-account.validators.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/drivers/driver-decision.validators.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/fares/admin-fares.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/fares/fare-engine.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/fares/fare-publication.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/fares/fare.validators.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/fares/pdf-extractor.service.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/fares/public-fares.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/notifications/notification.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/routes/admin-routes.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/routes/journey.service.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/routes/osrm.service.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/routes/public-routes.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/routes/road-request.service.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/routes/route-boarding.service.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/routes/route-path.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/routes/route-path.service.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/routes/route.service.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/routes/route.validators.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/routes/tricycle-routing.service.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/terminals/admin-terminals.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/terminals/coordinate-import.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/terminals/coordinate-import.service.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/terminals/directions.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/terminals/directions.service.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/terminals/directions.validators.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/terminals/duplicate.validators.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/terminals/geocoding.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/terminals/geocoding.service.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/terminals/naic-boundary.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/terminals/operators.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/terminals/public-terminals.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/terminals/research-import.service.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/terminals/research-pipeline.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/terminals/research-pipeline.service.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/terminals/research-suggestions.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/terminals/terminal-connections.service.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/terminals/terminal-events.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/terminals/terminal-policy.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/terminals/terminal-research.service.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/terminals/terminal.service.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/terminals/terminal.validators.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/transport/admin-types.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/transport/cleanup.service.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/transport/completion-dataset.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/transport/completion-import.service.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/transport/completion-model.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/transport/completion-refresh.service.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/transport/completion-review.service.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/transport/completion-runner.service.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/transport/completion.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/transport/public-transport.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/update-requests/admin-update-requests.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/update-requests/create-update.validators.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/update-requests/driver-update-requests.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/update-requests/review-update.validators.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/users/admin-users.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/users/user-status.validators.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/vehicles/admin-vehicles.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/vehicles/availability.service.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/vehicles/availability.validators.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/vehicles/driver-vehicle.validators.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/vehicles/driver-vehicles.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/vehicles/public-availability.controller.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/modules/vehicles/vehicle.validators.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/routes/admin.routes.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/routes/auth.routes.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/routes/commuter.routes.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/routes/driver.routes.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/routes/index.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/routes/notifications.routes.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/routes/public.routes.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/scripts/cleanupTransportation.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/scripts/completeTransportData.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/scripts/correctTerminalImportAudit.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/scripts/createAdmin.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/scripts/importRouteCandidates.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/scripts/importTerminalCoordinates.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/scripts/importTerminalResearch.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/scripts/importTransportEvidence.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/scripts/inspectTerminals.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/scripts/migratePracticalTransport.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/scripts/migrateRouteFinder.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/scripts/migrateSimplification.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/scripts/migrateTerminalPublication.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/scripts/migrateTerminals.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/scripts/runResearchPipeline.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/scripts/seedDemoUsers.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/scripts/seedOperationalAndDemoData.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/scripts/testBackupRestore.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/scripts/verifyTerminalPublication.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/scripts/verifyTransportCleanup.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/scripts/verifyTransportCompletion.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/server.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/services/availability.service.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/services/route.service.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/shared/middleware/auth.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/shared/middleware/common.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/shared/utils/audit.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/shared/utils/backup.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/shared/utils/evidence.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/shared/utils/http.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/shared/utils/mailer.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/shared/utils/notify.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/shared/utils/publication.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/shared/utils/records.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/shared/utils/tokens.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/shared/validation/admin.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/shared/validation/driver.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/shared/validation/index.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/shared/validation/rules.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/utils/audit.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/utils/evidence.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/utils/http.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/utils/mailer.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/utils/notify.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/utils/tokens.js",
+      "status": "PASSED"
+    },
+    {
+      "file": "server/src/validators/index.js",
+      "status": "PASSED"
+    }
+  ],
+  "unreachableClient": [
+    "client/src/App.jsx",
+    "client/src/components/Logo.jsx",
+    "client/src/components/maps/mapsLoader.js",
+    "client/src/components/maps/MapView.jsx",
+    "client/src/components/transport.jsx",
+    "client/src/components/ui.jsx",
+    "client/src/context/AuthContext.jsx",
+    "client/src/context/ToastContext.jsx",
+    "client/src/features/terminals/components/TerminalResearchFields.jsx",
+    "client/src/hooks/useApi.js",
+    "client/src/layouts/DashboardLayout.jsx",
+    "client/src/layouts/PublicLayout.jsx",
+    "client/src/pages/admin/AdminAnalytics.jsx",
+    "client/src/pages/admin/AdminAssignments.jsx",
+    "client/src/pages/admin/AdminAuditLogs.jsx",
+    "client/src/pages/admin/AdminDashboard.jsx",
+    "client/src/pages/admin/AdminDrivers.jsx",
+    "client/src/pages/admin/AdminFares.jsx",
+    "client/src/pages/admin/AdminObstructions.jsx",
+    "client/src/pages/admin/AdminReportDetail.jsx",
+    "client/src/pages/admin/AdminReports.jsx",
+    "client/src/pages/admin/AdminRoutes.jsx",
+    "client/src/pages/admin/AdminTerminals.jsx",
+    "client/src/pages/admin/AdminUpdateRequests.jsx",
+    "client/src/pages/admin/AdminUsers.jsx",
+    "client/src/pages/admin/AdminVehicles.jsx",
+    "client/src/pages/admin/ResourceManager.jsx",
+    "client/src/pages/auth/AuthShell.jsx",
+    "client/src/pages/auth/Login.jsx",
+    "client/src/pages/auth/PasswordPages.jsx",
+    "client/src/pages/auth/RegisterCommuter.jsx",
+    "client/src/pages/auth/RegisterDriver.jsx",
+    "client/src/pages/commuter/CommuterDashboard.jsx",
+    "client/src/pages/commuter/CommuterProfile.jsx",
+    "client/src/pages/commuter/MyReports.jsx",
+    "client/src/pages/commuter/ReportDetail.jsx",
+    "client/src/pages/commuter/ReportNew.jsx",
+    "client/src/pages/driver/DriverAssignments.jsx",
+    "client/src/pages/driver/DriverDashboard.jsx",
+    "client/src/pages/driver/DriverPending.jsx",
+    "client/src/pages/driver/DriverProfile.jsx",
+    "client/src/pages/driver/DriverUpdateRequests.jsx",
+    "client/src/pages/driver/DriverVehicles.jsx",
+    "client/src/pages/public/Advisories.jsx",
+    "client/src/pages/public/FareGuide.jsx",
+    "client/src/pages/public/InfoPage.jsx",
+    "client/src/pages/public/Landing.jsx",
+    "client/src/pages/public/NotFound.jsx",
+    "client/src/pages/public/RouteDetail.jsx",
+    "client/src/pages/public/RouteFinder.jsx",
+    "client/src/pages/public/TerminalDetail.jsx",
+    "client/src/pages/public/Terminals.jsx",
+    "client/src/pages/public/TransportCategory.jsx",
+    "client/src/pages/shared/AccountSecurity.jsx",
+    "client/src/pages/shared/Notifications.jsx",
+    "client/src/routes/ProtectedRoute.jsx",
+    "client/src/services/api.js",
+    "client/src/utils/format.js"
+  ],
+  "unreachableServer": [
+    "server/src/controllers/adminPeople.controller.js",
+    "server/src/controllers/adminReports.controller.js",
+    "server/src/controllers/adminTransport.controller.js",
+    "server/src/controllers/auth.controller.js",
+    "server/src/controllers/commuter.controller.js",
+    "server/src/controllers/driver.controller.js",
+    "server/src/controllers/notification.controller.js",
+    "server/src/controllers/public.controller.js",
+    "server/src/middleware/auth.js",
+    "server/src/middleware/common.js",
+    "server/src/modules/terminals/research-import.service.js",
+    "server/src/modules/transport/cleanup.service.js",
+    "server/src/modules/transport/completion-refresh.service.js",
+    "server/src/scripts/cleanupTransportation.js",
+    "server/src/scripts/completeTransportData.js",
+    "server/src/scripts/correctTerminalImportAudit.js",
+    "server/src/scripts/createAdmin.js",
+    "server/src/scripts/importRouteCandidates.js",
+    "server/src/scripts/importTerminalCoordinates.js",
+    "server/src/scripts/importTerminalResearch.js",
+    "server/src/scripts/importTransportEvidence.js",
+    "server/src/scripts/inspectTerminals.js",
+    "server/src/scripts/migratePracticalTransport.js",
+    "server/src/scripts/migrateRouteFinder.js",
+    "server/src/scripts/migrateSimplification.js",
+    "server/src/scripts/migrateTerminalPublication.js",
+    "server/src/scripts/migrateTerminals.js",
+    "server/src/scripts/runResearchPipeline.js",
+    "server/src/scripts/seedDemoUsers.js",
+    "server/src/scripts/seedOperationalAndDemoData.js",
+    "server/src/scripts/testBackupRestore.js",
+    "server/src/scripts/verifyTerminalPublication.js",
+    "server/src/scripts/verifyTransportCleanup.js",
+    "server/src/scripts/verifyTransportCompletion.js",
+    "server/src/services/availability.service.js",
+    "server/src/services/route.service.js",
+    "server/src/utils/audit.js",
+    "server/src/utils/evidence.js",
+    "server/src/utils/http.js",
+    "server/src/utils/mailer.js",
+    "server/src/utils/notify.js",
+    "server/src/utils/tokens.js",
+    "server/src/validators/index.js"
+  ],
+  "sizes": [
+    {
+      "file": "client/src/features/terminals/components/ResearchPanel.jsx",
+      "lines": 574,
+      "bytes": 28267
+    },
+    {
+      "file": "client/src/features/routes/pages/AdminRoutes.jsx",
+      "lines": 250,
+      "bytes": 24829
+    },
+    {
+      "file": "client/src/features/routes/components/RoutePathEditor.jsx",
+      "lines": 168,
+      "bytes": 18118
+    },
+    {
+      "file": "client/src/features/routes/pages/RouteDetail.jsx",
+      "lines": 201,
+      "bytes": 14616
+    },
+    {
+      "file": "client/src/features/home/pages/Landing.jsx",
+      "lines": 206,
+      "bytes": 14107
+    },
+    {
+      "file": "client/src/pages/admin/AdminRoutes.jsx",
+      "lines": 176,
+      "bytes": 13562
+    },
+    {
+      "file": "client/src/components/ui.jsx",
+      "lines": 288,
+      "bytes": 13246
+    },
+    {
+      "file": "client/src/features/terminals/components/TerminalEditor.jsx",
+      "lines": 121,
+      "bytes": 11959
+    },
+    {
+      "file": "client/src/shared/components/admin/ResourceManager.jsx",
+      "lines": 202,
+      "bytes": 11803
+    },
+    {
+      "file": "client/src/features/complaints/pages/AdminReportDetail.jsx",
+      "lines": 163,
+      "bytes": 11607
+    }
+  ],
+  "scripts": {
+    "server": {
+      "start": "node src/server.js",
+      "dev": "node --watch src/server.js",
+      "create-admin": "node src/scripts/createAdmin.js",
+      "test:backup-restore": "node src/scripts/testBackupRestore.js",
+      "test": "node --test --test-concurrency=1",
+      "test:structure": "node --test tests/structure.test.js",
+      "migrate:terminals": "node src/scripts/migrateTerminals.js",
+      "import:terminal-research": "node src/scripts/importTerminalResearch.js",
+      "import:transport-evidence": "node src/scripts/importTransportEvidence.js",
+      "inspect:terminals": "node src/scripts/inspectTerminals.js",
+      "migrate:terminal-publication": "node src/scripts/migrateTerminalPublication.js",
+      "import:terminal-coordinates": "node src/scripts/importTerminalCoordinates.js",
+      "research:transport": "node src/scripts/runResearchPipeline.js",
+      "research:complete": "node src/scripts/completeTransportData.js",
+      "test:terminals": "node --test tests/terminals.test.js",
+      "test:directions": "node --test tests/directions.test.js",
+      "migrate:simplification": "node src/scripts/migrateSimplification.js",
+      "cleanup:transport": "node src/scripts/cleanupTransportation.js",
+      "migrate:practical-transport": "node src/scripts/migratePracticalTransport.js",
+      "migrate:route-finder": "node src/scripts/migrateRouteFinder.js"
+    },
+    "client": {
+      "dev": "vite",
+      "build": "vite build",
+      "preview": "vite preview",
+      "lint": "node scripts/lint.mjs",
+      "test": "node --test tests/frontend.test.mjs",
+      "test:unit": "node --test tests/frontend.test.mjs",
+      "verify:build": "npm run lint && npm run test:unit && vite build"
+    }
+  }
+}

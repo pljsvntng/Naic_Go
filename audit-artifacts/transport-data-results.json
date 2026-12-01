@@ -1,0 +1,636 @@
+{
+  "checks": [
+    {
+      "id": "ROUTE-19",
+      "module": "routing",
+      "name": "Saved route 19 searchable by endpoint IDs",
+      "status": "PASSED",
+      "evidence": {
+        "direct": [
+          19,
+          15
+        ],
+        "connections": []
+      }
+    },
+    {
+      "id": "REVERSE-19",
+      "module": "routing",
+      "name": "Reverse respects bidirectional flag for route 19",
+      "status": "PASSED",
+      "evidence": {
+        "bidirectional": true,
+        "reverseFound": true
+      }
+    },
+    {
+      "id": "ROUTE-11",
+      "module": "routing",
+      "name": "Saved route 11 searchable by endpoint IDs",
+      "status": "PASSED",
+      "evidence": {
+        "direct": [
+          11
+        ],
+        "connections": []
+      }
+    },
+    {
+      "id": "REVERSE-11",
+      "module": "routing",
+      "name": "Reverse respects bidirectional flag for route 11",
+      "status": "PASSED",
+      "evidence": {
+        "bidirectional": false,
+        "reverseFound": false
+      }
+    },
+    {
+      "id": "ROUTE-14",
+      "module": "routing",
+      "name": "Saved route 14 searchable by endpoint IDs",
+      "status": "PASSED",
+      "evidence": {
+        "direct": [
+          14
+        ],
+        "connections": [
+          [
+            19,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "id": "REVERSE-14",
+      "module": "routing",
+      "name": "Reverse respects bidirectional flag for route 14",
+      "status": "PASSED",
+      "evidence": {
+        "bidirectional": false,
+        "reverseFound": false
+      }
+    },
+    {
+      "id": "ROUTE-13",
+      "module": "routing",
+      "name": "Saved route 13 searchable by endpoint IDs",
+      "status": "PASSED",
+      "evidence": {
+        "direct": [
+          13
+        ],
+        "connections": []
+      }
+    },
+    {
+      "id": "REVERSE-13",
+      "module": "routing",
+      "name": "Reverse respects bidirectional flag for route 13",
+      "status": "PASSED",
+      "evidence": {
+        "bidirectional": false,
+        "reverseFound": false
+      }
+    },
+    {
+      "id": "ROUTE-12",
+      "module": "routing",
+      "name": "Saved route 12 searchable by endpoint IDs",
+      "status": "PASSED",
+      "evidence": {
+        "direct": [
+          12
+        ],
+        "connections": []
+      }
+    },
+    {
+      "id": "REVERSE-12",
+      "module": "routing",
+      "name": "Reverse respects bidirectional flag for route 12",
+      "status": "PASSED",
+      "evidence": {
+        "bidirectional": false,
+        "reverseFound": false
+      }
+    },
+    {
+      "id": "ROUTE-16",
+      "module": "routing",
+      "name": "Saved route 16 searchable by endpoint IDs",
+      "status": "PASSED",
+      "evidence": {
+        "direct": [
+          16
+        ],
+        "connections": []
+      }
+    },
+    {
+      "id": "REVERSE-16",
+      "module": "routing",
+      "name": "Reverse respects bidirectional flag for route 16",
+      "status": "PASSED",
+      "evidence": {
+        "bidirectional": false,
+        "reverseFound": false
+      }
+    },
+    {
+      "id": "ROUTE-15",
+      "module": "routing",
+      "name": "Saved route 15 searchable by endpoint IDs",
+      "status": "PASSED",
+      "evidence": {
+        "direct": [
+          15,
+          19
+        ],
+        "connections": []
+      }
+    },
+    {
+      "id": "REVERSE-15",
+      "module": "routing",
+      "name": "Reverse respects bidirectional flag for route 15",
+      "status": "PASSED",
+      "evidence": {
+        "bidirectional": false,
+        "reverseFound": false
+      }
+    },
+    {
+      "id": "ROUTE-18",
+      "module": "routing",
+      "name": "Saved route 18 searchable by endpoint IDs",
+      "status": "PASSED",
+      "evidence": {
+        "direct": [
+          18,
+          18
+        ],
+        "connections": [
+          [
+            19,
+            15
+          ]
+        ]
+      }
+    },
+    {
+      "id": "REVERSE-18",
+      "module": "routing",
+      "name": "Reverse respects bidirectional flag for route 18",
+      "status": "PASSED",
+      "evidence": {
+        "bidirectional": true,
+        "reverseFound": true
+      }
+    },
+    {
+      "id": "ROUTE-17",
+      "module": "routing",
+      "name": "Saved route 17 searchable by endpoint IDs",
+      "status": "PASSED",
+      "evidence": {
+        "direct": [
+          17
+        ],
+        "connections": []
+      }
+    },
+    {
+      "id": "REVERSE-17",
+      "module": "routing",
+      "name": "Reverse respects bidirectional flag for route 17",
+      "status": "PASSED",
+      "evidence": {
+        "bidirectional": true,
+        "reverseFound": true
+      }
+    }
+  ],
+  "paths": [
+    {
+      "id": 19,
+      "code": "BUS-88F630AA-BADA-4D59",
+      "name": "Hillsview – Naic Town Plaza",
+      "origin": "Hillsview",
+      "destination": "Naic Grand Central Terminal",
+      "vertices": 106,
+      "saved_km": 3.501,
+      "trace_km": 3.5064166578345235,
+      "chord_km": 3.3112782859165844,
+      "max_hop_km": 0.14007894058931403,
+      "providers": [
+        "osrm"
+      ],
+      "start_gap_km": 0.00902465357937268,
+      "end_gap_km": 0.0005610665050106997,
+      "first_terminal_gap_km": 0,
+      "reviewed": true,
+      "bidirectional": true
+    },
+    {
+      "id": 11,
+      "code": "BUS-NAIC-PITX-001",
+      "name": "Saulog Transit — Naic Terminal → PITX, Parañaque",
+      "origin": "Saulog Transit — Naic Terminal",
+      "destination": "PITX, Parañaque",
+      "vertices": 918,
+      "saved_km": 34.51,
+      "trace_km": 34.50455122223811,
+      "chord_km": 31.671514369785758,
+      "max_hop_km": 0.42595437800853364,
+      "providers": [
+        null
+      ],
+      "start_gap_km": 0.017992900410888277,
+      "end_gap_km": 0,
+      "first_terminal_gap_km": 0,
+      "reviewed": true,
+      "bidirectional": false
+    },
+    {
+      "id": 14,
+      "code": "BUS-NAIC-TANZA-001",
+      "name": "Naic Baby Bus Terminal → Tanza, Cavite",
+      "origin": "Naic Baby Bus Terminal",
+      "destination": "Tanza, Cavite",
+      "vertices": 320,
+      "saved_km": 11.9,
+      "trace_km": 11.90059371926155,
+      "chord_km": 11.596137884818951,
+      "max_hop_km": 0.42588774951656144,
+      "providers": [
+        "osrm"
+      ],
+      "start_gap_km": 0.0010655696716208338,
+      "end_gap_km": 0.0014203893111425826,
+      "first_terminal_gap_km": 0,
+      "reviewed": true,
+      "bidirectional": false
+    },
+    {
+      "id": 13,
+      "code": "JEEP-NAIC-INDANG-001",
+      "name": "Naic–Indang Jeepney Terminal → Indang",
+      "origin": "Naic–Indang Jeepney Terminal",
+      "destination": "Indang",
+      "vertices": 390,
+      "saved_km": 19.91,
+      "trace_km": 19.91194896291428,
+      "chord_km": 18.195055520331884,
+      "max_hop_km": 0.38646665272774555,
+      "providers": [
+        "osrm"
+      ],
+      "start_gap_km": 0.0025650923280874757,
+      "end_gap_km": 0.0007872471837462503,
+      "first_terminal_gap_km": 0,
+      "reviewed": true,
+      "bidirectional": false
+    },
+    {
+      "id": 12,
+      "code": "JEEP-NAIC-TRECE-001",
+      "name": "Naic–Trece Jeepney Terminal → Trece Martires",
+      "origin": "Naic–Trece Jeepney Terminal",
+      "destination": "Trece Martires",
+      "vertices": 358,
+      "saved_km": 12.59,
+      "trace_km": 12.587559657517076,
+      "chord_km": 11.318025262157208,
+      "max_hop_km": 0.41545245545995707,
+      "providers": [
+        "osrm"
+      ],
+      "start_gap_km": 0.007074409368507549,
+      "end_gap_km": 0.009353939607290728,
+      "first_terminal_gap_km": 0,
+      "reviewed": true,
+      "bidirectional": false
+    },
+    {
+      "id": 16,
+      "code": "NG-OSM-17649802",
+      "name": "Hillsview → Zapote Terminal",
+      "origin": "Hillsview",
+      "destination": "Zapote Terminal",
+      "vertices": 842,
+      "saved_km": 25.4,
+      "trace_km": 25.401649436343025,
+      "chord_km": 23.444383251754868,
+      "max_hop_km": 0.42588774951656144,
+      "providers": [
+        "osrm"
+      ],
+      "start_gap_km": 0.00902465357937268,
+      "end_gap_km": 0.010066113572083537,
+      "first_terminal_gap_km": 0,
+      "reviewed": true,
+      "bidirectional": false
+    },
+    {
+      "id": 15,
+      "code": "NG-OSM-9203459",
+      "name": "Hillsview → Naic Junction",
+      "origin": "Hillsview",
+      "destination": "Naic Junction",
+      "vertices": 86,
+      "saved_km": 2.94,
+      "trace_km": 2.9352592201079966,
+      "chord_km": 2.883091311552477,
+      "max_hop_km": 0.14006474823244575,
+      "providers": [
+        "openstreetmap"
+      ],
+      "start_gap_km": 0.018522797247380606,
+      "end_gap_km": 0.020344905614305665,
+      "first_terminal_gap_km": 0.0718132026525463,
+      "reviewed": true,
+      "bidirectional": false
+    },
+    {
+      "id": 18,
+      "code": "TRICYCLE-0AB24D31-BD99-4996",
+      "name": "Naic Town Plaza – NC TODA — BDO Naic",
+      "origin": "Naic Town Plaza",
+      "destination": "NC TODA — BDO Naic",
+      "vertices": 25,
+      "saved_km": 0.974,
+      "trace_km": 0.9744791259035649,
+      "chord_km": 0.8573463736742795,
+      "max_hop_km": 0.1256471142634328,
+      "providers": [
+        "valhalla"
+      ],
+      "start_gap_km": 0.003386983768550029,
+      "end_gap_km": 0.006300264315064703,
+      "first_terminal_gap_km": 0,
+      "reviewed": true,
+      "bidirectional": true
+    },
+    {
+      "id": 17,
+      "code": "TRICYCLE-A17A5030-2EBF-4DF6",
+      "name": "Naic to Maragondon",
+      "origin": "NC TODA — BDO Naic",
+      "destination": "Maragondon, Cavite, Calabarzon, 4112, Philippines",
+      "vertices": 186,
+      "saved_km": 7.02,
+      "trace_km": 7.013694254827099,
+      "chord_km": 6.603592037289347,
+      "max_hop_km": 0.20220100853846024,
+      "providers": [
+        "valhalla"
+      ],
+      "start_gap_km": 0.006300264315064703,
+      "end_gap_km": 0.026133849531402104,
+      "first_terminal_gap_km": 0,
+      "reviewed": true,
+      "bidirectional": true
+    }
+  ],
+  "searches": [
+    {
+      "route": 19,
+      "found": true,
+      "from": "Hillsview",
+      "to": "Naic Grand Central Terminal"
+    },
+    {
+      "route": 11,
+      "found": true,
+      "from": "Saulog Transit — Naic Terminal",
+      "to": "PITX, Parañaque"
+    },
+    {
+      "route": 14,
+      "found": true,
+      "from": "Naic Baby Bus Terminal",
+      "to": "Tanza, Cavite"
+    },
+    {
+      "route": 13,
+      "found": true,
+      "from": "Naic–Indang Jeepney Terminal",
+      "to": "Indang"
+    },
+    {
+      "route": 12,
+      "found": true,
+      "from": "Naic–Trece Jeepney Terminal",
+      "to": "Trece Martires"
+    },
+    {
+      "route": 16,
+      "found": true,
+      "from": "Hillsview",
+      "to": "Zapote Terminal"
+    },
+    {
+      "route": 15,
+      "found": true,
+      "from": "Hillsview",
+      "to": "Naic Junction"
+    },
+    {
+      "route": 18,
+      "found": true,
+      "from": "Naic Town Plaza",
+      "to": "NC TODA — BDO Naic"
+    },
+    {
+      "route": 17,
+      "found": true,
+      "from": "NC TODA — BDO Naic",
+      "to": "Maragondon, Cavite, Calabarzon, 4112, Philippines"
+    },
+    {
+      "name": "terminal21-to-PITX",
+      "results": [
+        11
+      ],
+      "connections": [],
+      "suggestions": []
+    },
+    {
+      "name": "Saulog-to-PITX",
+      "results": [
+        11
+      ],
+      "connections": [],
+      "suggestions": []
+    },
+    {
+      "name": "Hillsview-to-Indang",
+      "results": [],
+      "connections": [
+        [
+          19,
+          13
+        ],
+        [
+          15,
+          13
+        ]
+      ],
+      "suggestions": []
+    },
+    {
+      "name": "draft-terminal-Timalan",
+      "error": "This terminal is unavailable. Select an active public terminal.",
+      "status": 400
+    }
+  ],
+  "terminalPairs": [
+    {
+      "id": 1,
+      "name": "Naic Grand Central Terminal",
+      "linked_public_routes": [
+        19
+      ],
+      "services": [
+        "Naic Grand Central Terminal"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Naic Town Plaza",
+      "linked_public_routes": [
+        18
+      ],
+      "services": [
+        "NC TODA — BDO Naic"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Saulog Transit — Naic Terminal",
+      "linked_public_routes": [
+        11
+      ],
+      "services": [
+        "PITX, Parañaque"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Naic Baby Bus Terminal",
+      "linked_public_routes": [
+        14
+      ],
+      "services": [
+        "Tanza, Cavite"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Naic Jeepney Terminal",
+      "linked_public_routes": [],
+      "services": []
+    },
+    {
+      "id": 22,
+      "name": "Naic–Trece Jeepney Terminal",
+      "linked_public_routes": [
+        12
+      ],
+      "services": [
+        "Trece Martires"
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Naic–Indang Jeepney Terminal",
+      "linked_public_routes": [
+        13
+      ],
+      "services": [
+        "Indang"
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Naic Grand Central Terminal Extension — Tricycle Terminal",
+      "linked_public_routes": [],
+      "services": []
+    },
+    {
+      "id": 25,
+      "name": "Ciudad Tricycle Terminal (GASEBO)",
+      "linked_public_routes": [],
+      "services": []
+    },
+    {
+      "id": 26,
+      "name": "CN TODA Terminal",
+      "linked_public_routes": [],
+      "services": []
+    },
+    {
+      "id": 27,
+      "name": "NC TODA — BDO Naic",
+      "linked_public_routes": [
+        18,
+        17
+      ],
+      "services": [
+        "NC TODA — BDO Naic",
+        "Maragondon, Cavite, Calabarzon, 4112, Philippines"
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Pasinaya Homes North Tricycle Terminal",
+      "linked_public_routes": [],
+      "services": []
+    },
+    {
+      "id": 30,
+      "name": "HVR Tricycle Terminal",
+      "linked_public_routes": [],
+      "services": []
+    },
+    {
+      "id": 32,
+      "name": "Hillsview",
+      "linked_public_routes": [
+        19,
+        16,
+        15
+      ],
+      "services": [
+        "Naic Grand Central Terminal",
+        "Zapote Terminal",
+        "Naic Junction"
+      ]
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "loadRoutes",
+      "n": 15,
+      "min_ms": 68.94119999999748,
+      "median_ms": 131.06720000000132,
+      "p95_ms": 273.0779000000002
+    },
+    {
+      "name": "search-full",
+      "n": 15,
+      "min_ms": 350.1761000000006,
+      "median_ms": 521.6707000000024,
+      "p95_ms": 1049.9071999999978
+    },
+    {
+      "name": "places",
+      "n": 15,
+      "min_ms": 95.03850000000239,
+      "median_ms": 200.9382000000005,
+      "p95_ms": 654.9989999999998
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 const { body, VEHICLE_TYPES, optText, passwordConfirm, baseRegistration, phone } = require('../../shared/validation/rules');
+const { validPasswordInput, PASSWORD_MESSAGE } = require('../../shared/validation/password');
 
 module.exports = {
     registerCommuter: [...baseRegistration, phone('contact_number')],
@@ -12,13 +13,13 @@ module.exports = {
     ],
     login: [
       body('identifier').isString().trim().notEmpty().withMessage('Enter your username or email.').isLength({ max: 190 }),
-      body('password').isString().notEmpty().withMessage('Enter your password.').isLength({ max: 200 }),
+      body('password').custom(validPasswordInput).withMessage(PASSWORD_MESSAGE + ' If your legacy password is longer, use password recovery.'),
     ],
     forgot: [body('email').isString().trim().isEmail().withMessage('Enter a valid email address.').normalizeEmail({ gmail_remove_dots: false })],
     reset: [body('token').isString().isLength({ min: 64, max: 64 }).withMessage('Invalid or expired reset link.'), ...passwordConfirm('password', 'confirm_password')],
     verify: [body('token').isString().isLength({ min: 64, max: 64 }).withMessage('Invalid or expired verification link.')],
     changePassword: [
-      body('current_password').isString().notEmpty().withMessage('Enter your current password.'),
+      body('current_password').custom(validPasswordInput).withMessage(PASSWORD_MESSAGE),
       ...passwordConfirm('new_password', 'confirm_password'),
     ],
   };

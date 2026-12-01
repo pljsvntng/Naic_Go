@@ -3,6 +3,7 @@ const { ApiError, asyncHandler, ok, created, paginate, pageMeta } = require('../
 const { audit } = require('../../shared/utils/audit');
 
 const { assignedVehicleIds, assertAssigned, ASSIGNMENT_SQL } = require('../assignments/assignment-access');
+const { effectiveAssignmentSql, eligibleDriverSql } = require('../assignments/assignment-policy');
 
 exports.vehicles = asyncHandler(async (req, res) => {
   const ids = await assignedVehicleIds(req.user.id);
@@ -14,7 +15,7 @@ exports.vehicles = asyncHandler(async (req, res) => {
             (SELECT var.reported_at FROM vehicle_availability_reports var WHERE var.vehicle_id = v.id ORDER BY var.id DESC LIMIT 1) AS latest_reported_at
        FROM vehicles v JOIN vehicle_types vt ON vt.id = v.vehicle_type_id
       WHERE v.id IN (?) ORDER BY v.identifier`, [ids]);
-  const assignments = await query(`${ASSIGNMENT_SQL} AND va.is_active = 1`, [req.user.id]);
+  const assignments = await query(`${ASSIGNMENT_SQL} AND ${effectiveAssignmentSql()}`, [req.user.id]);
   ok(res, rows.map((v) => ({ ...v, is_demo: Boolean(v.is_demo), assignments: assignments.filter((a) => a.vehicle_id === v.id) })));
 });
 
@@ -28,7 +29,10 @@ exports.updateVehicle = asyncHandler(async (req, res) => {
     if (req.body[key] !== undefined) { fields.push(`${key} = ?`); params.push(req.body[key] === '' ? null : req.body[key]); }
   }
   if (!fields.length) throw ApiError.badRequest('Nothing to update.');
-  await query(`UPDATE vehicles SET ${fields.join(', ')} WHERE id = ?`, [...params, req.params.id]);
+  const updated = await query(`UPDATE vehicles v SET ${fields.join(', ')} WHERE v.id = ? AND v.status='active'
+    AND EXISTS (SELECT 1 FROM vehicle_assignments va JOIN vehicle_types vt ON vt.id=v.vehicle_type_id AND vt.is_active=1
+      WHERE va.vehicle_id=v.id AND va.driver_id=? AND ${effectiveAssignmentSql()} AND ${eligibleDriverSql()})`, [...params, req.params.id, req.user.id]);
+  if (!updated.affectedRows) throw ApiError.forbidden('This vehicle is not currently assigned to you.');
   await audit(req, 'driver.vehicle_updated', 'vehicle', req.params.id, req.body);
   ok(res, { message: 'Vehicle information updated.' });
 });
@@ -45,7 +49,7 @@ exports.reportAvailability = asyncHandler(async (req, res) => {
     }
   }
   if (terminal_id === undefined) {
-    const [assignment] = await query('SELECT terminal_id FROM vehicle_assignments WHERE driver_id=? AND vehicle_id=? AND is_active=1 ORDER BY id DESC LIMIT 1',[req.user.id,vehicle_id]);
+    const [assignment] = await query(`SELECT va.terminal_id FROM vehicle_assignments va WHERE va.driver_id=? AND va.vehicle_id=? AND ${effectiveAssignmentSql()} ORDER BY va.id DESC LIMIT 1`,[req.user.id,vehicle_id]);
     terminal_id = assignment?.terminal_id || null;
   }
   const [v] = await query('SELECT status FROM vehicles WHERE id = ?', [vehicle_id]);
@@ -54,8 +58,12 @@ exports.reportAvailability = asyncHandler(async (req, res) => {
     throw ApiError.badRequest('Selected terminal does not exist.');
   }
   const r = await query(
-    'INSERT INTO vehicle_availability_reports (vehicle_id, driver_id, terminal_id, status, note) VALUES (?, ?, ?, ?, ?)',
-    [vehicle_id, req.user.id, terminal_id || null, status, note || null]);
+    `INSERT INTO vehicle_availability_reports (vehicle_id, driver_id, terminal_id, status, note)
+     SELECT v.id, ?, ?, ?, ? FROM vehicles v JOIN vehicle_types vt ON vt.id=v.vehicle_type_id AND vt.is_active=1
+     WHERE v.id=? AND v.status='active' AND EXISTS (SELECT 1 FROM vehicle_assignments va
+       WHERE va.vehicle_id=v.id AND va.driver_id=? AND ${effectiveAssignmentSql()} AND ${eligibleDriverSql()})`,
+    [req.user.id, terminal_id || null, status, note || null, vehicle_id, req.user.id]);
+  if (!r.affectedRows) throw ApiError.forbidden('This vehicle is not currently assigned to you.');
   await audit(req, 'driver.availability_reported', 'vehicle', vehicle_id, { status, terminal_id: terminal_id || null });
   created(res, { id: r.insertId, message: 'Availability report saved. Commuters will see it as driver-reported information.' });
 });

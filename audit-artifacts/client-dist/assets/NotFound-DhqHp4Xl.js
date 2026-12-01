@@ -1,0 +1,6 @@
+import{c as t,j as e,a}from"./index-BQH4qCux.js";/**
+ * @license lucide-react v0.468.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const s=t("MapPinOff",[["path",{d:"M12.75 7.09a3 3 0 0 1 2.16 2.16",key:"1d4wjd"}],["path",{d:"M17.072 17.072c-1.634 2.17-3.527 3.912-4.471 4.727a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 1.432-4.568",key:"12yil7"}],["path",{d:"m2 2 20 20",key:"1ooewy"}],["path",{d:"M8.475 2.818A8 8 0 0 1 20 10c0 1.183-.31 2.377-.81 3.533",key:"lhrkcz"}],["path",{d:"M9.13 9.13a3 3 0 0 0 3.74 3.74",key:"13wojd"}]]);function n(){return e.jsx("div",{className:"container-page grid min-h-[60vh] place-items-center py-16 text-center",children:e.jsxs("div",{children:[e.jsx("div",{className:"mx-auto w-fit rounded-2xl bg-maroon-50 p-4 text-maroon",children:e.jsx(s,{className:"h-10 w-10"})}),e.jsx("h1",{className:"mt-5 text-3xl",children:"This stop isn't on our map"}),e.jsx("p",{className:"mt-2 text-muted",children:"The page you are looking for doesn't exist or has moved."}),e.jsxs("div",{className:"mt-6 flex justify-center gap-3",children:[e.jsx(a,{to:"/",className:"btn-primary",children:"Go home"}),e.jsx(a,{to:"/routes",className:"btn-secondary",children:"Find a route"})]})]})})}export{n as default};

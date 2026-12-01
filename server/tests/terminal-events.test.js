@@ -28,3 +28,8 @@ test('read-only methods never broadcast record mutations',()=>observe(messages=>
   for(const method of ['GET','HEAD','OPTIONS'])finish(method,'/api/admin/routes/1');
   assert.equal(messages.filter(m=>m.startsWith('event: terminals')).length,0);
 }));
+
+test('NG-007 account suspension and driver eligibility changes refresh public availability',()=>observe(messages=>{
+  for(const path of ['/api/admin/users/2/status','/api/admin/drivers/2/reject','/api/admin/drivers/2/approve'])finish('PATCH',path);
+  assert.equal(messages.filter(m=>m.startsWith('event: terminals')).length,3);
+}));

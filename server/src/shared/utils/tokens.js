@@ -3,12 +3,17 @@ const jwt = require('jsonwebtoken');
 const env = require('../../config/env');
 
 const signSession = (user) =>
-  jwt.sign({ sub: String(user.id), role: user.role }, env.jwt.secret, {
+  jwt.sign({ sub: String(user.id), role: user.role, sv: user.session_version ?? 0 }, env.jwt.secret, {
+    jwtid: crypto.randomBytes(32).toString('hex'),
     expiresIn: env.jwt.expiresIn,
     issuer: 'naicgo',
   });
 
-const verifySession = (token) => jwt.verify(token, env.jwt.secret, { issuer: 'naicgo' });
+const verifySession = (token) => {
+  const payload = jwt.verify(token, env.jwt.secret, { issuer: 'naicgo', algorithms: ['HS256'] });
+  if (!/^\d+$/.test(payload.sub) || !/^[a-f0-9]{64}$/.test(payload.jti) || !Number.isSafeInteger(payload.sv) || payload.sv < 0 || !Number.isSafeInteger(payload.exp)) throw Error('Invalid session');
+  return payload;
+};
 
 /** Random single-use token; only its SHA-256 hash is stored in the database. */
 function makeOneTimeToken() {

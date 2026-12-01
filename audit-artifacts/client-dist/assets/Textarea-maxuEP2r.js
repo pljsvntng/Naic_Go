@@ -1,0 +1,1 @@
+import{j as t}from"./index-BQH4qCux.js";import{F as m}from"./Field-T5Hxhbcn.js";function c({label:e,error:a,hint:n,required:i,className:s,...r}){return t.jsx(m,{label:e,error:a,hint:n,required:i,className:s,children:(o,x)=>t.jsx("textarea",{id:o,className:`input min-h-[110px] ${a?"input-error":""}`,"aria-describedby":x,"aria-invalid":!!a,required:i,...r})})}export{c as T};

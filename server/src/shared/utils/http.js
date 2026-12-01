@@ -25,9 +25,19 @@ const created = (res, data) => ok(res, data, undefined, 201);
 
 /** Parse page / pageSize query params with sane bounds. */
 function paginate(req, defaultSize = 20, maxSize = 100) {
-  const page = Math.max(1, parseInt(req.query.page, 10) || 1);
-  const pageSize = Math.min(maxSize, Math.max(1, parseInt(req.query.pageSize, 10) || defaultSize));
-  return { page, pageSize, offset: (page - 1) * pageSize };
+  const integer = (key, fallback, max) => {
+    const value = req.query[key];
+    if (value === undefined) return fallback;
+    if (typeof value !== 'string' || !/^[1-9]\d*$/.test(value) || !Number.isSafeInteger(Number(value)) || Number(value) > max) {
+      throw ApiError.badRequest(`Invalid ${key}. Use an integer from 1 to ${max}.`, [{ field:key, message:`Use an integer from 1 to ${max}.` }]);
+    }
+    return Number(value);
+  };
+  const page = integer('page', 1, 100000);
+  const pageSize = integer('pageSize', defaultSize, maxSize);
+  const offset = (page - 1) * pageSize;
+  if (!Number.isSafeInteger(offset) || offset > 10000000) throw ApiError.badRequest('Requested page is too large.');
+  return { page, pageSize, offset };
 }
 function pageMeta(page, pageSize, total) {
   return { page, pageSize, total, totalPages: Math.max(1, Math.ceil(total / pageSize)) };

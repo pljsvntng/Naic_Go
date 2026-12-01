@@ -5,6 +5,7 @@ const { notifyUser } = require('../../shared/utils/notify');
 const { assignDriver } = require('../assignments/assignment.service');
 const bcrypt = require('bcrypt');
 const { created } = require('../../shared/utils/http');
+const { effectiveAssignmentSql } = require('../assignments/assignment-policy');
 
 exports.createDriver = asyncHandler(async (req,res) => {
   const b = req.body;
@@ -25,10 +26,13 @@ exports.createDriver = asyncHandler(async (req,res) => {
 exports.updateDriver = asyncHandler(async (req,res) => {
   const b = req.body;
   await transaction(async conn => {
-    const [driver] = await query("SELECT u.id,dp.vehicle_type_id FROM users u JOIN driver_profiles dp ON dp.user_id=u.id WHERE u.id=? AND u.role='driver' FOR UPDATE",[req.params.id],conn);
+    const [driver] = await query("SELECT u.id,u.email,dp.vehicle_type_id FROM users u JOIN driver_profiles dp ON dp.user_id=u.id WHERE u.id=? AND u.role='driver' FOR UPDATE",[req.params.id],conn);
     if (!driver) throw ApiError.notFound('Driver not found.');
     if (!(await query('SELECT id FROM vehicle_types WHERE id=? AND is_active=1',[b.vehicle_type_id],conn)).length) throw ApiError.badRequest('Select an active transportation type.');
     if (driver.vehicle_type_id !== b.vehicle_type_id && (await query('SELECT id FROM vehicle_assignments WHERE driver_id=? AND is_active=1',[driver.id],conn)).length) throw ApiError.badRequest('End current vehicle assignments before changing transportation type.');
+    if ((driver.email || null) !== (b.email || null)) {
+      for (const table of ['email_verification_tokens','password_reset_tokens']) await query(`UPDATE ${table} SET used_at=NOW() WHERE user_id=? AND used_at IS NULL`, [driver.id], conn);
+    }
     await query('UPDATE users SET full_name=?,email_verified_at=CASE WHEN email <=> ? THEN email_verified_at ELSE NULL END,email=? WHERE id=?',[b.full_name,b.email || null,b.email || null,driver.id],conn);
     await query('UPDATE driver_profiles SET vehicle_type_id=?,contact_number=? WHERE user_id=?',[b.vehicle_type_id,b.contact_number || null,driver.id],conn);
     await audit(req,'driver.updated','user',driver.id,{ full_name:b.full_name,vehicle_type_id:b.vehicle_type_id },conn);
@@ -52,7 +56,7 @@ exports.listDrivers = asyncHandler(async (req, res) => {
     `SELECT u.id, u.username, u.email, u.full_name, u.status, u.created_at, u.last_login_at,
             dp.contact_number, dp.vehicle_type_id, dp.operator_name, dp.association_name, dp.vehicle_details, dp.approval_status,
             dp.approval_reason, dp.reviewed_at, vt.code AS vehicle_type,
-            (SELECT COUNT(*) FROM vehicle_assignments va WHERE va.driver_id = u.id AND va.is_active = 1) AS active_assignments
+            (SELECT COUNT(*) FROM vehicle_assignments va WHERE va.driver_id = u.id AND ${effectiveAssignmentSql()}) AS active_assignments
        ${base} ORDER BY FIELD(dp.approval_status,'pending','approved','rejected'), u.created_at DESC LIMIT ? OFFSET ?`,
     [...params, pageSize, offset]);
   ok(res, rows, pageMeta(page, pageSize, total));
@@ -86,7 +90,7 @@ exports.rejectDriver = asyncHandler(async (req, res) => {
   const reason = (req.body.reason || '').trim();
   if (!reason) throw new ApiError(422, 'A reason is required when rejecting an application.', [{ field: 'reason', message: 'Enter a reason.' }]);
   await transaction(async (conn) => {
-    await query("UPDATE users SET status = 'rejected' WHERE id = ?", [d.id], conn);
+    await query("UPDATE users SET status = 'rejected', session_version = session_version + 1 WHERE id = ?", [d.id], conn);
     await query(
       "UPDATE driver_profiles SET approval_status = 'rejected', approval_reason = ?, reviewed_by = ?, reviewed_at = NOW() WHERE user_id = ?",
       [reason, req.user.id, d.id], conn);

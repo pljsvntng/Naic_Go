@@ -1,0 +1,20 @@
+{
+  "installedTables": 38,
+  "sessionTimezone": "+08:00",
+  "temporarySchemasRemaining": [],
+  "authVersionColumns": true,
+  "checkedSecurityColumns": [
+    {
+      "TABLE_NAME": "email_verification_tokens",
+      "COLUMN_NAME": "target_email"
+    },
+    {
+      "TABLE_NAME": "password_reset_tokens",
+      "COLUMN_NAME": "target_email"
+    },
+    {
+      "TABLE_NAME": "users",
+      "COLUMN_NAME": "session_version"
+    }
+  ]
+}

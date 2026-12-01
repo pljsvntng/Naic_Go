@@ -1,0 +1,26 @@
+[
+  {
+    "provider": "OSRM",
+    "status": "PASSED",
+    "milliseconds": 1491.3612,
+    "vertices": 94,
+    "distanceKm": 3.0482,
+    "durationSeconds": 175.1
+  },
+  {
+    "provider": "Valhalla tricycle",
+    "status": "PASSED",
+    "milliseconds": 1068.0659999999998,
+    "vertices": 95,
+    "distanceKm": 3.058,
+    "durationSeconds": 468.65
+  },
+  {
+    "provider": "Valhalla walking",
+    "status": "PASSED",
+    "milliseconds": 335.2309,
+    "vertices": 95,
+    "distanceKm": 3.058,
+    "durationSeconds": 2190.029
+  }
+]

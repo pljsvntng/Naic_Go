@@ -2,7 +2,7 @@ const bcrypt = require('bcrypt');
 const env = require('../../config/env');
 const { query, transaction } = require('../../config/db');
 const { ApiError, asyncHandler, ok, created } = require('../../shared/utils/http');
-const { signSession, makeOneTimeToken, sha256, cookieOptions } = require('../../shared/utils/tokens');
+const { signSession, verifySession, makeOneTimeToken, sha256, cookieOptions } = require('../../shared/utils/tokens');
 const { audit } = require('../../shared/utils/audit');
 const { notifyAdmins } = require('../../shared/utils/notify');
 const { sendMail } = require('../../shared/utils/mailer');
@@ -42,17 +42,19 @@ async function ensureUnique(username, email) {
 
 async function sendVerificationEmail(userId, email, conn) {
   const { token, hash } = makeOneTimeToken();
+  const [current] = await query('SELECT email FROM users WHERE id = ? FOR UPDATE', [userId], conn);
+  if (!current || current.email !== email) throw ApiError.badRequest('Your email changed. Please request a new verification link.');
   await query('UPDATE email_verification_tokens SET used_at = NOW() WHERE user_id = ? AND used_at IS NULL', [userId], conn);
   await query(
-    'INSERT INTO email_verification_tokens (user_id, token_hash, expires_at) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 24 HOUR))',
-    [userId, hash], conn
+    'INSERT INTO email_verification_tokens (user_id, token_hash, target_email, expires_at) VALUES (?, ?, ?, DATE_ADD(NOW(), INTERVAL 24 HOUR))',
+    [userId, hash, email], conn
   );
   // Sent after commit by caller (non-blocking).
   return () => sendMail({
     to: email,
     subject: 'Verify your NaicGo email address',
     text: `Welcome to NaicGo!\n\nVerify your email address within 24 hours:\n${appUrl(`/verify-email?token=${token}`)}\n\nIf you did not create this account, ignore this email.`,
-  }).catch((e) => console.error('[mail]', e.message));
+  }).catch(() => {}); // Mailer records a sanitized operational failure.
 }
 
 exports.registerCommuter = asyncHandler(async (req, res) => {
@@ -133,11 +135,20 @@ exports.login = asyncHandler(async (req, res) => {
   await query('UPDATE users SET last_login_at = NOW() WHERE id = ?', [user.id]);
   req.user = user;
   await audit(req, 'auth.login', 'user', user.id);
-  setSessionCookie(res, user);
+  // Serialize issuance with credential changes; a login using an old hash may
+  // never obtain a session carrying the replacement credential version.
+  await transaction(async conn => {
+    const [current] = await query('SELECT password_hash, session_version, status FROM users WHERE id = ? FOR UPDATE', [user.id], conn);
+    if (!current || current.password_hash !== user.password_hash || !['active','pending'].includes(current.status)) throw ApiError.unauthorized('Please log in again.');
+    setSessionCookie(res, { ...user, session_version: current.session_version });
+  });
   ok(res, { user: publicUser(user) });
 });
 
 exports.logout = asyncHandler(async (req, res) => {
+  let session;
+  try { session = verifySession(req.cookies?.[env.cookieName]); } catch { /* Idempotent logout. */ }
+  if (session) await query('INSERT IGNORE INTO revoked_sessions (session_id, expires_at) VALUES (?, FROM_UNIXTIME(?))', [session.jti, session.exp]);
   res.set('Cache-Control', 'no-store');
   res.clearCookie(env.cookieName, { ...cookieOptions() });
   ok(res, { loggedOut: true });
@@ -153,46 +164,54 @@ exports.forgotPassword = asyncHandler(async (req, res) => {
   const [user] = await query("SELECT id, email, full_name FROM users WHERE email = ? AND status IN ('active','pending')", [email]);
   if (user) {
     const { token, hash } = makeOneTimeToken();
-    await query('UPDATE password_reset_tokens SET used_at = NOW() WHERE user_id = ? AND used_at IS NULL', [user.id]);
-    await query('INSERT INTO password_reset_tokens (user_id, token_hash, expires_at) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 30 MINUTE))', [user.id, hash]);
+    await transaction(async conn => {
+      const [current] = await query('SELECT email FROM users WHERE id = ? FOR UPDATE', [user.id], conn);
+      if (current.email !== user.email) return;
+      await query('UPDATE password_reset_tokens SET used_at = NOW() WHERE user_id = ? AND used_at IS NULL', [user.id], conn);
+      await query('INSERT INTO password_reset_tokens (user_id, token_hash, target_email, expires_at) VALUES (?, ?, ?, DATE_ADD(NOW(), INTERVAL 30 MINUTE))', [user.id, hash, user.email], conn);
+    });
     req.user = user;
   await audit(req, 'auth.password_reset_requested', 'user', user.id);
     sendMail({
       to: user.email,
       subject: 'Reset your NaicGo password',
       text: `Hello ${user.full_name},\n\nUse this link within 30 minutes to reset your password:\n${appUrl(`/reset-password?token=${token}`)}\n\nIf you did not request this, you can ignore this email.`,
-    }).catch((e) => console.error('[mail]', e.message));
+    }).catch(() => {});
   }
   // Same response either way to avoid revealing which emails are registered.
-  ok(res, { message: 'If an account exists for that email, a password reset link has been sent.' });
+  ok(res, { message: 'If an account exists for that email, check its inbox for password recovery instructions. Delivery may be delayed.' });
 });
 
 exports.resetPassword = asyncHandler(async (req, res) => {
   const { token, password } = req.body;
-  const [row] = await query(
-    'SELECT id, user_id FROM password_reset_tokens WHERE token_hash = ? AND used_at IS NULL AND expires_at > NOW()',
-    [sha256(token)]
-  );
-  if (!row) throw ApiError.badRequest('This reset link is invalid or has expired. Please request a new one.');
   const hash = await bcrypt.hash(password, BCRYPT_ROUNDS);
-  await transaction(async (conn) => {
-    await query('UPDATE users SET password_hash = ? WHERE id = ?', [hash, row.user_id], conn);
-    await query('UPDATE password_reset_tokens SET used_at = NOW() WHERE user_id = ? AND used_at IS NULL', [row.user_id], conn);
+  const row = await transaction(async (conn) => {
+    const [candidate] = await query('SELECT user_id FROM password_reset_tokens WHERE token_hash = ?', [sha256(token)], conn);
+    if (!candidate) throw ApiError.badRequest('This reset link is invalid or has expired. Please request a new one.');
+    // All account/token mutations lock user first to avoid token/user deadlocks.
+    const [user] = await query('SELECT email, status FROM users WHERE id = ? FOR UPDATE', [candidate.user_id], conn);
+    const [locked] = await query('SELECT id, user_id, target_email FROM password_reset_tokens WHERE token_hash = ? AND used_at IS NULL AND expires_at > NOW() FOR UPDATE', [sha256(token)], conn);
+    if (!locked || !user || locked.target_email !== user.email || !['active','pending'].includes(user.status)) throw ApiError.badRequest('This reset link is invalid or has expired. Please request a new one.');
+    await query('UPDATE users SET password_hash = ?, session_version = session_version + 1 WHERE id = ?', [hash, locked.user_id], conn);
+    await query('UPDATE password_reset_tokens SET used_at = NOW() WHERE user_id = ? AND used_at IS NULL', [locked.user_id], conn);
+    return locked;
   });
+  res.clearCookie(env.cookieName, cookieOptions());
   req.user = { id: row.user_id };
   await audit(req, 'auth.password_reset', 'user', row.user_id);
   ok(res, { message: 'Your password has been reset. You can now log in.' });
 });
 
 exports.verifyEmail = asyncHandler(async (req, res) => {
-  const [row] = await query(
-    'SELECT id, user_id FROM email_verification_tokens WHERE token_hash = ? AND used_at IS NULL AND expires_at > NOW()',
-    [sha256(req.body.token)]
-  );
-  if (!row) throw ApiError.badRequest('This verification link is invalid or has expired.');
-  await transaction(async (conn) => {
-    await query('UPDATE users SET email_verified_at = NOW() WHERE id = ?', [row.user_id], conn);
-    await query('UPDATE email_verification_tokens SET used_at = NOW() WHERE user_id = ? AND used_at IS NULL', [row.user_id], conn);
+  const row = await transaction(async (conn) => {
+    const [candidate] = await query('SELECT user_id FROM email_verification_tokens WHERE token_hash = ?', [sha256(req.body.token)], conn);
+    if (!candidate) throw ApiError.badRequest('This verification link is invalid or has expired.');
+    const [user] = await query('SELECT email, status FROM users WHERE id = ? FOR UPDATE', [candidate.user_id], conn);
+    const [locked] = await query('SELECT id, user_id, target_email FROM email_verification_tokens WHERE token_hash = ? AND used_at IS NULL AND expires_at > NOW() FOR UPDATE', [sha256(req.body.token)], conn);
+    if (!locked || !user || locked.target_email !== user.email || !['active','pending'].includes(user.status)) throw ApiError.badRequest('This verification link is invalid or has expired.');
+    await query('UPDATE users SET email_verified_at = NOW() WHERE id = ?', [locked.user_id], conn);
+    await query('UPDATE email_verification_tokens SET used_at = NOW() WHERE user_id = ? AND used_at IS NULL', [locked.user_id], conn);
+    return locked;
   });
   req.user = { id: row.user_id };
   await audit(req, 'auth.email_verified', 'user', row.user_id);
@@ -202,9 +221,9 @@ exports.verifyEmail = asyncHandler(async (req, res) => {
 exports.resendVerification = asyncHandler(async (req, res) => {
   if (!req.user.email) throw ApiError.badRequest('Ask the administrator to add an email address before requesting email verification.');
   if (req.user.email_verified_at) return ok(res, { message: 'Your email is already verified.' });
-  const send = await sendVerificationEmail(req.user.id, req.user.email);
-  send();
-  ok(res, { message: 'A new verification link has been sent to your email.' });
+  const send = await transaction(conn => sendVerificationEmail(req.user.id, req.user.email, conn));
+  if (!await send()) return res.status(503).json({ success:false, message:'Email delivery is temporarily unavailable. Please try again later.' });
+  ok(res, { message: 'A verification email was submitted for delivery. Please check your inbox.' });
 });
 
 exports.changePassword = asyncHandler(async (req, res) => {
@@ -214,9 +233,15 @@ exports.changePassword = asyncHandler(async (req, res) => {
     throw new ApiError(400, 'Current password is incorrect.', [{ field: 'current_password', message: 'Current password is incorrect.' }]);
   }
   const hash = await bcrypt.hash(new_password, BCRYPT_ROUNDS);
-  await query('UPDATE users SET password_hash = ? WHERE id = ?', [hash, req.user.id]);
+  await transaction(async conn => {
+    const [current] = await query('SELECT password_hash, session_version, status FROM users WHERE id = ? FOR UPDATE', [req.user.id], conn);
+    if (!current || current.password_hash !== u.password_hash || current.session_version !== req.session.sv || !['active','pending'].includes(current.status)) throw ApiError.unauthorized('Your account or password changed. Please log in again.');
+    await query('UPDATE users SET password_hash = ?, session_version = session_version + 1 WHERE id = ?', [hash, req.user.id], conn);
+    await query('UPDATE password_reset_tokens SET used_at = NOW() WHERE user_id = ? AND used_at IS NULL', [req.user.id], conn);
+  });
+  res.clearCookie(env.cookieName, cookieOptions());
   await audit(req, 'auth.password_changed', 'user', req.user.id);
-  ok(res, { message: 'Password updated.' });
+  ok(res, { message: 'Password updated. Please log in again on each device.' });
 });
 
 exports.publicUser = publicUser;

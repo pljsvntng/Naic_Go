@@ -82,9 +82,13 @@ const REPORTS = {
 };
 
 function dateRange(req) {
-  const valid = (s) => /^\d{4}-\d{2}-\d{2}$/.test(String(s || ''));
-  const to = valid(req.query.to) ? req.query.to : new Date().toISOString().slice(0, 10);
-  const from = valid(req.query.from) ? req.query.from : '2000-01-01';
+  const { calendarDate } = require('../../shared/validation/dates');
+  const { municipalDate } = require('../../shared/utils/publication');
+  const to = req.query.to === undefined ? municipalDate() : req.query.to;
+  const from = req.query.from === undefined ? '2000-01-01' : req.query.from;
+  const errors = ['from','to'].filter(key => !calendarDate(key === 'from' ? from : to)).map(field => ({ field, message:'Use a real calendar date (YYYY-MM-DD).' }));
+  if (!errors.length && from > to) errors.push({ field:'to', message:'End date must be on or after start date.' });
+  if (errors.length) throw ApiError.badRequest('Please correct the report date range.', errors);
   return { from, to };
 }
 

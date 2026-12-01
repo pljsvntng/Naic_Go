@@ -162,7 +162,7 @@ test('T05 & T21: Fare & availability filters and outdated availability classific
   const [r1] = await query("SELECT id FROM routes WHERE code = 'DEMO-J01'");
   const [r2] = await query("SELECT id FROM routes WHERE code = 'DEMO-J02'");
 
-  await query('INSERT INTO vehicle_assignments (driver_id, vehicle_id, route_id, start_date, is_active) VALUES (?, ?, ?, CURDATE(), 1), (?, ?, ?, CURDATE(), 1)', [
+  await query('INSERT INTO vehicle_assignments (driver_id, vehicle_id, route_id, start_date, created_at, is_active) VALUES (?, ?, ?, DATE_SUB(CURDATE(), INTERVAL 3 DAY), DATE_SUB(NOW(), INTERVAL 3 DAY), 1), (?, ?, ?, DATE_SUB(CURDATE(), INTERVAL 3 DAY), DATE_SUB(NOW(), INTERVAL 3 DAY), 1)', [
     driverId, v1.id, r1.id,
     driverId, v2.id, r2.id,
   ]);
@@ -550,8 +550,8 @@ test('T42, T43, T44, T45, T46, T49, T50: Input validation, SQLi defence, Rate li
   // Insert a known deterministic reset token to test reset consumption and replay rejection
   const rawResetToken = crypto.randomBytes(32).toString('hex');
   await query(
-    'INSERT INTO password_reset_tokens (user_id, token_hash, expires_at) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 30 MINUTE))',
-    [commuterAId, sha256(rawResetToken)]
+    'INSERT INTO password_reset_tokens (user_id, token_hash, target_email, expires_at) VALUES (?, ?, ?, DATE_ADD(NOW(), INTERVAL 30 MINUTE))',
+    [commuterAId, sha256(rawResetToken), `eval_ca_${run}@test.local`]
   );
   const newPass = 'ResetPass456!';
   const resetOk = await request(app).post('/api/auth/reset-password').send({

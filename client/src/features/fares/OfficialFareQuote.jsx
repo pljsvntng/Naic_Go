@@ -68,15 +68,20 @@ export default function OfficialFareQuote({ routeId, stops = [], vehicleType = '
         )}
       </div>
 
-      <p className="mt-3 font-semibold">
+      {result.error ? <div role="alert" className="mt-3 rounded-xl bg-red-50 p-3 text-sm text-red-800">
+        <p>{result.error.status === 400 || result.error.status === 422 ? 'Invalid fare request. Review the selected stops and passenger category.'
+          : !result.error.status ? 'Network failure. Check your connection and try again.'
+          : result.error.status >= 500 ? 'The fare service could not respond. Please try again.' : result.error.message}</p>
+        <button type="button" className="link mt-2" onClick={result.reload}>Retry fare calculation</button>
+      </div> : <p className="mt-3 font-semibold" role="status">
         {result.loading
           ? 'Checking fare information…'
-          : fare?.amount
+          : fare?.amount != null
             ? `${passenger === 'regular' ? 'Regular fare' : 'Discounted fare'}: PHP ${fare.amount}`
             : 'Fare information unavailable.'}
-      </p>
+      </p>}
 
-      {fare?.amount && (
+      {!result.loading && !result.error && fare?.amount != null && (
         <div className="text-sm text-muted">
           {passenger !== 'regular' && fare.regular_amount && <p>Regular fare: PHP {fare.regular_amount}</p>}
           <p>{fare.label}</p>

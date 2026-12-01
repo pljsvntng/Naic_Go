@@ -19,7 +19,7 @@ export default function DriverAssignments() {
           { key: 'route', label: 'Route', render: (a) => a.route_id ? <Link to={`/routes/${a.route_id}`} className="link">{a.route_code} — {a.route_name}</Link> : '—' },
           { key: 'terminal', label: 'Terminal', render: (a) => a.terminal_id ? <Link to={`/terminals/${a.terminal_id}`} className="hover:text-brand">{a.terminal_name}</Link> : '—' },
           { key: 'dates', label: 'Period', render: (a) => `${formatDate(a.start_date)} – ${a.end_date ? formatDate(a.end_date) : 'present'}` },
-          { key: 'is_active', label: 'Status', render: (a) => <Badge tone={a.is_active ? 'success' : 'neutral'}>{a.is_active ? 'Active' : 'Ended'}</Badge> },
+          { key: 'is_active', label: 'Status', render: (a) => <Badge tone={a.is_effective ? 'success' : 'neutral'}>{a.assignment_state || (a.is_active ? 'Current' : 'Ended')}</Badge> },
         ]} />
       )}
     </div>

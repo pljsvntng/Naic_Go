@@ -1,0 +1,50 @@
+{
+  "started": "2026-11-28T01:44:42.458Z",
+  "checks": [
+    {
+      "id": "LIVE-OSRM",
+      "name": "Live free OSRM road routing for existing route 11",
+      "status": "PASSED",
+      "evidence": {
+        "provider": "osrm",
+        "vertices": 929,
+        "distance_km": 34.7105,
+        "duration_seconds": 2157.8,
+        "approved": false
+      },
+      "ms": 1834
+    },
+    {
+      "id": "LIVE-TRICYCLE",
+      "name": "Live free Valhalla tricycle routing for existing route 17",
+      "status": "PASSED",
+      "evidence": {
+        "provider": "valhalla",
+        "vertices": 186,
+        "distance_km": 7.02,
+        "duration_seconds": 1027.058,
+        "approved": false
+      },
+      "ms": 1087
+    },
+    {
+      "id": "LIVE-WALK",
+      "name": "Live walking service between existing nearby terminals",
+      "status": "PASSED",
+      "evidence": {
+        "duration_seconds": 107.123
+      },
+      "ms": 302
+    },
+    {
+      "id": "LIVE-TILE",
+      "name": "OpenStreetMap tile endpoint availability",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200,
+        "type": "image/png"
+      },
+      "ms": 40
+    }
+  ]
+}

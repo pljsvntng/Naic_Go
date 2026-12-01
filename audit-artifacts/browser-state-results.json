@@ -1,0 +1,28 @@
+{
+  "checks": [
+    {
+      "id": "FARE-ERROR",
+      "module": "fares",
+      "name": "Fare quote failures show a retryable error rather than missing data",
+      "status": "FAILED",
+      "evidence": "Injected HTTP 503 is hidden as \"Fare information unavailable.\"; no quote error or retry shown"
+    },
+    {
+      "id": "XSS-REACT",
+      "module": "security",
+      "name": "Stored profile markup does not execute in React",
+      "status": "PASSED",
+      "evidence": "Markup appeared as escaped text; script did not run."
+    },
+    {
+      "id": "DRIVER-UI-STATUS",
+      "module": "driver",
+      "name": "Driver availability button saves and persists after reload",
+      "status": "PASSED",
+      "evidence": {
+        "http": 201,
+        "latest": "available"
+      }
+    }
+  ]
+}

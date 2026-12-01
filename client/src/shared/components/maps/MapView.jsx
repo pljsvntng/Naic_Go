@@ -56,6 +56,7 @@ export default function MapView({markers=[],path=[],roadSegments=[],height=380,z
     const data={...source,vehicleType:type},original=ll(source);
     const icon=type?vehicleLeafletIcon(L,type):L.divIcon({className:'',html:'<span style="display:block;width:16px;height:16px;background:#64748b;border:3px solid white;border-radius:50%"></span>',iconSize:[16,16],iconAnchor:[8,8]});
     const marker=L.marker(original,{icon,title:`${data.title || 'Location'}${type?' · '+type:''}`,keyboard:true,riseOnHover:true,zIndexOffset:1000}).addTo(g);
+    marker.getElement()?.setAttribute('aria-label',`${data.title || 'Location'}${type?' · '+type:''}`);
     marker.bindPopup(()=>infoNode(data),{maxWidth:Math.max(140,Math.min(260,el.current.clientWidth-64)),minWidth:140,maxHeight:Math.max(110,el.current.clientHeight-100),autoPanPadding:[24,28],keepInView:true});
     const label=document.createElement('span');label.textContent=data.title || '';marker.bindTooltip(label,{direction:'top',offset:[0,-40]});
     pins.current.push({marker,original,data});bounds.push(original);

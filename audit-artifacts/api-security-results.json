@@ -1,0 +1,3872 @@
+{
+  "started": "2026-11-28T01:42:12.041Z",
+  "checks": [
+    {
+      "id": "GATE-001",
+      "module": "authorization",
+      "name": "GET /notifications rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/notifications",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-002",
+      "module": "authorization",
+      "name": "PATCH /notifications/:id/read rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/notifications/999999/read",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-003",
+      "module": "authorization",
+      "name": "POST /notifications/read-all rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/notifications/read-all",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-004",
+      "module": "authorization",
+      "name": "GET /commuter/profile rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/commuter/profile",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-005",
+      "module": "authorization",
+      "name": "PATCH /commuter/profile rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/commuter/profile",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-006",
+      "module": "authorization",
+      "name": "GET /commuter/reports rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/commuter/reports",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-007",
+      "module": "authorization",
+      "name": "POST /commuter/reports rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/commuter/reports",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-008",
+      "module": "authorization",
+      "name": "GET /commuter/reports/:id rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/commuter/reports/999999",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-009",
+      "module": "authorization",
+      "name": "POST /commuter/reports/:id/responses rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/commuter/reports/999999/responses",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-010",
+      "module": "authorization",
+      "name": "GET /commuter/reports/:id/evidence/:fileId rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/commuter/reports/999999/evidence/999999",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-011",
+      "module": "authorization",
+      "name": "GET /driver/profile rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/driver/profile",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-012",
+      "module": "authorization",
+      "name": "PATCH /driver/profile rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/driver/profile",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-013",
+      "module": "authorization",
+      "name": "GET /driver/dashboard rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/driver/dashboard",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-014",
+      "module": "authorization",
+      "name": "GET /driver/assignments rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/driver/assignments",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-015",
+      "module": "authorization",
+      "name": "GET /driver/vehicles rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/driver/vehicles",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-016",
+      "module": "authorization",
+      "name": "PATCH /driver/vehicles/:id rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/driver/vehicles/999999",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-017",
+      "module": "authorization",
+      "name": "GET /driver/availability rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/driver/availability",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-018",
+      "module": "authorization",
+      "name": "POST /driver/availability rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/driver/availability",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-019",
+      "module": "authorization",
+      "name": "GET /driver/update-requests rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/driver/update-requests",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-020",
+      "module": "authorization",
+      "name": "POST /driver/update-requests rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/driver/update-requests",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-021",
+      "module": "authorization",
+      "name": "GET /driver/options rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/driver/options",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-022",
+      "module": "authorization",
+      "name": "GET /admin/dashboard rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/dashboard",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-023",
+      "module": "authorization",
+      "name": "GET /admin/options rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/options",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-024",
+      "module": "authorization",
+      "name": "GET /admin/transportation-types rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/transportation-types",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-025",
+      "module": "authorization",
+      "name": "POST /admin/transportation-types rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/transportation-types",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-026",
+      "module": "authorization",
+      "name": "PUT /admin/transportation-types/:id rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/transportation-types/999999",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-027",
+      "module": "authorization",
+      "name": "GET /admin/locations/search rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/locations/search",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-028",
+      "module": "authorization",
+      "name": "GET /admin/locations/destinations rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/locations/destinations",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-029",
+      "module": "authorization",
+      "name": "GET /admin/locations/reverse rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/locations/reverse",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-030",
+      "module": "authorization",
+      "name": "GET /admin/research/completeness rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/completeness",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-031",
+      "module": "authorization",
+      "name": "GET /admin/research/completion rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/completion",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-032",
+      "module": "authorization",
+      "name": "POST /admin/research/completion/run rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/completion/run",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-033",
+      "module": "authorization",
+      "name": "POST /admin/research/completion/review rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/completion/review",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-034",
+      "module": "authorization",
+      "name": "POST /admin/research/run rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/run",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-035",
+      "module": "authorization",
+      "name": "GET /admin/research/runs/:id rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/runs/999999",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-036",
+      "module": "authorization",
+      "name": "GET /admin/research/queue rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/queue",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-037",
+      "module": "authorization",
+      "name": "POST /admin/research/review rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/review",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-038",
+      "module": "authorization",
+      "name": "GET /admin/research/autofill rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/autofill",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-039",
+      "module": "authorization",
+      "name": "GET /admin/research/route-autofill rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/route-autofill",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-040",
+      "module": "authorization",
+      "name": "POST /admin/research/sources rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/sources",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-041",
+      "module": "authorization",
+      "name": "POST /admin/research/pdf-extract rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/pdf-extract",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-042",
+      "module": "authorization",
+      "name": "POST /admin/research/pdf-draft-rule rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/pdf-draft-rule",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-043",
+      "module": "authorization",
+      "name": "PUT /admin/research/rules/:id rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/rules/999999",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-044",
+      "module": "authorization",
+      "name": "POST /admin/research/fare-links rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/fare-links",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-045",
+      "module": "authorization",
+      "name": "GET /admin/operators rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/operators",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-046",
+      "module": "authorization",
+      "name": "POST /admin/operators rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/operators",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-047",
+      "module": "authorization",
+      "name": "PUT /admin/operators/:id rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/operators/999999",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-048",
+      "module": "authorization",
+      "name": "GET /admin/terminals rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/terminals",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-049",
+      "module": "authorization",
+      "name": "POST /admin/terminals/import-research rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/terminals/import-research",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-050",
+      "module": "authorization",
+      "name": "GET /admin/terminals/validate-coordinates rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/terminals/validate-coordinates",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-051",
+      "module": "authorization",
+      "name": "POST /admin/terminals/publish-eligible rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/terminals/publish-eligible",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-052",
+      "module": "authorization",
+      "name": "POST /admin/terminals/synchronize rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/terminals/synchronize",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-053",
+      "module": "authorization",
+      "name": "GET /admin/terminals/duplicates rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/terminals/duplicates",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-054",
+      "module": "authorization",
+      "name": "POST /admin/terminals rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/terminals",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-055",
+      "module": "authorization",
+      "name": "PUT /admin/terminals/:id rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/terminals/999999",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-056",
+      "module": "authorization",
+      "name": "DELETE /admin/terminals/:id rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/terminals/999999",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-057",
+      "module": "authorization",
+      "name": "PATCH /admin/terminals/:id/status rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/terminals/999999/status",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-058",
+      "module": "authorization",
+      "name": "POST /admin/routes/road-preview rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/routes/road-preview",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-059",
+      "module": "authorization",
+      "name": "GET /admin/routes rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/routes",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-060",
+      "module": "authorization",
+      "name": "GET /admin/routes/:id rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/routes/999999",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-061",
+      "module": "authorization",
+      "name": "POST /admin/routes rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/routes",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-062",
+      "module": "authorization",
+      "name": "PUT /admin/routes/:id rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/routes/999999",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-063",
+      "module": "authorization",
+      "name": "DELETE /admin/routes/:id rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/routes/999999",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-064",
+      "module": "authorization",
+      "name": "PATCH /admin/routes/:id/status rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/routes/999999/status",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-065",
+      "module": "authorization",
+      "name": "GET /admin/fares rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/fares",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-066",
+      "module": "authorization",
+      "name": "POST /admin/fares/preview rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/fares/preview",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-067",
+      "module": "authorization",
+      "name": "POST /admin/fares rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/fares",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-068",
+      "module": "authorization",
+      "name": "PUT /admin/fares/:id rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/fares/999999",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-069",
+      "module": "authorization",
+      "name": "GET /admin/vehicles rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/vehicles",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-070",
+      "module": "authorization",
+      "name": "POST /admin/vehicles rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/vehicles",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-071",
+      "module": "authorization",
+      "name": "PUT /admin/vehicles/:id rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/vehicles/999999",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-072",
+      "module": "authorization",
+      "name": "PATCH /admin/vehicles/:id/status rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/vehicles/999999/status",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-073",
+      "module": "authorization",
+      "name": "GET /admin/vehicles/:id/availability rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/vehicles/999999/availability",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-074",
+      "module": "authorization",
+      "name": "GET /admin/assignments rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/assignments",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-075",
+      "module": "authorization",
+      "name": "POST /admin/assignments rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/assignments",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-076",
+      "module": "authorization",
+      "name": "PATCH /admin/assignments/:id/end rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/assignments/999999/end",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-077",
+      "module": "authorization",
+      "name": "GET /admin/drivers rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/drivers",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-078",
+      "module": "authorization",
+      "name": "POST /admin/drivers rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/drivers",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-079",
+      "module": "authorization",
+      "name": "PUT /admin/drivers/:id rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/drivers/999999",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-080",
+      "module": "authorization",
+      "name": "POST /admin/drivers/:id/approve rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/drivers/999999/approve",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-081",
+      "module": "authorization",
+      "name": "POST /admin/drivers/:id/reject rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/drivers/999999/reject",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-082",
+      "module": "authorization",
+      "name": "GET /admin/users rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/users",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-083",
+      "module": "authorization",
+      "name": "PATCH /admin/users/:id/status rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/users/999999/status",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-084",
+      "module": "authorization",
+      "name": "GET /admin/update-requests rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/update-requests",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-085",
+      "module": "authorization",
+      "name": "PATCH /admin/update-requests/:id rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/update-requests/999999",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-086",
+      "module": "authorization",
+      "name": "GET /admin/reports rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/reports",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-087",
+      "module": "authorization",
+      "name": "GET /admin/reports/:id rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/reports/999999",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-088",
+      "module": "authorization",
+      "name": "PATCH /admin/reports/:id rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/reports/999999",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-089",
+      "module": "authorization",
+      "name": "GET /admin/reports/:id/evidence/:fileId rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/reports/999999/evidence/999999",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-090",
+      "module": "authorization",
+      "name": "GET /admin/obstructions rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/obstructions",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-091",
+      "module": "authorization",
+      "name": "POST /admin/obstructions rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/obstructions",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-092",
+      "module": "authorization",
+      "name": "PUT /admin/obstructions/:id rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/obstructions/999999",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-093",
+      "module": "authorization",
+      "name": "PATCH /admin/obstructions/:id/resolve rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/obstructions/999999/resolve",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-094",
+      "module": "authorization",
+      "name": "GET /admin/analytics rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/analytics",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-095",
+      "module": "authorization",
+      "name": "GET /admin/analytics/:type rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/analytics/terminals",
+        "http": 401
+      }
+    },
+    {
+      "id": "GATE-096",
+      "module": "authorization",
+      "name": "GET /admin/audit-logs rejects guests",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/audit-logs",
+        "http": 401
+      }
+    },
+    {
+      "id": "ROLE-097",
+      "module": "authorization",
+      "name": "GET /admin/dashboard rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/dashboard",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-098",
+      "module": "authorization",
+      "name": "GET /admin/options rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/options",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-099",
+      "module": "authorization",
+      "name": "GET /admin/transportation-types rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/transportation-types",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-100",
+      "module": "authorization",
+      "name": "POST /admin/transportation-types rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/transportation-types",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-101",
+      "module": "authorization",
+      "name": "PUT /admin/transportation-types/:id rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/transportation-types/999999",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-102",
+      "module": "authorization",
+      "name": "GET /admin/locations/search rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/locations/search",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-103",
+      "module": "authorization",
+      "name": "GET /admin/locations/destinations rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/locations/destinations",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-104",
+      "module": "authorization",
+      "name": "GET /admin/locations/reverse rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/locations/reverse",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-105",
+      "module": "authorization",
+      "name": "GET /admin/research/completeness rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/completeness",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-106",
+      "module": "authorization",
+      "name": "GET /admin/research/completion rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/completion",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-107",
+      "module": "authorization",
+      "name": "POST /admin/research/completion/run rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/completion/run",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-108",
+      "module": "authorization",
+      "name": "POST /admin/research/completion/review rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/completion/review",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-109",
+      "module": "authorization",
+      "name": "POST /admin/research/run rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/run",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-110",
+      "module": "authorization",
+      "name": "GET /admin/research/runs/:id rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/runs/999999",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-111",
+      "module": "authorization",
+      "name": "GET /admin/research/queue rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/queue",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-112",
+      "module": "authorization",
+      "name": "POST /admin/research/review rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/review",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-113",
+      "module": "authorization",
+      "name": "GET /admin/research/autofill rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/autofill",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-114",
+      "module": "authorization",
+      "name": "GET /admin/research/route-autofill rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/route-autofill",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-115",
+      "module": "authorization",
+      "name": "POST /admin/research/sources rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/sources",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-116",
+      "module": "authorization",
+      "name": "POST /admin/research/pdf-extract rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/pdf-extract",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-117",
+      "module": "authorization",
+      "name": "POST /admin/research/pdf-draft-rule rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/pdf-draft-rule",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-118",
+      "module": "authorization",
+      "name": "PUT /admin/research/rules/:id rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/rules/999999",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-119",
+      "module": "authorization",
+      "name": "POST /admin/research/fare-links rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/research/fare-links",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-120",
+      "module": "authorization",
+      "name": "GET /admin/operators rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/operators",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-121",
+      "module": "authorization",
+      "name": "POST /admin/operators rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/operators",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-122",
+      "module": "authorization",
+      "name": "PUT /admin/operators/:id rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/operators/999999",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-123",
+      "module": "authorization",
+      "name": "GET /admin/terminals rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/terminals",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-124",
+      "module": "authorization",
+      "name": "POST /admin/terminals/import-research rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/terminals/import-research",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-125",
+      "module": "authorization",
+      "name": "GET /admin/terminals/validate-coordinates rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/terminals/validate-coordinates",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-126",
+      "module": "authorization",
+      "name": "POST /admin/terminals/publish-eligible rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/terminals/publish-eligible",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-127",
+      "module": "authorization",
+      "name": "POST /admin/terminals/synchronize rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/terminals/synchronize",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-128",
+      "module": "authorization",
+      "name": "GET /admin/terminals/duplicates rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/terminals/duplicates",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-129",
+      "module": "authorization",
+      "name": "POST /admin/terminals rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/terminals",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-130",
+      "module": "authorization",
+      "name": "PUT /admin/terminals/:id rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/terminals/999999",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-131",
+      "module": "authorization",
+      "name": "DELETE /admin/terminals/:id rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/terminals/999999",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-132",
+      "module": "authorization",
+      "name": "PATCH /admin/terminals/:id/status rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/terminals/999999/status",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-133",
+      "module": "authorization",
+      "name": "POST /admin/routes/road-preview rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/routes/road-preview",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-134",
+      "module": "authorization",
+      "name": "GET /admin/routes rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/routes",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-135",
+      "module": "authorization",
+      "name": "GET /admin/routes/:id rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/routes/999999",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-136",
+      "module": "authorization",
+      "name": "POST /admin/routes rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/routes",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-137",
+      "module": "authorization",
+      "name": "PUT /admin/routes/:id rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/routes/999999",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-138",
+      "module": "authorization",
+      "name": "DELETE /admin/routes/:id rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/routes/999999",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-139",
+      "module": "authorization",
+      "name": "PATCH /admin/routes/:id/status rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/routes/999999/status",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-140",
+      "module": "authorization",
+      "name": "GET /admin/fares rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/fares",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-141",
+      "module": "authorization",
+      "name": "POST /admin/fares/preview rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/fares/preview",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-142",
+      "module": "authorization",
+      "name": "POST /admin/fares rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/fares",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-143",
+      "module": "authorization",
+      "name": "PUT /admin/fares/:id rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/fares/999999",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-144",
+      "module": "authorization",
+      "name": "GET /admin/vehicles rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/vehicles",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-145",
+      "module": "authorization",
+      "name": "POST /admin/vehicles rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/vehicles",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-146",
+      "module": "authorization",
+      "name": "PUT /admin/vehicles/:id rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/vehicles/999999",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-147",
+      "module": "authorization",
+      "name": "PATCH /admin/vehicles/:id/status rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/vehicles/999999/status",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-148",
+      "module": "authorization",
+      "name": "GET /admin/vehicles/:id/availability rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/vehicles/999999/availability",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-149",
+      "module": "authorization",
+      "name": "GET /admin/assignments rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/assignments",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-150",
+      "module": "authorization",
+      "name": "POST /admin/assignments rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/assignments",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-151",
+      "module": "authorization",
+      "name": "PATCH /admin/assignments/:id/end rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/assignments/999999/end",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-152",
+      "module": "authorization",
+      "name": "GET /admin/drivers rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/drivers",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-153",
+      "module": "authorization",
+      "name": "POST /admin/drivers rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/drivers",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-154",
+      "module": "authorization",
+      "name": "PUT /admin/drivers/:id rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/drivers/999999",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-155",
+      "module": "authorization",
+      "name": "POST /admin/drivers/:id/approve rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/drivers/999999/approve",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-156",
+      "module": "authorization",
+      "name": "POST /admin/drivers/:id/reject rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/drivers/999999/reject",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-157",
+      "module": "authorization",
+      "name": "GET /admin/users rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/users",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-158",
+      "module": "authorization",
+      "name": "PATCH /admin/users/:id/status rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/users/999999/status",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-159",
+      "module": "authorization",
+      "name": "GET /admin/update-requests rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/update-requests",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-160",
+      "module": "authorization",
+      "name": "PATCH /admin/update-requests/:id rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/update-requests/999999",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-161",
+      "module": "authorization",
+      "name": "GET /admin/reports rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/reports",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-162",
+      "module": "authorization",
+      "name": "GET /admin/reports/:id rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/reports/999999",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-163",
+      "module": "authorization",
+      "name": "PATCH /admin/reports/:id rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/reports/999999",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-164",
+      "module": "authorization",
+      "name": "GET /admin/reports/:id/evidence/:fileId rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/reports/999999/evidence/999999",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-165",
+      "module": "authorization",
+      "name": "GET /admin/obstructions rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/obstructions",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-166",
+      "module": "authorization",
+      "name": "POST /admin/obstructions rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/obstructions",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-167",
+      "module": "authorization",
+      "name": "PUT /admin/obstructions/:id rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/obstructions/999999",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-168",
+      "module": "authorization",
+      "name": "PATCH /admin/obstructions/:id/resolve rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/obstructions/999999/resolve",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-169",
+      "module": "authorization",
+      "name": "GET /admin/analytics rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/analytics",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-170",
+      "module": "authorization",
+      "name": "GET /admin/analytics/:type rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/analytics/terminals",
+        "http": 403
+      }
+    },
+    {
+      "id": "ROLE-171",
+      "module": "authorization",
+      "name": "GET /admin/audit-logs rejects commuters",
+      "status": "PASSED",
+      "evidence": {
+        "url": "/api/admin/audit-logs",
+        "http": 403
+      }
+    },
+    {
+      "id": "GET-172",
+      "module": "API",
+      "name": "Successful GET /health",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-173",
+      "module": "API",
+      "name": "Successful GET /overview",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-174",
+      "module": "API",
+      "name": "Successful GET /places",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-175",
+      "module": "API",
+      "name": "Successful GET /vehicle-types",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-176",
+      "module": "API",
+      "name": "Successful GET /terminals",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-177",
+      "module": "API",
+      "name": "Successful GET /terminals/19",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-178",
+      "module": "API",
+      "name": "Successful GET /routes",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-179",
+      "module": "API",
+      "name": "Successful GET /routes/11",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-180",
+      "module": "API",
+      "name": "Successful GET /routes/11/alternatives",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-181",
+      "module": "API",
+      "name": "Successful GET /fares",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-182",
+      "module": "API",
+      "name": "Successful GET /availability",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-183",
+      "module": "API",
+      "name": "Successful GET /road-obstructions",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-184",
+      "module": "API",
+      "name": "Successful GET /fare-quote?routes=11",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-185",
+      "module": "API",
+      "name": "Successful GET /auth/me",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-186",
+      "module": "API",
+      "name": "Successful GET /commuter/profile",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-187",
+      "module": "API",
+      "name": "Successful GET /commuter/reports",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-188",
+      "module": "API",
+      "name": "Successful GET /notifications",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-189",
+      "module": "API",
+      "name": "Successful GET /admin/dashboard",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-190",
+      "module": "API",
+      "name": "Successful GET /admin/options",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-191",
+      "module": "API",
+      "name": "Successful GET /admin/transportation-types",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-192",
+      "module": "API",
+      "name": "Successful GET /admin/research/completeness",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-193",
+      "module": "API",
+      "name": "Successful GET /admin/research/completion",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-194",
+      "module": "API",
+      "name": "Successful GET /admin/research/queue",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-195",
+      "module": "API",
+      "name": "Successful GET /admin/operators",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-196",
+      "module": "API",
+      "name": "Successful GET /admin/terminals",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-197",
+      "module": "API",
+      "name": "Successful GET /admin/terminals/validate-coordinates",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-198",
+      "module": "API",
+      "name": "Successful GET /admin/terminals/duplicates?name=Saulog",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-199",
+      "module": "API",
+      "name": "Successful GET /admin/routes",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-200",
+      "module": "API",
+      "name": "Successful GET /admin/routes/11",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-201",
+      "module": "API",
+      "name": "Successful GET /admin/fares",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-202",
+      "module": "API",
+      "name": "Successful GET /admin/vehicles",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-203",
+      "module": "API",
+      "name": "Successful GET /admin/assignments",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-204",
+      "module": "API",
+      "name": "Successful GET /admin/drivers",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-205",
+      "module": "API",
+      "name": "Successful GET /admin/users",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-206",
+      "module": "API",
+      "name": "Successful GET /admin/update-requests",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-207",
+      "module": "API",
+      "name": "Successful GET /admin/reports",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-208",
+      "module": "API",
+      "name": "Successful GET /admin/obstructions",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-209",
+      "module": "API",
+      "name": "Successful GET /admin/analytics",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "GET-210",
+      "module": "API",
+      "name": "Successful GET /admin/audit-logs",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200
+      }
+    },
+    {
+      "id": "CSV-terminals",
+      "module": "analytics",
+      "name": "CSV export terminals",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200,
+        "bytes": 3025
+      }
+    },
+    {
+      "id": "CSV-routes",
+      "module": "analytics",
+      "name": "CSV export routes",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200,
+        "bytes": 1678
+      }
+    },
+    {
+      "id": "CSV-categories",
+      "module": "analytics",
+      "name": "CSV export categories",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200,
+        "bytes": 260
+      }
+    },
+    {
+      "id": "CSV-driver_registrations",
+      "module": "analytics",
+      "name": "CSV export driver_registrations",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200,
+        "bytes": 140
+      }
+    },
+    {
+      "id": "CSV-availability",
+      "module": "analytics",
+      "name": "CSV export availability",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200,
+        "bytes": 152
+      }
+    },
+    {
+      "id": "CSV-fare_changes",
+      "module": "analytics",
+      "name": "CSV export fare_changes",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200,
+        "bytes": 1336
+      }
+    },
+    {
+      "id": "CSV-complaints",
+      "module": "analytics",
+      "name": "CSV export complaints",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200,
+        "bytes": 159
+      }
+    },
+    {
+      "id": "CSV-obstructions",
+      "module": "analytics",
+      "name": "CSV export obstructions",
+      "status": "PASSED",
+      "evidence": {
+        "http": 200,
+        "bytes": 336
+      }
+    },
+    {
+      "id": "INPUT-211",
+      "module": "validation",
+      "name": "Reject invalid GET /routes?fromLat=999&fromLng=120",
+      "status": "PASSED",
+      "evidence": {
+        "http": 400
+      }
+    },
+    {
+      "id": "INPUT-212",
+      "module": "validation",
+      "name": "Reject invalid GET /routes?fromTerminalId=-1",
+      "status": "PASSED",
+      "evidence": {
+        "http": 400
+      }
+    },
+    {
+      "id": "INPUT-213",
+      "module": "validation",
+      "name": "Reject invalid GET /routes?type=spaceship",
+      "status": "PASSED",
+      "evidence": {
+        "http": 400
+      }
+    },
+    {
+      "id": "INPUT-214",
+      "module": "validation",
+      "name": "Reject invalid GET /routes/abc",
+      "status": "PASSED",
+      "evidence": {
+        "http": 422
+      }
+    },
+    {
+      "id": "INPUT-215",
+      "module": "validation",
+      "name": "Reject invalid GET /terminals/999999",
+      "status": "PASSED",
+      "evidence": {
+        "http": 404
+      }
+    },
+    {
+      "id": "INPUT-216",
+      "module": "validation",
+      "name": "Reject invalid POST /journeys/directions",
+      "status": "PASSED",
+      "evidence": {
+        "http": 400
+      }
+    },
+    {
+      "id": "INPUT-217",
+      "module": "validation",
+      "name": "Reject invalid POST /terminals/19/directions",
+      "status": "PASSED",
+      "evidence": {
+        "http": 422
+      }
+    },
+    {
+      "id": "INPUT-218",
+      "module": "validation",
+      "name": "Reject invalid POST /auth/login",
+      "status": "PASSED",
+      "evidence": {
+        "http": 422
+      }
+    },
+    {
+      "id": "INPUT-219",
+      "module": "validation",
+      "name": "Reject invalid POST /auth/reset-password",
+      "status": "PASSED",
+      "evidence": {
+        "http": 422
+      }
+    },
+    {
+      "id": "INPUT-220",
+      "module": "validation",
+      "name": "Reject invalid POST /auth/verify-email",
+      "status": "PASSED",
+      "evidence": {
+        "http": 422
+      }
+    },
+    {
+      "id": "INPUT-221",
+      "module": "validation",
+      "name": "Reject invalid POST /admin/terminals",
+      "status": "PASSED",
+      "evidence": {
+        "http": 422
+      }
+    },
+    {
+      "id": "INPUT-222",
+      "module": "validation",
+      "name": "Reject invalid POST /admin/routes",
+      "status": "PASSED",
+      "evidence": {
+        "http": 422
+      }
+    },
+    {
+      "id": "INPUT-223",
+      "module": "validation",
+      "name": "Reject invalid POST /admin/fares",
+      "status": "PASSED",
+      "evidence": {
+        "http": 422
+      }
+    },
+    {
+      "id": "INPUT-224",
+      "module": "validation",
+      "name": "Reject invalid POST /admin/vehicles",
+      "status": "PASSED",
+      "evidence": {
+        "http": 422
+      }
+    },
+    {
+      "id": "INPUT-225",
+      "module": "validation",
+      "name": "Reject invalid POST /admin/assignments",
+      "status": "PASSED",
+      "evidence": {
+        "http": 422
+      }
+    },
+    {
+      "id": "INPUT-226",
+      "module": "validation",
+      "name": "Reject invalid POST /admin/drivers",
+      "status": "PASSED",
+      "evidence": {
+        "http": 422
+      }
+    },
+    {
+      "id": "INPUT-227",
+      "module": "validation",
+      "name": "Reject invalid POST /admin/obstructions",
+      "status": "PASSED",
+      "evidence": {
+        "http": 422
+      }
+    },
+    {
+      "id": "INPUT-228",
+      "module": "validation",
+      "name": "Reject invalid PATCH /admin/users/999999/status",
+      "status": "PASSED",
+      "evidence": {
+        "http": 422
+      }
+    },
+    {
+      "id": "INPUT-229",
+      "module": "validation",
+      "name": "Reject invalid PATCH /admin/terminals/19/status",
+      "status": "PASSED",
+      "evidence": {
+        "http": 400
+      }
+    },
+    {
+      "id": "INPUT-230",
+      "module": "validation",
+      "name": "Reject invalid POST /admin/routes/road-preview",
+      "status": "PASSED",
+      "evidence": {
+        "http": 400
+      }
+    },
+    {
+      "id": "SEC-01",
+      "module": "authentication",
+      "name": "Captured session rejected after logout",
+      "status": "FAILED",
+      "evidence": "Captured pre-logout cookie still accepted: HTTP 200"
+    },
+    {
+      "id": "SEC-02",
+      "module": "authentication",
+      "name": "Existing sessions revoked after password change",
+      "status": "FAILED",
+      "evidence": "Pre-change cookie still accepted: HTTP 200"
+    },
+    {
+      "id": "SEC-03",
+      "module": "authentication",
+      "name": "Existing sessions revoked after password reset",
+      "status": "FAILED",
+      "evidence": "Pre-reset cookie still accepted: HTTP 200"
+    },
+    {
+      "id": "SEC-04",
+      "module": "authentication",
+      "name": "A one-time reset token cannot succeed concurrently twice",
+      "status": "FAILED",
+      "evidence": "Same reset token accepted concurrently: 200,200"
+    },
+    {
+      "id": "SEC-05",
+      "module": "authentication",
+      "name": "Passwords differing after byte 72 do not authenticate as identical",
+      "status": "FAILED",
+      "evidence": "Different password suffix accepted: HTTP 200 (same 72-byte prefix)"
+    },
+    {
+      "id": "SEC-06",
+      "module": "authentication",
+      "name": "Registration and login accept the same password length range",
+      "status": "FAILED",
+      "evidence": "201-character password registered; login returns 422"
+    },
+    {
+      "id": "SEC-07",
+      "module": "CSRF",
+      "name": "Foreign Origin rejected on a cookie-authenticated write",
+      "status": "PASSED",
+      "evidence": 403
+    },
+    {
+      "id": "SEC-08",
+      "module": "SQL injection",
+      "name": "SQL injection payload does not bypass authentication",
+      "status": "PASSED",
+      "evidence": 401
+    },
+    {
+      "id": "SEC-09",
+      "module": "SQL injection",
+      "name": "Search and sort SQL injection payloads remain inert",
+      "status": "PASSED",
+      "evidence": "Both HTTP 200; no SQL errors or authentication bypass"
+    },
+    {
+      "id": "SEC-10",
+      "module": "authorization",
+      "name": "Public registration cannot assign admin role",
+      "status": "PASSED",
+      "evidence": "commuter"
+    },
+    {
+      "id": "SEC-11",
+      "module": "privacy",
+      "name": "Public API payloads exclude password hashes and contact numbers",
+      "status": "PASSED",
+      "evidence": "Four public endpoint payloads checked"
+    },
+    {
+      "id": "SEC-12",
+      "module": "headers",
+      "name": "Authentication JSON carries no-store cache protection",
+      "status": "FAILED",
+      "evidence": "Successful login response omits Cache-Control: no-store; status 200"
+    },
+    {
+      "id": "DATA-01",
+      "module": "availability",
+      "name": "Future assignments do not grant current vehicle access",
+      "status": "FAILED",
+      "evidence": "Future assignment grants current availability write: HTTP 201"
+    },
+    {
+      "id": "DATA-02",
+      "module": "analytics",
+      "name": "Invalid calendar dates produce validation errors",
+      "status": "FAILED",
+      "evidence": "Invalid dates accepted as 200"
+    },
+    {
+      "id": "DATA-03",
+      "module": "maps",
+      "name": "Malformed persisted path yields a controlled client-safe response",
+      "status": "FAILED",
+      "evidence": "One malformed route path breaks all route searches: HTTP 500"
+    },
+    {
+      "id": "DATA-04",
+      "module": "database",
+      "name": "Invalid geometry elements rejected by the database shape contract",
+      "status": "FAILED",
+      "evidence": "Database accepted route_paths.segments array containing null"
+    }
+  ],
+  "endpointCoverage": [
+    {
+      "method": "GET",
+      "path": "/notifications",
+      "handler": "list",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "PATCH",
+      "path": "/notifications/:id/read",
+      "handler": "markRead",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "POST",
+      "path": "/notifications/read-all",
+      "handler": "markAllRead",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/commuter/profile",
+      "handler": "getProfile",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "PATCH",
+      "path": "/commuter/profile",
+      "handler": "updateProfile",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/commuter/reports",
+      "handler": "listReports",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "POST",
+      "path": "/commuter/reports",
+      "handler": "createReport",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/commuter/reports/:id",
+      "handler": "getReport",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "POST",
+      "path": "/commuter/reports/:id/responses",
+      "handler": "respondToReport",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/commuter/reports/:id/evidence/:fileId",
+      "handler": "downloadOwnEvidence",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/driver/profile",
+      "handler": "getProfile",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "PATCH",
+      "path": "/driver/profile",
+      "handler": "updateProfile",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/driver/dashboard",
+      "handler": "dashboard",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/driver/assignments",
+      "handler": "assignments",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/driver/vehicles",
+      "handler": "vehicles",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "PATCH",
+      "path": "/driver/vehicles/:id",
+      "handler": "updateVehicle",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/driver/availability",
+      "handler": "availabilityHistory",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "POST",
+      "path": "/driver/availability",
+      "handler": "reportAvailability",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/driver/update-requests",
+      "handler": "listUpdateRequests",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "POST",
+      "path": "/driver/update-requests",
+      "handler": "createUpdateRequest",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/driver/options",
+      "handler": "options",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/dashboard",
+      "handler": "dashboard",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/options",
+      "handler": "options",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/transportation-types",
+      "handler": "listTypes",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "POST",
+      "path": "/admin/transportation-types",
+      "handler": "createType",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/transportation-types/:id",
+      "handler": "updateType",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/locations/search",
+      "handler": "searchAddress",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/locations/destinations",
+      "handler": "destinations",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/locations/reverse",
+      "handler": "reverseAddress",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/research/completeness",
+      "handler": "completeness",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/research/completion",
+      "handler": "list",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "POST",
+      "path": "/admin/research/completion/run",
+      "handler": "run",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "POST",
+      "path": "/admin/research/completion/review",
+      "handler": "review",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "POST",
+      "path": "/admin/research/run",
+      "handler": "startResearch",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/research/runs/:id",
+      "handler": "researchRun",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/research/queue",
+      "handler": "reviewQueue",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "POST",
+      "path": "/admin/research/review",
+      "handler": "reviewResearch",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/research/autofill",
+      "handler": "autofill",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/research/route-autofill",
+      "handler": "routeAutofill",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "POST",
+      "path": "/admin/research/sources",
+      "handler": "registerSource",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "POST",
+      "path": "/admin/research/pdf-extract",
+      "handler": "extractPdfSource",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "POST",
+      "path": "/admin/research/pdf-draft-rule",
+      "handler": "createDraftRuleFromPdf",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/research/rules/:id",
+      "handler": "saveRule",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "POST",
+      "path": "/admin/research/fare-links",
+      "handler": "linkRule",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/operators",
+      "handler": "listOperators",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "POST",
+      "path": "/admin/operators",
+      "handler": "createOperator",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/operators/:id",
+      "handler": "updateOperator",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/terminals",
+      "handler": "listTerminals",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "POST",
+      "path": "/admin/terminals/import-research",
+      "handler": "importTerminals",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/terminals/validate-coordinates",
+      "handler": "validateCoordinates",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "POST",
+      "path": "/admin/terminals/publish-eligible",
+      "handler": "publish",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "POST",
+      "path": "/admin/terminals/synchronize",
+      "handler": "synchronize",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/terminals/duplicates",
+      "handler": "checkDuplicates",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "POST",
+      "path": "/admin/terminals",
+      "handler": "createTerminal",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/terminals/:id",
+      "handler": "updateTerminal",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/terminals/:id",
+      "handler": "deleteTerminal",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/terminals/:id/status",
+      "handler": "setTerminalStatus",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "POST",
+      "path": "/admin/routes/road-preview",
+      "handler": "previewRoad",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/routes",
+      "handler": "listRoutes",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/routes/:id",
+      "handler": "getRoute",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "POST",
+      "path": "/admin/routes",
+      "handler": "createRoute",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/routes/:id",
+      "handler": "updateRoute",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/routes/:id",
+      "handler": "deleteRoute",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/routes/:id/status",
+      "handler": "setRouteStatus",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/fares",
+      "handler": "listFares",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "POST",
+      "path": "/admin/fares/preview",
+      "handler": "previewFare",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "POST",
+      "path": "/admin/fares",
+      "handler": "createFare",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/fares/:id",
+      "handler": "updateFare",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/vehicles",
+      "handler": "listVehicles",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "POST",
+      "path": "/admin/vehicles",
+      "handler": "createVehicle",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/vehicles/:id",
+      "handler": "updateVehicle",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/vehicles/:id/status",
+      "handler": "setVehicleStatus",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/vehicles/:id/availability",
+      "handler": "vehicleAvailabilityHistory",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/assignments",
+      "handler": "listAssignments",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "POST",
+      "path": "/admin/assignments",
+      "handler": "createAssignment",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/assignments/:id/end",
+      "handler": "endAssignment",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/drivers",
+      "handler": "listDrivers",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "POST",
+      "path": "/admin/drivers",
+      "handler": "createDriver",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/drivers/:id",
+      "handler": "updateDriver",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "POST",
+      "path": "/admin/drivers/:id/approve",
+      "handler": "approveDriver",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "POST",
+      "path": "/admin/drivers/:id/reject",
+      "handler": "rejectDriver",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users",
+      "handler": "listUsers",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/users/:id/status",
+      "handler": "setUserStatus",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/update-requests",
+      "handler": "listUpdateRequests",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/update-requests/:id",
+      "handler": "reviewUpdateRequest",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/reports",
+      "handler": "listReports",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/reports/:id",
+      "handler": "getReport",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/reports/:id",
+      "handler": "updateReport",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/reports/:id/evidence/:fileId",
+      "handler": "downloadEvidence",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/obstructions",
+      "handler": "listObstructions",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "POST",
+      "path": "/admin/obstructions",
+      "handler": "createObstruction",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/obstructions/:id",
+      "handler": "updateObstruction",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/obstructions/:id/resolve",
+      "handler": "resolveObstruction",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/analytics",
+      "handler": "listReportTypes",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/analytics/:type",
+      "handler": "runReport",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/audit-logs",
+      "handler": "listAuditLogs",
+      "role": "guest",
+      "http": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/dashboard",
+      "handler": "dashboard",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/options",
+      "handler": "options",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/transportation-types",
+      "handler": "listTypes",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "POST",
+      "path": "/admin/transportation-types",
+      "handler": "createType",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/transportation-types/:id",
+      "handler": "updateType",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/locations/search",
+      "handler": "searchAddress",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/locations/destinations",
+      "handler": "destinations",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/locations/reverse",
+      "handler": "reverseAddress",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/research/completeness",
+      "handler": "completeness",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/research/completion",
+      "handler": "list",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "POST",
+      "path": "/admin/research/completion/run",
+      "handler": "run",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "POST",
+      "path": "/admin/research/completion/review",
+      "handler": "review",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "POST",
+      "path": "/admin/research/run",
+      "handler": "startResearch",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/research/runs/:id",
+      "handler": "researchRun",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/research/queue",
+      "handler": "reviewQueue",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "POST",
+      "path": "/admin/research/review",
+      "handler": "reviewResearch",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/research/autofill",
+      "handler": "autofill",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/research/route-autofill",
+      "handler": "routeAutofill",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "POST",
+      "path": "/admin/research/sources",
+      "handler": "registerSource",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "POST",
+      "path": "/admin/research/pdf-extract",
+      "handler": "extractPdfSource",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "POST",
+      "path": "/admin/research/pdf-draft-rule",
+      "handler": "createDraftRuleFromPdf",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/research/rules/:id",
+      "handler": "saveRule",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "POST",
+      "path": "/admin/research/fare-links",
+      "handler": "linkRule",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/operators",
+      "handler": "listOperators",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "POST",
+      "path": "/admin/operators",
+      "handler": "createOperator",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/operators/:id",
+      "handler": "updateOperator",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/terminals",
+      "handler": "listTerminals",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "POST",
+      "path": "/admin/terminals/import-research",
+      "handler": "importTerminals",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/terminals/validate-coordinates",
+      "handler": "validateCoordinates",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "POST",
+      "path": "/admin/terminals/publish-eligible",
+      "handler": "publish",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "POST",
+      "path": "/admin/terminals/synchronize",
+      "handler": "synchronize",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/terminals/duplicates",
+      "handler": "checkDuplicates",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "POST",
+      "path": "/admin/terminals",
+      "handler": "createTerminal",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/terminals/:id",
+      "handler": "updateTerminal",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/terminals/:id",
+      "handler": "deleteTerminal",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/terminals/:id/status",
+      "handler": "setTerminalStatus",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "POST",
+      "path": "/admin/routes/road-preview",
+      "handler": "previewRoad",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/routes",
+      "handler": "listRoutes",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/routes/:id",
+      "handler": "getRoute",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "POST",
+      "path": "/admin/routes",
+      "handler": "createRoute",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/routes/:id",
+      "handler": "updateRoute",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/routes/:id",
+      "handler": "deleteRoute",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/routes/:id/status",
+      "handler": "setRouteStatus",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/fares",
+      "handler": "listFares",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "POST",
+      "path": "/admin/fares/preview",
+      "handler": "previewFare",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "POST",
+      "path": "/admin/fares",
+      "handler": "createFare",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/fares/:id",
+      "handler": "updateFare",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/vehicles",
+      "handler": "listVehicles",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "POST",
+      "path": "/admin/vehicles",
+      "handler": "createVehicle",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/vehicles/:id",
+      "handler": "updateVehicle",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/vehicles/:id/status",
+      "handler": "setVehicleStatus",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/vehicles/:id/availability",
+      "handler": "vehicleAvailabilityHistory",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/assignments",
+      "handler": "listAssignments",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "POST",
+      "path": "/admin/assignments",
+      "handler": "createAssignment",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/assignments/:id/end",
+      "handler": "endAssignment",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/drivers",
+      "handler": "listDrivers",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "POST",
+      "path": "/admin/drivers",
+      "handler": "createDriver",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/drivers/:id",
+      "handler": "updateDriver",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "POST",
+      "path": "/admin/drivers/:id/approve",
+      "handler": "approveDriver",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "POST",
+      "path": "/admin/drivers/:id/reject",
+      "handler": "rejectDriver",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users",
+      "handler": "listUsers",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/users/:id/status",
+      "handler": "setUserStatus",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/update-requests",
+      "handler": "listUpdateRequests",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/update-requests/:id",
+      "handler": "reviewUpdateRequest",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/reports",
+      "handler": "listReports",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/reports/:id",
+      "handler": "getReport",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/reports/:id",
+      "handler": "updateReport",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/reports/:id/evidence/:fileId",
+      "handler": "downloadEvidence",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/obstructions",
+      "handler": "listObstructions",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "POST",
+      "path": "/admin/obstructions",
+      "handler": "createObstruction",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/obstructions/:id",
+      "handler": "updateObstruction",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/obstructions/:id/resolve",
+      "handler": "resolveObstruction",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/analytics",
+      "handler": "listReportTypes",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/analytics/:type",
+      "handler": "runReport",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/audit-logs",
+      "handler": "listAuditLogs",
+      "role": "commuter",
+      "http": 403
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "role": "commuter",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/overview",
+      "role": "commuter",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/places",
+      "role": "commuter",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/vehicle-types",
+      "role": "commuter",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/terminals",
+      "role": "commuter",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/terminals/19",
+      "role": "commuter",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/routes",
+      "role": "commuter",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/routes/11",
+      "role": "commuter",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/routes/11/alternatives",
+      "role": "commuter",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/fares",
+      "role": "commuter",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/availability",
+      "role": "commuter",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/road-obstructions",
+      "role": "commuter",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/fare-quote?routes=11",
+      "role": "commuter",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/auth/me",
+      "role": "commuter",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/commuter/profile",
+      "role": "commuter",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/commuter/reports",
+      "role": "commuter",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/notifications",
+      "role": "commuter",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/dashboard",
+      "role": "admin",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/options",
+      "role": "admin",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/transportation-types",
+      "role": "admin",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/research/completeness",
+      "role": "admin",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/research/completion",
+      "role": "admin",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/research/queue",
+      "role": "admin",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/operators",
+      "role": "admin",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/terminals",
+      "role": "admin",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/terminals/validate-coordinates",
+      "role": "admin",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/terminals/duplicates?name=Saulog",
+      "role": "admin",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/routes",
+      "role": "admin",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/routes/11",
+      "role": "admin",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/fares",
+      "role": "admin",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/vehicles",
+      "role": "admin",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/assignments",
+      "role": "admin",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/drivers",
+      "role": "admin",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users",
+      "role": "admin",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/update-requests",
+      "role": "admin",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/reports",
+      "role": "admin",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/obstructions",
+      "role": "admin",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/analytics",
+      "role": "admin",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/audit-logs",
+      "role": "admin",
+      "http": 200
+    }
+  ],
+  "finished": "2026-11-28T01:42:45.427Z"
+}

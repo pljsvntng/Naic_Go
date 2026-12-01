@@ -1,0 +1,7 @@
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const before=require('./database-before.json'),after=require('./database-after.json'),inventory=require('./environment.json');
+const out={checks:[],changedExistingFiles:[],deletedExistingFiles:[]};
+for(const t of Object.keys(before.hashes))out.checks.push({id:'PRESERVE-'+t,module:'database',name:'Installed '+t+' unchanged during targeted audit',status:before.hashes[t]===after.hashes[t]?'PASSED':'FAILED',evidence:{beforeRows:before.counts[t],afterRows:after.counts[t],equalHashes:before.hashes[t]===after.hashes[t]}});
+for(const f of inventory.files){const file=path.resolve(__dirname,'..',f.path);if(!fs.existsSync(file))out.deletedExistingFiles.push(f.path);else if(crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')!==f.sha256)out.changedExistingFiles.push(f.path);}
+out.checks.push({id:'SOURCE-PRESERVATION',module:'audit safety',name:'All inventoried existing files retained without content changes',status:!out.changedExistingFiles.length&&!out.deletedExistingFiles.length?'PASSED':'FAILED',evidence:{inventoried:inventory.files.length,changed:out.changedExistingFiles,deleted:out.deletedExistingFiles}});
+fs.writeFileSync(path.join(__dirname,'integrity-results.json'),JSON.stringify(out,null,2));console.log(JSON.stringify({checks:out.checks.length,failures:out.checks.filter(c=>c.status==='FAILED')},null,2));

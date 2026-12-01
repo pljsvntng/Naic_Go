@@ -1,6 +1,7 @@
 const env = require('../../config/env');
 const { query } = require('../../config/db');
 const { publicTerminalSql } = require('../terminals/terminal-policy');
+const { effectiveAssignmentSql, eligibleDriverSql } = require('../assignments/assignment-policy');
 // Resolve lazily: route.service also consumes availability summaries.
 const publicRouteSql = () => require('../routes/route.service').publicRouteSql();
 
@@ -10,7 +11,7 @@ const publicRouteSql = () => require('../routes/route.service').publicRouteSql()
  * (newer than AVAILABILITY_FRESH_MINUTES). Old reports are never presented as current.
  */
 const LATEST_REPORTS_SQL = `
-  SELECT var.vehicle_id, var.status, var.reported_at, var.terminal_id, var.note,
+  SELECT var.vehicle_id, var.driver_id, var.status, var.reported_at, var.terminal_id, var.note,
          TIMESTAMPDIFF(MINUTE, var.reported_at, NOW()) AS minutes_ago
     FROM vehicle_availability_reports var
     JOIN (SELECT vehicle_id, MAX(id) AS max_id FROM vehicle_availability_reports GROUP BY vehicle_id) latest
@@ -58,7 +59,8 @@ async function byRoutes(routeIds) {
        JOIN routes r ON r.id=va.route_id AND ${publicRouteSql()}
        JOIN vehicle_types vt ON vt.id = v.vehicle_type_id AND vt.is_active=1
        JOIN (${LATEST_REPORTS_SQL}) l ON l.vehicle_id = va.vehicle_id
-      WHERE va.is_active = 1 AND va.route_id IN (?)`,
+      WHERE ${effectiveAssignmentSql()} AND ${eligibleDriverSql()}
+        AND l.driver_id=va.driver_id AND l.reported_at >= va.created_at AND DATE(l.reported_at) >= va.start_date AND va.route_id IN (?)`,
     [routeIds]
   );
   const grouped = {};
@@ -77,7 +79,8 @@ async function byTerminal(terminalId) {
        FROM (${LATEST_REPORTS_SQL}) l
        JOIN vehicles v ON v.id = l.vehicle_id AND v.status = 'active' AND v.is_demo=0
        JOIN vehicle_types vt ON vt.id = v.vehicle_type_id AND vt.is_active=1
-       LEFT JOIN vehicle_assignments va ON va.vehicle_id = l.vehicle_id AND va.is_active = 1
+       JOIN vehicle_assignments va ON va.vehicle_id = l.vehicle_id AND va.driver_id=l.driver_id AND ${effectiveAssignmentSql()}
+         AND l.reported_at >= va.created_at AND DATE(l.reported_at) >= va.start_date AND ${eligibleDriverSql()}
        LEFT JOIN routes r ON r.id=va.route_id AND ${publicRouteSql()}
       WHERE (l.terminal_id = ? OR va.terminal_id = ?)
         AND EXISTS (SELECT 1 FROM terminals t WHERE t.id=? AND ${publicTerminalSql('t')})`,
@@ -102,7 +105,8 @@ async function list({ routeId, terminalId, type } = {}) {
        FROM (${LATEST_REPORTS_SQL}) l
        JOIN vehicles v ON v.id = l.vehicle_id
        JOIN vehicle_types vt ON vt.id = v.vehicle_type_id AND vt.is_active=1
-       LEFT JOIN vehicle_assignments va ON va.vehicle_id = v.id AND va.is_active = 1
+       JOIN vehicle_assignments va ON va.vehicle_id = v.id AND va.driver_id=l.driver_id AND ${effectiveAssignmentSql()}
+         AND l.reported_at >= va.created_at AND DATE(l.reported_at) >= va.start_date AND ${eligibleDriverSql()}
        LEFT JOIN routes r ON r.id = va.route_id AND ${publicRouteSql()}
        LEFT JOIN terminals t1 ON t1.id = l.terminal_id AND ${publicTerminalSql('t1')}
        LEFT JOIN terminals t2 ON t2.id = va.terminal_id AND ${publicTerminalSql('t2')}

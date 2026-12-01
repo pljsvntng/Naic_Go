@@ -24,9 +24,9 @@ const PAGES = {
     title: 'Contact',
     body: (
       <>
-        <p>For corrections to terminal, route or fare information, questions about a passenger report, or driver account concerns, please contact the NaicGo research team.</p>
+        <p>Official NaicGo support contact details have not yet been published.</p>
         <p>Registered commuters can follow up on reports from <Link to="/commuter/reports">My Reports</Link>. Approved drivers can submit corrections through <Link to="/driver/update-requests">Update Requests</Link>.</p>
-        <p className="rounded-xl bg-warning-50 p-3 text-sm">Researchers: replace this paragraph with the official contact email or office of the NaicGo project before evaluation.</p>
+        <p className="rounded-xl bg-warning-50 p-3 text-sm">For travel information, confirm details with personnel at the relevant terminal. Account support details will appear here when approved.</p>
         <p>For emergencies, contact local authorities directly. NaicGo is not an emergency service.</p>
       </>
     ),

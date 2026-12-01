@@ -1,4 +1,4 @@
-node_modules/
+cdnode_modules/
 .env
 client/.env
 server/.env
@@ -25,3 +25,6 @@ database/exports/
 coverage/
 playwright-report/
 test-results/
+
+# Verified portable tooling used for remediation; not an application artifact
+.tools/

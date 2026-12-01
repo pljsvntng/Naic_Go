@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { KeyRound, MailWarning } from 'lucide-react';
 import api, { parseError } from '@/shared/services/api';
 import { useForm } from '@/shared/hooks/useForm';
@@ -8,20 +9,25 @@ import { Alert } from '@/shared/components/ui/Alert';
 import { Input } from '@/shared/components/ui/Input';
 import { PageHeader } from '@/shared/components/ui/PageHeader';
 import { Spinner } from '@/shared/components/ui/Spinner';
-import { PASSWORD_HINT } from '@/features/auth/utils/registration';
+import { PASSWORD_HINT, strongPassword } from '@/features/auth/utils/registration';
 
 export function PasswordForm() {
   const toast = useToast();
+  const { refresh } = useAuth();
+  const navigate = useNavigate();
   const empty = { current_password: '', new_password: '', confirm_password: '' };
   const { values, setValues, set, errors, setErrors } = useForm(empty);
   const [busy, setBusy] = useState(false);
   const submit = async (e) => {
     e.preventDefault();
+    if (!strongPassword(values.new_password)) return setErrors({ new_password: PASSWORD_HINT });
     if (values.new_password !== values.confirm_password) return setErrors({ confirm_password: 'Passwords do not match.' });
     setBusy(true);
     try {
       await api.patch('/auth/password', values);
-      toast.success('Password updated.');
+      toast.success('Password updated. Please log in again on each device.');
+      await refresh();
+      navigate('/login', { replace: true });
       setValues(empty);
     } catch (err) {
       const p = parseError(err); setErrors(p.fieldErrors || {}); if (!Object.keys(p.fieldErrors || {}).length) toast.error(p.message);

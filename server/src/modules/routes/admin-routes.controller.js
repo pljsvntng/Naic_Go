@@ -31,14 +31,14 @@ exports.listRoutes = asyncHandler(async (req, res) => {
        FROM routes r JOIN vehicle_types vt ON vt.id = r.vehicle_type_id
        LEFT JOIN route_paths rp ON rp.route_id = r.id
       WHERE ${where.join(' AND ')} ORDER BY ${order} LIMIT ? OFFSET ?`, [...params, pageSize, offset]);
-  ok(res, rows.map((r) => ({ ...r, is_demo: Boolean(r.is_demo), requires_transfer: Boolean(r.requires_transfer), needs_recalculation: Boolean(r.needs_recalculation) })), pageMeta(page, pageSize, total));
+  ok(res, rows.map((r) => ({ ...r, name_warning:require('./route-warnings').routeNameWarning(r), is_demo: Boolean(r.is_demo), requires_transfer: Boolean(r.requires_transfer), needs_recalculation: Boolean(r.needs_recalculation) })), pageMeta(page, pageSize, total));
 });
 
 exports.getRoute = asyncHandler(async (req, res) => {
   const [route] = await routeService.loadRoutes({ ids: [req.params.id], includeInactive: true });
   if (!route) throw ApiError.notFound('Route not found.');
   const alts = await query('SELECT alternative_route_id FROM route_alternatives WHERE route_id = ?', [route.id]);
-  ok(res, { ...route, alternative_route_ids: alts.map((a) => a.alternative_route_id) });
+  ok(res, { ...route, name_warning:require('./route-warnings').routeNameWarning(route), alternative_route_ids: alts.map((a) => a.alternative_route_id) });
 });
 
 async function prepareRoute(body, before, conn) {
@@ -203,7 +203,9 @@ exports.approveImportedRoute = async (routeId,userId,conn) => {
   if(before.verification_status==='verified' && before.status==='active')return { id:before.id,unchanged:true };
   const stops=await query('SELECT * FROM route_stops WHERE route_id=? ORDER BY stop_order',[routeId],conn);
   const [stored]=await query('SELECT * FROM route_paths WHERE route_id=?',[routeId],conn);
-  const path=stored?{ ...stored,segments:typeof stored.segments==='string'?JSON.parse(stored.segments):stored.segments }: {segments:[]};
+  const segments=stored?require('./route-path.service').readSegments(stored.segments):[];
+  if (!segments) throw ApiError.badRequest('Stored road geometry is invalid. Regenerate it before publishing.');
+  const path=stored?{ ...stored,segments }: {segments:[]};
   path.segments=path.segments.map(s=>({ ...s,road_reviewed:true }));
   const b=await prepareRoute({ ...before,stops,path,status:'active',verification_status:'verified',verified_at:municipalDate(),publication_action:'publish',accuracy_confirmed:true,_administratorId:userId },before,conn);
   const { cols,vals }=pick(b,ROUTE_FIELDS);

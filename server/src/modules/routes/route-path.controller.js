@@ -17,7 +17,8 @@ exports.previewRoad = asyncHandler(async(req,res)=>{
       const rows=await query(`SELECT r.id,p.segments,p.distance_km,p.evidence_reference FROM route_paths p JOIN routes r ON r.id=p.route_id
         JOIN vehicle_types v ON v.id=r.vehicle_type_id WHERE p.approved=1 AND p.needs_recalculation=0 AND r.is_demo=0 AND r.status='active' AND v.code=?`,[transport]);
       for(const row of rows) {
-        const segments=typeof row.segments==='string'?JSON.parse(row.segments):row.segments;
+        const segments=require('./route-path.service').readSegments(row.segments);
+        if (!segments) continue;
         const s=segments.length===1?segments[0]:null,coords=s?.geometry?.coordinates;
         if(coords?.length>=2 && lineDistance([waypoints[0],coords[0]])<=.025 && lineDistance([waypoints.at(-1),coords.at(-1)])<=.025) {
           return ok(res,{geometry:s.geometry,distance_km:row.distance_km,duration_seconds:s.duration_seconds ?? null,duration_basis:s.duration_basis ?? null,

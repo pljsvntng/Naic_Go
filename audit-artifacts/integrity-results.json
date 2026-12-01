@@ -1,0 +1,424 @@
+{
+  "checks": [
+    {
+      "id": "PRESERVE-audit_logs",
+      "module": "database",
+      "name": "Installed audit_logs unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 102,
+        "afterRows": 102,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-commuter_profiles",
+      "module": "database",
+      "name": "Installed commuter_profiles unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 3,
+        "afterRows": 3,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-driver_profiles",
+      "module": "database",
+      "name": "Installed driver_profiles unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 4,
+        "afterRows": 4,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-driver_report_evidence",
+      "module": "database",
+      "name": "Installed driver_report_evidence unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 0,
+        "afterRows": 0,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-driver_report_history",
+      "module": "database",
+      "name": "Installed driver_report_history unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 5,
+        "afterRows": 5,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-driver_reports",
+      "module": "database",
+      "name": "Installed driver_reports unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 1,
+        "afterRows": 1,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-driver_update_requests",
+      "module": "database",
+      "name": "Installed driver_update_requests unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 0,
+        "afterRows": 0,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-email_verification_tokens",
+      "module": "database",
+      "name": "Installed email_verification_tokens unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 5,
+        "afterRows": 5,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-fare_rules",
+      "module": "database",
+      "name": "Installed fare_rules unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 10,
+        "afterRows": 10,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-fares",
+      "module": "database",
+      "name": "Installed fares unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 8,
+        "afterRows": 8,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-notifications",
+      "module": "database",
+      "name": "Installed notifications unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 8,
+        "afterRows": 8,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-operator_vehicle_types",
+      "module": "database",
+      "name": "Installed operator_vehicle_types unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 5,
+        "afterRows": 5,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-password_reset_tokens",
+      "module": "database",
+      "name": "Installed password_reset_tokens unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 0,
+        "afterRows": 0,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-research_reviews",
+      "module": "database",
+      "name": "Installed research_reviews unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 56,
+        "afterRows": 56,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-research_runs",
+      "module": "database",
+      "name": "Installed research_runs unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 0,
+        "afterRows": 0,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-research_sources",
+      "module": "database",
+      "name": "Installed research_sources unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 56,
+        "afterRows": 56,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-road_obstruction_reports",
+      "module": "database",
+      "name": "Installed road_obstruction_reports unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 1,
+        "afterRows": 1,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-route_alternatives",
+      "module": "database",
+      "name": "Installed route_alternatives unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 0,
+        "afterRows": 0,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-route_fare_rules",
+      "module": "database",
+      "name": "Installed route_fare_rules unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 0,
+        "afterRows": 0,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-route_paths",
+      "module": "database",
+      "name": "Installed route_paths unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 9,
+        "afterRows": 9,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-route_research_candidates",
+      "module": "database",
+      "name": "Installed route_research_candidates unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 17,
+        "afterRows": 17,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-route_stops",
+      "module": "database",
+      "name": "Installed route_stops unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 41,
+        "afterRows": 41,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-route_terminals",
+      "module": "database",
+      "name": "Installed route_terminals unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 13,
+        "afterRows": 13,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-routes",
+      "module": "database",
+      "name": "Installed routes unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 9,
+        "afterRows": 9,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-terminal_import_mutex",
+      "module": "database",
+      "name": "Installed terminal_import_mutex unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 1,
+        "afterRows": 1,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-terminal_import_runs",
+      "module": "database",
+      "name": "Installed terminal_import_runs unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 2,
+        "afterRows": 2,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-terminal_operators",
+      "module": "database",
+      "name": "Installed terminal_operators unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 3,
+        "afterRows": 3,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-terminal_research_entries",
+      "module": "database",
+      "name": "Installed terminal_research_entries unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 41,
+        "afterRows": 41,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-terminal_research_profiles",
+      "module": "database",
+      "name": "Installed terminal_research_profiles unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 16,
+        "afterRows": 16,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-terminal_vehicle_types",
+      "module": "database",
+      "name": "Installed terminal_vehicle_types unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 17,
+        "afterRows": 17,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-terminals",
+      "module": "database",
+      "name": "Installed terminals unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 16,
+        "afterRows": 16,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-transport_operators",
+      "module": "database",
+      "name": "Installed transport_operators unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 6,
+        "afterRows": 6,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-users",
+      "module": "database",
+      "name": "Installed users unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 8,
+        "afterRows": 8,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-vehicle_assignments",
+      "module": "database",
+      "name": "Installed vehicle_assignments unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 1,
+        "afterRows": 1,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-vehicle_availability_reports",
+      "module": "database",
+      "name": "Installed vehicle_availability_reports unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 6,
+        "afterRows": 6,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-vehicle_types",
+      "module": "database",
+      "name": "Installed vehicle_types unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 3,
+        "afterRows": 3,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "PRESERVE-vehicles",
+      "module": "database",
+      "name": "Installed vehicles unchanged during targeted audit",
+      "status": "PASSED",
+      "evidence": {
+        "beforeRows": 1,
+        "afterRows": 1,
+        "equalHashes": true
+      }
+    },
+    {
+      "id": "SOURCE-PRESERVATION",
+      "module": "audit safety",
+      "name": "All inventoried existing files retained without content changes",
+      "status": "PASSED",
+      "evidence": {
+        "inventoried": 568,
+        "changed": [],
+        "deleted": []
+      }
+    }
+  ],
+  "changedExistingFiles": [],
+  "deletedExistingFiles": []
+}

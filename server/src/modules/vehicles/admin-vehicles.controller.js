@@ -1,6 +1,7 @@
 const { query } = require('../../config/db');
 const { ApiError, asyncHandler, ok, created, paginate, pageMeta, likeTerm } = require('../../shared/utils/http');
 const { audit } = require('../../shared/utils/audit');
+const { effectiveAssignmentSql } = require('../assignments/assignment-policy');
 
 const { pick, getOr404 } = require('../../shared/utils/records');
 
@@ -19,7 +20,7 @@ exports.listVehicles = asyncHandler(async (req, res) => {
   const rows = await query(
     `SELECT v.*, vt.code AS vehicle_type,
             (SELECT GROUP_CONCAT(u.full_name SEPARATOR ', ') FROM vehicle_assignments va JOIN users u ON u.id = va.driver_id
-              WHERE va.vehicle_id = v.id AND va.is_active = 1) AS drivers,
+              WHERE va.vehicle_id = v.id AND ${effectiveAssignmentSql()} AND u.status='active') AS drivers,
             (SELECT var.status FROM vehicle_availability_reports var WHERE var.vehicle_id = v.id ORDER BY var.id DESC LIMIT 1) AS latest_status,
             (SELECT var.reported_at FROM vehicle_availability_reports var WHERE var.vehicle_id = v.id ORDER BY var.id DESC LIMIT 1) AS latest_reported_at
        FROM vehicles v JOIN vehicle_types vt ON vt.id = v.vehicle_type_id

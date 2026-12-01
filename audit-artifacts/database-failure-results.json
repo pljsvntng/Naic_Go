@@ -1,0 +1,88 @@
+{
+  "checks": [
+    {
+      "id": "OUTAGE-1",
+      "module": "backend",
+      "name": "/api/health under database outage",
+      "status": "PASSED",
+      "evidence": {
+        "http": 503,
+        "message": "Database unavailable"
+      }
+    },
+    {
+      "id": "OUTAGE-2",
+      "module": "backend",
+      "name": "/api/overview under database outage",
+      "status": "PASSED",
+      "evidence": {
+        "http": 503,
+        "message": "The database is unavailable. Please make sure MySQL is running."
+      }
+    },
+    {
+      "id": "OUTAGE-3",
+      "module": "backend",
+      "name": "/api/terminals under database outage",
+      "status": "PASSED",
+      "evidence": {
+        "http": 503,
+        "message": "The database is unavailable. Please make sure MySQL is running."
+      }
+    },
+    {
+      "id": "OUTAGE-4",
+      "module": "backend",
+      "name": "/api/routes under database outage",
+      "status": "PASSED",
+      "evidence": {
+        "http": 503,
+        "message": "The database is unavailable. Please make sure MySQL is running."
+      }
+    },
+    {
+      "id": "OUTAGE-5",
+      "module": "backend",
+      "name": "/api/places under database outage",
+      "status": "PASSED",
+      "evidence": {
+        "http": 503,
+        "message": "The database is unavailable. Please make sure MySQL is running."
+      }
+    },
+    {
+      "id": "OUTAGE-6",
+      "module": "backend",
+      "name": "/api/fares under database outage",
+      "status": "PASSED",
+      "evidence": {
+        "http": 503,
+        "message": "The database is unavailable. Please make sure MySQL is running."
+      }
+    },
+    {
+      "id": "OUTAGE-7",
+      "module": "backend",
+      "name": "/api/availability under database outage",
+      "status": "PASSED",
+      "evidence": {
+        "http": 503,
+        "message": "The database is unavailable. Please make sure MySQL is running."
+      }
+    },
+    {
+      "id": "ERROR-JSON",
+      "module": "validation",
+      "name": "Malformed JSON returns 400",
+      "status": "PASSED",
+      "evidence": 400
+    },
+    {
+      "id": "ERROR-404",
+      "module": "backend",
+      "name": "Unknown API endpoint returns JSON 404",
+      "status": "PASSED",
+      "evidence": 404
+    }
+  ]
+}

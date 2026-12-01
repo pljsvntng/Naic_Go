@@ -34,7 +34,7 @@ function RouteEditor({ routeId, options, onClose, onSaved }) {
   const r=loadedRoute.current;
   if(routeId && !r && existing.error)return <Modal open onClose={onClose} title="Edit route"><ErrorState error={existing.error} onRetry={existing.reload}/></Modal>;
   if(routeId && !r)return <Modal open onClose={onClose} title="Edit route"><Loading rows={3}/></Modal>;
-  const initial={ code:r?.code || '',name:r?.name || '',origin:r?.origin || '',destination:r?.destination || '',vehicle_type_id:r?.vehicle_type_id || '',
+  const initial={ name_warning:r?.name_warning,path_warning:r?.path?.warning,code:r?.code || '',name:r?.name || '',origin:r?.origin || '',destination:r?.destination || '',vehicle_type_id:r?.vehicle_type_id || '',
     description:r?.description || '',operator_id:r?.operator_id || '',operating_hours:r?.operating_hours || '',source_reference:r?.source_reference || '',
     bidirectional:Boolean(r?.bidirectional),requires_transfer:Boolean(r?.requires_transfer),transfer_notes:r?.transfer_notes || '',destination_scope:r?.destination_scope || 'needs_review',
     stops:r?.stops?.length>=2?r.stops.map(s=>({ ...s,terminal_id:s.terminal_id || '',latitude:s.latitude ?? s.terminal_latitude ?? '',longitude:s.longitude ?? s.terminal_longitude ?? '' })):[blankStop(),blankStop()],
@@ -95,6 +95,8 @@ function RouteForm({ initial,routeId,options,onClose,onSaved }) {
     <button type="submit" form="route-form" className="btn-primary" value="publish" disabled={busy || routingBusy}>{busy?'Saving…':'Save Route'}</button>
   </>}><form id="route-form" onSubmit={submit} className="space-y-5">
     {error && <Alert tone="danger">{error}</Alert>}
+    {initial.name_warning && <Alert tone="warning">{initial.name_warning}</Alert>}
+    {initial.path_warning && <Alert tone="warning">{initial.path_warning}</Alert>}
     <fieldset disabled={busy} className="grid gap-4 sm:grid-cols-2"><legend className="mb-3 font-bold">Basic Information</legend>
       <Select label="Transportation type" required value={values.vehicle_type_id} error={errors.vehicle_type_id} onChange={e=>reviewChange(v=>({ vehicle_type_id:e.target.value,origin:'',stops:v.stops.map((s,i)=>i===0?blankStop():s),path:{segments:[],evidence_reference:''} }))}><option value="">Select…</option>{options.vehicleTypes.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</Select>
       <Input label="Route name" required maxLength={150} value={values.name} error={errors.name} onChange={e=>reviewChange({ name:e.target.value })}/>
@@ -233,7 +235,7 @@ export default function AdminRoutes() {
       searchPlaceholder="Search route, origin or destination" notice={<div className="mb-4 flex justify-end"><button className="btn-primary" disabled={!opts.data} onClick={()=>setEditing('new')}>Add route</button></div>}
       filters={[{ name:'type',label:'Transportation type',options:(opts.data?.vehicleTypes || []).map(t=>({ value:t.code,label:t.name })) },{ name:'status',label:'Status',options:[{ value:'active',label:'Active' },{ value:'inactive',label:'Inactive' }] }]}
       columns={[
-        { key:'name',label:'Route',className:'min-w-[230px]',render:r=><div>{r.status==='active'?<Link className="link leading-snug" to={`/routes/${r.id}`}>{r.name}</Link>:<strong className="leading-snug">{r.name}</strong>}<p className="mt-0.5 text-xs text-muted">{r.code}</p></div> },
+        { key:'name',label:'Route',className:'min-w-[230px]',render:r=><div>{r.status==='active'?<Link className="link leading-snug" to={`/routes/${r.id}`}>{r.name}</Link>:<strong className="leading-snug">{r.name}</strong>}<p className="mt-0.5 text-xs text-muted">{r.code}</p>{r.name_warning && <p className="mt-1 text-xs text-warning-700">{r.name_warning}</p>}</div> },
         { key:'vehicle_type',label:'Transport',className:'whitespace-nowrap',render:r=><VehicleTypeChip type={r.vehicle_type}/> },
         { key:'origin',label:'Origin → Destination',className:'min-w-[200px]',render:r=><div className="text-xs leading-relaxed"><p className="font-medium text-ink">{r.origin}</p><p className="text-muted">→ {r.destination}</p></div> },
         { key:'stop_count',label:'Stops',className:'text-center whitespace-nowrap' },

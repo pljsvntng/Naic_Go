@@ -320,3 +320,13 @@ test('route selection round-trips stable IDs and paired coordinates through URLs
   assert.deepEqual(locationParams('from',{name:'Edited text'}),{from:'Edited text'});
   assert.deepEqual(locationParams('to',{name:'Indang',stop_id:71}),{to:'Indang',toStopId:'71'});
 });
+
+
+test('NG-003/004 frontend and backend password policies agree on UTF-8 boundaries and legacy input',async()=>{
+  const front=await import('../src/features/auth/utils/registration.js');
+  const {createRequire}=await import('node:module');const back=createRequire(import.meta.url)('../../server/src/shared/validation/password.js');
+  for(const password of ['Aa1'+'x'.repeat(69),'Aa1'+'x'.repeat(70),'Aa1'+'é'.repeat(34)+'x','Aa1'+'é'.repeat(35),'Aa1'+'🙂'.repeat(17),'Aa1'+'🙂'.repeat(18),'weak','Abcd1234','Ab1\0xxxx','']){
+    assert.equal(front.validPasswordInput(password),back.validPasswordInput(password));assert.equal(front.strongPassword(password),back.strongPassword(password));
+  }
+  assert.equal(front.strongPassword('Aa1'+'é'.repeat(35)),false);
+});

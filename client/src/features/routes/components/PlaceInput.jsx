@@ -3,6 +3,7 @@ import { MapPin, LocateFixed } from 'lucide-react';
 import api, { parseError } from '@/shared/services/api';
 import { useDebounce } from '@/shared/hooks/useDebounce';
 import { subscribeTerminalData } from '@/shared/services/dataEvents';
+import { savedLocations } from '@/shared/services/savedLocations';
 
 export function PlaceInput({ label, value, onChange, onSelect, placeholder, icon: Icon = MapPin, dark = false, currentLocation = false }) {
   const id = useId(), listId = id+'-list';
@@ -15,7 +16,7 @@ export function PlaceInput({ label, value, onChange, onSelect, placeholder, icon
   useEffect(() => {
     const request = ++lookup.current, controller = new AbortController();
     setError(''); setOptions([]); setActive(-1);
-    api.get('/places', { params: { q }, signal:controller.signal }).then(r => { if (alive.current && request===lookup.current) setOptions(r.data.data); })
+    savedLocations(q).then(r => { if (alive.current && !controller.signal.aborted && request===lookup.current) setOptions(r.data.data); })
       .catch(e => { if (alive.current && !controller.signal.aborted && request===lookup.current) setError(parseError(e).message || 'Location search failed. Try again.'); });
     return () => controller.abort();
   }, [q,revision]);

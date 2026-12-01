@@ -1,0 +1,3091 @@
+{
+  "node": "v24.18.1",
+  "platform": "win32",
+  "db": {
+    "host": "127.0.0.1",
+    "port": 3306,
+    "name": "naicgo_db",
+    "userIsRoot": true,
+    "passwordConfigured": false
+  },
+  "configuration": {
+    "mode": "development",
+    "jwtLength": 33,
+    "jwtPlaceholder": true,
+    "smtpConfigured": false,
+    "emailVerification": false,
+    "osrmConfigured": true,
+    "valhallaConfigured": true
+  },
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 380,
+      "sha256": "39481c812c351662543d7b361b9328a6b8ae1da6914eb2afcfdc4eec416d7a56"
+    },
+    {
+      "path": ".vscode/settings.json",
+      "bytes": 222,
+      "sha256": "5ea7fea1b3353e17b527f8b3555486df985c6f3f95c4a0c06badb2ec40a52840"
+    },
+    {
+      "path": "agent/public_transportation_terminal_system_agent.md",
+      "bytes": 21846,
+      "sha256": "e95b89236bd4f96fd2f1fc4cf5ddec3636c8142a6156bdf1ccf140a057842056"
+    },
+    {
+      "path": "client/.env",
+      "bytes": 613,
+      "sha256": "1f63246a749ae73e200704738cd4dd43eb368755d4d1a69ad0a11b6617ea8cf0"
+    },
+    {
+      "path": "client/.env.example",
+      "bytes": 358,
+      "sha256": "199dd65cfab927ee4f75ef00529d902c54a3f35b71144c4b7f31f8e4724a34d4"
+    },
+    {
+      "path": "client/index.html",
+      "bytes": 895,
+      "sha256": "e642498aae99f01f8b96151794eac928d5bd7ea15d4747d51e6367c69c3fd3ed"
+    },
+    {
+      "path": "client/jsconfig.json",
+      "bytes": 131,
+      "sha256": "56843b8685faf47fb2c3d2ec2800a298979e938233893ec85792179dbc535bca"
+    },
+    {
+      "path": "client/package-lock.json",
+      "bytes": 100460,
+      "sha256": "bba56dcc2087df4f79dc7d78a2ae94503e27c9f25a815268aef7b25f10a8ef38"
+    },
+    {
+      "path": "client/package.json",
+      "bytes": 769,
+      "sha256": "a3e4e3250e5e97ab0ae7d8e6b5ce78b06c8e8c3825ef281e1c15adf2c88e7809"
+    },
+    {
+      "path": "client/postcss.config.js",
+      "bytes": 67,
+      "sha256": "08910ce1d5cd87d2167e9c78b77262bf985b3f07dc5037ff745ecd6a759fd0c0"
+    },
+    {
+      "path": "client/public/favicon.svg",
+      "bytes": 398,
+      "sha256": "cc917bf904b83126d903b21c4819057bd68e4afccc9a1ae962d8f62762ec7c71"
+    },
+    {
+      "path": "client/route-finder-build.log",
+      "bytes": 11206,
+      "sha256": "373c68c8a437af6c1e4ffa88e18ab12d45285fea051b01a3417c527f74770da5"
+    },
+    {
+      "path": "client/scripts/lint.mjs",
+      "bytes": 3343,
+      "sha256": "1de717c67507449838cc2ea44de3cfe604c9ebcc4e51c18a20f910a40b3f0db4"
+    },
+    {
+      "path": "client/src/app/App.jsx",
+      "bytes": 8641,
+      "sha256": "ca050b39b0e12b4505afd7d4781380d7321e810062b28788807d9af216bc0cc3"
+    },
+    {
+      "path": "client/src/app/ProtectedRoute.jsx",
+      "bytes": 1048,
+      "sha256": "ebf703108ae2b1a4ffa1f30b12dcf7c9e3e1b27bd017e76c3f38e72eb9aa63d3"
+    },
+    {
+      "path": "client/src/App.jsx",
+      "bytes": 6676,
+      "sha256": "63eb416a596ecb6e8c83cf101657dc15e493398d3193f020565530f53773d705"
+    },
+    {
+      "path": "client/src/components/Logo.jsx",
+      "bytes": 1030,
+      "sha256": "b525d1fca5ed5038e8b55f2e922136906db2d90fb508236e41d07dd315fb494f"
+    },
+    {
+      "path": "client/src/components/maps/mapsLoader.js",
+      "bytes": 2110,
+      "sha256": "23f8824f6f11cd6ec7d0c76f9c5b7a2801d6255ef51e0cf8f1224923f141a070"
+    },
+    {
+      "path": "client/src/components/maps/MapView.jsx",
+      "bytes": 8998,
+      "sha256": "f3547f4d42c6db6bf60b840eccdb76e3a5662fd9d680b162015254acd281132a"
+    },
+    {
+      "path": "client/src/components/transport.jsx",
+      "bytes": 10347,
+      "sha256": "f9fb2957cbcdedf9a7c81f44b678057c3d64ef748424e9317ac47da2d8c8f084"
+    },
+    {
+      "path": "client/src/components/ui.jsx",
+      "bytes": 13246,
+      "sha256": "2d5e1d09e83457a85aee528df93b2f25898a0b098685be4fe2d7a47beee17376"
+    },
+    {
+      "path": "client/src/context/AuthContext.jsx",
+      "bytes": 1844,
+      "sha256": "bd5228553b611c624e6a14c00fdd005b0c5f7930d8cb9f7369c535551bcd9fb4"
+    },
+    {
+      "path": "client/src/context/ToastContext.jsx",
+      "bytes": 1989,
+      "sha256": "1fe43b7769e38e400175baf8c24cba31ba77e0022fd2978a60f7215bae5e04c5"
+    },
+    {
+      "path": "client/src/features/account/pages/AccountSecurity.jsx",
+      "bytes": 3554,
+      "sha256": "1db6cff58540e9a31eb78e65fc73472481f37303cf23ecd6b8a284f2b6f22982"
+    },
+    {
+      "path": "client/src/features/account/pages/CommuterProfile.jsx",
+      "bytes": 3128,
+      "sha256": "6eaa54221ff3c7bc053161ab52601fb4aeaf3e864a8ec1db04078e3d93d00ad2"
+    },
+    {
+      "path": "client/src/features/account/pages/DriverProfile.jsx",
+      "bytes": 3302,
+      "sha256": "0c0fd1f3d9e46c101309899a4d03eb38c0ad553fd533fe0f0c7ba56005deb5d2"
+    },
+    {
+      "path": "client/src/features/advisories/components/ObstructionNotice.jsx",
+      "bytes": 1935,
+      "sha256": "8a893a69821663413ccab9fb0b2f3c0227ee170eb6d5b81cfb7093b08f33ce7c"
+    },
+    {
+      "path": "client/src/features/advisories/pages/AdminObstructions.jsx",
+      "bytes": 5713,
+      "sha256": "9dd4727173e919eebf6ffe253c18933a5782663513b9d969e9989de655e7c8f6"
+    },
+    {
+      "path": "client/src/features/advisories/pages/Advisories.jsx",
+      "bytes": 4553,
+      "sha256": "e28206670fecafe8d53262f84d4fdd845ddca0da00a760e7cfebcc734363f288"
+    },
+    {
+      "path": "client/src/features/analytics/pages/AdminAnalytics.jsx",
+      "bytes": 3188,
+      "sha256": "030e28a360be8f42cb1fd5526adb46e473b28baaecdb1c124a648adc743298fa"
+    },
+    {
+      "path": "client/src/features/assignments/pages/AdminAssignments.jsx",
+      "bytes": 4337,
+      "sha256": "ffb561015883928c2cd888c11bec3fe3643e591ee741fcb70b4f6abebc99f22d"
+    },
+    {
+      "path": "client/src/features/assignments/pages/DriverAssignments.jsx",
+      "bytes": 1832,
+      "sha256": "f8411d835564ab874477a90d279c2f50d6311e93c64f92548685380ecd5526ba"
+    },
+    {
+      "path": "client/src/features/audit/pages/AdminAuditLogs.jsx",
+      "bytes": 3703,
+      "sha256": "75b7a4a2253d2a47fb10ea3a3fd11f5df80e31da42f17a449a27a110b616c978"
+    },
+    {
+      "path": "client/src/features/auth/components/AuthShell.jsx",
+      "bytes": 888,
+      "sha256": "97bda19b04c110c6b66e773b1bc8d112a653738dc10f39461934e788d2b52e1a"
+    },
+    {
+      "path": "client/src/features/auth/pages/DriverPending.jsx",
+      "bytes": 2322,
+      "sha256": "68cfc43b856e5c95b9f7972ebb04976471f29442c3ad33b79327d61ebe025eb3"
+    },
+    {
+      "path": "client/src/features/auth/pages/ForgotPassword.jsx",
+      "bytes": 1862,
+      "sha256": "eb12dc70e2129e79a9997385338112e87d15df2246f030adc8a279e134eb7db6"
+    },
+    {
+      "path": "client/src/features/auth/pages/Login.jsx",
+      "bytes": 3523,
+      "sha256": "5f0c94b20fcab4038d623aaea5adf9e88103a92139ad45ea5573a0f15f186f9e"
+    },
+    {
+      "path": "client/src/features/auth/pages/RegisterCommuter.jsx",
+      "bytes": 4121,
+      "sha256": "fac88d2629e94731454df9b9e7854e7653b7a836f821c26030433ac7ec2cb7ad"
+    },
+    {
+      "path": "client/src/features/auth/pages/RegisterDriver.jsx",
+      "bytes": 5428,
+      "sha256": "af15d8421dcb8596a9b52ef0b2a44a7e95e4f49b4e2559d0b83e4fb30d00d914"
+    },
+    {
+      "path": "client/src/features/auth/pages/ResetPassword.jsx",
+      "bytes": 2417,
+      "sha256": "79125f653948cbb0bb9f043375f8e060f08a83023bda572d5608568711454256"
+    },
+    {
+      "path": "client/src/features/auth/pages/VerifyEmail.jsx",
+      "bytes": 1429,
+      "sha256": "150c71bdce232d8000bb643ce48b782ad7510e60b093131c8a29a2239614152a"
+    },
+    {
+      "path": "client/src/features/auth/utils/registration.js",
+      "bytes": 791,
+      "sha256": "54cc388079d32fb79517f7e60edda5b27b1cd3d3027487c0d70b0bffc0d7d8e5"
+    },
+    {
+      "path": "client/src/features/complaints/components/EvidencePicker.jsx",
+      "bytes": 2390,
+      "sha256": "b5cdad3c9a484ad9c1881828f29389efdf08acd84a0ce4a639d544c57de71037"
+    },
+    {
+      "path": "client/src/features/complaints/components/ReportDriverButton.jsx",
+      "bytes": 1992,
+      "sha256": "bf684c88abd043e9149def06d9b06c629ec7c1cddf48f1b6047f7f59c00d570b"
+    },
+    {
+      "path": "client/src/features/complaints/components/Timeline.jsx",
+      "bytes": 1050,
+      "sha256": "ba4f59394a3515a09c0ff3e580e8f805db3c5dd8fcc3c00ced923b576fdf0090"
+    },
+    {
+      "path": "client/src/features/complaints/pages/AdminReportDetail.jsx",
+      "bytes": 11607,
+      "sha256": "acbf9c23a93662a72cac542d80e04502959b6f25eb5225c38d991f28b30f4055"
+    },
+    {
+      "path": "client/src/features/complaints/pages/AdminReports.jsx",
+      "bytes": 5023,
+      "sha256": "3e1cb4a67bd1ec08d00a18062b47efa8a0b786eb202fe01e747afb310f229a86"
+    },
+    {
+      "path": "client/src/features/complaints/pages/MyReports.jsx",
+      "bytes": 3101,
+      "sha256": "8f42962b4042a333fc00162ef47bb8c12e0ef342f72addba3a96ece2018d1ddc"
+    },
+    {
+      "path": "client/src/features/complaints/pages/ReportDetail.jsx",
+      "bytes": 5627,
+      "sha256": "dbdbd0f77d1160338e77a42fbf6d95c42494832b1fe760cfee1ff008c0bbe935"
+    },
+    {
+      "path": "client/src/features/complaints/pages/ReportNew.jsx",
+      "bytes": 8134,
+      "sha256": "76485894badee4a078c95affa05cf6194913d3cb721a0dd9c095b1fa29ad0953"
+    },
+    {
+      "path": "client/src/features/dashboard/pages/AdminDashboard.jsx",
+      "bytes": 6459,
+      "sha256": "ee84f4a4955383aa1a00ea549a2ca9fe363a3c7e2bf7336434e70227fd1b9325"
+    },
+    {
+      "path": "client/src/features/dashboard/pages/CommuterDashboard.jsx",
+      "bytes": 3246,
+      "sha256": "e56fff1f8f506572d32c591321b024232621b6bfba97a4363e29879a15bd3c86"
+    },
+    {
+      "path": "client/src/features/dashboard/pages/DriverDashboard.jsx",
+      "bytes": 6426,
+      "sha256": "817e904ef46693e7594ded6f7b6fc423681f25666e238bea7d7fe5b3e4f2d0bb"
+    },
+    {
+      "path": "client/src/features/drivers/components/DriverAccountEditor.jsx",
+      "bytes": 5336,
+      "sha256": "02fae5351d8548d4b53e882de1af5910030650d394a0fabd499cf0a961d2ff94"
+    },
+    {
+      "path": "client/src/features/drivers/pages/AdminDrivers.jsx",
+      "bytes": 7403,
+      "sha256": "80956a499cdb951de91fc6f6cf7abded49b51ee16fc3bcff4fa0c39f34f7c172"
+    },
+    {
+      "path": "client/src/features/fares/OfficialFareQuote.jsx",
+      "bytes": 3860,
+      "sha256": "1196a305a0daa3323c5bf2c4c5f0295429e578605338240a8ae518253f73c8a6"
+    },
+    {
+      "path": "client/src/features/fares/pages/AdminFares.jsx",
+      "bytes": 7776,
+      "sha256": "c211287634374a47b0cc56f6cd7bebbdd436a96b6d1956856f5f3a72e8a27d0a"
+    },
+    {
+      "path": "client/src/features/fares/pages/FareGuide.jsx",
+      "bytes": 3965,
+      "sha256": "35606d86d9ef5c984866f0d12cc1bc84026479332c883a6801998e18c46c3847"
+    },
+    {
+      "path": "client/src/features/home/pages/InfoPage.jsx",
+      "bytes": 5379,
+      "sha256": "6596da6774b646cc1b619ec952aa7a799d073abcbcbc5a2388be72ec5bcf4698"
+    },
+    {
+      "path": "client/src/features/home/pages/Landing.jsx",
+      "bytes": 14107,
+      "sha256": "8dea6a029659431d7b8759ef71e55fd94b8a351f88fc9621edc07fc9177b2232"
+    },
+    {
+      "path": "client/src/features/home/pages/NotFound.jsx",
+      "bytes": 778,
+      "sha256": "eaaf4846414c0151e80e1040c67fadb1bfd62a5dc6da39a146f66d59f64c95ed"
+    },
+    {
+      "path": "client/src/features/notifications/pages/Notifications.jsx",
+      "bytes": 3158,
+      "sha256": "6c6c3ac7dbea43d21a532a18a54c2da1feed3105069f9bece5874f07dbc31d19"
+    },
+    {
+      "path": "client/src/features/routes/components/JourneyCard.jsx",
+      "bytes": 3120,
+      "sha256": "cea49520068e6495a50c47411f0af8c3a8201cbc0c46d20fa95b89b523886573"
+    },
+    {
+      "path": "client/src/features/routes/components/PlaceInput.jsx",
+      "bytes": 5235,
+      "sha256": "bbe7f37e011068762d736d705f5c1df343a714a4b1b0e05fc92e6dce99ebe594"
+    },
+    {
+      "path": "client/src/features/routes/components/RouteCard.jsx",
+      "bytes": 4237,
+      "sha256": "6ffe68c75cb56d2b6f50dd086a1df4c2dff8af350e078561382c076d4592b396"
+    },
+    {
+      "path": "client/src/features/routes/components/RoutePathEditor.jsx",
+      "bytes": 18118,
+      "sha256": "8ce397c10f087f01ff21aeea1a5901672de158fb3b5c6d83a25b0a0fce951831"
+    },
+    {
+      "path": "client/src/features/routes/components/RouteSearchForm.jsx",
+      "bytes": 2718,
+      "sha256": "f69abb3bd7b992d5140e6bedc7006c974d61391ba72c6db330fe590647362b20"
+    },
+    {
+      "path": "client/src/features/routes/hooks/useJourneyDirections.js",
+      "bytes": 1020,
+      "sha256": "4d25c5a2332e352e5de6a4f7e4ad6b0355fc25b1878e99cd4f117bc7f72f128c"
+    },
+    {
+      "path": "client/src/features/routes/pages/AdminRoutes.jsx",
+      "bytes": 24829,
+      "sha256": "88684815e44aad64f07b434cd89f5035a391a963a200eae640fdcc44b77e2676"
+    },
+    {
+      "path": "client/src/features/routes/pages/RouteDetail.jsx",
+      "bytes": 14616,
+      "sha256": "45015bf5312aade8fbfda578349fd728343c70fe2b42ddfc54c3bd8b7bb2cd07"
+    },
+    {
+      "path": "client/src/features/routes/pages/RouteFinder.jsx",
+      "bytes": 10326,
+      "sha256": "2399d882fd6605c9163a8d75c408997c4e84198e741d5f6cca9505b2dc50dfd9"
+    },
+    {
+      "path": "client/src/features/routes/utils/routeGeometry.js",
+      "bytes": 397,
+      "sha256": "93357626aabe5c118012e6284c9d2f34a9d81686247fbbda89e991ed82b03b3f"
+    },
+    {
+      "path": "client/src/features/routes/utils/routeMapData.js",
+      "bytes": 1294,
+      "sha256": "3531dc01366fc32ca807228b83c12644109e725a338aafa123619441e7433d8c"
+    },
+    {
+      "path": "client/src/features/routes/utils/routePresentation.js",
+      "bytes": 1050,
+      "sha256": "d880948da8bd265c81b0a45c08667fc836d479100011d47465f8121627882169"
+    },
+    {
+      "path": "client/src/features/routes/utils/searchLocation.js",
+      "bytes": 786,
+      "sha256": "bd751d4788f0b606749ec7182ba8c1b8ae9bc008f7ddd77a8d6617d34f5d3d81"
+    },
+    {
+      "path": "client/src/features/terminals/components/AddressSearch.jsx",
+      "bytes": 3231,
+      "sha256": "d7917a9c2d54bd8a32a0cdece5b5c71bda6f618d91cd8e5dd73a9cf098f529f9"
+    },
+    {
+      "path": "client/src/features/terminals/components/CompletionReview.jsx",
+      "bytes": 10717,
+      "sha256": "a0e884f269b1522ac15a0bcf21a4d1e4d0873479a153b60b084169d4dfc861c8"
+    },
+    {
+      "path": "client/src/features/terminals/components/OperatorManager.jsx",
+      "bytes": 4066,
+      "sha256": "3935a9d6068cf2205dd69067e1b48ffc16a04781ef1105e88745285ca25bb762"
+    },
+    {
+      "path": "client/src/features/terminals/components/ResearchAutofill.jsx",
+      "bytes": 6815,
+      "sha256": "a75510c0d06bd6785584a9ed2cd3943c9c75f7ae1325070cc3902f27f737febe"
+    },
+    {
+      "path": "client/src/features/terminals/components/ResearchPanel.jsx",
+      "bytes": 28267,
+      "sha256": "0788c1c6f5de60f76024d78f89fdbe49d85cf4c7777f553c73f46bd3198cdddd"
+    },
+    {
+      "path": "client/src/features/terminals/components/TerminalDirections.jsx",
+      "bytes": 6090,
+      "sha256": "a153e46ced911158240d2d3413e1ceba7d0ff119772d75eb2e7513e22bc35191"
+    },
+    {
+      "path": "client/src/features/terminals/components/TerminalEditor.jsx",
+      "bytes": 11959,
+      "sha256": "0605272a9772bd90f4246d3c08885f8c4ba3dee6269f252fd3e3e948d08716cf"
+    },
+    {
+      "path": "client/src/features/terminals/components/TerminalImportPanel.jsx",
+      "bytes": 6376,
+      "sha256": "c809204bf0ac88922427a917168b5c4749e28a83856f218fca54988d258fcbb3"
+    },
+    {
+      "path": "client/src/features/terminals/components/TerminalLocationPicker.jsx",
+      "bytes": 5056,
+      "sha256": "8e9cde88ad80b0eaef7c7892fdd094ac3e4d74ebee863a0c4d49516a264facb7"
+    },
+    {
+      "path": "client/src/features/terminals/components/TerminalResearchFields.jsx",
+      "bytes": 6916,
+      "sha256": "64665c3a78bf4f418626a4b38f510a81b108f788f12c1940503ce61234eb1186"
+    },
+    {
+      "path": "client/src/features/terminals/components/WalkingDirectionsMap.jsx",
+      "bytes": 3228,
+      "sha256": "7dbeb5f6911747fa1eaca3d7e325ab59395b61a6cf1a049262f60632def50490"
+    },
+    {
+      "path": "client/src/features/terminals/pages/AdminResearch.jsx",
+      "bytes": 595,
+      "sha256": "5177c866fffe72fb6ce1993757e992a985c8533c0650c162bc3bc0ee40cafb03"
+    },
+    {
+      "path": "client/src/features/terminals/pages/AdminTerminals.jsx",
+      "bytes": 5070,
+      "sha256": "bc517cfecc68c53e4b5e7ec4be3d223cb6f4d38fc7a57d8b1b935a86785b655d"
+    },
+    {
+      "path": "client/src/features/terminals/pages/TerminalDetail.jsx",
+      "bytes": 7711,
+      "sha256": "3538692b02a9e51873cac50d46d03c05b013e8cafe1e98aec63fd7819000b476"
+    },
+    {
+      "path": "client/src/features/terminals/pages/Terminals.jsx",
+      "bytes": 6065,
+      "sha256": "248d7f44c1d9db1f545befad77a028b6142af0a85adbc96b9408fd9d4ef2a73c"
+    },
+    {
+      "path": "client/src/features/terminals/utils/directions.js",
+      "bytes": 655,
+      "sha256": "9e7a78d87cfbda5bb8501f623e17acfd603b83f297fcd838975d7e74e33c885e"
+    },
+    {
+      "path": "client/src/features/terminals/utils/locationInput.js",
+      "bytes": 1888,
+      "sha256": "9b00e4679c48f5f54ad53fbdbfca56dc2995684c77d9790559884bc235096849"
+    },
+    {
+      "path": "client/src/features/terminals/utils/terminalForm.js",
+      "bytes": 3973,
+      "sha256": "9b6ffa376e0167abaf64df7dfcc31df2a1597bcd7a4905191e44edc4069341c9"
+    },
+    {
+      "path": "client/src/features/terminals/utils/terminalMarkers.js",
+      "bytes": 790,
+      "sha256": "cede804b6132a64e0d18332a5a5f476377aaa0355bb4c8ea2d8e37a6a00600ab"
+    },
+    {
+      "path": "client/src/features/terminals/utils/vehicleIcons.js",
+      "bytes": 1963,
+      "sha256": "7197622f5b23e654abd1ab92205a7415a0cbd0fbbc2ec557cda11d51ac9e9e8e"
+    },
+    {
+      "path": "client/src/features/transport/pages/AdminTransportationTypes.jsx",
+      "bytes": 1311,
+      "sha256": "ebdfc20af6cbd84cf8aa90909d6327e90ceb859d1bd29a3ea9cdc76f91d98a5d"
+    },
+    {
+      "path": "client/src/features/transport/pages/TransportCategory.jsx",
+      "bytes": 6815,
+      "sha256": "6ce58ee87b6c091ff9a5a1d222524aec446e7d4390fb3cb900e96edaf7129c88"
+    },
+    {
+      "path": "client/src/features/update-requests/pages/AdminUpdateRequests.jsx",
+      "bytes": 5746,
+      "sha256": "0f3b8b3998aae13060da7b4bceea844b71b964757bb412dd1e328fdcd858ac32"
+    },
+    {
+      "path": "client/src/features/update-requests/pages/DriverUpdateRequests.jsx",
+      "bytes": 6104,
+      "sha256": "4a2543c5f2fd5a8de9480a83915567af862f3788a09acbf4cae93492a4de0805"
+    },
+    {
+      "path": "client/src/features/users/pages/AdminUsers.jsx",
+      "bytes": 5112,
+      "sha256": "f2b76dea6623fad4f6073b317d2acc32e5bef314995d32fe3bcfe03fea0c6c85"
+    },
+    {
+      "path": "client/src/features/vehicles/components/AvailabilitySummary.jsx",
+      "bytes": 1357,
+      "sha256": "a68293f40ac2fc99ae7e0cb7638035a8a084e9ad05d13a7ab657f474570df72a"
+    },
+    {
+      "path": "client/src/features/vehicles/components/DriverStatusActions.jsx",
+      "bytes": 1030,
+      "sha256": "9aa3af650fa0cb2db0567abbc7190f6ed0e2196b9ab546bafeb8baccc40be6c4"
+    },
+    {
+      "path": "client/src/features/vehicles/pages/AdminAvailability.jsx",
+      "bytes": 1388,
+      "sha256": "8113d6daf28ad8fa3051d498c895eb0b5bcf84609337be7793011e017aa275ee"
+    },
+    {
+      "path": "client/src/features/vehicles/pages/AdminVehicles.jsx",
+      "bytes": 4645,
+      "sha256": "7642e4068972b3ce813eb3adce5b6d35fb53b29d1d3d7c46f11aa9b313aee276"
+    },
+    {
+      "path": "client/src/features/vehicles/pages/DriverVehicles.jsx",
+      "bytes": 9210,
+      "sha256": "9d26812bee7430826ac87090b385af82215e7e7b0c5b648416b4a89f27bcdb4e"
+    },
+    {
+      "path": "client/src/hooks/useApi.js",
+      "bytes": 2260,
+      "sha256": "2ff56ad5a0d8aee948bf6fc2d7f5cab64402b5cdd05bbabcfab839c7224a3643"
+    },
+    {
+      "path": "client/src/layouts/DashboardLayout.jsx",
+      "bytes": 6537,
+      "sha256": "af4d5dc66fb20d8a87f37865989b320ad6a059a5063d57cddd919107c7bd45bb"
+    },
+    {
+      "path": "client/src/layouts/PublicLayout.jsx",
+      "bytes": 6212,
+      "sha256": "9392218be9d033c563832ecf05ce7eb8c9e021425893c2e3e5f29a53fb89a17e"
+    },
+    {
+      "path": "client/src/main.jsx",
+      "bytes": 566,
+      "sha256": "f90b8d74846055bf763438414db7dd76fb532dfba606166ad5627f6e2de740e0"
+    },
+    {
+      "path": "client/src/pages/admin/AdminAnalytics.jsx",
+      "bytes": 2967,
+      "sha256": "eb52b5dbf412cd7cc7563b3abafcee61dfd3f47a18a54acf1f1018b4aef5dbb7"
+    },
+    {
+      "path": "client/src/pages/admin/AdminAssignments.jsx",
+      "bytes": 4139,
+      "sha256": "ca524511d0d054f48d1d677f42735fe584544f13a4f6998b5b7aa076e60cc2ff"
+    },
+    {
+      "path": "client/src/pages/admin/AdminAuditLogs.jsx",
+      "bytes": 3438,
+      "sha256": "cc4368bcde0caa547096cae0cea78df4d25dbcaca42b112c7fd9d211e3b00515"
+    },
+    {
+      "path": "client/src/pages/admin/AdminDashboard.jsx",
+      "bytes": 5694,
+      "sha256": "5d1e6c91f4127fd036e1d4fa2692063e20cae09fe178772468979094ea256d38"
+    },
+    {
+      "path": "client/src/pages/admin/AdminDrivers.jsx",
+      "bytes": 5921,
+      "sha256": "2db386e16d08c3210e913cc25e12ef81d359490ab07de10000e0a685bb9f5494"
+    },
+    {
+      "path": "client/src/pages/admin/AdminFares.jsx",
+      "bytes": 4730,
+      "sha256": "c30fec5b79b9f10314caf96886fa480d59b96b3971dc5481a17cc7be93c7db59"
+    },
+    {
+      "path": "client/src/pages/admin/AdminObstructions.jsx",
+      "bytes": 4494,
+      "sha256": "248b1b66e1cd66f3fb939468f8618b7b399a576cf7b3c7aef15ca327928fee15"
+    },
+    {
+      "path": "client/src/pages/admin/AdminReportDetail.jsx",
+      "bytes": 11150,
+      "sha256": "42b8598755a1fc8ec61615a854745fafc8ad72f3493fb003bb03c94d5c2429fc"
+    },
+    {
+      "path": "client/src/pages/admin/AdminReports.jsx",
+      "bytes": 4595,
+      "sha256": "1bed8232ffa06bb1d2744605fd7a9ac54db2fe979de09cf7966e87e57b5ad233"
+    },
+    {
+      "path": "client/src/pages/admin/AdminRoutes.jsx",
+      "bytes": 13562,
+      "sha256": "141120faf0997e5b0f98ac79d4cde630059ea6e3fcc95b7b54467eade684cd57"
+    },
+    {
+      "path": "client/src/pages/admin/AdminTerminals.jsx",
+      "bytes": 5776,
+      "sha256": "298e27b0dc0a7beb4fd97996df3889850d5abe9cb596541be2095fb6b4139ddd"
+    },
+    {
+      "path": "client/src/pages/admin/AdminUpdateRequests.jsx",
+      "bytes": 5269,
+      "sha256": "95e11229b681d73b0d6d5e3abc11135cf00e08d3384483f2c8f3257aaca9fd22"
+    },
+    {
+      "path": "client/src/pages/admin/AdminUsers.jsx",
+      "bytes": 4605,
+      "sha256": "500828f19e526e04ff84571af25b66c8146cbf09f30145eb4d46b43fa91a7545"
+    },
+    {
+      "path": "client/src/pages/admin/AdminVehicles.jsx",
+      "bytes": 4267,
+      "sha256": "5f718e995b0f78c3c6ceb92ba4c597f933dfa4cee94ac15046de218e5a346688"
+    },
+    {
+      "path": "client/src/pages/admin/ResourceManager.jsx",
+      "bytes": 7462,
+      "sha256": "9d9cdc6ef861495a6f2573a91f1eeb85ea80f0ceb5dccd1c1cfa8236de62ac79"
+    },
+    {
+      "path": "client/src/pages/auth/AuthShell.jsx",
+      "bytes": 1034,
+      "sha256": "16f8712db4ec99babaf69edd4145918ec42d8fb050dcce7e1f2d6d48e7fa2697"
+    },
+    {
+      "path": "client/src/pages/auth/Login.jsx",
+      "bytes": 3345,
+      "sha256": "61c55e34fa311098e1714c9c3bcc001f4e87f2645e2b45db0530bdca0feec3f1"
+    },
+    {
+      "path": "client/src/pages/auth/PasswordPages.jsx",
+      "bytes": 4833,
+      "sha256": "edb16aaba60ee51d8b329ae1f68ce5dc5ceb7bdc64c79371ee3cd1522f8c409c"
+    },
+    {
+      "path": "client/src/pages/auth/RegisterCommuter.jsx",
+      "bytes": 4577,
+      "sha256": "1653317ec4eedd37df3e36b8d02ccf9a492f8c9fb7abed2c174217f730b684f0"
+    },
+    {
+      "path": "client/src/pages/auth/RegisterDriver.jsx",
+      "bytes": 5118,
+      "sha256": "84cba8449314578b597a9ac661b392231a30dc1034c93a5aa0a99da6cd04a050"
+    },
+    {
+      "path": "client/src/pages/commuter/CommuterDashboard.jsx",
+      "bytes": 2954,
+      "sha256": "e6d48113b529b7642f878b8b8003d22f4cb79ad526e64ef9d01fde49d49577e1"
+    },
+    {
+      "path": "client/src/pages/commuter/CommuterProfile.jsx",
+      "bytes": 2821,
+      "sha256": "0d53ec3c47bfaa2a0a84b6689b954ba2b78a473447f2df2afcb8e74203f0d3af"
+    },
+    {
+      "path": "client/src/pages/commuter/MyReports.jsx",
+      "bytes": 2713,
+      "sha256": "be0c595d9f1dee2c28701c8e9ee811b7f9ec4ab5ff6797188b5ed0a5a123f48d"
+    },
+    {
+      "path": "client/src/pages/commuter/ReportDetail.jsx",
+      "bytes": 6130,
+      "sha256": "1b610eb99a7a629edc1c27f250d2d65388db1d6b3c5cbc4c23cf8ba8d219da84"
+    },
+    {
+      "path": "client/src/pages/commuter/ReportNew.jsx",
+      "bytes": 10044,
+      "sha256": "9926fe62cb5317e36cd7defecbb3a4787a80917f45b051dda12390b335b09a13"
+    },
+    {
+      "path": "client/src/pages/driver/DriverAssignments.jsx",
+      "bytes": 1560,
+      "sha256": "64d94133185811d953fc22185888b71e354545d2c50ab4606bd736b715a0a6cc"
+    },
+    {
+      "path": "client/src/pages/driver/DriverDashboard.jsx",
+      "bytes": 4364,
+      "sha256": "fac638ebf2dc31867d74e19483388b5a3e105efe267a3eac7362e8b461f14021"
+    },
+    {
+      "path": "client/src/pages/driver/DriverPending.jsx",
+      "bytes": 2302,
+      "sha256": "3ee2170ba78b6a488fa83584c43cee2e04b9aff80cac531348130a741b46c4db"
+    },
+    {
+      "path": "client/src/pages/driver/DriverProfile.jsx",
+      "bytes": 2990,
+      "sha256": "9f0d70d43773f08bfd710c49a9ee517853ce00e40f34fb0b12c0b665c9588f66"
+    },
+    {
+      "path": "client/src/pages/driver/DriverUpdateRequests.jsx",
+      "bytes": 5543,
+      "sha256": "f1de8e850e7c6f19a761e5ce715f3f6922678a4591bbdc94093af9031cdf67e1"
+    },
+    {
+      "path": "client/src/pages/driver/DriverVehicles.jsx",
+      "bytes": 8306,
+      "sha256": "96fa0f8f12790750133b32aca5173cea69cddc9aa3462c989afa0be48c768e1a"
+    },
+    {
+      "path": "client/src/pages/public/Advisories.jsx",
+      "bytes": 70,
+      "sha256": "d6708df780744cf1a2d8beb7bd2305b3a363a6782ce41fcac6e5334e8b822d34"
+    },
+    {
+      "path": "client/src/pages/public/FareGuide.jsx",
+      "bytes": 64,
+      "sha256": "a3afce261a39603d4873fb5bbe53d067fde4ff66945c520fe54d2bde650f8e9a"
+    },
+    {
+      "path": "client/src/pages/public/InfoPage.jsx",
+      "bytes": 62,
+      "sha256": "c49eb43f0aae79c2c8b8d75efbb3395add8f8686a26d5d014730385bbe9f824c"
+    },
+    {
+      "path": "client/src/pages/public/Landing.jsx",
+      "bytes": 61,
+      "sha256": "af663c1ef367d0224121962601a6d98254adad27d9deecde788d9fe9b9d6958b"
+    },
+    {
+      "path": "client/src/pages/public/NotFound.jsx",
+      "bytes": 62,
+      "sha256": "18c250b4346d1096e8b1869d1c25a92f000fb012d5bbbf208a5136d79eecf516"
+    },
+    {
+      "path": "client/src/pages/public/RouteDetail.jsx",
+      "bytes": 67,
+      "sha256": "d17049488c1d2fc93f7033a7539aa801e0d2b1f47b229921034a32d43a73e71a"
+    },
+    {
+      "path": "client/src/pages/public/RouteFinder.jsx",
+      "bytes": 67,
+      "sha256": "c8f4e08d06ba6c5618df4790e8eb1423f374ad71a7873ddccfd288444d6755a3"
+    },
+    {
+      "path": "client/src/pages/public/TerminalDetail.jsx",
+      "bytes": 73,
+      "sha256": "72c962487a61a875df4c468a1f7ba1334d5558cde22d75e87790c1c22b1ae33d"
+    },
+    {
+      "path": "client/src/pages/public/Terminals.jsx",
+      "bytes": 68,
+      "sha256": "5aabb7dd188c80e9ef62fe2fb5570184cae011259a52a8cb539653f55bb3b0a1"
+    },
+    {
+      "path": "client/src/pages/public/TransportCategory.jsx",
+      "bytes": 76,
+      "sha256": "685fa2e2f6115d99bba7f3c10099563af7fd03f8cad6bd57836e3035fefdb01e"
+    },
+    {
+      "path": "client/src/pages/shared/AccountSecurity.jsx",
+      "bytes": 3359,
+      "sha256": "1bfa317cb2c0b60a6570fc0702505ae6537cdc0907bd0c80023e02080dfc3eb0"
+    },
+    {
+      "path": "client/src/pages/shared/Notifications.jsx",
+      "bytes": 2924,
+      "sha256": "3d95f27f408cb5ab20d6717f8182b53cb7dbab62ef15236737c83c3b764f716f"
+    },
+    {
+      "path": "client/src/routes/ProtectedRoute.jsx",
+      "bytes": 1028,
+      "sha256": "1af0a8d3521db46b452afc95912fc2b2421210970c55856fa813158c814974d4"
+    },
+    {
+      "path": "client/src/services/api.js",
+      "bytes": 2053,
+      "sha256": "8225d9973aa95deeffc86ed9cc406524d21c3def826798921cda4dcca87067e3"
+    },
+    {
+      "path": "client/src/shared/components/admin/DeleteTransport.jsx",
+      "bytes": 750,
+      "sha256": "c10f91a217974b9a1842e2d47062b72ffda87f05194e122fb1cedfa0aa2acb0d"
+    },
+    {
+      "path": "client/src/shared/components/admin/PublicationConfirmation.jsx",
+      "bytes": 738,
+      "sha256": "028f19143de401b81aab9b1e006de7701e0e279fad29e3d338440a48094007f2"
+    },
+    {
+      "path": "client/src/shared/components/admin/ResourceManager.jsx",
+      "bytes": 11803,
+      "sha256": "f46f1c6e59c3e6ec9d1ae64997ce3ff9e6bbfa6696e40b3443727d5ca7c707a8"
+    },
+    {
+      "path": "client/src/shared/components/admin/StatusChanger.jsx",
+      "bytes": 1536,
+      "sha256": "c952483ea2a63fd9258d042c9f71e29d714cda6649ea74540b8538729c5f6e8b"
+    },
+    {
+      "path": "client/src/shared/components/Logo.jsx",
+      "bytes": 1030,
+      "sha256": "3cd365ac602bcee1794044f9f23e81f6b9d3d41d9bc77719fa53ae02be7bb8bd"
+    },
+    {
+      "path": "client/src/shared/components/maps/mapsLoader.js",
+      "bytes": 2198,
+      "sha256": "053ec0c14431677e6691115719d2a47a3e0335eed4319386a9269226480b5dcd"
+    },
+    {
+      "path": "client/src/shared/components/maps/MapView.jsx",
+      "bytes": 8346,
+      "sha256": "aeb7824316eea961ab2d48386bf4bee35e905469580f2ad4ceaf1e6ce8073792"
+    },
+    {
+      "path": "client/src/shared/components/ui/Alert.jsx",
+      "bytes": 647,
+      "sha256": "3a76f08be4bcc24a1e67ee2ffdcde1ad0d355e64992fce495c3aa4a64ea08fdc"
+    },
+    {
+      "path": "client/src/shared/components/ui/AvailabilityBadge.jsx",
+      "bytes": 426,
+      "sha256": "9db08047d3079741d0b9b1c6a215e2cf348106c5860b3544329d22e2901a0c38"
+    },
+    {
+      "path": "client/src/shared/components/ui/Badge.jsx",
+      "bytes": 696,
+      "sha256": "baf0f8586b94b636aad96ba841db76a3ec1b048d14904ab3986b4d5c426f5d19"
+    },
+    {
+      "path": "client/src/shared/components/ui/Checkbox.jsx",
+      "bytes": 579,
+      "sha256": "60808e8b8555f69a2ba3f94cabc8bf6f74ca6b131932dae35a1256c5aef2d761"
+    },
+    {
+      "path": "client/src/shared/components/ui/ConfirmDialog.jsx",
+      "bytes": 748,
+      "sha256": "13f65c43c8521b3346d68684e7c70a54280aa1e6d739c007f69a77b5596eea03"
+    },
+    {
+      "path": "client/src/shared/components/ui/DemoBadge.jsx",
+      "bytes": 338,
+      "sha256": "edab80c9b3f8e1b4a90846caa0e8bfbdddc30ad06b2898e7edf64e8ea86de992"
+    },
+    {
+      "path": "client/src/shared/components/ui/EmptyState.jsx",
+      "bytes": 524,
+      "sha256": "180d1f1c76c2e2c1eb8db1fc68ba73789d32d79a77dee087cbef6770ec6ca19f"
+    },
+    {
+      "path": "client/src/shared/components/ui/ErrorState.jsx",
+      "bytes": 624,
+      "sha256": "1b4d878cdbb9c9fe6599947ad0be0276cd7ae3ec9e1138cfd11aa235d116c30c"
+    },
+    {
+      "path": "client/src/shared/components/ui/Field.jsx",
+      "bytes": 703,
+      "sha256": "6df3227dd1053db712dcdc1515691dafacfe937c640e127adb90541530915b7f"
+    },
+    {
+      "path": "client/src/shared/components/ui/Input.jsx",
+      "bytes": 470,
+      "sha256": "abeaffc39acdf509c966e4cc4a6f390e60c14030fe9261e3be6d5df11d433af8"
+    },
+    {
+      "path": "client/src/shared/components/ui/Loading.jsx",
+      "bytes": 309,
+      "sha256": "299a69d4a014acbfe794961f86febe639d1d3733fb4b48da0acccfc7359b1363"
+    },
+    {
+      "path": "client/src/shared/components/ui/Modal.jsx",
+      "bytes": 1350,
+      "sha256": "413dfcfff457ba217c898c500734163b719a181cb042d4ee4f2ad5bc046c8667"
+    },
+    {
+      "path": "client/src/shared/components/ui/PageHeader.jsx",
+      "bytes": 706,
+      "sha256": "3d99fa83a810deff71a0fdc680429553c93e0cc0b4f28d2aa6ad2214a85210a5"
+    },
+    {
+      "path": "client/src/shared/components/ui/Pagination.jsx",
+      "bytes": 785,
+      "sha256": "51257ac61149fe0b4bcce367b75527fe77531e9350a0a35759a3edffc6190447"
+    },
+    {
+      "path": "client/src/shared/components/ui/ReportStatusBadge.jsx",
+      "bytes": 288,
+      "sha256": "b02b67b9fe5c555f32700fc39eff0b593ce82e5da648555d7cb6efdb59bbb409"
+    },
+    {
+      "path": "client/src/shared/components/ui/SearchSelect.jsx",
+      "bytes": 1429,
+      "sha256": "505684190979ef893b5ba77658d41f7fc577d6c38d4e3cdb352ceb8bb4ce9a0c"
+    },
+    {
+      "path": "client/src/shared/components/ui/Select.jsx",
+      "bytes": 460,
+      "sha256": "2bcfc61c214273bb09dd9827b469a254a4b4fd2860322037641e17a8f640768e"
+    },
+    {
+      "path": "client/src/shared/components/ui/Spinner.jsx",
+      "bytes": 181,
+      "sha256": "f88b7fade008f9eda2a7de0f31b9ce7fc2a26ac3a1e6c127d3095590637036de"
+    },
+    {
+      "path": "client/src/shared/components/ui/StatCard.jsx",
+      "bytes": 886,
+      "sha256": "6a4b5efb0e5468bca94bd39f9367ac8b6b45bae2819bdbd951d646c15ebb2c8f"
+    },
+    {
+      "path": "client/src/shared/components/ui/StatusBadge.jsx",
+      "bytes": 446,
+      "sha256": "651cb34421b6dd8c0172e119b87aee0cc9a4c63e70f752b225b38e301e93a45a"
+    },
+    {
+      "path": "client/src/shared/components/ui/Table.jsx",
+      "bytes": 1392,
+      "sha256": "fdc4679fec92e7e97d8f6f22d6f1a04ac0f6872082aecdc32403318c3601a191"
+    },
+    {
+      "path": "client/src/shared/components/ui/Textarea.jsx",
+      "bytes": 451,
+      "sha256": "bdc0767b281f70dd3db54321115fef759feed5131ed3d6c54790505db718655a"
+    },
+    {
+      "path": "client/src/shared/components/ui/VehicleIcon.jsx",
+      "bytes": 366,
+      "sha256": "e2655d531d1a7250011e9f61ac4f350baf2b1028bfb26f2ae4d860f5cd47e352"
+    },
+    {
+      "path": "client/src/shared/components/ui/VehicleTypeChip.jsx",
+      "bytes": 423,
+      "sha256": "e8bf074bf899ea5d9680a351bb0d4de0806a30012cadf2af18abae773969e0f4"
+    },
+    {
+      "path": "client/src/shared/components/ui/VerificationBadge.jsx",
+      "bytes": 647,
+      "sha256": "dda72235fa47337e0357bece2ed4e3d6eda46ad2b547420a373da37af1009234"
+    },
+    {
+      "path": "client/src/shared/context/AuthContext.jsx",
+      "bytes": 2862,
+      "sha256": "636dcf2796048d7f35f6b51bcbbdde9d0e4340a20f9966e03f8a870e5a3ec709"
+    },
+    {
+      "path": "client/src/shared/context/ToastContext.jsx",
+      "bytes": 1989,
+      "sha256": "1fe43b7769e38e400175baf8c24cba31ba77e0022fd2978a60f7215bae5e04c5"
+    },
+    {
+      "path": "client/src/shared/hooks/useApi.js",
+      "bytes": 2418,
+      "sha256": "2f72098ce66ee075f55d2a2ab6b640361279ddc3e2d3548ef7d7da96d768f0e5"
+    },
+    {
+      "path": "client/src/shared/hooks/useDebounce.js",
+      "bytes": 339,
+      "sha256": "2b6b26fe5d6344da26230447cf9767cf044cce33eec30edbd684d91887202fbf"
+    },
+    {
+      "path": "client/src/shared/hooks/useDialogFocus.js",
+      "bytes": 1784,
+      "sha256": "8a9588fb18f522ea67c3f60d690f95af76ef18c057a3c586f06af61e629b9fb8"
+    },
+    {
+      "path": "client/src/shared/hooks/useForm.js",
+      "bytes": 1087,
+      "sha256": "855b96023df08f67addf4bf66559dccf5ee079a357c9a09faa66f2be4f6bb8ce"
+    },
+    {
+      "path": "client/src/shared/hooks/usePublicationReview.js",
+      "bytes": 294,
+      "sha256": "5230daabfc946ebe63ab6a08f63744c56d1f223d32e98d91234a1178d7f4e28a"
+    },
+    {
+      "path": "client/src/shared/layouts/DashboardLayout.jsx",
+      "bytes": 7617,
+      "sha256": "6c478683ff846506c8a66d4d0cbc38ad6ecafad96077c5a633887e4960503ee1"
+    },
+    {
+      "path": "client/src/shared/layouts/PublicLayout.jsx",
+      "bytes": 7903,
+      "sha256": "fea592ac3fb46fb4d632fc4e562676db36ae672cfb3d1c59e3218db1e3aa5b6e"
+    },
+    {
+      "path": "client/src/shared/services/api.js",
+      "bytes": 2489,
+      "sha256": "eb94e7a7b161c5a378fc537989b4350837c62616649cefda649a50d6abef0f2a"
+    },
+    {
+      "path": "client/src/shared/services/dataEvents.js",
+      "bytes": 1359,
+      "sha256": "03b2bf800ff49b1e03aa262a87eccc97848394e017a7e0c6803cd07b739555ba"
+    },
+    {
+      "path": "client/src/shared/services/transportInvalidation.js",
+      "bytes": 531,
+      "sha256": "5928484d54cd329c7a0b231ad2a72034f3d104253d8a007c7b28bc0fd6ae81f7"
+    },
+    {
+      "path": "client/src/shared/styles/index.css",
+      "bytes": 5043,
+      "sha256": "29573ae6bb99ec6122b817f1fefef77a1d2635cbaf22bdb882966c98b678a08b"
+    },
+    {
+      "path": "client/src/shared/utils/format.js",
+      "bytes": 3855,
+      "sha256": "eaba93927221fe12c389a6a7b92f7070fd2a6a5e3feff5cac2406d11a70ab4a1"
+    },
+    {
+      "path": "client/src/styles/index.css",
+      "bytes": 2301,
+      "sha256": "d8a82d18fcc054105af7f18b25997c737fe924d6ab5c5073253d8f0649d332c4"
+    },
+    {
+      "path": "client/src/utils/format.js",
+      "bytes": 40,
+      "sha256": "c8489c3d493f10894c934c484d453a2cb59c6a394f11ccfe3a88de4882049fa7"
+    },
+    {
+      "path": "client/tailwind.config.js",
+      "bytes": 968,
+      "sha256": "bcc0b15e1761dd69be925e15a89a3acc71a6ec1356a64d5611a3f226c8dba6ba"
+    },
+    {
+      "path": "client/tests/frontend.test.mjs",
+      "bytes": 18221,
+      "sha256": "1d5b3aff3e7fccc000984c4410971cefc5861dd8573fc3aeca2143a6dfd81851"
+    },
+    {
+      "path": "client/vite.config.js",
+      "bytes": 472,
+      "sha256": "6e6936e7eb29eefa058808d25497062541b12f3833772e4e403d6fc295bd36eb"
+    },
+    {
+      "path": "database/migrations/001_terminal_details.sql",
+      "bytes": 573,
+      "sha256": "6d9d0650133e949b3b6b242fd19046d54b74fc247e4f0a5333bc94f7a1c831fe"
+    },
+    {
+      "path": "database/migrations/002_terminal_research.sql",
+      "bytes": 3927,
+      "sha256": "205f6e459cf7caf574db4d41ee82f6489b30b01e862c3e276e4b54f00675599e"
+    },
+    {
+      "path": "database/migrations/003_route_paths.sql",
+      "bytes": 950,
+      "sha256": "f2e20badd648af2dbf5de48bc02de5678ff6fd326180db83ee2a53148c2a0f4f"
+    },
+    {
+      "path": "database/migrations/004_research_pipeline.down.sql",
+      "bytes": 331,
+      "sha256": "0532bcfd896512c9c67d4a1ba017724aef380fbf3d17495f76b4afb3e14b7883"
+    },
+    {
+      "path": "database/migrations/004_research_pipeline.sql",
+      "bytes": 3196,
+      "sha256": "f70a4d1ac4ee9c6e78890bd6ca5b5c1d17a80690cdf08ad043f57a8d45b74c8b"
+    },
+    {
+      "path": "database/migrations/005_terminal_publication.sql",
+      "bytes": 1526,
+      "sha256": "1ab1f71f7775199485ee3ce57dd65822fc0a9e5adb85e1eb6ace98fea51e2515"
+    },
+    {
+      "path": "database/migrations/006_transport_evidence.sql",
+      "bytes": 1081,
+      "sha256": "3d8c4e1aebe4f76935b45053e1413e4cfb2a53c39cd292d0601b72b1769ade77"
+    },
+    {
+      "path": "database/migrations/007_workflow_completions.sql",
+      "bytes": 1003,
+      "sha256": "67e90f9e49411db5cae878e58ea2f5adb170137827c99555cf31390a9920248e"
+    },
+    {
+      "path": "database/migrations/008_municipal_simplification.sql",
+      "bytes": 3371,
+      "sha256": "235d150fa5ad32de540219987c0e92fa25ebc12b1e1f547702731985ffd1b509"
+    },
+    {
+      "path": "database/migrations/009_practical_transport.sql",
+      "bytes": 302,
+      "sha256": "e6b55a1fb0038da6c8229fe41316af03164b3e5d1406a17a08a351b5cfd4d6e6"
+    },
+    {
+      "path": "database/naicgo_db.sql",
+      "bytes": 38138,
+      "sha256": "12b88699bc39c8984803e84e62187313fe107ecf928b30eabe1409a1b653dd3e"
+    },
+    {
+      "path": "database/research/naic-boundary.geojson",
+      "bytes": 15699,
+      "sha256": "9b23c5a2350610113fd3371094093f8dea9b493a996fd104049d43e7b4ca87c7"
+    },
+    {
+      "path": "database/research/naic-pitx-osm-route.json",
+      "bytes": 25264,
+      "sha256": "151bc39bfaad332da0274f81ef2e38ec6be95d08b9f33c4522b3676a25c90f2d"
+    },
+    {
+      "path": "database/research/naic-terminals.json",
+      "bytes": 12026,
+      "sha256": "509d1f47348542bd51da5be2b450939a32c8dcd1d7c4145c9d2f0618de5c5782"
+    },
+    {
+      "path": "database/research/naic-transport-evidence.json",
+      "bytes": 15106,
+      "sha256": "f757f6758f0a6c247ec318e676f54f0265cec765cd1c2c271494a2325eaf0b94"
+    },
+    {
+      "path": "database/research/phase13-sources.json",
+      "bytes": 3074,
+      "sha256": "1bb7087d397ecffcf7611affa093b11cf678e079e043d736a6804e6d8c8f3266"
+    },
+    {
+      "path": "database/research/terminal-coordinates.json",
+      "bytes": 10254,
+      "sha256": "a087b2228306b4569eb1483360f9436078e8de34c734d4f156944c721a6a289e"
+    },
+    {
+      "path": "database/research/transport-cleanup-review.json",
+      "bytes": 4702,
+      "sha256": "97918c45222841091b742b18574cb18737e40962abdc3f104778b38584b641be"
+    },
+    {
+      "path": "database/research/transport-completion-osm.json",
+      "bytes": 558814,
+      "sha256": "640a7b282a729c97e3391eccd246c648ba5cd88a858f77f3102287d1018ebedd"
+    },
+    {
+      "path": "database/research/transport-completion-sources.json",
+      "bytes": 12288,
+      "sha256": "b878338f171d8edf5d57302b1923d6a2f0afcac61fb4feda471678c24f55acff"
+    },
+    {
+      "path": "database/schema.sql",
+      "bytes": 38138,
+      "sha256": "12b88699bc39c8984803e84e62187313fe107ecf928b30eabe1409a1b653dd3e"
+    },
+    {
+      "path": "database/seed.sql",
+      "bytes": 220,
+      "sha256": "8bf5b03e685feb165137ce6b898a9e6557be5e8c5e196f984b165ec3821be8d6"
+    },
+    {
+      "path": "docs/api-documentation.md",
+      "bytes": 29652,
+      "sha256": "dfe35453a22c51910a8655771b681646c26d46695871f034f2fb2e912b50195e"
+    },
+    {
+      "path": "docs/automatic-route-generation-regression-results.json",
+      "bytes": 4184,
+      "sha256": "00df5196c5b77425248e0ae2684770858002034f67f62d5c5074d547a7617f17"
+    },
+    {
+      "path": "docs/automatic-route-generation-smoke.json",
+      "bytes": 805,
+      "sha256": "23ebf3645ba935412f88281dc47b9b4f7515b42a59b904fc559a88b3abf98267"
+    },
+    {
+      "path": "docs/automatic-route-generation-ui-results.json",
+      "bytes": 2767,
+      "sha256": "22734cafe8b9454b7ba8ad15df4c38302e07b641366703423ddf28fc69e1389a"
+    },
+    {
+      "path": "docs/automatic-route-generation-verification.json",
+      "bytes": 2255,
+      "sha256": "9d658fff8fb7122d62bc02e369ab388c90ac5929012daec7547b5cae1b55b9a7"
+    },
+    {
+      "path": "docs/automatic-route-generation.md",
+      "bytes": 9974,
+      "sha256": "e15b80bcfb7ee9d067acaa7dc116bb9f460da4c2e5d905a1d35a0d19dbded936"
+    },
+    {
+      "path": "docs/backup-restore-verification.json",
+      "bytes": 6384,
+      "sha256": "da605f37558b4ef1423038729c4deb509fa5b0d61f9dedf4b4606414592ac504"
+    },
+    {
+      "path": "docs/data-completeness-before-phase13.json",
+      "bytes": 438,
+      "sha256": "77754f6bc18183dfdec3928728f90a7524d42154b4c3faa00219589d5d89e558"
+    },
+    {
+      "path": "docs/file-guide.md",
+      "bytes": 6044,
+      "sha256": "2d16b0691adb6c7efd349ff2bf6cffc6dd520c6301798506e82aebb9e19bdc36"
+    },
+    {
+      "path": "docs/merge-resolution-files.json",
+      "bytes": 46420,
+      "sha256": "e8783aebb4c247e38bdc466968ce7d98cd06407f325f85e369747e4c81a17b7c"
+    },
+    {
+      "path": "docs/merge-resolution-report.md",
+      "bytes": 7697,
+      "sha256": "c5c4bb380d9d42a2333a70e2cd928dc95708bb91d62bbbdb5afc37b1a469f5f9"
+    },
+    {
+      "path": "docs/merge-verification.json",
+      "bytes": 1992,
+      "sha256": "9815153b8ab85c4bfd8a36e95ed6f34ea1ba1ec303dcd8e6bb669ff080c92e79"
+    },
+    {
+      "path": "docs/phase13-execution-first.json",
+      "bytes": 20521,
+      "sha256": "6b6d66b77b118e889e1fca914cd8a0e0c1150f5955fb6f9af512f9e2707e2ce4"
+    },
+    {
+      "path": "docs/phase13-execution.json",
+      "bytes": 35686,
+      "sha256": "079a97b48d19b3bd6c37bd4bcecb3c01d02c66da7280442fc3c42c98db8fa074"
+    },
+    {
+      "path": "docs/phase13-final-inventory.json",
+      "bytes": 81382,
+      "sha256": "7228ebcdb04741762fd581b718d196f9a456ce3bc2e3e9bc43ab6ec28d43b707"
+    },
+    {
+      "path": "docs/phase13-research-report.md",
+      "bytes": 20663,
+      "sha256": "72357c1e2066422975ab5caa581e2955a2585b3337050ca6b6b984dbeb7699ca"
+    },
+    {
+      "path": "docs/phase13-ui-results.json",
+      "bytes": 3333,
+      "sha256": "8f4fd36aaa08cf2db75ae99b082581f7e8b954fe04d08e38e924245287feb685"
+    },
+    {
+      "path": "docs/practical-live-routing.json",
+      "bytes": 507,
+      "sha256": "3099fbd019d1e2fa1dcffc8ca319af0d31e7a3c978e48e5a35b02d7c44c0866e"
+    },
+    {
+      "path": "docs/practical-transport-files.json",
+      "bytes": 9195,
+      "sha256": "8b1390ac9889de06e1f7c2fef20c724feaeb3f1f3bceaa7e23df18f471f9ecba"
+    },
+    {
+      "path": "docs/practical-transport-migration.json",
+      "bytes": 1174,
+      "sha256": "c6ced3e2aa55c7b250c309ae47f97d3fac25c4ffea812a189f60e7564a84236d"
+    },
+    {
+      "path": "docs/practical-transport-report.md",
+      "bytes": 15757,
+      "sha256": "f48d526e38d48b404e23021fbbf7fb1f45da4d4d7c51607e3e535436b979ab7c"
+    },
+    {
+      "path": "docs/practical-transport-verification.json",
+      "bytes": 8620,
+      "sha256": "5263bf93a8f6b1c04cda04e5383447635bcdc56b40e1fce71d5268078cf86eb2"
+    },
+    {
+      "path": "docs/practical-ui/homepage-desktop.png",
+      "bytes": 252833,
+      "sha256": "ab4933e65008676b69da5b939d6702a86cebb948f632df9e051e1695f0ecf441"
+    },
+    {
+      "path": "docs/practical-ui/homepage-mobile.png",
+      "bytes": 105094,
+      "sha256": "e4cf7be7155133d2207b3b275ced04e17ad400010992a24dcec05d871124f72e"
+    },
+    {
+      "path": "docs/practical-ui/results.json",
+      "bytes": 4480,
+      "sha256": "ba8a4df7a46767c072eb672c59eedc244ab040be25801f02f6b51637583d5547"
+    },
+    {
+      "path": "docs/public-landing-audit.md",
+      "bytes": 5550,
+      "sha256": "a58cef144e969d93552b06b87fc64c4dfdf491985692f8142e15e3cf9170a984"
+    },
+    {
+      "path": "docs/refactoring-report.md",
+      "bytes": 17886,
+      "sha256": "6ceacb750b39586e588fc3697c33efa96fdbd6c5ed49eee4f7eae598f5c065ba"
+    },
+    {
+      "path": "docs/route-finder-browser-final.log",
+      "bytes": 4467,
+      "sha256": "f827df6d20e666094ab2fb8156db1f423d340c7fc9a7635718ac006222ec8f9f"
+    },
+    {
+      "path": "docs/route-finder-browser-verified.log",
+      "bytes": 4835,
+      "sha256": "bf3f95e3e79e81291a4f44f40278cefef903cc220e21e7d9f79608b3f9fcb144"
+    },
+    {
+      "path": "docs/route-finder-browser.log",
+      "bytes": 4445,
+      "sha256": "b0ab95b9f257505326f642fba590d4322c142e0f432a13f5350fdd3cfbb0d6a1"
+    },
+    {
+      "path": "docs/route-finder-qa/browser-results.json",
+      "bytes": 1809,
+      "sha256": "1421468cc0b80332cf358646c6c98b4e547387907a9f315c4dea66b5c4fb1fda"
+    },
+    {
+      "path": "docs/route-finder-qa/connecting-journey.png",
+      "bytes": 679133,
+      "sha256": "65d5ec0ec738b9e04e4eb32b9f6cb452f2cc05ef53dde0410f55e3d167dd6e41"
+    },
+    {
+      "path": "docs/route-finder-qa/live-routing-results.json",
+      "bytes": 1623,
+      "sha256": "309933883a77a423c60dda8db157cb49ff679a05eec1a400590faf39631e4b6b"
+    },
+    {
+      "path": "docs/route-finder-qa/route-1440.png",
+      "bytes": 670441,
+      "sha256": "31dbd6a24814349e0e2cafde75e9f79ba209c95405cb5f5fa8be96cd856a89ba"
+    },
+    {
+      "path": "docs/route-finder-qa/route-320.png",
+      "bytes": 367696,
+      "sha256": "b6db4cbfa2707aa4b56adfef71717e57d6f049fcc086840dfb1604562df55926"
+    },
+    {
+      "path": "docs/route-finder-qa/route-390.png",
+      "bytes": 421045,
+      "sha256": "44df4580c5d6d8ae7d629092e2aa5ca6065aeaa41720a901bcd4d050e3fa965e"
+    },
+    {
+      "path": "docs/route-finder-qa/route-768.png",
+      "bytes": 723844,
+      "sha256": "d7bb6a03aa2982f8e59bbb0f938e88f598ed7111105259cb9f50a43436848c70"
+    },
+    {
+      "path": "docs/route-finder-qa/running-preview.json",
+      "bytes": 216,
+      "sha256": "dc71286377774a2e123ba7772bfef2079769116d13c69d5f32b37bb49862c545"
+    },
+    {
+      "path": "docs/route-finder-qa/updated-preview.png",
+      "bytes": 687140,
+      "sha256": "0431de258b7b957c84cc9d2cce3acadfcd027460af458bbaa931a6e1477362c9"
+    },
+    {
+      "path": "docs/route-finder-verification.json",
+      "bytes": 12038,
+      "sha256": "41f3219aec4cc677ead850106792df97ea1602790b0dc17f200e3815532b5c8d"
+    },
+    {
+      "path": "docs/route-map-integration.md",
+      "bytes": 10493,
+      "sha256": "9872421c2c4de576b1f26dc1e7c77ca4b01311d74414ae97771d1846efc612c8"
+    },
+    {
+      "path": "docs/setup-guide.md",
+      "bytes": 20819,
+      "sha256": "9bf54612ba3975b9885d41a7b6192112d655687d33331b5605d41adb309c71d5"
+    },
+    {
+      "path": "docs/system-implementation-report.md",
+      "bytes": 43488,
+      "sha256": "5151d0469ebf7aed02777e648ae558fdca34ce28570610967f846a12c774f4d0"
+    },
+    {
+      "path": "docs/system-simplification-report.md",
+      "bytes": 23557,
+      "sha256": "6a509caa190641367557704a01cedc953ed6d7c7eb6a9342a66c6421a4d5e356"
+    },
+    {
+      "path": "docs/system-simplification-ui-results.json",
+      "bytes": 4166,
+      "sha256": "956da565d4c74ce188181a6c41611bdd39526512b186b70a230c7ff85d7b1e0c"
+    },
+    {
+      "path": "docs/system-simplification-verification.json",
+      "bytes": 813,
+      "sha256": "45df8c31ed71076252fab21f3e67e4393ebb92be5abff166b91aec13c0385af6"
+    },
+    {
+      "path": "docs/system-test-and-gap-report.md",
+      "bytes": 9142,
+      "sha256": "e17b1136a6892e114ab643b892b2155a4bffef5f6015c5ee9b64ae87287232e3"
+    },
+    {
+      "path": "docs/terminal-coordinate-execution.json",
+      "bytes": 22305,
+      "sha256": "922c73c188be3fee3edaf94a2b447851d2421bf218ae7c08673a3d0a4c6f54f4"
+    },
+    {
+      "path": "docs/terminal-publication-report.md",
+      "bytes": 18048,
+      "sha256": "e148f2be1f5d9f51407d9e7f8d339804d11d7bd713b5b3aceb3befd9c87430c9"
+    },
+    {
+      "path": "docs/terminal-publication-ui-results.json",
+      "bytes": 3875,
+      "sha256": "7b0e0ca5cc91a884ce9f84e258b5f576a621e5f771d02a48ff6da0eab6601ffb"
+    },
+    {
+      "path": "docs/terminal-publication-verification.json",
+      "bytes": 11960,
+      "sha256": "16d4ac694609b1226eb36872ccd3926126b09273cf3daffe8b79fb990641030b"
+    },
+    {
+      "path": "docs/terminal-research-import.md",
+      "bytes": 18425,
+      "sha256": "9a12ffd1fdac750b8c4e925df042e24d2611d82cd22ce15bac5e3945ab205f86"
+    },
+    {
+      "path": "docs/testing-checklist.md",
+      "bytes": 25948,
+      "sha256": "0c803b39fc1b164a7ffdc7d3004544872bf59e8818b8b2381355d44e953c536a"
+    },
+    {
+      "path": "docs/transport-evidence-audit.md",
+      "bytes": 15642,
+      "sha256": "8062899bace1783b1c09fd2cbc88ca129dedf7615c4e211d9c7fbdd5b915869f"
+    },
+    {
+      "path": "docs/transportation-data-cleanup-backup-verification.json",
+      "bytes": 409,
+      "sha256": "bf8ad6f468964239b84e39d034171bbdd631106a545d39dbfeff1564fa11fc9b"
+    },
+    {
+      "path": "docs/transportation-data-cleanup-execution.json",
+      "bytes": 6201,
+      "sha256": "36c4ed90e6fa2f27c728757ad1571709eb959aea7c2ca747ff762a0d37e18dc5"
+    },
+    {
+      "path": "docs/transportation-data-cleanup-ui-results.json",
+      "bytes": 669,
+      "sha256": "bb990d09d9e5dcf2dc4a8d3388df745048cc628cbd02c90ea184e3f4c1221dea"
+    },
+    {
+      "path": "docs/transportation-data-cleanup-verification.json",
+      "bytes": 5563,
+      "sha256": "6387853052add1a6057290266030097156c392fa94b0a427fc7f862c2175c707"
+    },
+    {
+      "path": "docs/transportation-data-completion-execution.json",
+      "bytes": 3774,
+      "sha256": "60b6aa9408c6568a5868efb50fcac9173ca3d88c31d6552ed51d9d6e99fe1b36"
+    },
+    {
+      "path": "docs/transportation-data-completion-first-execution.json",
+      "bytes": 4131,
+      "sha256": "00f85d70939ed04bc8618a0bdf51ed09ff14a4a48bd7b630ef8ec9acc50e7790"
+    },
+    {
+      "path": "docs/transportation-data-completion-inventory.json",
+      "bytes": 107399,
+      "sha256": "0714e255683a9041e6fb4e601b7061722b2deb9b5f5c43fbd6a7b39db4e774aa"
+    },
+    {
+      "path": "docs/transportation-data-completion-second-execution.json",
+      "bytes": 3774,
+      "sha256": "60b6aa9408c6568a5868efb50fcac9173ca3d88c31d6552ed51d9d6e99fe1b36"
+    },
+    {
+      "path": "docs/transportation-data-completion-ui-results.json",
+      "bytes": 2029,
+      "sha256": "ba838bec82720469c6e7a6e352afdddf0520a00379a28e9bda752ca1bf604181"
+    },
+    {
+      "path": "docs/transportation-data-completion-verification.json",
+      "bytes": 752,
+      "sha256": "2bc137c71b4bcd8cf450288f43309b1aeac7402f82abb4945cdef0de27fba821"
+    },
+    {
+      "path": "docs/ui-ux-redesign.md",
+      "bytes": 11890,
+      "sha256": "197909cc2f2b66fd9f9b10b7ab90f8b495d747cd32983fa9e78d229385749cdb"
+    },
+    {
+      "path": "documentation/AGENTS.md",
+      "bytes": 8560,
+      "sha256": "1d5c56177773809d46cb313e82a0fffa3bc547471c2d11e5bfd6799112dabd03"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1083,
+      "sha256": "43091d351976b0c339368788103295ab56d34381936f86db8eebed8c7cdd604a"
+    },
+    {
+      "path": "License.md",
+      "bytes": 1083,
+      "sha256": "43091d351976b0c339368788103295ab56d34381936f86db8eebed8c7cdd604a"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8540,
+      "sha256": "d8df48242885c9ba7f680853db22e2f36492e18001f81dfd3df028c05f8b3db6"
+    },
+    {
+      "path": "scripts/check-live-practical-routing.cjs",
+      "bytes": 1600,
+      "sha256": "b96f8c7537eeafef752bb366d5ae51148f6949d492c42f12ebe52b1d4200b4d0"
+    },
+    {
+      "path": "scripts/check-phase13-ui.cjs",
+      "bytes": 5436,
+      "sha256": "12cba4c12bd0e6bbfd52b2014e4d17df7f082b65fb3a347f9a6c9b4f7cb2b18e"
+    },
+    {
+      "path": "scripts/check-practical-ui.cjs",
+      "bytes": 14067,
+      "sha256": "eb9d142426a8dcbb454c8518868b0877fb072abe0102c8dff78a9aa97d7e17d6"
+    },
+    {
+      "path": "scripts/check-public-landing.cjs",
+      "bytes": 13888,
+      "sha256": "a709f8223fc1c373de96d00aaf2bd91c48c7bc898afd4fb04a3042efdf41ad8b"
+    },
+    {
+      "path": "scripts/check-route-editor-ui.cjs",
+      "bytes": 18786,
+      "sha256": "3fe5f7223e9f446690e6f849ff7c1521fbf25b8f6a108520c3dabdb3ce18b779"
+    },
+    {
+      "path": "scripts/check-route-finder.cjs",
+      "bytes": 9213,
+      "sha256": "aeb9d541f22eaf9d509d29b2343fa0bed202889cb98ef91e2f1dc2c349cef6e8"
+    },
+    {
+      "path": "scripts/check-simplification-ui.cjs",
+      "bytes": 12783,
+      "sha256": "72a078a54970591e8f8b36ff7c94e09b7df0bc3749f42e9a700caa87b493940b"
+    },
+    {
+      "path": "scripts/check-structure.cjs",
+      "bytes": 1867,
+      "sha256": "a2b7aa3986f55a1f313bf8df9819f0c45ca86a9d11925ea68698dc7a014fd9b2"
+    },
+    {
+      "path": "scripts/check-terminal-publication-ui.cjs",
+      "bytes": 16299,
+      "sha256": "592420fe7514155b525b77e2336754fe3fdc9eb18c529994644ed791f516b0fd"
+    },
+    {
+      "path": "scripts/check-terminal-research-ui.cjs",
+      "bytes": 7386,
+      "sha256": "af30f487cbadb9895da63effe039308bcd728074c2f465ea922ad8f3e785f37e"
+    },
+    {
+      "path": "scripts/check-transport-cleanup-ui.cjs",
+      "bytes": 3883,
+      "sha256": "15004b8f1cb9ec99c07c50f073a537c78359deca2890377e092ae65b33f4ee6d"
+    },
+    {
+      "path": "scripts/check-transport-completion-ui.cjs",
+      "bytes": 10106,
+      "sha256": "a41595f637384b586db2c11b8a66d3f345a17a5406aea930ba0858587359d460"
+    },
+    {
+      "path": "scripts/check-ui-states.cjs",
+      "bytes": 7804,
+      "sha256": "f2fc1dbb6e1dbbe711734db50d3a0a7c5243e3f05251377256f4e8f29d8f1038"
+    },
+    {
+      "path": "scripts/check-ui.cjs",
+      "bytes": 11083,
+      "sha256": "0d7bf680955f321c9e62f4b0ec303cc65e6d92cf4fbef2933a97ca94a4b702ee"
+    },
+    {
+      "path": "server/.env",
+      "bytes": 1677,
+      "sha256": "2f79aff73f324ea043c7f11832636c8662323d33222e1e18433a9ac47cbfbf89"
+    },
+    {
+      "path": "server/.env.example",
+      "bytes": 2395,
+      "sha256": "41ec1a746bdeea70fbda08d8dbdaec888b396a8c925518c72c8559e14b5a08c8"
+    },
+    {
+      "path": "server/fare-scope-regression.log",
+      "bytes": 3290,
+      "sha256": "779cfdbba784807c8cb9454a535cc85f871730f9f327c1c57264b0c80d2f5ed9"
+    },
+    {
+      "path": "server/package-lock.json",
+      "bytes": 58496,
+      "sha256": "3b5c21eb72cc679f1ccae937ef062bac6bb502a68fb3da52264dfcb07b9654f9"
+    },
+    {
+      "path": "server/package.json",
+      "bytes": 1981,
+      "sha256": "ba8f3466c78143913a224a13a2e5068dbecf7e344766818c6e356929596bebbd"
+    },
+    {
+      "path": "server/route-finder-regression.log",
+      "bytes": 2825,
+      "sha256": "f27d5ea95865e38893f40e21875ea2cbdbdd9a3090b4826552c6c0cceb23a707"
+    },
+    {
+      "path": "server/src/app.js",
+      "bytes": 1649,
+      "sha256": "ebe51da34f9891265d9e35fcad18649dde8dd1a65f030a8f96485a6342ad6fa3"
+    },
+    {
+      "path": "server/src/config/db.js",
+      "bytes": 1423,
+      "sha256": "1228fc214ad8c30061033b451709479c72178b2e943e0b4fb19a5e9f55d33211"
+    },
+    {
+      "path": "server/src/config/env.js",
+      "bytes": 2551,
+      "sha256": "1aac287573837af8f313b0b7cc179e4d39b2396dc4f8eed6fa4f0f4db92bcde9"
+    },
+    {
+      "path": "server/src/controllers/adminPeople.controller.js",
+      "bytes": 9025,
+      "sha256": "bff87fd58bc3227865f5dbd3bad1df689f7dbd71d1c9ccde13b15fedc0847117"
+    },
+    {
+      "path": "server/src/controllers/adminReports.controller.js",
+      "bytes": 24964,
+      "sha256": "b37711fd79ad68cf518491da738807e8a8d5b7c3733f9a9bbed9defa0c4e5e2a"
+    },
+    {
+      "path": "server/src/controllers/adminTransport.controller.js",
+      "bytes": 469,
+      "sha256": "405f6a1d6b207f44c2efb94ab3775cdeccf3e4a50ef02030229747580ad14db6"
+    },
+    {
+      "path": "server/src/controllers/auth.controller.js",
+      "bytes": 10702,
+      "sha256": "1f2a336e3b7a4eefca1372d0a6d22f0918879aefa9c23a119d150925dc969e30"
+    },
+    {
+      "path": "server/src/controllers/commuter.controller.js",
+      "bytes": 11384,
+      "sha256": "38fcc72e13f0c908703c4bed249e2162e1e11dd653faa6e92a6819edcac56ed2"
+    },
+    {
+      "path": "server/src/controllers/driver.controller.js",
+      "bytes": 10185,
+      "sha256": "8c259b5a97fb943aee8f41a396b8bdc7d501095481953b284a4f8fe80b62acd6"
+    },
+    {
+      "path": "server/src/controllers/notification.controller.js",
+      "bytes": 1381,
+      "sha256": "38d8bea5c0eeaaa9d8371364d7ca31caa8e644117952c2fccdba01c3596907e0"
+    },
+    {
+      "path": "server/src/controllers/public.controller.js",
+      "bytes": 540,
+      "sha256": "3f8bceead42c2e57e8bd308f99a5dc87c6d3015165dd594a4659c15047fb75e1"
+    },
+    {
+      "path": "server/src/middleware/auth.js",
+      "bytes": 2569,
+      "sha256": "db9340c399794cd746219a2f6fd656d0ee2bab0f88fc7e09284a94dfd3a27c4a"
+    },
+    {
+      "path": "server/src/middleware/common.js",
+      "bytes": 5415,
+      "sha256": "fae7ab82c557ad2633f63975731c3fdc918c0e3c08bdc9b379f5edbd0e69e97f"
+    },
+    {
+      "path": "server/src/modules/account/commuter-profile.controller.js",
+      "bytes": 1655,
+      "sha256": "be1d1e88719d00c0e5c5d9dd198c1fd20af5f0863131b4d74e1db0df495adf37"
+    },
+    {
+      "path": "server/src/modules/account/driver-profile.controller.js",
+      "bytes": 1444,
+      "sha256": "cfde2d144e3be552d54c13927ccf6d59b27878073b07af2030c64712b5e7b155"
+    },
+    {
+      "path": "server/src/modules/account/profile.validators.js",
+      "bytes": 461,
+      "sha256": "46c90d870407269dbd616cc18f83ec0602cf538ed4f17d265f33ada09b4a0e80"
+    },
+    {
+      "path": "server/src/modules/admin/admin-options.controller.js",
+      "bytes": 3252,
+      "sha256": "945efe833968b1ec03b6eaa80965162c70960dc7ed45604847d93c398dbb3034"
+    },
+    {
+      "path": "server/src/modules/advisories/admin-advisories.controller.js",
+      "bytes": 6953,
+      "sha256": "99e7487a7b964b10f5055f370739271aa4ec21393a25d6e3aca169332d0976f8"
+    },
+    {
+      "path": "server/src/modules/advisories/obstruction.validators.js",
+      "bytes": 1259,
+      "sha256": "d957a136a7e26d4cb1281dd645e366100c9b8a4661ae43f2ba51fe0e6aed1597"
+    },
+    {
+      "path": "server/src/modules/advisories/public-advisories.controller.js",
+      "bytes": 2054,
+      "sha256": "a24b0b351f3c4d6bd0f2a8e8d80f01d83f23b5f3a4087da82ad29978b0a25dde"
+    },
+    {
+      "path": "server/src/modules/analytics/analytics.controller.js",
+      "bytes": 6466,
+      "sha256": "137fa7d2eefc554628801c3b2094249d4a6389fcb47e2d777907e9baa479bf17"
+    },
+    {
+      "path": "server/src/modules/assignments/admin-assignments.controller.js",
+      "bytes": 3069,
+      "sha256": "dd63f0789969d4ca4353d839f453ae92a7c1c57bef1ab7b070540f5c970ac6b7"
+    },
+    {
+      "path": "server/src/modules/assignments/assignment-access.js",
+      "bytes": 1377,
+      "sha256": "a36f5e3f4dfabdbef5278be1be8064c3ff38ad3a999ec5ff7976b4b952b40760"
+    },
+    {
+      "path": "server/src/modules/assignments/assignment.service.js",
+      "bytes": 2502,
+      "sha256": "8e914e86ad637fa951eeae471cbc00287fe957217b072b0392ffee45054038a0"
+    },
+    {
+      "path": "server/src/modules/assignments/assignment.validators.js",
+      "bytes": 468,
+      "sha256": "ca067aaa1fa562183261fe8a0ed6025d452744b9d50995f37e5b8d005feb847c"
+    },
+    {
+      "path": "server/src/modules/assignments/driver-assignments.controller.js",
+      "bytes": 417,
+      "sha256": "02a40ebac988d91faf5cea98e4dffe2f95a634f69f0f3d829d26a2a5ce4f7c37"
+    },
+    {
+      "path": "server/src/modules/audit/audit.controller.js",
+      "bytes": 1434,
+      "sha256": "b1a6b84243db9da93deb835dcdd0f705482ceefdadb54894d6f3ee0e4a85b376"
+    },
+    {
+      "path": "server/src/modules/auth/auth.controller.js",
+      "bytes": 11174,
+      "sha256": "39c001bbc20a6ba741eac100aa2b8f714df742101b3473e3627786218eea53fc"
+    },
+    {
+      "path": "server/src/modules/auth/auth.validators.js",
+      "bytes": 1391,
+      "sha256": "aad85f4a1e859281182b9e67a5638f1c9fa301f233d3f6c13d8f817a4d4189f6"
+    },
+    {
+      "path": "server/src/modules/complaints/admin-complaints.controller.js",
+      "bytes": 10775,
+      "sha256": "18261f91ed485907301360ba712c8240ac2da4bacc7e33e6ebfced88506ab371"
+    },
+    {
+      "path": "server/src/modules/complaints/commuter-complaints.controller.js",
+      "bytes": 9552,
+      "sha256": "c403ddd650bda49fabd97e2ffac509680f9db5c24ed1475ad6e97ea9efb642ba"
+    },
+    {
+      "path": "server/src/modules/complaints/complaint.constants.js",
+      "bytes": 414,
+      "sha256": "68a333af6115b26ba6f74a3d51d93898d66c339b8dedf645c74531dc2e59c472"
+    },
+    {
+      "path": "server/src/modules/complaints/complaint.validators.js",
+      "bytes": 1939,
+      "sha256": "bab1ce0305fc14c35652a9bec3688a2b7605c9883cbd097966c4021108db2f39"
+    },
+    {
+      "path": "server/src/modules/dashboard/admin-dashboard.controller.js",
+      "bytes": 3060,
+      "sha256": "92de623a89f735e7a7dc2d4573b7765b0f846b1e580548add722ea7315b35d05"
+    },
+    {
+      "path": "server/src/modules/dashboard/driver-dashboard.controller.js",
+      "bytes": 1678,
+      "sha256": "942135548eccc16876fcbf1b65883475274c6ed32836abd6955aa1996a81cd15"
+    },
+    {
+      "path": "server/src/modules/dashboard/public-overview.controller.js",
+      "bytes": 2553,
+      "sha256": "9410b2d6e0f36b5c811d887a915d8f1e995de48b154cec9bb7719bd2428af947"
+    },
+    {
+      "path": "server/src/modules/drivers/admin-drivers.controller.js",
+      "bytes": 6962,
+      "sha256": "97e154a25a252a50b7298affd80fd1ed130992e839ac7abe69c5cf02da42fa0d"
+    },
+    {
+      "path": "server/src/modules/drivers/driver-account.validators.js",
+      "bytes": 944,
+      "sha256": "9afe4a80d44418149ba237f5cb167067fef8754028efc466dfdf78da914ed38b"
+    },
+    {
+      "path": "server/src/modules/drivers/driver-decision.validators.js",
+      "bytes": 186,
+      "sha256": "058e97c895af50319bdd2acbf88de723ecb95b4878b18864df2107e14425dad6"
+    },
+    {
+      "path": "server/src/modules/fares/admin-fares.controller.js",
+      "bytes": 11758,
+      "sha256": "476882246577c492e3cdebe2f8d2b21544b5e0beec19bbe091fbb0f2d1d72011"
+    },
+    {
+      "path": "server/src/modules/fares/fare-engine.js",
+      "bytes": 10560,
+      "sha256": "8650f89aaa4583e232b4bb6eb2823606bee7b8b29bfc8e2c80576b217a455981"
+    },
+    {
+      "path": "server/src/modules/fares/fare-publication.js",
+      "bytes": 1132,
+      "sha256": "f9af7ba065b98c80fea4bc14fc458db6abbc589a08f8252e82236d453a345eff"
+    },
+    {
+      "path": "server/src/modules/fares/fare.validators.js",
+      "bytes": 1938,
+      "sha256": "8d821faab8c262784a832605035c95e4336598adcac474d64ae6dd05b60f2451"
+    },
+    {
+      "path": "server/src/modules/fares/pdf-extractor.service.js",
+      "bytes": 15191,
+      "sha256": "65eccaefc921438cf29f8375a45af2201cf4e3497b6656a57556a98bb64e1c21"
+    },
+    {
+      "path": "server/src/modules/fares/public-fares.controller.js",
+      "bytes": 1740,
+      "sha256": "cee2aca43c0d95f256c39e3bd8cb0c06165e30f71a2721177fc74993cb15221d"
+    },
+    {
+      "path": "server/src/modules/notifications/notification.controller.js",
+      "bytes": 1394,
+      "sha256": "d071568a590c0e7a75745421b797496460a3cc20f0acf1cccfe5c4f8af19f9e3"
+    },
+    {
+      "path": "server/src/modules/routes/admin-routes.controller.js",
+      "bytes": 18332,
+      "sha256": "263ddd35e1b94fe5c2f9a23655d14e6ed3bd8c4beca2fe03a93cf39daccb0f78"
+    },
+    {
+      "path": "server/src/modules/routes/journey.service.js",
+      "bytes": 13772,
+      "sha256": "ec391497ddb485e0ebf244673502758387a71c4fd40d9dba98dec651ea379d8a"
+    },
+    {
+      "path": "server/src/modules/routes/osrm.service.js",
+      "bytes": 3691,
+      "sha256": "f501185f90785ac3cdf244c70588e3b681aa2e1eab5c0b83596113cbc3c296ea"
+    },
+    {
+      "path": "server/src/modules/routes/public-routes.controller.js",
+      "bytes": 5329,
+      "sha256": "a5adbc8c26067bcdf31c21a6c8adfb0d2a1d91fb4829af1f3ef40bb8a8133a98"
+    },
+    {
+      "path": "server/src/modules/routes/road-request.service.js",
+      "bytes": 2249,
+      "sha256": "27c9949639c774d02986711fdd66d6f593beb3e6e9f863ed46966803f207f070"
+    },
+    {
+      "path": "server/src/modules/routes/route-boarding.service.js",
+      "bytes": 3790,
+      "sha256": "5911cb67b993be0909d7c78b88ff5f6654fdbed2b9a646187bdbc9400fbbec0d"
+    },
+    {
+      "path": "server/src/modules/routes/route-path.controller.js",
+      "bytes": 3070,
+      "sha256": "2b14ce2b2d380f53010aa742134d87df23164f777ac6c266d8108ba01c3646c0"
+    },
+    {
+      "path": "server/src/modules/routes/route-path.service.js",
+      "bytes": 5082,
+      "sha256": "91380755a2aa2c344002232e38209ae6293d50acb302f1f92ec250428336422f"
+    },
+    {
+      "path": "server/src/modules/routes/route.service.js",
+      "bytes": 12135,
+      "sha256": "bac00642126b462c7fc9d9f8e48ae6b8de8a0e5748ecad9da4a65eb82a733c2c"
+    },
+    {
+      "path": "server/src/modules/routes/route.validators.js",
+      "bytes": 2720,
+      "sha256": "32aadddb31274a7aef6666c5377850627a2b3a9d8ba66228f0b56e87a6266c21"
+    },
+    {
+      "path": "server/src/modules/routes/tricycle-routing.service.js",
+      "bytes": 3636,
+      "sha256": "7afbf639085a5a313a29b362e1f77c5724d82228013b461d0f321e6bbca36fda"
+    },
+    {
+      "path": "server/src/modules/terminals/admin-terminals.controller.js",
+      "bytes": 12088,
+      "sha256": "33e0386d485d11967518a4dab26a8fbca215819baf3ce3bb30592aded6099023"
+    },
+    {
+      "path": "server/src/modules/terminals/coordinate-import.controller.js",
+      "bytes": 1232,
+      "sha256": "c891083d0a35f197311683f5781f92d5d444b96afd727cfbfa01faa8a02fede6"
+    },
+    {
+      "path": "server/src/modules/terminals/coordinate-import.service.js",
+      "bytes": 13361,
+      "sha256": "0c25e520e32962fcbda6f10a9866c77e80785e2f8105b8cfedb3ee0dee12a3fe"
+    },
+    {
+      "path": "server/src/modules/terminals/directions.controller.js",
+      "bytes": 876,
+      "sha256": "375e95b3b0e20cc1c0f7b0a77bb25855dca055519736de81da3936efe73ad244"
+    },
+    {
+      "path": "server/src/modules/terminals/directions.service.js",
+      "bytes": 8336,
+      "sha256": "5ff5d58325972f68c16a8309476d558e7e040c4e674817dba33b862b691a5222"
+    },
+    {
+      "path": "server/src/modules/terminals/directions.validators.js",
+      "bytes": 578,
+      "sha256": "a4f8d1dad20505fdd71eb88d1b323184b3b82d8610421679ab8bacd3c8d9a667"
+    },
+    {
+      "path": "server/src/modules/terminals/duplicate.validators.js",
+      "bytes": 349,
+      "sha256": "40d40d525ae428b904b085f669933757620624ba96a7d8fbc324575708acc9e2"
+    },
+    {
+      "path": "server/src/modules/terminals/geocoding.controller.js",
+      "bytes": 1772,
+      "sha256": "1fab2a71670b9a821d5b2c21c8ef1d04a03785a96c6fde5a03a61e70f0b73dbb"
+    },
+    {
+      "path": "server/src/modules/terminals/geocoding.service.js",
+      "bytes": 3571,
+      "sha256": "bfd5f98094a6e60bdfa6c07aeacbd4d09d0b0f0eb67330a42b79f30ceafb6460"
+    },
+    {
+      "path": "server/src/modules/terminals/naic-boundary.js",
+      "bytes": 8041,
+      "sha256": "ba3ac247cefb6e323f8c15987415013daa1fe941844d9140f5f053b3a8513ce4"
+    },
+    {
+      "path": "server/src/modules/terminals/operators.controller.js",
+      "bytes": 5301,
+      "sha256": "76caaaa413adc1a4c006134e15c7fbaa7b1dfbe9d406ad4f54172b39746856d0"
+    },
+    {
+      "path": "server/src/modules/terminals/public-terminals.controller.js",
+      "bytes": 7226,
+      "sha256": "50c037c6fb00dd6237d60575960cc68c2351123f13353f5de42e7d81423810bf"
+    },
+    {
+      "path": "server/src/modules/terminals/research-import.service.js",
+      "bytes": 8269,
+      "sha256": "7483cf37bdf5846a6f011bfef8efa16fc4df085b1ece23153d5abaf29a59103d"
+    },
+    {
+      "path": "server/src/modules/terminals/research-pipeline.controller.js",
+      "bytes": 22208,
+      "sha256": "97711c19b876cd3afc97257f7e63c43e5dc206f345c95b926a2f541749e6f07c"
+    },
+    {
+      "path": "server/src/modules/terminals/research-pipeline.service.js",
+      "bytes": 15254,
+      "sha256": "f31060aa26a6675d4eb326f650208e4c944cdbecb3e4445eb3e98eb8eaa22e43"
+    },
+    {
+      "path": "server/src/modules/terminals/research-suggestions.js",
+      "bytes": 8111,
+      "sha256": "c0f4f99b331bf5ff60c2b8aa8b38eba76cc99088102fa14f3632f972278ee73a"
+    },
+    {
+      "path": "server/src/modules/terminals/terminal-connections.service.js",
+      "bytes": 1213,
+      "sha256": "5855cfb320f875b9c0bb69e3dabb4fba6eab02a8c4d9701c21fcb9addf6ed6e1"
+    },
+    {
+      "path": "server/src/modules/terminals/terminal-events.js",
+      "bytes": 1237,
+      "sha256": "dd14d26e46d53d236b17ae1f41a5d039713c736b883729da43fed13db80bb009"
+    },
+    {
+      "path": "server/src/modules/terminals/terminal-policy.js",
+      "bytes": 2310,
+      "sha256": "1323e39572cd7b399feb74116c640612ecd4ef8e83fc10372e11aa91c4764358"
+    },
+    {
+      "path": "server/src/modules/terminals/terminal-research.service.js",
+      "bytes": 6508,
+      "sha256": "ad69be8b7f01227644f096f12427f58aea5a9e3de92f17abe4532886bd7bdae1"
+    },
+    {
+      "path": "server/src/modules/terminals/terminal.service.js",
+      "bytes": 7202,
+      "sha256": "05355fb2f25c6c327480542bc20fa0c1ded66883dc192eb767eac4c84b2e042a"
+    },
+    {
+      "path": "server/src/modules/terminals/terminal.validators.js",
+      "bytes": 2747,
+      "sha256": "9ddf09e31b6ebb609a3a24c166b2f0ffbd8e177bd29fcb85974a1ce640d56493"
+    },
+    {
+      "path": "server/src/modules/transport/admin-types.controller.js",
+      "bytes": 1999,
+      "sha256": "f7dad7589f6461db870af5eb9ef32576fb701f8577aba0f0abda46e2c42a0fba"
+    },
+    {
+      "path": "server/src/modules/transport/cleanup.service.js",
+      "bytes": 12329,
+      "sha256": "ae30ce82b99b02543d2a1d03c9bf0d283d344dd946c3c549452807265d31313a"
+    },
+    {
+      "path": "server/src/modules/transport/completion-dataset.js",
+      "bytes": 1502,
+      "sha256": "e394dd263dfebc125d993a726744ce2b94a75558d1c95c229e643e4b2410bf51"
+    },
+    {
+      "path": "server/src/modules/transport/completion-import.service.js",
+      "bytes": 15594,
+      "sha256": "7dfc15220ef9ce4a21c94ca9707c906f5eeb02382d641aa28cfd4c872b72c7af"
+    },
+    {
+      "path": "server/src/modules/transport/completion-model.js",
+      "bytes": 9055,
+      "sha256": "0083a7f758ce4a4757160ad79db4b83eb0c180a894b60bf2dd10df952664e28b"
+    },
+    {
+      "path": "server/src/modules/transport/completion-refresh.service.js",
+      "bytes": 4720,
+      "sha256": "c27c9edbecb50b49db07efb150c0ae56c240f41302e2e1cb737ec586f56617e7"
+    },
+    {
+      "path": "server/src/modules/transport/completion-review.service.js",
+      "bytes": 6896,
+      "sha256": "b763bb5e2f0a3a172a4ed8a9115ce7b239c6fa9749b7a9eb4641d2fdaf1283a7"
+    },
+    {
+      "path": "server/src/modules/transport/completion-runner.service.js",
+      "bytes": 3450,
+      "sha256": "5938d6839324820b07f041f50d7684e40b066d2daeb6138dff31c512bdda8b85"
+    },
+    {
+      "path": "server/src/modules/transport/completion.controller.js",
+      "bytes": 1256,
+      "sha256": "e4d9723002b9b13cfe87113dbba3d1cf067222a6b74dcf4cd530021567b2ccec"
+    },
+    {
+      "path": "server/src/modules/transport/public-transport.controller.js",
+      "bytes": 875,
+      "sha256": "4f9df7bf60bb8b6652fcde2802765cc674d6f0f7210a2116a00f142e695db504"
+    },
+    {
+      "path": "server/src/modules/update-requests/admin-update-requests.controller.js",
+      "bytes": 2927,
+      "sha256": "162d749c01cc384faa006291f5f23ab527a20fe2fa5ea13ac6b2c109d089c396"
+    },
+    {
+      "path": "server/src/modules/update-requests/create-update.validators.js",
+      "bytes": 406,
+      "sha256": "88694d090d9e1b26e38250c79f03f4c3b5a9c83e814a9c62b7aba070d67c63fb"
+    },
+    {
+      "path": "server/src/modules/update-requests/driver-update-requests.controller.js",
+      "bytes": 2500,
+      "sha256": "9aaf24de456f84d5d73f68b0a13f41f24cc2b7c5c6dc52b273f04266e8f22df7"
+    },
+    {
+      "path": "server/src/modules/update-requests/review-update.validators.js",
+      "bytes": 248,
+      "sha256": "7a54fc4c60ac035263a95fd0ba304c9e379d747a4ba8725603a8ebc2e5716af6"
+    },
+    {
+      "path": "server/src/modules/users/admin-users.controller.js",
+      "bytes": 2500,
+      "sha256": "d8c6de53a7581640bb860ee38ec60da225020cee896ad85e711b11dd738e4557"
+    },
+    {
+      "path": "server/src/modules/users/user-status.validators.js",
+      "bytes": 281,
+      "sha256": "e8dd853a849485dc66b397b55190fbbfaf31c107d94ebc61462bba1fdb29050d"
+    },
+    {
+      "path": "server/src/modules/vehicles/admin-vehicles.controller.js",
+      "bytes": 3724,
+      "sha256": "2075ecee989f0b65da9db8933af1aaa487d781794351845a22757dcacfbe915d"
+    },
+    {
+      "path": "server/src/modules/vehicles/availability.service.js",
+      "bytes": 5707,
+      "sha256": "4677b0bd891522c0218899d2f33cc14b23fc901dc5e81fb78a57520bc2dee836"
+    },
+    {
+      "path": "server/src/modules/vehicles/availability.validators.js",
+      "bytes": 454,
+      "sha256": "9001b3f66401d583df3360ad4e0ad0be3237b360ddb250f6edb40426ee8a3c8f"
+    },
+    {
+      "path": "server/src/modules/vehicles/driver-vehicle.validators.js",
+      "bytes": 289,
+      "sha256": "0dbd05daf5e636106041cc832589a5192d35b72fa59a5d989edc981cdaffbafb"
+    },
+    {
+      "path": "server/src/modules/vehicles/driver-vehicles.controller.js",
+      "bytes": 4489,
+      "sha256": "4bbf327c4d0cc38890128bd802f81387390fafe227bb55ce84b4171cfe790c78"
+    },
+    {
+      "path": "server/src/modules/vehicles/public-availability.controller.js",
+      "bytes": 756,
+      "sha256": "0b19805f26f1eb9ae44552db755948a3bef4be0ca225ce25abca2748363231ff"
+    },
+    {
+      "path": "server/src/modules/vehicles/vehicle.validators.js",
+      "bytes": 544,
+      "sha256": "a48111159fbabfd37ddb437b1be167c107d87c074238d33829e43d39f2772d46"
+    },
+    {
+      "path": "server/src/routes/admin.routes.js",
+      "bytes": 7926,
+      "sha256": "0395c69a4597f2ef90538e4eec2d46a46c10f2432b5d9483687e4de9b69be8b9"
+    },
+    {
+      "path": "server/src/routes/auth.routes.js",
+      "bytes": 1236,
+      "sha256": "7faa689b40c624b09cee5eab3c80e2eaf9687f26ae7da67ca50da62d43cc4391"
+    },
+    {
+      "path": "server/src/routes/commuter.routes.js",
+      "bytes": 1267,
+      "sha256": "3b5b2d8a14fa73259fab473ea5f474aa5ea0a73a71aedca6119455d902061e98"
+    },
+    {
+      "path": "server/src/routes/driver.routes.js",
+      "bytes": 1741,
+      "sha256": "bd330d259605449b1a9367c1eec4519623d22a0621a69a9c03947952fafec045"
+    },
+    {
+      "path": "server/src/routes/index.js",
+      "bytes": 360,
+      "sha256": "14b45971215c59ac57b0fbcb799bfa8d8b8b9c843e0948e84ac0b10f9fe7fb70"
+    },
+    {
+      "path": "server/src/routes/notifications.routes.js",
+      "bytes": 595,
+      "sha256": "646806d936cebd571f3c86fd0f6254ee8eac0036417521c123a808b8da7d3cbe"
+    },
+    {
+      "path": "server/src/routes/public.routes.js",
+      "bytes": 2144,
+      "sha256": "2d71da8b119a3c6d9b55a5bda5554fca930531e6f6e5dc64e17aa595385712bb"
+    },
+    {
+      "path": "server/src/scripts/cleanupTransportation.js",
+      "bytes": 1664,
+      "sha256": "7fecfce1565d6746be646d511badd9eb6638c943f12845780088c6833cdf823d"
+    },
+    {
+      "path": "server/src/scripts/completeTransportData.js",
+      "bytes": 1116,
+      "sha256": "8ae22bbed88061d6609c7ec85c7f3a4310fa1e0072a20f9b68140c4ac338c02d"
+    },
+    {
+      "path": "server/src/scripts/correctTerminalImportAudit.js",
+      "bytes": 3104,
+      "sha256": "1953314692a4fa1225ea494f85518f5480a2898afbf0d4ea015845122a8e392e"
+    },
+    {
+      "path": "server/src/scripts/createAdmin.js",
+      "bytes": 3327,
+      "sha256": "5ca3630a1003c49fc45eab57768ae39676873cb783a5a046f3eeaaf6e980a7bf"
+    },
+    {
+      "path": "server/src/scripts/importRouteCandidates.js",
+      "bytes": 3884,
+      "sha256": "6a879f7fc8d37b69f05782a7139a5ae06ca18f7ad96e58e8d98fc0bb99bf8d00"
+    },
+    {
+      "path": "server/src/scripts/importTerminalCoordinates.js",
+      "bytes": 2169,
+      "sha256": "a586312fa5e173ef788037fc91836a9b7697e6f6a158f0cda89b2ba8ef611c22"
+    },
+    {
+      "path": "server/src/scripts/importTerminalResearch.js",
+      "bytes": 5351,
+      "sha256": "a265701a76244da5605d1fd8996cbd348125293cdf81a7649efbe18bc7999086"
+    },
+    {
+      "path": "server/src/scripts/importTransportEvidence.js",
+      "bytes": 12141,
+      "sha256": "806932b29672f40bb8b919f318d310d5fc52c6b2d00dc98a9ed0641af547efef"
+    },
+    {
+      "path": "server/src/scripts/inspectTerminals.js",
+      "bytes": 712,
+      "sha256": "3c74f97222fdcbb0937a8bc78eb1d08769048c71f6d9f4d5bbd8bf825dd1a8e8"
+    },
+    {
+      "path": "server/src/scripts/migratePracticalTransport.js",
+      "bytes": 1645,
+      "sha256": "17a331a02869cc4810f26568cb2093f853e1af63cab9f8803f6fcdd2b1891b9d"
+    },
+    {
+      "path": "server/src/scripts/migrateRouteFinder.js",
+      "bytes": 734,
+      "sha256": "a194af486c1efe0178b8428dc09025d338bb535bc6299e1df7bdfac9c59c5ce6"
+    },
+    {
+      "path": "server/src/scripts/migrateSimplification.js",
+      "bytes": 4411,
+      "sha256": "6c54bd525548d852e0382beeab336dd12cc495209a1abf902eb45b9fbc32a38a"
+    },
+    {
+      "path": "server/src/scripts/migrateTerminalPublication.js",
+      "bytes": 2693,
+      "sha256": "2a63c001fb5788623a7bd37f5dad2e1cbbcb49fccca339f44f0045fa5a552efd"
+    },
+    {
+      "path": "server/src/scripts/migrateTerminals.js",
+      "bytes": 6837,
+      "sha256": "4cdc87176e54c11a1b4516135fb7167700c1a3a908b362d97aee3b3661c84d69"
+    },
+    {
+      "path": "server/src/scripts/runResearchPipeline.js",
+      "bytes": 1402,
+      "sha256": "ed1bd63e438b72e528c8913844977669b22aa2eecfc0f2ea3c50964a77570d18"
+    },
+    {
+      "path": "server/src/scripts/seedDemoUsers.js",
+      "bytes": 394,
+      "sha256": "b16fef3d62075b5a71129f33ae8e622029069b95f76f0c60a715ee80c1328987"
+    },
+    {
+      "path": "server/src/scripts/seedOperationalAndDemoData.js",
+      "bytes": 398,
+      "sha256": "8079643ddf0558aad70782f55b3ebea1fc2defcfdb80e878ade0b5258cd76e16"
+    },
+    {
+      "path": "server/src/scripts/testBackupRestore.js",
+      "bytes": 10698,
+      "sha256": "c0a247b5bd19e9971b2da4c50f537cf0a451368a215e27153d4cadd06cfc0cc9"
+    },
+    {
+      "path": "server/src/scripts/verifyTerminalPublication.js",
+      "bytes": 5818,
+      "sha256": "dda953c81a22533e1d1b54ebb2752a152d7cd598a1594af716e6ca07445995ab"
+    },
+    {
+      "path": "server/src/scripts/verifyTransportCleanup.js",
+      "bytes": 5649,
+      "sha256": "a6d738de1f9ad358f2840c0df1d998654f72d239c5c7cf63f6f445e06f13b00e"
+    },
+    {
+      "path": "server/src/scripts/verifyTransportCompletion.js",
+      "bytes": 6828,
+      "sha256": "1e02383530bbb923696334b6199e253de9c4705c12f099a23fea28d7bc341560"
+    },
+    {
+      "path": "server/src/server.js",
+      "bytes": 747,
+      "sha256": "36e9553c962791a70a577d88c8915b554bde82390918012603cfa3a7a8cd0e0e"
+    },
+    {
+      "path": "server/src/services/availability.service.js",
+      "bytes": 70,
+      "sha256": "91eaa090879d3e90254442e8b3a9898eb440dccb81df5bf03dcc4053cac67565"
+    },
+    {
+      "path": "server/src/services/route.service.js",
+      "bytes": 61,
+      "sha256": "7c05c7545db22cca1eaac42d8e67974f7b5ed17bbf2b4bfd16f367b6b0c76d99"
+    },
+    {
+      "path": "server/src/shared/middleware/auth.js",
+      "bytes": 2615,
+      "sha256": "f6c6e6234ecbdfe5249a2316d630092e764dbef6b52350a6ebebc7c687b9df10"
+    },
+    {
+      "path": "server/src/shared/middleware/common.js",
+      "bytes": 5674,
+      "sha256": "c985884a57e5a51b86d552037b89bfac179c5a0497d1d2f23ffe571b2bfa4f61"
+    },
+    {
+      "path": "server/src/shared/utils/audit.js",
+      "bytes": 1286,
+      "sha256": "8d95190723724729c61325944e1bc69fe74e78f2cd42b0648b0c167796ba96bf"
+    },
+    {
+      "path": "server/src/shared/utils/backup.js",
+      "bytes": 1504,
+      "sha256": "d1e38d9ff9b242b74ecd57a2a43db483816d9584ee043e85b6d4116a09dcdfe5"
+    },
+    {
+      "path": "server/src/shared/utils/evidence.js",
+      "bytes": 2704,
+      "sha256": "c4bf57ddaa80466bb7f1b520b4c356bfd15288a1c85e7891508e6735892f3c1f"
+    },
+    {
+      "path": "server/src/shared/utils/http.js",
+      "bytes": 2100,
+      "sha256": "b3b5526e291bd3fc855a98c3c1e671c4a3e79f59c1232a2955f0d30aa802c61a"
+    },
+    {
+      "path": "server/src/shared/utils/mailer.js",
+      "bytes": 1463,
+      "sha256": "b817d72ebd715789ad693d267397607d8c3c81bef02e605127ee8301ca7fb0e3"
+    },
+    {
+      "path": "server/src/shared/utils/notify.js",
+      "bytes": 778,
+      "sha256": "d04793072887127dc43aa4f8d97c26825a0b76f27f4de9bfff57d274fa63c57d"
+    },
+    {
+      "path": "server/src/shared/utils/publication.js",
+      "bytes": 1292,
+      "sha256": "9d5c3690bdbb87d976f1e6d1cb5c9fcf9147b44cdb1d13ba924ea2b32f391dd3"
+    },
+    {
+      "path": "server/src/shared/utils/records.js",
+      "bytes": 700,
+      "sha256": "ac5ab44f4f9dfbb976270c0f621f0cb8f673e3457d6028830fe56094b9f2a725"
+    },
+    {
+      "path": "server/src/shared/utils/tokens.js",
+      "bytes": 1365,
+      "sha256": "ff30dddbfd63f32f508c80dc6b75b310e96e75cf998fb86903663b990c31062b"
+    },
+    {
+      "path": "server/src/shared/validation/admin.js",
+      "bytes": 644,
+      "sha256": "e8f36be26b38041808d2b4bc14cd0aa2eb99505de11b8fffaf2d9489af4afb5e"
+    },
+    {
+      "path": "server/src/shared/validation/driver.js",
+      "bytes": 259,
+      "sha256": "e38fc1eafe8d16b23e3e92dd55fe1124f621d169d6aa4fcfbb18bcf7659934bc"
+    },
+    {
+      "path": "server/src/shared/validation/index.js",
+      "bytes": 412,
+      "sha256": "e4a287280e6e6942ef436be23bf25ddb65f3e810b81bb9a72846a950229844d9"
+    },
+    {
+      "path": "server/src/shared/validation/rules.js",
+      "bytes": 2982,
+      "sha256": "9a9c7bc2f4da70a2cd73cbd7e32e3f993bf8d2c28dc51bdf560e40488747c95f"
+    },
+    {
+      "path": "server/src/utils/audit.js",
+      "bytes": 1283,
+      "sha256": "7adbe4ad0449a3d6116455ac2483a2baa657fb10aa4f22678eaf901fee858c09"
+    },
+    {
+      "path": "server/src/utils/evidence.js",
+      "bytes": 2698,
+      "sha256": "a3307a5410ad4a4d0bb17dd9e3db64c081f1dc01ebaf43039706f9fdd4fc1804"
+    },
+    {
+      "path": "server/src/utils/http.js",
+      "bytes": 2100,
+      "sha256": "b3b5526e291bd3fc855a98c3c1e671c4a3e79f59c1232a2955f0d30aa802c61a"
+    },
+    {
+      "path": "server/src/utils/mailer.js",
+      "bytes": 1160,
+      "sha256": "6c31aaa6d0449ac9e3f06fe03b79e3e2755b8a0ba2ef181ed3e4b9823aaaec12"
+    },
+    {
+      "path": "server/src/utils/notify.js",
+      "bytes": 775,
+      "sha256": "15514bb0b583bde68a37708dd9e4729ea56fcb7fa242bcd2efaaab412150e1cc"
+    },
+    {
+      "path": "server/src/utils/tokens.js",
+      "bytes": 1362,
+      "sha256": "495dad1a32c1152f7a46df607eef719f637dd25aecd638177b5fbc85bc61d288"
+    },
+    {
+      "path": "server/src/validators/index.js",
+      "bytes": 12704,
+      "sha256": "5a2c1ce8f93a0c1e395388a9832a127efb36a3f09c1d121cb01b959d55e9395b"
+    },
+    {
+      "path": "server/stop-identity-regression.log",
+      "bytes": 2291,
+      "sha256": "0f444ba554a7b5ad96c4d9d0a738de9417865e84d845ce0a8bf8faa94026b3b0"
+    },
+    {
+      "path": "server/storage/evidence/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "server/storage/evidence/04a93254-7cdc-43b8-8393-634c63b8eead.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/0828b741-f505-45ee-8581-e4dc85fb9198.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/0bdef06f-2309-4410-89c3-28448f4c946c.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/0c723586-5b2f-472f-9018-391a64bb3566.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/1518fd40-e733-443c-9f74-f566eaadbc65.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/286c4853-be12-49f9-9ab5-79f09fe73036.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/28993152-23ba-4d0e-9523-da09a004dde9.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/2e45798c-e58b-415a-bc04-4ed86ad874e4.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/32104711-f49d-4129-b7e9-b7e92d57e991.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/321d787c-b8f2-4cec-8be9-54a37e92964f.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/33113604-c799-4cda-aa1e-e1c9444b34eb.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/332ef024-14b5-4029-8a59-2b9321e9e5ae.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/385cfe3f-c9ac-4bf5-b27e-3f1919b86284.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/39ee0d6f-7694-4f3b-99ab-d53d01dafb94.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/3e7342a2-cacc-4700-a7e1-fe70d7cab40a.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/424585e5-a4d2-4aef-96d4-a4c031ffe5d3.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/427dbfd0-d76f-4b85-a7b8-072f4e04be80.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/446d828b-00e4-4d95-851d-dcb93327cc16.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/46258c45-7728-4bef-863d-6abb834e4309.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/4714b24e-17ca-4e99-9a31-005c40451572.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/4e1e58be-0b16-4aa2-8643-83707cbc93b8.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/50a6d2e4-6425-4829-99c5-3d295ed5156a.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/5c97caca-7c0e-43f5-bffa-02bfac871ad9.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/6189cbbc-768d-4868-8e23-cd9c8dc3adb6.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/670b166f-c2f8-4f13-ba13-58172890489d.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/6d5f3c54-950a-483c-940b-c32b2ccc82ce.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/6e24ac6c-be3b-4195-b7e8-dc5cbc3aa79b.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/7389a357-303e-49a5-a902-99c9cc0e3fa3.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/74de786c-3913-41d8-9b98-429feeb002fd.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/7951ee8a-d095-48fa-b894-4bf3f471cc33.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/7b69734d-7b43-427e-b3bc-9bc966d77351.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/7fc56925-90b1-4244-9d1e-5538eb65002d.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/88064442-c4cb-46db-bf8c-86d1707a5238.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/95df6209-b8b6-49b2-848a-6d31369ef847.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/9811f642-2f8e-4494-b55a-1102a9ecb508.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/999ebc8e-7adc-4d89-b42d-6767ab171369.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/9b7697c9-b05b-4544-bd1f-90b2462f5ec3.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/9e70813d-4752-4c60-a13e-7183e934aa23.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/a0de781d-e599-4910-b037-9386266322e2.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/a10eba59-5f6f-4e72-ac38-9b1f31877420.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/a81aff30-7e7e-4f1b-af7d-4ba8aa93f298.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/ad272b3b-75f6-44d8-8497-e3c5d05f81b5.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/b24e942c-0520-4a1b-ad18-d850a1d43d9d.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/b2acdddc-dd6f-4f7a-8c25-af9febf568db.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/b4fce8a9-2422-428c-b6ab-08f7aa355b95.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/b64e096e-86e0-45e4-a710-b867aa57b3aa.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/bd07eebc-0b13-41a1-b5fd-bfbaafa87e3b.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/c4ecb1f0-2b13-4a51-ae4b-0048a5f01858.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/cd6a88b3-23ff-4196-8462-83859cba7cc6.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/cda4aecc-4cf2-4161-accb-dc92d160ce31.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/d8bd33f2-3728-44cb-964f-b206cef9ab37.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/de27b917-e481-479c-9ad3-bd0b95a0aa45.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/e007a5b5-e080-4675-8764-30431855695f.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/e3edcd98-7e90-42ea-9731-39324bac437d.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/e8f70197-756f-47b6-891d-5fac3a173faf.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/ef8cf48b-912d-421d-af7e-170bcaf60d99.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/f0d3a206-139c-4e83-b004-988da9bc161b.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/f7492359-d374-4671-9c31-364711acd7a7.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/f75b0dc8-4a66-4568-bcb3-e1cc3719b200.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/evidence/fd67d55d-e1ec-4ad6-9552-c2bf32d2ec45.png",
+      "bytes": 67,
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a"
+    },
+    {
+      "path": "server/storage/research/completion/osm-discovery.json",
+      "bytes": 143426,
+      "sha256": "3a8538957e6f64ee78d5135b644b2f3cd92d68052515f8716f76bd565442a830"
+    },
+    {
+      "path": "server/storage/research/completion/osm-routes.json",
+      "bytes": 213413,
+      "sha256": "efd6a1abfdd97efcbd624ac2695098ceb4c46b0a1764247a20be45247d8793bd"
+    },
+    {
+      "path": "server/storage/research/completion/osm-serving-routes.json",
+      "bytes": 440866,
+      "sha256": "5e01112a9c36c1fdd020ba51d71ecd240ec65b3549f77a79ef96a37913f888dd"
+    },
+    {
+      "path": "server/storage/research/completion/osm-serving-stops.json",
+      "bytes": 42490,
+      "sha256": "b68156b7302e82f41a490cfd87ab4d255a8f69579d5571423ccfadec558e5fca"
+    },
+    {
+      "path": "server/storage/research/completion/osm-stop-nodes.json",
+      "bytes": 24741,
+      "sha256": "fc7089c3d233e635b4036c29334c93247a318e77e23cdd5a3cddcc8180f67cc4"
+    },
+    {
+      "path": "server/storage/research/completion/road-948e89a88f8fe4856e755385de62522280ba6df48a96fbd976e1721fdab4844b.json",
+      "bytes": 38931,
+      "sha256": "202131905ab9cebf7ec55ce1655a12dacc29d11d4ce25f5fffe5da94cdbf92a1"
+    },
+    {
+      "path": "server/storage/research/completion/road-d56a73dd1625c6498dc969af499beb2cf6bf60bc59860968fb06625d0800c124.json",
+      "bytes": 42864,
+      "sha256": "745b2e70c8178fdcb53a15e0080171db0d5707b59dac320a59c50343845fba51"
+    },
+    {
+      "path": "server/targeted-route-finder.log",
+      "bytes": 25636,
+      "sha256": "366ad5acb6e82693c1af0cab304adde40c0cabebed1c2c0d5f01fa0cd8a707a4"
+    },
+    {
+      "path": "server/test-route-finder-complete.log",
+      "bytes": 21304,
+      "sha256": "5fc30ff30f7d0b949b2f28d7812f1257ad7cfc5e20e9841058e81a7b97ccf3e8"
+    },
+    {
+      "path": "server/test-route-finder-final.log",
+      "bytes": 22129,
+      "sha256": "300fe640995fbceff3f15b8727e8fe4ea8bcd1656e3fc5657d8815695fd42562"
+    },
+    {
+      "path": "server/test-route-finder.log",
+      "bytes": 66362,
+      "sha256": "61f17510159246e9c431fec59fd560abdb534c1109ac337b05888e3f79563152"
+    },
+    {
+      "path": "server/tests/api.test.js",
+      "bytes": 12703,
+      "sha256": "a389512bfe73e3cdb5fe97f611ad3e54ffaeda82b463c9a797a32c7d0446de7e"
+    },
+    {
+      "path": "server/tests/automatic-routing.test.js",
+      "bytes": 12496,
+      "sha256": "7a651e297ec7304097b5c67de4896a28b7a826718beabe7ac2e7f96a222dde34"
+    },
+    {
+      "path": "server/tests/directions.test.js",
+      "bytes": 8220,
+      "sha256": "4951ebc5e22c982fe1656a58e1fabd4578a6114e489b45c7ff1f0866f6d952b4"
+    },
+    {
+      "path": "server/tests/evaluation.test.js",
+      "bytes": 28574,
+      "sha256": "208b4fb2a85ef04098e301a02cb48bad01b1f6d13809e7d852573f980951e4b6"
+    },
+    {
+      "path": "server/tests/fare-engine.test.js",
+      "bytes": 10009,
+      "sha256": "732f1c7f7b4a4a4d36f3921436939ee2ca1985e10fc43d1d3b09fe19da8c2b7f"
+    },
+    {
+      "path": "server/tests/fixtures/api-routes.json",
+      "bytes": 11860,
+      "sha256": "53b0ecdc397602d91aca9e71c58c670e3e839af8600d8bdb86a23dfeedccabf4"
+    },
+    {
+      "path": "server/tests/fixtures/load-transport.js",
+      "bytes": 2492,
+      "sha256": "ba3382d780f9393f92c1d0e1cf7ebe96b53c8fdfaab3dad5b3f4cbcb88754145"
+    },
+    {
+      "path": "server/tests/fixtures/transport.sql",
+      "bytes": 8853,
+      "sha256": "7f1d1f3b693b7cf92deec2f14c505c40760febd1b45b0476dad75fd5a9f9f9d5"
+    },
+    {
+      "path": "server/tests/fresh-schema.test.js",
+      "bytes": 2099,
+      "sha256": "af887f5c15f9c1dd1fdb4b85067151e1331517e9908ec7401fbe55eaebce31d5"
+    },
+    {
+      "path": "server/tests/geocoding.test.js",
+      "bytes": 1504,
+      "sha256": "022778c0ef1dfca9343c21d69adf6157e3d27b217ddfee62e8299ca6b3179f34"
+    },
+    {
+      "path": "server/tests/journey.test.js",
+      "bytes": 4797,
+      "sha256": "47d2e84a7106fc0636b4ab01797068193fb663ab62462cbfff68752a39760c2a"
+    },
+    {
+      "path": "server/tests/practical-transport.test.js",
+      "bytes": 11298,
+      "sha256": "96aec28a73b636e3f34699f617c7cdddf2fd7ee759f3109b9c9ebe189601e6a8"
+    },
+    {
+      "path": "server/tests/research.test.js",
+      "bytes": 32451,
+      "sha256": "fe4bc59ee9fb15788bd970c6846746b573a3bf48b07f88d73a8178575907d5dc"
+    },
+    {
+      "path": "server/tests/route-finder-records.test.js",
+      "bytes": 4453,
+      "sha256": "6ec51ff1e61002f520cfd951d5b953d98ea62589f485845588e58a20418a8d82"
+    },
+    {
+      "path": "server/tests/route-path.test.js",
+      "bytes": 2800,
+      "sha256": "3fc1f0d55b7b882b576359ace7ac448994030fd37682f35e27dda36ca933a879"
+    },
+    {
+      "path": "server/tests/simplification.test.js",
+      "bytes": 19438,
+      "sha256": "336a4ebc856ec5c01c2ae168d69c0f497dc7429ea8f79570dbf002000f773830"
+    },
+    {
+      "path": "server/tests/structure.test.js",
+      "bytes": 4263,
+      "sha256": "c1bb02bd9e31391a581936da33a537c4c19ac349a18364caa8ffad56ad0abb9f"
+    },
+    {
+      "path": "server/tests/terminal-events.test.js",
+      "bytes": 1795,
+      "sha256": "25fb8d55027c4b52d6a0d88cfee371e764f6727014e9bc21b28adceb41631372"
+    },
+    {
+      "path": "server/tests/terminals.test.js",
+      "bytes": 10520,
+      "sha256": "52fa5fd702dffaa6f93b933cce5f3b2f9af9fd1f95f8fb9852f430015bef33b8"
+    },
+    {
+      "path": "server/tests/transport-cleanup.test.js",
+      "bytes": 10850,
+      "sha256": "b523ff492612492a55b52b2f6235f0756b0ab7091e940fabcdd3f6e50226b5ef"
+    },
+    {
+      "path": "server/tests/transport-completion.test.js",
+      "bytes": 13221,
+      "sha256": "d6399d9fcfd7738c5569ea62dc39d519b9b22b56b71f0e4ab77985e7342bd674"
+    },
+    {
+      "path": "START_HERE.md",
+      "bytes": 4511,
+      "sha256": "44ec757c48df84daa0073f2c2386d7665a3f584a9f9a09c2bfe5ccba63bdf552"
+    },
+    {
+      "path": "transportation-data-cleanup-report.md",
+      "bytes": 18657,
+      "sha256": "3a3fb828334dc173fbe92fb5248c56fca325e7d3f59a00fbf514fa9501085d3d"
+    },
+    {
+      "path": "transportation-data-completion-report.md",
+      "bytes": 25154,
+      "sha256": "b97a83225d3818e8800d7a1e6c861c61d072806638708f3dd0485712e516d638"
+    }
+  ],
+  "database": {
+    "version": "10.4.32-MariaDB",
+    "sql_mode": "IGNORE_SPACE,NO_ZERO_IN_DATE,NO_ZERO_DATE,NO_ENGINE_SUBSTITUTION",
+    "time_zone": "SYSTEM"
+  },
+  "tables": [
+    {
+      "name": "audit_logs",
+      "rows": 82,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "commuter_profiles",
+      "rows": 0,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "driver_profiles",
+      "rows": 4,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "driver_report_evidence",
+      "rows": 0,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "driver_report_history",
+      "rows": 5,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "driver_reports",
+      "rows": 1,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "driver_update_requests",
+      "rows": 0,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "email_verification_tokens",
+      "rows": 5,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "fare_rules",
+      "rows": 10,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "fares",
+      "rows": 7,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "notifications",
+      "rows": 6,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "operator_vehicle_types",
+      "rows": 4,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "password_reset_tokens",
+      "rows": 0,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "research_reviews",
+      "rows": 56,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "research_runs",
+      "rows": 0,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "research_sources",
+      "rows": 56,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "road_obstruction_reports",
+      "rows": 1,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "route_alternatives",
+      "rows": 0,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "route_fare_rules",
+      "rows": 0,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "route_paths",
+      "rows": 8,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "route_research_candidates",
+      "rows": 17,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "route_stops",
+      "rows": 41,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "route_terminals",
+      "rows": 11,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "routes",
+      "rows": 8,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "terminal_import_mutex",
+      "rows": 1,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "terminal_import_runs",
+      "rows": 1,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "terminal_operators",
+      "rows": 3,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "terminal_research_entries",
+      "rows": 41,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "terminal_research_profiles",
+      "rows": 16,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "terminal_vehicle_types",
+      "rows": 15,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "terminals",
+      "rows": 16,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "transport_operators",
+      "rows": 6,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "users",
+      "rows": 7,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "vehicle_assignments",
+      "rows": 0,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "vehicle_availability_reports",
+      "rows": 6,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "vehicle_types",
+      "rows": 3,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    },
+    {
+      "name": "vehicles",
+      "rows": 0,
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+import{c as o,h as x,j as e}from"./index-BQH4qCux.js";/**
+ * @license lucide-react v0.468.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const h=o("FileText",[["path",{d:"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z",key:"1rqfz7"}],["path",{d:"M14 2v4a2 2 0 0 0 2 2h4",key:"tnqrlb"}],["path",{d:"M10 9H8",key:"b1mrlr"}],["path",{d:"M16 13H8",key:"t4e002"}],["path",{d:"M16 17H8",key:"z1uh3a"}]]);/**
+ * @license lucide-react v0.468.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const m=o("Paperclip",[["path",{d:"M13.234 20.252 21 12.3",key:"1cbrk9"}],["path",{d:"m16 6-8.414 8.586a2 2 0 0 0 0 2.828 2 2 0 0 0 2.828 0l8.414-8.586a4 4 0 0 0 0-5.656 4 4 0 0 0-5.656 0l-8.415 8.585a6 6 0 1 0 8.486 8.486",key:"1pkts6"}]]);/**
+ * @license lucide-react v0.468.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const u=o("Trash2",[["path",{d:"M3 6h18",key:"d0wm0j"}],["path",{d:"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6",key:"4alrt4"}],["path",{d:"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2",key:"v07s0e"}],["line",{x1:"10",x2:"10",y1:"11",y2:"17",key:"1uufr5"}],["line",{x1:"14",x2:"14",y1:"11",y2:"17",key:"xtxkd"}]]),l=3,i=5,y=["image/jpeg","image/png","image/webp","application/pdf"];function j({files:s,setFiles:p}){const c=x(),d=t=>{const r=Array.from(t.target.files||[]);t.target.value="";const n=[...s];for(const a of r){if(!y.includes(a.type)){c.error(`${a.name}: only JPG, PNG, WEBP or PDF files are allowed.`);continue}if(a.size>i*1024*1024){c.error(`${a.name} is larger than ${i} MB.`);continue}if(n.length>=l){c.error(`You can attach up to ${l} files.`);break}n.push(a)}p(n)};return e.jsxs("div",{children:[e.jsx("p",{className:"label",children:"Supporting evidence (optional)"}),e.jsxs("label",{className:"flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-black/15 bg-warm px-4 py-6 text-center text-sm text-muted hover:border-brand/50",children:[e.jsx(m,{className:"h-5 w-5 text-brand","aria-hidden":!0}),e.jsxs("span",{children:[e.jsx("span",{className:"font-semibold text-brand",children:"Choose files"})," — photos or a PDF receipt"]}),e.jsxs("span",{className:"text-xs",children:["Up to ",l," files, ",i," MB each. Files are private and only visible to administrators."]}),e.jsx("input",{type:"file",multiple:!0,accept:".jpg,.jpeg,.png,.webp,.pdf",className:"sr-only",onChange:d})]}),s.length>0&&e.jsx("ul",{className:"mt-2 space-y-1.5",children:s.map((t,r)=>e.jsxs("li",{className:"flex items-center justify-between gap-2 rounded-lg bg-white px-3 py-2 text-sm ring-1 ring-black/10",children:[e.jsxs("span",{className:"flex min-w-0 items-center gap-2",children:[e.jsx(h,{className:"h-4 w-4 shrink-0 text-muted"}),e.jsx("span",{className:"truncate",children:t.name}),e.jsxs("span",{className:"text-xs text-muted",children:[(t.size/1024).toFixed(0)," KB"]})]}),e.jsx("button",{type:"button",onClick:()=>p(s.filter((n,a)=>a!==r)),className:"rounded p-1 text-muted hover:text-accent","aria-label":`Remove ${t.name}`,children:e.jsx(u,{className:"h-4 w-4"})})]},`${t.name}-${r}`))})]})}export{j as E,h as F};

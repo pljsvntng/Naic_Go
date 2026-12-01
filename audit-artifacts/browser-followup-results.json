@@ -1,0 +1,46 @@
+{
+  "checks": [
+    {
+      "id": "FLOW-03",
+      "module": "maps",
+      "name": "Directory markers open information popups and support zoom",
+      "status": "PASSED",
+      "evidence": "Directory map marker popup and zoom verified. Supersedes wrong marker-type assertion in first matrix."
+    },
+    {
+      "id": "FLOW-REVERSE",
+      "module": "routing",
+      "name": "Reverse journey shows return direction and opens its map",
+      "status": "PASSED",
+      "evidence": {
+        "text": "Naic to Maragondon\n0 transfers\nTricycle\nNaic to Maragondon\n\nMaragondon, Cavite, Calabarzon, 4112, Philippines  NC TODA — BDO Naic\n\nConfirm the fare for these stops with the operator.\n\nBoard at Maragondon, Cavite, Calabarzon, 4112, Philippines · 7.0 km · 18 min driving estimate · Return direction\n\nNo driver availability reports yet (unreported).\n\nView Route\nView journey map\nGet Directions",
+        "mapVisible": true
+      }
+    },
+    {
+      "id": "FLOW-REGISTER",
+      "module": "authentication",
+      "name": "Commuter registration, refresh persistence and logout work in the browser",
+      "status": "PASSED",
+      "evidence": "Registration redirected correctly; refresh retained session; logout returned home."
+    },
+    {
+      "id": "FLOW-DRIVER-REGISTER",
+      "module": "authentication",
+      "name": "Driver registration reaches pending screen and blocks dashboard",
+      "status": "PASSED",
+      "evidence": "Registered pending driver redirected away from operational dashboard."
+    },
+    {
+      "id": "FLOW-MAP-EDIT",
+      "module": "admin",
+      "name": "Route editor restores saved endpoint pins and road geometry",
+      "status": "PASSED",
+      "evidence": {
+        "text": "Edit route\nBasic Information\nTransportation type *\nSelect…\nTricycle\nJeepney\nBus\nRoute name *\nOrigin terminal *\n\nSelect an active terminal in Naic.\n\nDestination terminal or location *\nSearch destination\nFare (optional, ₱)\nOperational status\nActive\nInactive\nSuggested road route\n\nSelect an origin and destination. NaicGo will automatically generate the suggested route along existing roads.\n\nSet Origin Pin\nSet Destination Pin\nUse Terminal Location\nRegenerate Route\nReset Pins\nOrigin\nDestination\n+\n−\n Leaflet | © OpenStreetMap contributors\n\nBoth pins use the selected vehicle icon. Select a pin to see its role. Drag either pin to adjust it. Dashed route: awaiting review.\n\nOrigin\nSaulog Transit — Naic Terminal\nDestination\nPITX, Parañaque\nTransportation\nBus\nTotal road distance\n34.505 km\nEstimated driving time\nNot yet available\nRoute generation status\nRoad route ready for review\nOptional: Confirm this suggested road route, permitted roads and actual transportation service.\nAdvanced Route Adjustments\nAdditional Information and Intermediate Stops\nThis registered service operates in both directions. Enable only when confirmed by the operator.\nAdvanced Research and Verification\nCancel\nSave Route",
+        "markers": 2,
+        "lines": 1
+      }
+    }
+  ]
+}

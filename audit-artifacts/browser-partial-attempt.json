@@ -1,0 +1,2073 @@
+{
+  "started": "2026-11-28T01:39:11.488Z",
+  "checks": [
+    {
+      "id": "UI-001",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 360,
+        "scroll": 360,
+        "title": "Navigate Naic, Travel Smarter with NaicGo",
+        "url": "/",
+        "cropped": [],
+        "alerts": [],
+        "width": 360
+      }
+    },
+    {
+      "id": "UI-002",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 360,
+        "scroll": 360,
+        "title": "Route Finder",
+        "url": "/routes",
+        "cropped": [],
+        "alerts": [],
+        "width": 360
+      }
+    },
+    {
+      "id": "UI-003",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 360,
+        "scroll": 360,
+        "title": "Terminal Directory",
+        "url": "/terminals",
+        "cropped": [],
+        "alerts": [],
+        "width": 360
+      }
+    },
+    {
+      "id": "UI-004",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 360,
+        "scroll": 360,
+        "title": "Bus",
+        "url": "/transport/bus",
+        "cropped": [],
+        "alerts": [],
+        "width": 360
+      }
+    },
+    {
+      "id": "UI-005",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 360,
+        "scroll": 360,
+        "title": "Jeepney",
+        "url": "/transport/jeepney",
+        "cropped": [],
+        "alerts": [],
+        "width": 360
+      }
+    },
+    {
+      "id": "UI-006",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 360,
+        "scroll": 360,
+        "title": "Tricycle",
+        "url": "/transport/tricycle",
+        "cropped": [],
+        "alerts": [],
+        "width": 360
+      }
+    },
+    {
+      "id": "UI-007",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 360,
+        "scroll": 360,
+        "title": "Fare Guide",
+        "url": "/fares",
+        "cropped": [],
+        "alerts": [],
+        "width": 360
+      }
+    },
+    {
+      "id": "UI-008",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 360,
+        "scroll": 360,
+        "title": "Road Advisories",
+        "url": "/advisories",
+        "cropped": [],
+        "alerts": [],
+        "width": 360
+      }
+    },
+    {
+      "id": "UI-009",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 360,
+        "scroll": 360,
+        "title": "About NaicGo",
+        "url": "/about",
+        "cropped": [],
+        "alerts": [],
+        "width": 360
+      }
+    },
+    {
+      "id": "UI-010",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 360,
+        "scroll": 360,
+        "title": "Contact",
+        "url": "/contact",
+        "cropped": [],
+        "alerts": [],
+        "width": 360
+      }
+    },
+    {
+      "id": "UI-011",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 360,
+        "scroll": 360,
+        "title": "Privacy Policy",
+        "url": "/privacy",
+        "cropped": [],
+        "alerts": [],
+        "width": 360
+      }
+    },
+    {
+      "id": "UI-012",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 360,
+        "scroll": 360,
+        "title": "Terms of Use",
+        "url": "/terms",
+        "cropped": [],
+        "alerts": [],
+        "width": 360
+      }
+    },
+    {
+      "id": "UI-013",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 360,
+        "scroll": 360,
+        "title": "Log in to NaicGo",
+        "url": "/login",
+        "cropped": [],
+        "alerts": [],
+        "width": 360
+      }
+    },
+    {
+      "id": "UI-014",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 360,
+        "scroll": 360,
+        "title": "Create a commuter account",
+        "url": "/register",
+        "cropped": [],
+        "alerts": [],
+        "width": 360
+      }
+    },
+    {
+      "id": "UI-015",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 360,
+        "scroll": 360,
+        "title": "Driver registration",
+        "url": "/register/driver",
+        "cropped": [],
+        "alerts": [],
+        "width": 360
+      }
+    },
+    {
+      "id": "UI-016",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 360,
+        "scroll": 360,
+        "title": "Forgot your password?",
+        "url": "/forgot-password",
+        "cropped": [],
+        "alerts": [],
+        "width": 360
+      }
+    },
+    {
+      "id": "UI-017",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 360,
+        "scroll": 360,
+        "title": "Choose a new password",
+        "url": "/reset-password",
+        "cropped": [],
+        "alerts": [
+          "This reset link is incomplete. Please request a new one."
+        ],
+        "width": 360
+      }
+    },
+    {
+      "id": "UI-018",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 360,
+        "scroll": 360,
+        "title": "Email verification",
+        "url": "/verify-email",
+        "cropped": [],
+        "alerts": [
+          "This verification link is incomplete."
+        ],
+        "width": 360
+      }
+    },
+    {
+      "id": "UI-019",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 360,
+        "scroll": 360,
+        "title": "This stop isn't on our map",
+        "url": "/missing-page",
+        "cropped": [],
+        "alerts": [],
+        "width": 360
+      }
+    },
+    {
+      "id": "UI-020",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 360,
+        "scroll": 360,
+        "title": "Saulog Transit — Naic Terminal",
+        "url": "/terminals/19",
+        "cropped": [],
+        "alerts": [],
+        "width": 360
+      }
+    },
+    {
+      "id": "UI-021",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 360,
+        "scroll": 360,
+        "title": "Saulog Transit — Naic Terminal → PITX, Parañaque",
+        "url": "/routes/11",
+        "cropped": [],
+        "alerts": [],
+        "width": 360
+      }
+    },
+    {
+      "id": "UI-022",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 390,
+        "scroll": 390,
+        "title": "Navigate Naic, Travel Smarter with NaicGo",
+        "url": "/",
+        "cropped": [],
+        "alerts": [],
+        "width": 390
+      }
+    },
+    {
+      "id": "UI-023",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 390,
+        "scroll": 390,
+        "title": "Route Finder",
+        "url": "/routes",
+        "cropped": [],
+        "alerts": [],
+        "width": 390
+      }
+    },
+    {
+      "id": "UI-024",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 390,
+        "scroll": 390,
+        "title": "Terminal Directory",
+        "url": "/terminals",
+        "cropped": [],
+        "alerts": [],
+        "width": 390
+      }
+    },
+    {
+      "id": "UI-025",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 390,
+        "scroll": 390,
+        "title": "Bus",
+        "url": "/transport/bus",
+        "cropped": [],
+        "alerts": [],
+        "width": 390
+      }
+    },
+    {
+      "id": "UI-026",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 390,
+        "scroll": 390,
+        "title": "Jeepney",
+        "url": "/transport/jeepney",
+        "cropped": [],
+        "alerts": [],
+        "width": 390
+      }
+    },
+    {
+      "id": "UI-027",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 390,
+        "scroll": 390,
+        "title": "Tricycle",
+        "url": "/transport/tricycle",
+        "cropped": [],
+        "alerts": [],
+        "width": 390
+      }
+    },
+    {
+      "id": "UI-028",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 390,
+        "scroll": 390,
+        "title": "Fare Guide",
+        "url": "/fares",
+        "cropped": [],
+        "alerts": [],
+        "width": 390
+      }
+    },
+    {
+      "id": "UI-029",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 390,
+        "scroll": 390,
+        "title": "Road Advisories",
+        "url": "/advisories",
+        "cropped": [],
+        "alerts": [],
+        "width": 390
+      }
+    },
+    {
+      "id": "UI-030",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 390,
+        "scroll": 390,
+        "title": "About NaicGo",
+        "url": "/about",
+        "cropped": [],
+        "alerts": [],
+        "width": 390
+      }
+    },
+    {
+      "id": "UI-031",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 390,
+        "scroll": 390,
+        "title": "Contact",
+        "url": "/contact",
+        "cropped": [],
+        "alerts": [],
+        "width": 390
+      }
+    },
+    {
+      "id": "UI-032",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 390,
+        "scroll": 390,
+        "title": "Privacy Policy",
+        "url": "/privacy",
+        "cropped": [],
+        "alerts": [],
+        "width": 390
+      }
+    },
+    {
+      "id": "UI-033",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 390,
+        "scroll": 390,
+        "title": "Terms of Use",
+        "url": "/terms",
+        "cropped": [],
+        "alerts": [],
+        "width": 390
+      }
+    },
+    {
+      "id": "UI-034",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 390,
+        "scroll": 390,
+        "title": "Log in to NaicGo",
+        "url": "/login",
+        "cropped": [],
+        "alerts": [],
+        "width": 390
+      }
+    },
+    {
+      "id": "UI-035",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 390,
+        "scroll": 390,
+        "title": "Create a commuter account",
+        "url": "/register",
+        "cropped": [],
+        "alerts": [],
+        "width": 390
+      }
+    },
+    {
+      "id": "UI-036",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 390,
+        "scroll": 390,
+        "title": "Driver registration",
+        "url": "/register/driver",
+        "cropped": [],
+        "alerts": [],
+        "width": 390
+      }
+    },
+    {
+      "id": "UI-037",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 390,
+        "scroll": 390,
+        "title": "Forgot your password?",
+        "url": "/forgot-password",
+        "cropped": [],
+        "alerts": [],
+        "width": 390
+      }
+    },
+    {
+      "id": "UI-038",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 390,
+        "scroll": 390,
+        "title": "Choose a new password",
+        "url": "/reset-password",
+        "cropped": [],
+        "alerts": [
+          "This reset link is incomplete. Please request a new one."
+        ],
+        "width": 390
+      }
+    },
+    {
+      "id": "UI-039",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 390,
+        "scroll": 390,
+        "title": "Email verification",
+        "url": "/verify-email",
+        "cropped": [],
+        "alerts": [
+          "This verification link is incomplete."
+        ],
+        "width": 390
+      }
+    },
+    {
+      "id": "UI-040",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 390,
+        "scroll": 390,
+        "title": "This stop isn't on our map",
+        "url": "/missing-page",
+        "cropped": [],
+        "alerts": [],
+        "width": 390
+      }
+    },
+    {
+      "id": "UI-041",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 390,
+        "scroll": 390,
+        "title": "Saulog Transit — Naic Terminal",
+        "url": "/terminals/19",
+        "cropped": [],
+        "alerts": [],
+        "width": 390
+      }
+    },
+    {
+      "id": "UI-042",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 390,
+        "scroll": 390,
+        "title": "Saulog Transit — Naic Terminal → PITX, Parañaque",
+        "url": "/routes/11",
+        "cropped": [],
+        "alerts": [],
+        "width": 390
+      }
+    },
+    {
+      "id": "UI-043",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 768,
+        "scroll": 768,
+        "title": "Navigate Naic, Travel Smarter with NaicGo",
+        "url": "/",
+        "cropped": [],
+        "alerts": [],
+        "width": 768
+      }
+    },
+    {
+      "id": "UI-044",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 768,
+        "scroll": 768,
+        "title": "Route Finder",
+        "url": "/routes",
+        "cropped": [],
+        "alerts": [],
+        "width": 768
+      }
+    },
+    {
+      "id": "UI-045",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 768,
+        "scroll": 768,
+        "title": "Terminal Directory",
+        "url": "/terminals",
+        "cropped": [],
+        "alerts": [],
+        "width": 768
+      }
+    },
+    {
+      "id": "UI-046",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 768,
+        "scroll": 768,
+        "title": "Bus",
+        "url": "/transport/bus",
+        "cropped": [],
+        "alerts": [],
+        "width": 768
+      }
+    },
+    {
+      "id": "UI-047",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 768,
+        "scroll": 768,
+        "title": "Jeepney",
+        "url": "/transport/jeepney",
+        "cropped": [],
+        "alerts": [],
+        "width": 768
+      }
+    },
+    {
+      "id": "UI-048",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 768,
+        "scroll": 768,
+        "title": "Tricycle",
+        "url": "/transport/tricycle",
+        "cropped": [],
+        "alerts": [],
+        "width": 768
+      }
+    },
+    {
+      "id": "UI-049",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 768,
+        "scroll": 768,
+        "title": "Fare Guide",
+        "url": "/fares",
+        "cropped": [],
+        "alerts": [],
+        "width": 768
+      }
+    },
+    {
+      "id": "UI-050",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 768,
+        "scroll": 768,
+        "title": "Road Advisories",
+        "url": "/advisories",
+        "cropped": [],
+        "alerts": [],
+        "width": 768
+      }
+    },
+    {
+      "id": "UI-051",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 768,
+        "scroll": 768,
+        "title": "About NaicGo",
+        "url": "/about",
+        "cropped": [],
+        "alerts": [],
+        "width": 768
+      }
+    },
+    {
+      "id": "UI-052",
+      "module": "guest",
+      "status": "PASSED",
+      "detail": {
+        "viewport": 768,
+        "scroll": 768,
+        "title": "Contact",
+        "url": "/contact",
+        "cropped": [],
+        "alerts": [],
+        "width": 768
+      }
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/routes",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/routes",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/terminals",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/terminals",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/transport/bus",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/transport/bus",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/transport/jeepney",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/transport/jeepney",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/transport/tricycle",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/transport/tricycle",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/fares",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/fares",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/advisories",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/advisories",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/about",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/about",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/contact",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/contact",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/privacy",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/privacy",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/terms",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/terms",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/login",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/login",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/register",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/register",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/register/driver",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/register/driver",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/forgot-password",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/forgot-password",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/reset-password",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/reset-password",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/verify-email",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/verify-email",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/missing-page",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/missing-page",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/terminals/19",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/terminals/19",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/routes/11",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/routes/11",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/routes",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/routes",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/terminals",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/terminals",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/transport/bus",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/transport/bus",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/transport/jeepney",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/transport/jeepney",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/transport/tricycle",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/transport/tricycle",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/fares",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/fares",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/advisories",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/advisories",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/about",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/about",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/contact",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/contact",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/privacy",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/privacy",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/terms",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/terms",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/login",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/login",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/register",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/register",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/register/driver",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/register/driver",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/forgot-password",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/forgot-password",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/reset-password",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/reset-password",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/verify-email",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/verify-email",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/missing-page",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/missing-page",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/terminals/19",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/terminals/19",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/routes/11",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/routes/11",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/routes",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/routes",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/terminals",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/terminals",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/transport/bus",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/transport/bus",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/transport/jeepney",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/transport/jeepney",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/transport/tricycle",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/transport/tricycle",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/fares",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/fares",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/advisories",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/advisories",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/about",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/about",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/contact",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "role": "guest",
+      "url": "http://127.0.0.1:5177/contact",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    }
+  ],
+  "requestsFailed": [],
+  "accessibility": [
+    {
+      "role": "guest",
+      "url": "/",
+      "width": 390,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "html": "<p class=\"mt-3 text-muted\">NaicGo helps commuters in Naic, Cavite find boarding points, compare documented trips, and check current published fares. Everyone can browse the guide.</p>",
+              "target": [
+                ".max-w-2xl > .mt-3.text-muted"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.3 (foreground color: #64748b, background color: #fbf1f4, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p class=\"mt-3 max-w-md text-xs text-white/60\">Information may change. Fares, routes and vehicle availability should be confirmed with transportation personnel. Availability is driver-reported, not GPS tracking.</p>",
+              "target": [
+                ".max-w-md.text-white\\/60.mt-3"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>© 2026 NaicGo · Development of a Web-Based Public Transportation Terminal Route Guide for Commuters in Naic, Cavite</p>",
+              "target": [
+                ".py-4 > p:nth-child(1)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>Academic research project</p>",
+              "target": [
+                ".py-4 > p:nth-child(2)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "passes": 30,
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "role": "guest",
+      "url": "/routes",
+      "width": 390,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "html": "<p class=\"mt-3 max-w-md text-xs text-white/60\">Information may change. Fares, routes and vehicle availability should be confirmed with transportation personnel. Availability is driver-reported, not GPS tracking.</p>",
+              "target": [
+                ".max-w-md.text-white\\/60.mt-3"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>© 2026 NaicGo · Development of a Web-Based Public Transportation Terminal Route Guide for Commuters in Naic, Cavite</p>",
+              "target": [
+                ".py-4 > p:nth-child(1)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>Academic research project</p>",
+              "target": [
+                ".py-4 > p:nth-child(2)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "passes": 26,
+      "incomplete": []
+    },
+    {
+      "role": "guest",
+      "url": "/terminals",
+      "width": 390,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "html": "<p class=\"mt-3 max-w-md text-xs text-white/60\">Information may change. Fares, routes and vehicle availability should be confirmed with transportation personnel. Availability is driver-reported, not GPS tracking.</p>",
+              "target": [
+                ".max-w-md.text-white\\/60.mt-3"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>© 2026 NaicGo · Development of a Web-Based Public Transportation Terminal Route Guide for Commuters in Naic, Cavite</p>",
+              "target": [
+                "p:nth-child(1)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>Academic research project</p>",
+              "target": [
+                ".gap-1 > p:nth-child(2)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "passes": 24,
+      "incomplete": []
+    },
+    {
+      "role": "guest",
+      "url": "/transport/bus",
+      "width": 390,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "html": "<p class=\"mt-3 max-w-md text-xs text-white/60\">Information may change. Fares, routes and vehicle availability should be confirmed with transportation personnel. Availability is driver-reported, not GPS tracking.</p>",
+              "target": [
+                ".max-w-md.text-white\\/60.mt-3"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>© 2026 NaicGo · Development of a Web-Based Public Transportation Terminal Route Guide for Commuters in Naic, Cavite</p>",
+              "target": [
+                ".py-4 > p:nth-child(1)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>Academic research project</p>",
+              "target": [
+                ".py-4 > p:nth-child(2)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "passes": 25,
+      "incomplete": []
+    },
+    {
+      "role": "guest",
+      "url": "/transport/jeepney",
+      "width": 390,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "html": "<p class=\"mt-3 max-w-md text-xs text-white/60\">Information may change. Fares, routes and vehicle availability should be confirmed with transportation personnel. Availability is driver-reported, not GPS tracking.</p>",
+              "target": [
+                ".max-w-md.text-white\\/60.mt-3"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>© 2026 NaicGo · Development of a Web-Based Public Transportation Terminal Route Guide for Commuters in Naic, Cavite</p>",
+              "target": [
+                ".py-4 > p:nth-child(1)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>Academic research project</p>",
+              "target": [
+                ".py-4 > p:nth-child(2)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "passes": 25,
+      "incomplete": []
+    },
+    {
+      "role": "guest",
+      "url": "/transport/tricycle",
+      "width": 390,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "html": "<p class=\"mt-3 max-w-md text-xs text-white/60\">Information may change. Fares, routes and vehicle availability should be confirmed with transportation personnel. Availability is driver-reported, not GPS tracking.</p>",
+              "target": [
+                ".max-w-md.text-white\\/60.mt-3"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>© 2026 NaicGo · Development of a Web-Based Public Transportation Terminal Route Guide for Commuters in Naic, Cavite</p>",
+              "target": [
+                ".py-4 > p:nth-child(1)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>Academic research project</p>",
+              "target": [
+                ".py-4 > p:nth-child(2)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "passes": 25,
+      "incomplete": []
+    },
+    {
+      "role": "guest",
+      "url": "/fares",
+      "width": 390,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "html": "<p class=\"mt-3 max-w-md text-xs text-white/60\">Information may change. Fares, routes and vehicle availability should be confirmed with transportation personnel. Availability is driver-reported, not GPS tracking.</p>",
+              "target": [
+                ".max-w-md.text-white\\/60.mt-3"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>© 2026 NaicGo · Development of a Web-Based Public Transportation Terminal Route Guide for Commuters in Naic, Cavite</p>",
+              "target": [
+                ".gap-1 > p:nth-child(1)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>Academic research project</p>",
+              "target": [
+                ".gap-1 > p:nth-child(2)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "passes": 27,
+      "incomplete": []
+    },
+    {
+      "role": "guest",
+      "url": "/advisories",
+      "width": 390,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "html": "<p class=\"mt-1 text-xs text-muted\">Location: SAPA · Reported Nov 26, 2026, 9:42 PM · Starts Nov 26, 2026, 12:00 AM</p>",
+              "target": [
+                ".mt-1.text-muted.text-xs"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.39 (foreground color: #64748b, background color: #fdf5e6, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p class=\"mt-3 max-w-md text-xs text-white/60\">Information may change. Fares, routes and vehicle availability should be confirmed with transportation personnel. Availability is driver-reported, not GPS tracking.</p>",
+              "target": [
+                ".max-w-md.text-white\\/60.mt-3"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>© 2026 NaicGo · Development of a Web-Based Public Transportation Terminal Route Guide for Commuters in Naic, Cavite</p>",
+              "target": [
+                ".py-4 > p:nth-child(1)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>Academic research project</p>",
+              "target": [
+                ".py-4 > p:nth-child(2)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "passes": 26,
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "role": "guest",
+      "url": "/about",
+      "width": 390,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "html": "<p class=\"mt-3 max-w-md text-xs text-white/60\">Information may change. Fares, routes and vehicle availability should be confirmed with transportation personnel. Availability is driver-reported, not GPS tracking.</p>",
+              "target": [
+                ".max-w-md.text-xs.text-white\\/60"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>© 2026 NaicGo · Development of a Web-Based Public Transportation Terminal Route Guide for Commuters in Naic, Cavite</p>",
+              "target": [
+                ".gap-1 > p:nth-child(1)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>Academic research project</p>",
+              "target": [
+                ".gap-1 > p:nth-child(2)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "passes": 21,
+      "incomplete": []
+    },
+    {
+      "role": "guest",
+      "url": "/contact",
+      "width": 390,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "html": "<p class=\"mt-3 max-w-md text-xs text-white/60\">Information may change. Fares, routes and vehicle availability should be confirmed with transportation personnel. Availability is driver-reported, not GPS tracking.</p>",
+              "target": [
+                ".max-w-md.text-xs.text-white\\/60"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>© 2026 NaicGo · Development of a Web-Based Public Transportation Terminal Route Guide for Commuters in Naic, Cavite</p>",
+              "target": [
+                ".gap-1 > p:nth-child(1)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>Academic research project</p>",
+              "target": [
+                ".gap-1 > p:nth-child(2)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "passes": 22,
+      "incomplete": []
+    },
+    {
+      "role": "guest",
+      "url": "/privacy",
+      "width": 390,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "html": "<p class=\"mt-3 max-w-md text-xs text-white/60\">Information may change. Fares, routes and vehicle availability should be confirmed with transportation personnel. Availability is driver-reported, not GPS tracking.</p>",
+              "target": [
+                ".max-w-md.text-xs.text-white\\/60"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>© 2026 NaicGo · Development of a Web-Based Public Transportation Terminal Route Guide for Commuters in Naic, Cavite</p>",
+              "target": [
+                ".gap-1 > p:nth-child(1)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>Academic research project</p>",
+              "target": [
+                ".gap-1 > p:nth-child(2)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "passes": 21,
+      "incomplete": []
+    },
+    {
+      "role": "guest",
+      "url": "/terms",
+      "width": 390,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "html": "<p class=\"mt-3 max-w-md text-xs text-white/60\">Information may change. Fares, routes and vehicle availability should be confirmed with transportation personnel. Availability is driver-reported, not GPS tracking.</p>",
+              "target": [
+                ".max-w-md.text-xs.text-white\\/60"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>© 2026 NaicGo · Development of a Web-Based Public Transportation Terminal Route Guide for Commuters in Naic, Cavite</p>",
+              "target": [
+                "p:nth-child(1)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>Academic research project</p>",
+              "target": [
+                ".gap-1 > p:nth-child(2)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "passes": 21,
+      "incomplete": []
+    },
+    {
+      "role": "guest",
+      "url": "/login",
+      "width": 390,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "html": "<p class=\"mt-3 max-w-md text-xs text-white/60\">Information may change. Fares, routes and vehicle availability should be confirmed with transportation personnel. Availability is driver-reported, not GPS tracking.</p>",
+              "target": [
+                ".text-xs.text-white\\/60.max-w-md"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>© 2026 NaicGo · Development of a Web-Based Public Transportation Terminal Route Guide for Commuters in Naic, Cavite</p>",
+              "target": [
+                ".gap-1 > p:nth-child(1)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>Academic research project</p>",
+              "target": [
+                ".gap-1 > p:nth-child(2)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "passes": 26,
+      "incomplete": []
+    },
+    {
+      "role": "guest",
+      "url": "/register",
+      "width": 390,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "html": "<p class=\"mt-3 max-w-md text-xs text-white/60\">Information may change. Fares, routes and vehicle availability should be confirmed with transportation personnel. Availability is driver-reported, not GPS tracking.</p>",
+              "target": [
+                ".max-w-md.text-xs.text-white\\/60"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>© 2026 NaicGo · Development of a Web-Based Public Transportation Terminal Route Guide for Commuters in Naic, Cavite</p>",
+              "target": [
+                "p:nth-child(1)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>Academic research project</p>",
+              "target": [
+                ".gap-1 > p:nth-child(2)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "passes": 26,
+      "incomplete": []
+    },
+    {
+      "role": "guest",
+      "url": "/register/driver",
+      "width": 390,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "html": "<p class=\"mt-3 max-w-md text-xs text-white/60\">Information may change. Fares, routes and vehicle availability should be confirmed with transportation personnel. Availability is driver-reported, not GPS tracking.</p>",
+              "target": [
+                ".max-w-md.text-xs.text-white\\/60"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>© 2026 NaicGo · Development of a Web-Based Public Transportation Terminal Route Guide for Commuters in Naic, Cavite</p>",
+              "target": [
+                ".gap-1 > p:nth-child(1)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>Academic research project</p>",
+              "target": [
+                ".gap-1 > p:nth-child(2)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "passes": 27,
+      "incomplete": []
+    },
+    {
+      "role": "guest",
+      "url": "/forgot-password",
+      "width": 390,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "html": "<p class=\"mt-3 max-w-md text-xs text-white/60\">Information may change. Fares, routes and vehicle availability should be confirmed with transportation personnel. Availability is driver-reported, not GPS tracking.</p>",
+              "target": [
+                ".text-xs.text-white\\/60.max-w-md"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>© 2026 NaicGo · Development of a Web-Based Public Transportation Terminal Route Guide for Commuters in Naic, Cavite</p>",
+              "target": [
+                "p:nth-child(1)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>Academic research project</p>",
+              "target": [
+                ".gap-1 > p:nth-child(2)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "passes": 25,
+      "incomplete": []
+    },
+    {
+      "role": "guest",
+      "url": "/reset-password",
+      "width": 390,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "html": "<p class=\"mt-3 max-w-md text-xs text-white/60\">Information may change. Fares, routes and vehicle availability should be confirmed with transportation personnel. Availability is driver-reported, not GPS tracking.</p>",
+              "target": [
+                ".text-xs.text-white\\/60.max-w-md"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>© 2026 NaicGo · Development of a Web-Based Public Transportation Terminal Route Guide for Commuters in Naic, Cavite</p>",
+              "target": [
+                "p:nth-child(1)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>Academic research project</p>",
+              "target": [
+                ".gap-1 > p:nth-child(2)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "passes": 21,
+      "incomplete": []
+    },
+    {
+      "role": "guest",
+      "url": "/verify-email",
+      "width": 390,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "html": "<p class=\"mt-3 max-w-md text-xs text-white/60\">Information may change. Fares, routes and vehicle availability should be confirmed with transportation personnel. Availability is driver-reported, not GPS tracking.</p>",
+              "target": [
+                ".text-xs.text-white\\/60.max-w-md"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>© 2026 NaicGo · Development of a Web-Based Public Transportation Terminal Route Guide for Commuters in Naic, Cavite</p>",
+              "target": [
+                "p:nth-child(1)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>Academic research project</p>",
+              "target": [
+                ".gap-1 > p:nth-child(2)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "passes": 21,
+      "incomplete": []
+    },
+    {
+      "role": "guest",
+      "url": "/missing-page",
+      "width": 390,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "html": "<p class=\"mt-3 max-w-md text-xs text-white/60\">Information may change. Fares, routes and vehicle availability should be confirmed with transportation personnel. Availability is driver-reported, not GPS tracking.</p>",
+              "target": [
+                ".max-w-md.text-xs.text-white\\/60"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>© 2026 NaicGo · Development of a Web-Based Public Transportation Terminal Route Guide for Commuters in Naic, Cavite</p>",
+              "target": [
+                "p:nth-child(1)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>Academic research project</p>",
+              "target": [
+                ".gap-1 > p:nth-child(2)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "passes": 21,
+      "incomplete": []
+    },
+    {
+      "role": "guest",
+      "url": "/terminals/19",
+      "width": 390,
+      "violations": [
+        {
+          "id": "aria-command-name",
+          "impact": "serious",
+          "description": "Ensure every ARIA button, link and menuitem has an accessible name",
+          "help": "ARIA commands must have an accessible name",
+          "nodes": [
+            {
+              "html": "<div class=\"leaflet-marker-icon transport-map-pin leaflet-zoom-animated leaflet-interactive\" tabindex=\"0\" role=\"button\" aria-describedby=\"leaflet-tooltip-80\" style=\"margin-left: -21px; margin-top: -49px; width: 42px; height: 50px; transform: translate3d(161px, 159px, 0px); z-index: 1159;\">",
+              "target": [
+                ".leaflet-marker-icon"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "html": "<p class=\"mt-3 max-w-md text-xs text-white/60\">Information may change. Fares, routes and vehicle availability should be confirmed with transportation personnel. Availability is driver-reported, not GPS tracking.</p>",
+              "target": [
+                ".max-w-md.text-white\\/60.mt-3"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>© 2026 NaicGo · Development of a Web-Based Public Transportation Terminal Route Guide for Commuters in Naic, Cavite</p>",
+              "target": [
+                ".py-4 > p:nth-child(1)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "html": "<p>Academic research project</p>",
+              "target": [
+                ".py-4 > p:nth-child(2)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #cc99a6, background color: #800020, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "passes": 30,
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "role": "guest",
+      "url": "/routes/11",
+      "width": 390,
+      "violations": [],
+      "passes": 27,
+      "incomplete": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "performance": []
+}

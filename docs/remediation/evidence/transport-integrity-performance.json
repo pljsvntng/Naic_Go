@@ -1,0 +1,373 @@
+{
+  "timestamp": "2026-11-28T03:41:36.728Z",
+  "routeSearches": [
+    {
+      "id": 19,
+      "code": "BUS-88F630AA-BADA-4D59",
+      "searchable": true,
+      "reverseMatches": true,
+      "geometryVertices": 106
+    },
+    {
+      "id": 11,
+      "code": "BUS-NAIC-PITX-001",
+      "searchable": true,
+      "reverseMatches": true,
+      "geometryVertices": 918
+    },
+    {
+      "id": 14,
+      "code": "BUS-NAIC-TANZA-001",
+      "searchable": true,
+      "reverseMatches": true,
+      "geometryVertices": 320
+    },
+    {
+      "id": 13,
+      "code": "JEEP-NAIC-INDANG-001",
+      "searchable": true,
+      "reverseMatches": true,
+      "geometryVertices": 390
+    },
+    {
+      "id": 12,
+      "code": "JEEP-NAIC-TRECE-001",
+      "searchable": true,
+      "reverseMatches": true,
+      "geometryVertices": 358
+    },
+    {
+      "id": 16,
+      "code": "NG-OSM-17649802",
+      "searchable": true,
+      "reverseMatches": true,
+      "geometryVertices": 842
+    },
+    {
+      "id": 15,
+      "code": "NG-OSM-9203459",
+      "searchable": true,
+      "reverseMatches": true,
+      "geometryVertices": 86
+    },
+    {
+      "id": 18,
+      "code": "TRICYCLE-0AB24D31-BD99-4996",
+      "searchable": true,
+      "reverseMatches": true,
+      "geometryVertices": 25
+    },
+    {
+      "id": 17,
+      "code": "TRICYCLE-A17A5030-2EBF-4DF6",
+      "searchable": true,
+      "reverseMatches": true,
+      "geometryVertices": 186
+    }
+  ],
+  "terminalReview": [
+    {
+      "id": 21,
+      "name": "Naic Jeepney Terminal",
+      "verification_source": "https://www.openstreetmap.org/node/8528036518",
+      "links": [],
+      "stops": [],
+      "publicRoutes": [],
+      "decision": "No new link created. Existing records do not establish a missing approved service."
+    },
+    {
+      "id": 24,
+      "name": "Naic Grand Central Terminal Extension — Tricycle Terminal",
+      "verification_source": "User-supplied initial Naic terminal research; Naic transport listings",
+      "links": [],
+      "stops": [],
+      "publicRoutes": [],
+      "decision": "No new link created. Existing records do not establish a missing approved service."
+    },
+    {
+      "id": 25,
+      "name": "Ciudad Tricycle Terminal (GASEBO)",
+      "verification_source": "User-supplied initial Naic terminal research; Waze Ciudad Tricycle Terminal (GASEBO)",
+      "links": [],
+      "stops": [],
+      "publicRoutes": [],
+      "decision": "No new link created. Existing records do not establish a missing approved service."
+    },
+    {
+      "id": 26,
+      "name": "CN TODA Terminal",
+      "verification_source": "User-supplied initial Naic terminal research",
+      "links": [],
+      "stops": [],
+      "publicRoutes": [],
+      "decision": "No new link created. Existing records do not establish a missing approved service."
+    },
+    {
+      "id": 28,
+      "name": "Pasinaya Homes North Tricycle Terminal",
+      "verification_source": "OpenStreetMap Pasinaya Homes North",
+      "links": [],
+      "stops": [],
+      "publicRoutes": [],
+      "decision": "No new link created. Existing records do not establish a missing approved service."
+    },
+    {
+      "id": 30,
+      "name": "HVR Tricycle Terminal",
+      "verification_source": "Waze HVR Tricycle Terminal listing",
+      "links": [],
+      "stops": [],
+      "publicRoutes": [],
+      "decision": "No new link created. Existing records do not establish a missing approved service."
+    }
+  ],
+  "integrity": [
+    {
+      "table": "audit_logs",
+      "rows": 102,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "commuter_profiles",
+      "rows": 3,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "driver_profiles",
+      "rows": 4,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "driver_report_evidence",
+      "rows": 0,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "driver_report_history",
+      "rows": 5,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "driver_reports",
+      "rows": 1,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "driver_update_requests",
+      "rows": 0,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "email_verification_tokens",
+      "rows": 5,
+      "unchanged": false,
+      "authorizedTokenInvalidation": true
+    },
+    {
+      "table": "fare_rules",
+      "rows": 10,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "fares",
+      "rows": 8,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "notifications",
+      "rows": 8,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "operator_vehicle_types",
+      "rows": 5,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "password_reset_tokens",
+      "rows": 0,
+      "unchanged": true,
+      "authorizedTokenInvalidation": true
+    },
+    {
+      "table": "research_reviews",
+      "rows": 56,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "research_runs",
+      "rows": 0,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "research_sources",
+      "rows": 56,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "road_obstruction_reports",
+      "rows": 1,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "route_alternatives",
+      "rows": 0,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "route_fare_rules",
+      "rows": 0,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "route_paths",
+      "rows": 9,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "route_research_candidates",
+      "rows": 17,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "route_stops",
+      "rows": 41,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "route_terminals",
+      "rows": 13,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "routes",
+      "rows": 9,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "terminal_import_mutex",
+      "rows": 1,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "terminal_import_runs",
+      "rows": 2,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "terminal_operators",
+      "rows": 3,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "terminal_research_entries",
+      "rows": 41,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "terminal_research_profiles",
+      "rows": 16,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "terminal_vehicle_types",
+      "rows": 17,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "terminals",
+      "rows": 16,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "transport_operators",
+      "rows": 6,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "users",
+      "rows": 8,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "vehicle_assignments",
+      "rows": 1,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "vehicle_availability_reports",
+      "rows": 6,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "vehicle_types",
+      "rows": 3,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    },
+    {
+      "table": "vehicles",
+      "rows": 1,
+      "unchanged": true,
+      "authorizedTokenInvalidation": false
+    }
+  ],
+  "benchmarks": {
+    "before": {
+      "dataAccessBytes": 113369,
+      "suggestionCount": 16,
+      "samples": 25,
+      "medianMs": 50.58550000000014,
+      "p95Ms": 67.1298999999999
+    },
+    "after": {
+      "dataAccessBytes": 7029,
+      "suggestionCount": 16,
+      "samples": 25,
+      "medianMs": 34.82310000000052,
+      "p95Ms": 37.79569999999967
+    },
+    "conditions": "Same process/pool, unchanged installed public dataset, alternating order, 5 warmup iterations then 25 samples each. Before=full route snapshot; after=focused projection. Local concurrent verification may influence absolute timings."
+  },
+  "route19": {
+    "id": 19,
+    "name": "Hillsview – Naic Town Plaza",
+    "origin": "Hillsview",
+    "destination": "Naic Grand Central Terminal",
+    "source_reference": null,
+    "warning": "The route name differs from its saved endpoints. Confirm the service identity with municipal staff before changing either field."
+  }
+}

@@ -1,0 +1,1 @@
+import{j as o}from"./index-BQH4qCux.js";import{B as r}from"./Badge-CWj8ihR7.js";import{R as a,c as n}from"./format-D_-cni58.js";function m({status:t}){const e=a[t]||{label:n(t),tone:"neutral"};return o.jsx(r,{tone:e.tone,children:e.label})}export{m as R};

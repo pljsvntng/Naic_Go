@@ -1,0 +1,2 @@
+const net=require('node:net');
+module.exports=()=>new Promise((resolve,reject)=>{const fs=require('node:fs'),path=require('node:path'),file=path.join(__dirname,'temporary-fixture-session.json');if(fs.existsSync(file))return resolve(JSON.parse(fs.readFileSync(file,'utf8')));let data='';const s=net.connect('\\\\.\\pipe\\naicgo-audit-local');s.on('data',b=>data+=b);s.on('end',()=>{try{resolve(JSON.parse(data));}catch(e){reject(e);}});s.on('error',reject);});

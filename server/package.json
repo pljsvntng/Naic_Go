@@ -24,10 +24,14 @@
     "migrate:simplification": "node src/scripts/migrateSimplification.js",
     "cleanup:transport": "node src/scripts/cleanupTransportation.js",
     "migrate:practical-transport": "node src/scripts/migratePracticalTransport.js",
-    "migrate:route-finder": "node src/scripts/migrateRouteFinder.js"
+    "migrate:route-finder": "node src/scripts/migrateRouteFinder.js",
+    "lint": "eslint src scripts && node scripts/check-syntax.js",
+    "migrate:security": "node src/scripts/migrateSecurity.js",
+    "test:remediation": "node --test tests/security-remediation.test.js tests/operations-remediation.test.js tests/mailer-remediation.test.js",
+    "migrate:geometry": "node src/scripts/migrateGeometryGuard.js"
   },
   "engines": {
-    "node": ">=20"
+    "node": "^24.22.1 || ^26.12.1"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
@@ -42,9 +46,12 @@
     "morgan": "^1.10.0",
     "multer": "^2.0.2",
     "mysql2": "^3.12.0",
-    "nodemailer": "^7.0.9"
+    "nodemailer": "10.6.1"
   },
   "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "eslint": "9.39.5",
+    "globals": "17.14.0",
     "supertest": "^7.1.0"
   }
 }

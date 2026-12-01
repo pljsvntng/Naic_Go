@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 
 import AuthShell from '@/features/auth/components/AuthShell';
-import { PASSWORD_HINT } from '@/features/auth/utils/registration';
+import { PASSWORD_HINT, strongPassword } from '@/features/auth/utils/registration';
 import api, { parseError } from '@/shared/services/api';
 import { useForm } from '@/shared/hooks/useForm';
 import { useToast } from '@/shared/context/ToastContext';
@@ -20,6 +20,7 @@ export function ResetPassword() {
   const [error, setError] = useState(null);
   const submit = async (e) => {
     e.preventDefault();
+    if (!strongPassword(values.password)) return setErrors({ password: PASSWORD_HINT });
     if (values.password !== values.confirm_password) return setErrors({ confirm_password: 'Passwords do not match.' });
     setBusy(true); setError(null);
     try {

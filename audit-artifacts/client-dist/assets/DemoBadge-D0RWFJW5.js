@@ -1,0 +1,1 @@
+import{j as r}from"./index-BQH4qCux.js";import{B as o}from"./Badge-CWj8ihR7.js";import{F as t}from"./flask-conical-CfsfuZgw.js";function s({show:e=!0}){return e?r.jsxs(o,{tone:"warning",title:"Demonstration record — not verified real-world information",children:[r.jsx(t,{className:"h-3 w-3","aria-hidden":!0})," DEMO"]}):null}export{s as D};

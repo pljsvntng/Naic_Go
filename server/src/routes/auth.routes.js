@@ -5,6 +5,7 @@ const { validate, rateLimiters } = require('../shared/middleware/common');
 const { authenticate } = require('../shared/middleware/auth');
 
 const router = express.Router();
+router.use((req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
 router.post('/register-commuter', rateLimiters.auth, v.auth.registerCommuter, validate, auth.registerCommuter);
 router.post('/register-driver', rateLimiters.auth, v.auth.registerDriver, validate, auth.registerDriver);
 router.post('/login', rateLimiters.auth, v.auth.login, validate, auth.login);
